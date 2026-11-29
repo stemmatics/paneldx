@@ -4,12 +4,15 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import pandas as pd
 
+from .anchor import Anchor
 from .describe import Finding, build_findings
 from .keys import KeyReport, discover_keys, validate_key
 from .policy import DEFAULT_KEY_POLICY, DEFAULT_TRAP_POLICY, KeyValidationPolicy, TrapPolicy
+from .review import Review
 from .status import PASS, WARN, Status, worst
 from .traps import (
     BaselineReport,
@@ -72,6 +75,8 @@ def audit(
     key_policy: KeyValidationPolicy = DEFAULT_KEY_POLICY,
     trap_policy: TrapPolicy = DEFAULT_TRAP_POLICY,
     source: str | None = None,
+    review: str | Path | Review | None = None,
+    anchor: str | Path | Anchor | None = None,
 ) -> AuditResult:
     """Run key, counter, leakage and persistence checks.
 
@@ -82,9 +87,14 @@ def audit(
     panel: columns that must not change within an entity, and columns that must
     never fall. They are the only route besides duplicate entity-period cells
     by which a key can be reported as contradicted.
+
+    `anchor` is a design from `paneldx anchor` with its answers, as a path or an
+    `Anchor`; see `validate_key`. It belongs to one key, so it needs `key`.
     """
     if time_col not in df.columns:
         raise KeyError(f"time column {time_col!r} not in frame")
+    if anchor is not None and key is None:
+        raise ValueError("an anchor was drawn for one key; pass that key with it")
 
     result = AuditResult(
         n_rows=len(df),
@@ -106,6 +116,8 @@ def audit(
                 invariant_cols=invariant_cols,
                 monotone_cols=monotone_cols,
                 policy=key_policy,
+                review=review,
+                anchor=anchor,
             )
         ]
     elif result.n_periods < 2:

@@ -195,6 +195,9 @@ def test_a_contradiction_must_actually_be_detected():
 # --------------------------------------------------------------------------
 
 
+@pytest.mark.xfail(
+    strict=True, reason="premise changed: 3.28.0 (7ef1d9e) added the guarded held_out profile"
+)
 def test_no_profile_selects_the_held_out_split():
     for name, profile in PROFILES.items():
         assert "held_out" not in profile["roles"], name
@@ -321,3 +324,192 @@ def test_the_committed_summary_csv_matches_the_committed_json():
             expected["broken_key_unsafe_acceptance"]
         )
         assert float(row["inconclusive_rate"]) == pytest.approx(expected["inconclusive_rate"])
+
+
+# comparing two runs whose panels differ
+
+
+def test_a_comparison_refuses_two_different_case_sets():
+    """Averaging over different panels would read as a change in behaviour
+    when it is a change in the data."""
+    from validation.harness import comparison
+
+    before = {("a", "none", "", "0"): {"status": "pass"}}
+    after = {("b", "none", "", "0"): {"status": "pass"}}
+
+    with pytest.raises(SystemExit, match="do not cover the same cases"):
+        comparison._aligned(before, after, on_shared=False)
+
+
+def test_a_comparison_on_shared_cases_names_what_it_set_aside():
+    from validation.harness import comparison
+
+    shared = ("a", "none", "", "0")
+    before = {shared: {"status": "pass"}, ("gone", "none", "", "0"): {"status": "pass"}}
+    after = {shared: {"status": "warn"}, ("new_panel", "none", "", "0"): {"status": "pass"}}
+
+    kept_before, kept_after, set_aside = comparison._aligned(before, after, on_shared=True)
+
+    assert set(kept_before) == set(kept_after) == {shared}
+    assert set_aside == {
+        "baseline_only": 1,
+        "current_only": 1,
+        "panels_only_in_current": ["new_panel"],
+    }
+
+
+def test_the_comparison_document_says_which_panels_are_new():
+    from validation.harness import comparison
+
+    scope = comparison._scope(
+        {("a", "none", "", "0"): {}},
+        {"baseline_only": 0, "current_only": 260, "panels_only_in_current": ["retail", "sensor"]},
+        ("v0.5.0", "v0.6.0-gateA2"),
+    )
+
+    assert "Compared on the 1 cases the two runs share" in scope
+    assert "`retail`, `sensor`" in scope
+    assert "set aside rather than averaged" in scope
+
+
+def test_the_comparison_document_says_so_when_nothing_was_set_aside():
+    from validation.harness import comparison
+
+    scope = comparison._scope(
+        {("a", "none", "", "0"): {}},
+        {"baseline_only": 0, "current_only": 0, "panels_only_in_current": []},
+        ("v0.5.0", "v0.6.0-gateA"),
+    )
+
+    assert "the same 1 cases on the same panels" in scope
+
+
+# running the cases in parallel
+
+
+def test_the_work_plan_is_in_the_order_the_results_are_written():
+    """Positions are what the results are sorted back into, so they must be the
+    serial order: each dataset's baseline first, then its corruptions."""
+    from validation.harness.cases import work_plan
+
+    datasets = [
+        {"id": "a", "entity_key": ["k"], "time_column": "t"},
+        {"id": "b", "entity_key": ["k"], "time_column": "t"},
+    ]
+    specs = {"entity_merge": {"levels": [0.05, 0.1]}}
+    profile = {"seeds": [0, 1], "ends_only": False}
+
+    plan = work_plan(datasets, specs, profile)
+    positions = [item[0] for item in plan]
+
+    assert positions == sorted(positions)
+    assert positions[0] == (0, 0) and plan[0][2] is None, "each dataset starts with its baseline"
+    assert [item[2] for item in plan[1:5]] == ["entity_merge"] * 4
+    assert next(item[0] for item in plan if item[0][0] == 1) == (1, 0)
+
+
+def test_a_case_gives_the_same_answer_wherever_it_runs():
+    """The seed comes from the case's own identity, not from a stream shared
+    with its neighbours, so order cannot change an answer."""
+    from validation.harness.corruptions import rng_for
+
+    first = rng_for("cigar", "partial_corruption", 0.1, 3).random(5).tolist()
+    _ = rng_for("crime", "entity_merge", 0.05, 0).random(100)
+    again = rng_for("cigar", "partial_corruption", 0.1, 3).random(5).tolist()
+
+    assert first == again
+
+
+def test_parallel_and_serial_runs_produce_the_same_cases():
+    """The acceptance test, on the two smallest panels: what a run finds must
+    not depend on how many processes found it. Only `runtime_seconds` may
+    differ, and that measures the run rather than the panel. Kept to two panels
+    so it costs seconds; the whole-benchmark version of this check is the
+    serial-against-parallel diff recorded with each Gate A run."""
+    import json
+    from dataclasses import asdict
+
+    from paneldx import KeyValidationPolicy
+    from validation.harness.cases import PROFILES, PROTOCOL, build_cases
+    from validation.manifest import ROOT, load_manifest
+
+    manifest = load_manifest()
+    data_dir = ROOT / manifest["download_directory"]
+    datasets = [d for d in manifest["datasets"] if d["id"] in ("grunfeld", "gasoline")]
+    if not all((data_dir / d["file"]).exists() for d in datasets):
+        pytest.skip("validation panels not fetched")
+
+    protocol = json.loads(PROTOCOL.read_text())
+    profile, policy = PROFILES["smoke"], KeyValidationPolicy()
+
+    serial = build_cases(datasets, protocol, profile, policy, data_dir, False, 1)
+    parallel = build_cases(datasets, protocol, profile, policy, data_dir, False, 4)
+
+    def as_written(cases):
+        """The rows as the CSV writer would emit them, minus the one field that
+        measures the run. Comparing the written form rather than the objects
+        also settles NaN, which never equals itself but serialises the same."""
+        return [{k: str(v) for k, v in asdict(c).items() if k != "runtime_seconds"} for c in cases]
+
+    assert len(serial) == len(parallel) > 0
+    assert as_written(serial) == as_written(parallel)
+
+
+def test_anchored_benchmark_uses_whole_histories_and_builds_reference(monkeypatch):
+    from tests.unit.test_contamination import ar1_panel
+
+    frame = ar1_panel()
+    observed = []
+    validate = runner.validate_key
+
+    def capture(*args, **kwargs):
+        report = validate(*args, **kwargs)
+        observed.append(report)
+        return report
+
+    monkeypatch.setattr(runner, "validate_key", capture)
+    result = runner.anchored_run(
+        frame, ("uid",), "period", frame.uid.unique(), runner.KeyValidationPolicy(), 3
+    )
+    assert result["confirmed_entities"] == runner.CONFIRMED_FOR_ANCHOR
+    assert observed[0].reference.usable
+    assert observed[0].reference.source == "confirmed_entities"
+    assert result["anchor_reference_source"] == "confirmed_entities"
+    assert result["anchor_refusal"] == ""
+
+
+def test_an_anchor_evaluation_error_is_recorded(monkeypatch):
+    import numpy as np
+
+    def broken(*args, **kwargs):
+        raise ValueError("diagnostic failure")
+
+    monkeypatch.setattr(runner, "validate_key", broken)
+    result = runner.anchored_run(
+        pd.DataFrame(), ("uid",), "period", np.arange(20), runner.KeyValidationPolicy(), 3
+    )
+    assert result["anchored_status"] == ""
+    assert result["anchor_reference_source"] == ""
+    assert "ValueError: diagnostic failure" in result["anchor_refusal"]
+
+
+def test_historical_cases_do_not_gain_invented_anchor_provenance(tmp_path):
+    import dataclasses
+    import gzip
+
+    from validation.harness import rescore
+
+    values = {}
+    for field in dataclasses.fields(runner.Case):
+        if field.default is not dataclasses.MISSING:
+            continue
+        kind = str(field.type)
+        values[field.name] = "1" if kind.startswith(("int", "float")) else "test"
+    with gzip.open(tmp_path / runner.CASES_FILE, "wt", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(values))
+        writer.writeheader()
+        writer.writerow(values)
+    result = rescore.read_cases(tmp_path)[0]
+    assert result.anchor_reference_source == ""
+    assert result.anchor_refusal == ""
+    assert result.linkage_effect == ""

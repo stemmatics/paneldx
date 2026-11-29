@@ -1,0 +1,8 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+airfare,us_dot_airline_fares,held_out,pass,False,50,90,10,21,0.5555555555555555,0.11904761904761904,0,0,False,8.4573,388
+jtrain,michigan_training_firms,held_out,pass,False,63,37,10,21,0.4666666666666666,0.1282051282051282,0,0,False,10.2573,388
+males,nlsy_young_men,held_out,pass,False,99,25,10,37,0.45138888888888884,0.11904761904761904,0,0,False,10.3243,388
+mimic_iv_demo_omr,physionet_mimic_iv_demo,external,warn,False,0,69,36,0,0.4454545454545455,0.36639498432601886,0,0,True,133.4731,388
+municipalities,swedish_municipalities,held_out,warn,False,0,120,10,41,0.46388888888888885,0.1282051282051282,0,0,False,5.2607,388
+murder,us_state_murder_rates,held_out,pass,False,44,45,10,32,0.39666666666666667,0.1282051282051282,0,0,False,4.8613,388
+usseatbelts,us_traffic_fatalities,held_out,pass,False,79,39,10,43,0.40972222222222227,0.1282051282051282,0,0,False,6.1284,388

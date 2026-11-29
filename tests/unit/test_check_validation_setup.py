@@ -10,6 +10,7 @@ import hashlib
 import json
 import sys
 from importlib import metadata
+from pathlib import Path
 
 import pytest
 
@@ -33,6 +34,16 @@ def protocol_of(**overrides) -> dict:
         "baseline": {"release": "0.4.0"},
         "splits": {"development": ["example"], "case_study": ["restricted-example"]},
         "environment": {"python": RUNNING_PYTHON},
+        "result_schema": {
+            "schema_version": "0.6.0",
+            "required_fields": ["schema_version", "diagnostic", "seed"],
+        },
+        "diagnostics": {
+            "persistence_evidence": {"primary_result": "persistence_supported_fraction"},
+            "rekey_fingerprint": {"primary_result": "fingerprint_detection_rate"},
+            "future_information": {"primary_result": "future_information_detection_rate"},
+        },
+        "permutation_rules": {"permutations": {"runs": 199}},
     }
     protocol.update(overrides)
     return protocol
@@ -397,6 +408,12 @@ def sandbox(tmp_path, monkeypatch):
     (validation / "protocol.md").write_text(document_of(protocol_of()))
     monkeypatch.setattr(setup, "PROTOCOL_DOCUMENT", validation / "protocol.md")
 
+    spec = experiment_spec(protocol_version=protocol_of()["protocol_version"])
+    (validation / "experiments-0.6.0.json").write_text(json.dumps(spec))
+    monkeypatch.setattr(setup, "EXPERIMENTS", validation / "experiments-0.6.0.json")
+    (tmp_path / "results").mkdir()
+    monkeypatch.setattr(setup, "RESULTS", tmp_path / "results")
+
     (validation / "requirements.txt").write_text(f"pytest=={PYTEST_VERSION}\n")
     monkeypatch.setattr(setup, "REQUIREMENTS", validation / "requirements.txt")
 
@@ -411,7 +428,7 @@ def test_a_complete_setup_passes(sandbox, capsys):
     assert setup.main([]) == 0
 
     out = capsys.readouterr().out
-    assert out.count("ok    ") == 5
+    assert out.count("ok    ") == 7
     assert "FAIL" not in out
     assert "Ready: protocol 1.1.0 (frozen), baseline paneldx 0.4.0." in out
 
@@ -446,3 +463,148 @@ def test_the_content_digest_used_by_these_tests_matches_the_fixture():
     """Guards the fixture itself: if CONTENT and its digest drift apart, the
     checksum tests above would pass for the wrong reason."""
     assert hashlib.sha256(CONTENT).hexdigest() == public_dataset()["sha256"]
+
+
+# --------------------------------------------------------------------------
+# the 0.6.0 experiment specification and result schema
+# --------------------------------------------------------------------------
+
+
+def protocol_3_1_0() -> dict:
+    """The parts of protocol 3.0.0 the two new checks read."""
+    return {
+        "protocol_version": "3.1.0",
+        "result_schema": {
+            "schema_version": "0.6.0",
+            "required_fields": ["schema_version", "diagnostic", "seed"],
+        },
+        "diagnostics": {
+            "persistence_evidence": {"primary_result": "persistence_supported_fraction"},
+            "rekey_fingerprint": {"primary_result": "fingerprint_detection_rate"},
+            "future_information": {"primary_result": "future_information_detection_rate"},
+        },
+        "permutation_rules": {"permutations": {"runs": 199}},
+    }
+
+
+def experiment_spec(**overrides) -> dict:
+    spec = {
+        "schema_version": "0.6.0",
+        "protocol_version": "3.1.0",
+        "persistence_evidence": {
+            "primary_result": "persistence_supported_fraction",
+            "permutations": {"runs": 199},
+            "alpha": 0.05,
+        },
+        "rekey_fingerprint": {"primary_result": "fingerprint_detection_rate"},
+        "future_information": {"primary_result": "future_information_detection_rate"},
+    }
+    spec.update(overrides)
+    return spec
+
+
+def spec_file(tmp_path, spec) -> Path:
+    path = tmp_path / "experiments-0.6.0.json"
+    path.write_text(json.dumps(spec))
+    return path
+
+
+def test_the_repository_experiment_specification_agrees():
+    protocol = json.loads(setup.PROTOCOL.read_text())
+
+    assert setup.check_experiments(protocol) == []
+
+
+def test_a_matching_specification_agrees(tmp_path):
+    assert setup.check_experiments(protocol_3_1_0(), spec_file(tmp_path, experiment_spec())) == []
+
+
+def test_a_missing_specification_is_reported(tmp_path):
+    problems = setup.check_experiments(protocol_3_1_0(), tmp_path / "gone.json")
+
+    assert problems == ["gone.json is missing"]
+
+
+def test_a_specification_for_another_protocol_version_is_reported(tmp_path):
+    spec = spec_file(tmp_path, experiment_spec(protocol_version="2.0.0"))
+
+    problems = setup.check_experiments(protocol_3_1_0(), spec)
+
+    assert any("written for protocol 2.0.0" in problem for problem in problems)
+
+
+@pytest.mark.parametrize(
+    "diagnostic", ["persistence_evidence", "rekey_fingerprint", "future_information"]
+)
+def test_a_different_primary_result_is_reported(tmp_path, diagnostic):
+    """Naming a different primary result after the fact is how the best-looking
+    view becomes the headline."""
+    spec = experiment_spec()
+    spec[diagnostic]["primary_result"] = "something_else"
+
+    problems = setup.check_experiments(protocol_3_1_0(), spec_file(tmp_path, spec))
+
+    assert any("names 'something_else' as primary" in problem for problem in problems)
+
+
+def test_too_few_permutations_are_reported(tmp_path):
+    spec = experiment_spec()
+    spec["persistence_evidence"]["permutations"]["runs"] = 20
+
+    problems = setup.check_experiments(protocol_3_1_0(), spec_file(tmp_path, spec))
+
+    assert any("but the protocol floor is 199" in problem for problem in problems)
+
+
+def test_an_alpha_below_the_permutation_floor_is_reported(tmp_path):
+    """The 3.1.0 defect: 20 shuffles cannot report a p under 0.0476, so an
+    alpha of 0.01 could never be met and no column could ever be supported."""
+    spec = experiment_spec()
+    spec["persistence_evidence"]["permutations"]["runs"] = 20
+    spec["persistence_evidence"]["alpha"] = 0.01
+
+    problems = setup.check_experiments(protocol_3_1_0(), spec_file(tmp_path, spec))
+
+    assert any("cannot report a p below 0.0476" in problem for problem in problems)
+
+
+def test_a_diagnostic_the_protocol_does_not_declare_is_reported(tmp_path):
+    """An amendment removed panel models; a specification still naming them
+    would mean the two files disagree about what is being measured."""
+    spec = experiment_spec()
+    spec["panel_model"] = {"primary_result": "mundlak_joint_test"}
+
+    problems = setup.check_experiments(protocol_3_1_0(), spec_file(tmp_path, spec))
+
+    assert any("declares no such diagnostic" in problem for problem in problems)
+
+
+def test_the_repository_results_carry_their_provenance():
+    protocol = json.loads(setup.PROTOCOL.read_text())
+
+    assert setup.check_result_schema(protocol) == []
+
+
+def test_a_result_missing_required_fields_is_reported(tmp_path):
+    (tmp_path / "run.json").write_text(json.dumps({"schema_version": "0.6.0"}))
+
+    problems = setup.check_result_schema(protocol_3_1_0(), tmp_path)
+
+    assert len(problems) == 1
+    assert "missing diagnostic, seed" in problems[0]
+
+
+def test_a_complete_result_passes(tmp_path):
+    (tmp_path / "run.json").write_text(
+        json.dumps({"schema_version": "0.6.0", "diagnostic": "persistence_evidence", "seed": 0})
+    )
+
+    assert setup.check_result_schema(protocol_3_1_0(), tmp_path) == []
+
+
+def test_results_written_before_the_schema_are_left_alone(tmp_path):
+    """0.5.x results have no schema_version. Rewriting them to satisfy a later
+    schema would falsify the record."""
+    (tmp_path / "overall_summary.json").write_text(json.dumps({"datasets": 10}))
+
+    assert setup.check_result_schema(protocol_3_1_0(), tmp_path) == []

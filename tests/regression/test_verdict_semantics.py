@@ -6,6 +6,7 @@ the data contradicts the key, and a shortage of supporting evidence means
 and "shown to be wrong" lead a reader to different actions.
 """
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -94,17 +95,27 @@ def test_a_panel_with_one_period_is_inconclusive():
     assert rep.status == "inconclusive"
 
 
-def test_a_key_that_matches_shuffled_labels_is_inconclusive_not_failed():
-    df = make_panel()
-    shuffled = df.copy()
-    shuffled["broken"] = shuffled.groupby("period", sort=False)["uid"].transform(
-        lambda s: s.sample(frac=1).values
-    )
+def test_a_key_that_matches_shuffled_labels_is_never_supported():
+    """Seeded: the shuffle was unseeded, and about one draw in twelve produced
+    a single false discovery, which is the false-discovery rate alpha buys. One
+    supporting column out of five reaches the `warn` fraction, so `warn` is
+    reachable from noise on a narrow panel. `pass` is not, which is the property
+    this guards."""
+    rng = np.random.default_rng(11)
+    shuffled = make_panel().copy()
+    broken = shuffled["uid"].to_numpy(copy=True)
+    # A *different* permutation each period. One shared permutation would be a
+    # valid relabelling of the key rather than a broken one.
+    for _, index in shuffled.groupby("period", sort=False).indices.items():
+        block = broken[index]
+        rng.shuffle(block)
+        broken[index] = block
+    shuffled["broken"] = broken
 
     rep = validate_key(shuffled.drop(columns=["uid"]), "broken", "period")
 
-    assert rep.status in ("inconclusive", "fail")
     assert rep.status != "pass"
+    assert rep.reason != "supported"
 
 
 def test_the_supported_key_is_unchanged():
@@ -126,7 +137,7 @@ def with_a_positional_rival(df):
     return out
 
 
-def test_discovery_ranks_a_supported_key_above_an_inconclusive_one():
+def test_discovery_ranks_a_supported_key_above_a_rejected_one():
     """`audit` takes reports[0] as the chosen key, so the order is the answer.
 
     Sorting on the status priority directly put the worst candidate first,
@@ -134,7 +145,7 @@ def test_discovery_ranks_a_supported_key_above_an_inconclusive_one():
     """
     df = with_a_positional_rival(make_panel())
     assert validate_key(df, "uid", "period").status == "pass"
-    assert validate_key(df, "pos_id", "period").status == "inconclusive"
+    assert validate_key(df, "pos_id", "period").status == "fail"
 
     ranked = discover_keys(df, "period", top_k=5)
 

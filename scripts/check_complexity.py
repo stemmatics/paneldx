@@ -74,7 +74,7 @@ def violations(max_complexity: int, max_lines: int) -> list[tuple[str, int, int]
                 continue
             tree = ast.parse(path.read_text())
             for node in ast.walk(tree):
-                if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef):
                     continue
                 score = complexity_of(node)
                 length = (node.end_lineno or node.lineno) - node.lineno + 1

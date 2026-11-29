@@ -1,0 +1,774 @@
+{
+  "note": "Every miss from the run, recorded rather than filtered out.",
+  "false_rejections_on_documented_keys": [],
+  "unsafe_acceptances": [
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 0.2,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 9,
+      "status": "warn"
+    }
+  ],
+  "false_rejections_when_key_correct": [],
+  "missed_contradictions": [],
+  "excluded_no_effect": [
+    {
+      "dataset_id": "wdi_population",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "wdi_population",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "wdi_population",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "wdi_population",
+      "corruption": "feature_poor_panel",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "imf_weo",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "imf_weo",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "imf_weo",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "imf_weo",
+      "corruption": "feature_poor_panel",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "bea_state_income",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    }
+  ],
+  "sensitivity_failures": [
+    {
+      "dataset_id": "bea_state_income",
+      "curve": {
+        "levels": [
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "imf_weo",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "wdi_population",
+      "curve": {
+        "levels": [
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    }
+  ]
+}

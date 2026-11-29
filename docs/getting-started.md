@@ -6,7 +6,9 @@
 pip install paneldx
 ```
 
-Python 3.9 or newer. Runtime dependencies are `numpy` and `pandas`.
+Python 3.11 or newer. Runtime dependencies are `numpy` and `pandas`. Excel,
+Parquet and Feather input need the `excel` and `parquet` extras; see
+[dependencies](dependencies.md).
 
 ## Your first audit
 
@@ -62,7 +64,12 @@ data.csv: 24,000 rows x 31 columns, 4 periods of 'quarter'
 | `FAIL`         | The data contradicts the key, or a check found a defect. Fix before modelling. |
 | `INCONCLUSIVE` | The data did not settle the question. No conclusion, favourable or otherwise. |
 | `WARN`         | Something needs review before modelling; it may inflate apparent performance. |
-| `PASS`         | Checked and clean. |
+| `PASS`         | No contradiction found. For the key, read what it was checked against. |
+
+A key that passes with nothing independent behind it is reported as **not
+verified**: no contradiction was found, but nothing in the file can rule out
+damage that was present from the first period. That is the usual result, and
+it is not the same as "correct".
 
 The command exits `1` if any finding is `FAIL` and `2` if the evidence was
 insufficient to judge (`INCONCLUSIVE`), which is what makes it usable as
@@ -72,6 +79,35 @@ a gate:
 - name: Validate panel
   run: paneldx audit data/panel.parquet --time period --key subject_id
 ```
+
+## Checking the key against its source
+
+If the IDs came from a system you can query (a registry, a CRM, an official
+statistics series), a few lookups can fail the key or verify it, including
+damage present from the first period, which nothing in the file can see.
+
+**First, measure how often your source disagrees with a key you trust.** Look
+up thirty to a hundred IDs whose key you know is right, using the exact rule
+you will use for the anchor, and count the disagreements. Use the 95% upper
+confidence bound, not the raw rate, as `--source-error`: 0 of 50 gives 0.058,
+2 of 100 gives 0.062. The anchor's error bounds are only as good as this
+number, and documentation is not a measurement; in the project's own final
+test, two of three official sources disagreed more often than their
+documentation stated (7.8% against 5%, 21% against 10%). The procedure is in
+[how it works](how-it-works.md#measure-your-source-first).
+
+Then:
+
+```bash
+paneldx anchor data.csv --key patient_id --time quarter --budget 30 --source-error 0.06
+# look up each ID in data.csv.paneldx-anchor.csv; answer same / different / blank
+paneldx audit  data.csv --key patient_id --time quarter --anchor data.csv.paneldx-anchor.json
+```
+
+Draw once, before any answer, and keep the design file; the command prints
+how many `different` answers would fail the key and how many lookups a
+`verified` needs. Add `--independent-errors` only if the source's mistakes are
+random slips rather than standing disputes about particular IDs.
 
 ## As a library
 
@@ -93,8 +129,9 @@ Each check is also callable on its own. See [api.md](api.md).
 
 ## Supported formats
 
-CSV, TSV, Excel (`.xlsx`), Parquet, Feather and JSON. Excel
-files take `--sheet` for a sheet name or index.
+CSV, TSV, Excel (`.xlsx`), Parquet, Feather and JSON. Excel needs the `excel`
+extra and Parquet and Feather the `parquet` extra. Excel files take `--sheet`
+for a sheet name or index.
 
 ## Next
 

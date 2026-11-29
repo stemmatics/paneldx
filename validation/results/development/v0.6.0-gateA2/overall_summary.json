@@ -1,0 +1,113 @@
+{
+  "datasets": 13,
+  "families": 13,
+  "cases": 4524,
+  "statistical_unit": "family, over corruption-procedure means",
+  "cases_excluded_no_effect": 30,
+  "documented_key_false_rejection": {
+    "point": 0.0,
+    "low": 0.0,
+    "high": 0.22809537243683428,
+    "n": 13,
+    "successes": 0,
+    "method": "wilson",
+    "note": "one binary outcome per family, so Wilson applies here and nowhere else",
+    "datasets": []
+  },
+  "broken_key_unsafe_acceptance": {
+    "point": 0.22307692307692306,
+    "low": 0.13204487179487182,
+    "high": 0.3130769230769231,
+    "k": 13,
+    "n_resamples": 10000,
+    "weighting": "corruption procedure, then dataset, then family",
+    "note": "Each corruption procedure contributes equally within a dataset, so the rate does not depend on how many levels a procedure declares."
+  },
+  "inconclusive_rate": {
+    "point": 0.32810650887573956,
+    "low": 0.17710387902695593,
+    "high": 0.48343195266272193,
+    "k": 13,
+    "n_resamples": 10000,
+    "weighting": "corruption procedure, then dataset, then family",
+    "note": "Reported whenever an error rate is: both rates fall when the tool declines to judge, and only one of them looks like an improvement."
+  },
+  "broken_key_unsafe_acceptance_case_weighted": {
+    "rate": 0.46564885496183206,
+    "note": "Every case weighted equally, so procedures with more levels dominate. Reported for reconciliation with the raw counts, not for quoting."
+  },
+  "correct_key_degraded_status_mix": {
+    "pass": 1007,
+    "warn": 571,
+    "inconclusive": 744,
+    "fail": 39,
+    "runs": 2361,
+    "unsafe_acceptance_rate": 0.6683608640406608,
+    "safe_stop_rate": 0.33163913595933925
+  },
+  "broken_key_status_mix": {
+    "pass": 356,
+    "warn": 437,
+    "inconclusive": 480,
+    "fail": 430,
+    "runs": 1703,
+    "unsafe_acceptance_rate": 0.46564885496183206,
+    "safe_stop_rate": 0.5343511450381679
+  },
+  "structural_status_mix": {
+    "pass": 0,
+    "warn": 0,
+    "inconclusive": 0,
+    "fail": 430,
+    "runs": 430,
+    "unsafe_acceptance_rate": 0.0,
+    "safe_stop_rate": 1.0
+  },
+  "broken_key_by_corruption": {
+    "entity_merge": {
+      "pass": 39,
+      "warn": 35,
+      "inconclusive": 0,
+      "fail": 316,
+      "runs": 390,
+      "unsafe_acceptance_rate": 0.18974358974358974,
+      "safe_stop_rate": 0.8102564102564103
+    },
+    "entity_split": {
+      "pass": 174,
+      "warn": 101,
+      "inconclusive": 112,
+      "fail": 3,
+      "runs": 390,
+      "unsafe_acceptance_rate": 0.7051282051282052,
+      "safe_stop_rate": 0.2948717948717949
+    },
+    "partial_corruption": {
+      "pass": 143,
+      "warn": 300,
+      "inconclusive": 240,
+      "fail": 97,
+      "runs": 780,
+      "unsafe_acceptance_rate": 0.5679487179487179,
+      "safe_stop_rate": 0.43205128205128207
+    },
+    "positional_rekey": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 13,
+      "runs": 13,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "within_period_shuffle": {
+      "pass": 0,
+      "warn": 1,
+      "inconclusive": 128,
+      "fail": 1,
+      "runs": 130,
+      "unsafe_acceptance_rate": 0.007692307692307693,
+      "safe_stop_rate": 0.9923076923076923
+    }
+  }
+}

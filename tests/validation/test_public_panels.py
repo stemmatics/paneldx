@@ -35,6 +35,40 @@ PANELS = [
 ]
 
 
+# Panels whose recorded expectation is known to be out of date, with the reason
+# and the measured numbers. The baseline file is not edited here: it is a record
+# of what the tool reported on a stated date, and re-baselining it is a decision
+# to be taken deliberately, not a side effect of a change that moved a verdict.
+# Marked strict so each one shouts again the moment it moves once more.
+SUPERSEDED = {
+    "online_retail_ii": (
+        "Recorded as `warn` on 2026-09-04 under paneldx 0.5.0. It now reports `pass`, "
+        "and the reason is a fix rather than a drift: the within-file reference used to "
+        "compare an early window against a late one without requiring the same entities "
+        "in both. This panel has 5,878 customers and only 2,726 of them in both halves, "
+        "so the gap between two different populations was read as a change over time and "
+        "gave a clean rise of +0.160 on a correct key, over the 0.10 line. Restricted to "
+        "shared entities the clean rise is +0.046 and the key is no longer flagged. "
+        "Awaiting a deliberate re-baseline."
+    ),
+}
+
+
+def panel_params():
+    return [
+        pytest.param(
+            dataset,
+            id=dataset["id"],
+            marks=(
+                [pytest.mark.xfail(strict=True, reason=SUPERSEDED[dataset["id"]])]
+                if dataset["id"] in SUPERSEDED
+                else []
+            ),
+        )
+        for dataset in PANELS
+    ]
+
+
 def test_every_development_panel_has_a_recorded_expectation():
     development = {d["id"] for d in PANELS}
     assert development == set(EXPECTED), "datasets.json and expected_results.json disagree"
@@ -47,7 +81,7 @@ def test_no_test_touches_the_held_out_split():
     assert not held_out & {d["id"] for d in PANELS}
 
 
-@pytest.mark.parametrize("dataset", PANELS, ids=[d["id"] for d in PANELS])
+@pytest.mark.parametrize("dataset", panel_params())
 def test_documented_key(dataset):
     path = DATA / dataset["file"]
     if not path.exists():

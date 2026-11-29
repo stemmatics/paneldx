@@ -1,0 +1,46 @@
+{
+  "profile": "development",
+  "protocol_version": "3.6.0",
+  "manifest_version": "1.1.0",
+  "paneldx_version": "0.5.2",
+  "policy": {
+    "invariant_violation_rate": 0.02,
+    "monotone_violation_rate": 0.05,
+    "duplicate_cell_rate": 0.01,
+    "alpha": 0.05,
+    "pass_supported_fraction": 0.4,
+    "pass_minimum_supported_columns": 2,
+    "warn_supported_fraction": 0.15,
+    "minimum_usable_columns": 3,
+    "fail_discontinuous_share": 0.3,
+    "warn_discontinuous_share": 0.15,
+    "no_continuity_share": 0.7,
+    "minimum_entities": 20,
+    "minimum_periods_per_entity": 2,
+    "minimum_steps": 20,
+    "sample_entities": 5000
+  },
+  "held_out_excluded": [
+    "airfare",
+    "jtrain",
+    "males",
+    "municipalities",
+    "murder",
+    "usseatbelts"
+  ],
+  "datasets": [
+    "grunfeld",
+    "emplUK",
+    "produc",
+    "gasoline",
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes"
+  ],
+  "cases": 3480,
+  "cases_excluded_no_effect": 23,
+  "elapsed_seconds": 1283.8
+}

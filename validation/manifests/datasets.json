@@ -1,15 +1,16 @@
 {
-  "manifest_version": "1.1.0",
-  "protocol_version": "2.0.0",
-  "updated": "2026-09-04",
+  "manifest_version": "1.4.0",
+  "protocol_version": "3.33.3",
+  "updated": "2026-11-29",
   "description": "Dataset facts for the paneldx validation protocol: where each panel comes from, what licence it carries, how its correct entity key is known, and the sha256 of the exact bytes the suite is allowed to run on. Verdicts are not recorded here; regression expectations live in tests/validation/expected_results.json.",
   "download_directory": "tests/validation/data",
   "roles": {
     "development": "Used while developing the rules and thresholds. Agreement on these panels is expected and is not evidence of accuracy.",
     "calibration": "The only split on which thresholds may be fitted. Populated at manifest version 1.1.0.",
     "held_out": "Registered for a single evaluation after the method is frozen. Never used for tuning and never fetched by default. Their structure and checksums are recorded here; paneldx has not been run on any of them.",
-    "external": "Reserved for cross-domain evaluation from outside econometrics. Empty at manifest version 1.1.0.",
-    "case_study": "Illustrative only. Never counted in any evaluation metric."
+    "external": "Reserved for cross-domain evaluation from outside econometrics. One clinical panel registered at manifest version 1.2.0, not fetched by default and not evaluated until the 0.7 freeze; --include-external is required to touch it.",
+    "case_study": "Illustrative only. Never counted in any evaluation metric.",
+    "held_out_2": "The locked final test of 0.6.0 (protocol 3.33.0): panels nobody in this project has used, each with an official second source, registered with their SHA-256 and shape before anything is run on them. Never fetched (built from recorded raw inputs by scripts/prepare_heldout2.py), refused by every benchmark profile, and run once by validation/harness/locked_final.py --open-held-out-2 under a plan committed beforehand. Whatever it shows is published as found and not re-run."
   },
   "datasets": [
     {
@@ -778,6 +779,386 @@
         "basis": "unknown",
         "detail": "The true physician identifier is not known. `Disease + Opening time` is the best-supported candidate found by search, not established ground truth, so this dataset is a case study and is excluded from every evaluation metric in the protocol."
       }
+    },
+    {
+      "id": "beijing_air_quality",
+      "role": "development",
+      "access": "public",
+      "family_id": "uci_beijing_air_quality",
+      "file": "beijing_air_quality_daily.csv",
+      "sha256": "5b5290d15e5ffe7522deacfcc5c581f9e0ffdb53095d567d3d6b43a7d89db95d",
+      "bytes": 1970238,
+      "source_url": "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data",
+      "raw_url": "https://archive.ics.uci.edu/static/public/501/beijing+multi+site+air+quality+data.zip",
+      "raw_sha256": "b04da438b2f331ac0ffd45aebdfec0d20d2367feb5f6948c4b1f7ce1191e33c4",
+      "raw_bytes": 8192212,
+      "prepare": "scripts.prepare_beijing_air_quality",
+      "source": "UCI Machine Learning Repository, Beijing Multi-Site Air Quality (id 501), prepared to station x day by scripts/prepare_beijing_air_quality.py. Sensor domain.",
+      "citation": "Chen, S. (2017). Beijing Multi-Site Air Quality [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5RK5G. Underlying study: Zhang, S., Guo, B., Dong, A., He, J., Xu, Z., & Chen, S. X. (2017). Cautionary tales on air-quality improvement in Beijing. Proceedings of the Royal Society A, 473(2205), 20170457.",
+      "license": {
+        "data_license": "CC-BY-4.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "UCI Machine Learning Repository, direct download",
+        "data_license_note": "The UCI page states Creative Commons Attribution 4.0 International for this dataset.",
+        "redistribution_allowed": true,
+        "redistribution_note": "CC BY 4.0 permits sharing and adaptation with attribution; the prepared panel is an adaptation and carries the citation below.",
+        "verified_on": "2026-09-06",
+        "verified_from": [
+          "https://archive.ics.uci.edu/dataset/501/beijing+multi+site+air+quality+data"
+        ],
+        "verification": "Licence, DOI and citation read from the dataset's UCI page on the date above."
+      },
+      "entity_key": [
+        "station"
+      ],
+      "time_column": "date",
+      "drop_columns": [],
+      "shape": {
+        "rows": 17532,
+        "columns_after_drop": 14,
+        "entities": 12,
+        "periods": 1461,
+        "period_range": "2013-03-01 to 2017-02-28",
+        "balanced": true
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "The UCI page and the underlying paper document twelve named monitoring stations, each in its own file, observed hourly over the same four years. `station` holds the station's name, not a position, and the preparation aggregates within each station file, so the key is known correct independently of anything paneldx reports. 12 x 1461 days = 17,532 rows, balanced."
+      }
+    },
+    {
+      "id": "online_retail_ii",
+      "role": "development",
+      "access": "public",
+      "family_id": "uci_online_retail_ii",
+      "file": "online_retail_ii_customer_month.csv",
+      "sha256": "5545ae46bc407ed877f8e118c4709edf1b3641c37629b2b39e0a7160ee76c062",
+      "bytes": 1201004,
+      "source_url": "https://archive.ics.uci.edu/dataset/502/online+retail+ii",
+      "raw_url": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+      "raw_sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+      "raw_bytes": 45622418,
+      "prepare": "scripts.prepare_online_retail_ii",
+      "source": "UCI Machine Learning Repository, Online Retail II (id 502), prepared to customer x month by scripts/prepare_online_retail_ii.py after dropping cancellations and lines with no customer. Retail domain: the customer panel the tool is pitched at.",
+      "citation": "Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.",
+      "license": {
+        "data_license": "CC-BY-4.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "UCI Machine Learning Repository, direct download",
+        "data_license_note": "The UCI page states Creative Commons Attribution 4.0 International for this dataset.",
+        "redistribution_allowed": true,
+        "redistribution_note": "CC BY 4.0 permits sharing and adaptation with attribution; the prepared panel is an adaptation and carries the citation below.",
+        "verified_on": "2026-09-06",
+        "verified_from": [
+          "https://archive.ics.uci.edu/dataset/502/online+retail+ii"
+        ],
+        "verification": "Licence, DOI and citation read from the dataset's UCI page on the date above."
+      },
+      "entity_key": [
+        "customer_id"
+      ],
+      "time_column": "month",
+      "drop_columns": [],
+      "shape": {
+        "rows": 25595,
+        "columns_after_drop": 8,
+        "entities": 5878,
+        "periods": 25,
+        "period_range": "2009-12 to 2011-12",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "The UCI attribute description documents `Customer ID` as the retailer's five-digit customer number, assigned once per customer. The preparation groups by that number, so `customer_id` is the documented entity and `country` is constant within it. Unbalanced: a customer appears only in months with a purchase."
+      }
+    },
+    {
+      "id": "electricity_load",
+      "role": "development",
+      "access": "public",
+      "family_id": "uci_electricity_load_diagrams",
+      "file": "electricity_load_client_month.csv",
+      "sha256": "6ee8c413e3ef628b06a09d55b379fbbd630649b60da20a048490d2a58125f36f",
+      "bytes": 858731,
+      "source_url": "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014",
+      "raw_url": "https://archive.ics.uci.edu/static/public/321/electricityloaddiagrams20112014.zip",
+      "raw_sha256": "f6c4d0e0df12ecdb9ea008dd6eef3518adb52c559d04a9bac2e1b81dcfc8d4e1",
+      "raw_bytes": 261335609,
+      "prepare": "scripts.prepare_electricity_load",
+      "source": "UCI Machine Learning Repository, ElectricityLoadDiagrams20112014 (id 321), prepared to client x month by scripts/prepare_electricity_load.py. Energy domain. The raw archive is 249 MB and is fetched by the scheduled stress job only, not in pull-request CI.",
+      "citation": "Trindade, A. (2015). ElectricityLoadDiagrams20112014 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C58C86.",
+      "license": {
+        "data_license": "CC-BY-4.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "UCI Machine Learning Repository, direct download",
+        "data_license_note": "The UCI page states Creative Commons Attribution 4.0 International for this dataset.",
+        "redistribution_allowed": true,
+        "redistribution_note": "CC BY 4.0 permits sharing and adaptation with attribution; the prepared panel is an adaptation and carries the citation below.",
+        "verified_on": "2026-09-06",
+        "verified_from": [
+          "https://archive.ics.uci.edu/dataset/321/electricityloaddiagrams20112014"
+        ],
+        "verification": "Licence, DOI and citation read from the dataset's UCI page on the date above."
+      },
+      "entity_key": [
+        "client"
+      ],
+      "time_column": "month",
+      "drop_columns": [],
+      "shape": {
+        "rows": 14696,
+        "columns_after_drop": 8,
+        "entities": 370,
+        "periods": 49,
+        "period_range": "2011-01 to 2015-01",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "The source is one column per client, named MT_001 to MT_370, every reading of a client in its own column. The preparation reduces within a column, so `client` is the documented meter and cannot have been assigned by position. Unbalanced: months before a meter was installed are zeros in the source and are dropped. 2015-01 holds the final midnight reading only. Every column is a property of that meter's own behaviour - what it consumed, its highest and lowest quarter-hour, the spread of its readings about its own mean, the share drawn overnight, and its weekend rate against its weekday rate. No count of readings is emitted: that is metadata about how completely a period was observed, not a measurement, and as a near-constant column it amplified a single anomalous day 723-fold and produced a false rejection."
+      }
+    },
+    {
+      "id": "mimic_iv_demo_omr",
+      "role": "external",
+      "access": "public",
+      "family_id": "physionet_mimic_iv_demo",
+      "file": "mimic_iv_demo_omr.csv",
+      "sha256": "3579611d1eb88618132a81fbce524ff366693e69ada91a52807a045d88f5a591",
+      "bytes": 43545,
+      "source_url": "https://physionet.org/content/mimic-iv-demo/2.2/",
+      "raw_url": "https://physionet.org/content/mimic-iv-demo/get-zip/2.2/",
+      "raw_sha256": "97301a03820e8f41af211cf3462ddc19aefe75bbed05f11753859affaafeb8ec",
+      "raw_bytes": 16189661,
+      "prepare": "scripts.prepare_mimic_iv_demo_omr",
+      "source": "PhysioNet, MIMIC-IV Clinical Database Demo v2.2, table hosp/omr (outpatient measurements), prepared to subject x visit date by scripts/prepare_mimic_iv_demo_omr.py. Clinical domain. Registered for the cross-domain evaluation and not run until the 0.7 freeze.",
+      "citation": "Johnson, A., Bulgarelli, L., Pollard, T., Horng, S., Celi, L. A., & Mark, R. (2023). MIMIC-IV Clinical Database Demo (version 2.2). PhysioNet. https://doi.org/10.13026/dp1f-ex47. Platform: Goldberger, A., et al. (2000). PhysioBank, PhysioToolkit, and PhysioNet. Circulation 101(23), e215-e220.",
+      "license": {
+        "data_license": "ODbL-1.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "PhysioNet, direct download; open access, no credentialing or data use agreement",
+        "data_license_note": "Open Data Commons Open Database License v1.0, as stated on the PhysioNet project page.",
+        "redistribution_allowed": true,
+        "redistribution_note": "ODbL permits redistribution of a derived database with attribution, under the same licence, and with notice of the licence; the prepared file is a derived database and carries all three.",
+        "verified_on": "2026-09-06",
+        "verified_from": [
+          "https://physionet.org/content/mimic-iv-demo/2.2/",
+          "https://opendatacommons.org/licenses/odbl/1-0/"
+        ],
+        "verification": "Licence and access terms read from the project page on the date above; the demo is the openly licensed 100-patient subset, not the credentialed full database."
+      },
+      "entity_key": [
+        "subject_id"
+      ],
+      "time_column": "chartdate",
+      "drop_columns": [],
+      "shape": {
+        "rows": 956,
+        "columns_after_drop": 7,
+        "entities": 79,
+        "periods": 945,
+        "period_range": "2109-10-15 to 2202-12-17 (de-identified, date-shifted)",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`subject_id` is MIMIC-IV's documented patient identifier, constant across a patient's admissions and visits, and the demo's `demo_subject_id.csv` lists the 100 patients it covers; 79 of them have outpatient measurements. Dates are de-identified by a per-patient shift, which preserves within-patient order. Not evaluated: this panel is registered as `external`."
+      }
+    },
+    {
+      "id": "wdi_population",
+      "role": "held_out_2",
+      "access": "public",
+      "family_id": "world_bank_wdi",
+      "file": "wdi_population.csv",
+      "sha256": "55f6cf2e9af31e50aa1406489104cd5a4316f7ca695622d75dd2d474c7f1b761",
+      "bytes": 234974,
+      "source_url": "https://data.worldbank.org/indicator/SP.POP.TOTL",
+      "raw_inputs": [
+        {
+          "file": "wdi_SP.POP.TOTL.json",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?format=json&date=1990:2022&per_page=20000",
+          "vintage": "WDI lastupdated 2026-11-11 (living source; downloaded 2026-11-29)",
+          "sha256": "42d30628b021d7dfa4966c9112b6b63de5a3ff8804a152aa32bc231c81f56382",
+          "bytes": 1765148
+        },
+        {
+          "file": "wdi_NY.GDP.MKTP.CD.json",
+          "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?format=json&date=1990:2022&per_page=20000",
+          "vintage": "WDI lastupdated 2026-11-11 (living source; downloaded 2026-11-29)",
+          "sha256": "cd470868c51b4af352cacd845689f7dd8644cb9abad0e63f431388312f5da18d",
+          "bytes": 1857388
+        },
+        {
+          "file": "wb_country_classification.json",
+          "url": "https://api.worldbank.org/v2/country?format=json&per_page=400",
+          "vintage": "World Bank country classification as served 2026-11-29",
+          "sha256": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce",
+          "bytes": 113954
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout2.py (via scripts/build_heldout2_bundle.py)",
+      "fetch": "never fetched: built once from the recorded raw inputs below; the bundle (tests/validation/data/heldout2_bundle in the main checkout, gitignored) carries the prepared file and its second source",
+      "source": "World Bank World Development Indicators API, SP.POP.TOTL (population, total) and NY.GDP.MKTP.CD (GDP, current US$), 1990-2022, the 217 economies of the World Bank country classification (regional and income aggregates dropped). Prepared to country x year by scripts/prepare_heldout2.py. Living source: WDI lastupdated 2026-11-11, downloaded 2026-11-29.",
+      "citation": "World Bank (2026). World Development Indicators, SP.POP.TOTL and NY.GDP.MKTP.CD. Washington, DC: The World Bank. https://data.worldbank.org (accessed 2026-11-29).",
+      "license": {
+        "data_license": "CC-BY-4.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "World Bank Indicators API, direct download",
+        "data_license_note": "The World Bank's open data terms license WDI under Creative Commons Attribution 4.0.",
+        "redistribution_allowed": true,
+        "redistribution_note": "CC BY 4.0 permits redistribution with attribution; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://datacatalog.worldbank.org/public-licenses",
+          "https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets"
+        ],
+        "verification": "See license_notes.verification."
+      },
+      "entity_key": [
+        "country"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 7161,
+        "columns_after_drop": 4,
+        "entities": 217,
+        "periods": 33,
+        "period_range": "1990-2022",
+        "balanced": true
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`country` is the API's countryiso3code, the ISO 3166-1 alpha-3 code (World Bank code where ISO has none, e.g. XKX, CHI) the World Bank documents as the economy identifier. Every economy-year the API returns is kept, so the panel is 217 x 33, balanced, with no duplicate pair. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "imf_weo",
+      "role": "held_out_2",
+      "access": "public",
+      "family_id": "imf_world_economic_outlook",
+      "file": "imf_weo.csv",
+      "sha256": "f38ed4539daafed4a9e0653b3d6aa9ddd9a7dc3165f18c9267ebaaadc2b25ac5",
+      "bytes": 178015,
+      "source_url": "https://www.imf.org/external/datamapper/api/v1/LP",
+      "raw_inputs": [
+        {
+          "file": "imf_LP.json",
+          "url": "https://www.imf.org/external/datamapper/api/v1/LP",
+          "vintage": "World Economic Outlook (October 2026), last-modified 2026-10-08",
+          "sha256": "9ddc36efbd0d0e8166afa9d00e99526425b3c484daf83f5c230af38213410dd0",
+          "bytes": 150778
+        },
+        {
+          "file": "imf_NGDPD.json",
+          "url": "https://www.imf.org/external/datamapper/api/v1/NGDPD",
+          "vintage": "World Economic Outlook (October 2026), last-modified 2026-10-08",
+          "sha256": "7294ac0b3013e39b131f50f3aeb23eb31bfa30a3b77199538b1e05518ecb491c",
+          "bytes": 157611
+        },
+        {
+          "file": "imf_countries.json",
+          "url": "https://www.imf.org/external/datamapper/api/v1/countries",
+          "vintage": "IMF DataMapper country list as served 2026-11-29",
+          "sha256": "dd2681215a17614e056ed15bdbab3fd1cf43f1d168920ff951cbe0f4f50dafb4",
+          "bytes": 7095
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout2.py (via scripts/build_heldout2_bundle.py)",
+      "fetch": "never fetched: built once from the recorded raw inputs below; the bundle (tests/validation/data/heldout2_bundle in the main checkout, gitignored) carries the prepared file and its second source",
+      "source": "IMF World Economic Outlook (October 2026) through the IMF DataMapper API: LP (population, millions) and NGDPD (GDP, current prices, billions of US dollars), the 197 economies of the DataMapper country list that carry LP, 1980-2024, one row per economy-year with at least one value. Prepared by scripts/prepare_heldout2.py. Replaces the step-4 candidate `guns`, dropped for its family (see excluded_candidates).",
+      "citation": "International Monetary Fund (2026). World Economic Outlook Database, October 2026. Washington, DC: IMF. Retrieved through the IMF DataMapper API, https://www.imf.org/external/datamapper (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-IMF-Terms",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "IMF DataMapper API, direct download",
+        "data_license_note": "IMF copyright and usage terms: data may be downloaded, extracted and reused with attribution to the IMF; not an open licence.",
+        "redistribution_allowed": false,
+        "redistribution_note": "Not redistributed here; the panel is rebuilt from the recorded raw inputs. See license_notes.redistribution.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.imf.org/en/About/copyright-and-terms"
+        ],
+        "verification": "See license_notes.verification."
+      },
+      "entity_key": [
+        "country"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 8111,
+        "columns_after_drop": 4,
+        "entities": 197,
+        "periods": 45,
+        "period_range": "1980-2024",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`country` is the IMF's ISO-based economy code (UVK for Kosovo, WBG for the West Bank and Gaza) that the DataMapper documents as the series' entity. 197 economies, 1980-2024, unbalanced because the IMF starts some series later (e.g. economies formed after 1980); no duplicate economy-year pair. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "bea_state_income",
+      "role": "held_out_2",
+      "access": "public",
+      "family_id": "bea_regional_accounts",
+      "file": "bea_state_income.csv",
+      "sha256": "318afa19eff24693c5c0dedf4ceb4529b38cf3f4f2965bf535ef41df63a9bd59",
+      "bytes": 140413,
+      "source_url": "https://apps.bea.gov/regional/downloadzip.htm",
+      "raw_inputs": [
+        {
+          "file": "SAINC.zip",
+          "url": "https://apps.bea.gov/regional/zip/SAINC.zip",
+          "vintage": "BEA SAINC, last updated September 30, 2026 (revised 2009-2025)",
+          "sha256": "cb28a9a200c71b48e283c4e4e6ef1b18524cb6c1edc31d7b768862c766ff770f",
+          "bytes": 17620171
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout2.py (via scripts/build_heldout2_bundle.py)",
+      "fetch": "never fetched: built once from the recorded raw inputs below; the bundle (tests/validation/data/heldout2_bundle in the main checkout, gitignored) carries the prepared file and its second source",
+      "source": "US Bureau of Economic Analysis, Regional Economic Accounts, table SAINC1 (state annual personal income summary), member SAINC1__ALL_AREAS_1929_2025.csv of SAINC.zip, release of September 30, 2026: lines 1-3 (personal income, millions of dollars; population, persons; per-capita personal income, dollars) for the 50 states and DC, 1950-2025. Prepared to state x year by scripts/prepare_heldout2.py.",
+      "citation": "U.S. Bureau of Economic Analysis (2026). SAINC1 State annual personal income summary: personal income, population, per capita personal income. Last updated September 30, 2026. https://apps.bea.gov/regional/ (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "mirror": "BEA regional data, direct download",
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.bea.gov/help/guidelines-for-citing-bea"
+        ],
+        "verification": "See license_notes.verification."
+      },
+      "entity_key": [
+        "state"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 3876,
+        "columns_after_drop": 5,
+        "entities": 51,
+        "periods": 76,
+        "period_range": "1950-2025",
+        "balanced": true
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`state` is BEA's GeoName for the 50 states and DC (footnote markers such as ' *' removed); BEA documents one row per area and line, and GeoFIPS is dropped because an invariant code beside the key would reveal a corrupted key. 51 x 76 = 3876 rows, balanced, no duplicate state-year pair. Recorded from the file's structure only; paneldx has never been run on it."
+      }
     }
   ],
   "family_id": "Datasets drawn from the same underlying source share a family_id. A family never spans two splits: two panels built from one survey would leak calibration information into a held-out result. Rates are also resampled by family rather than by dataset, which is the same thing while every family here contains exactly one dataset.",
@@ -802,6 +1183,20 @@
       "source": "R package AER, dataset Fatalities (Ruhm 1996)",
       "family_id": "us_traffic_fatalities",
       "reason": "Same family as the held-out dataset `usseatbelts`: both are US state-year traffic-fatality panels derived from FARS. Calibrating on one would leak into the other, and a family may not span two splits. The held-out slot was kept and this candidate dropped."
+    },
+    {
+      "id": "guns",
+      "considered_for": "held_out_2",
+      "source": "R package AER, dataset Guns (Ayres and Donohue; Stock and Watson), via Rdatasets",
+      "family_id": "us_state_murder_rates",
+      "reason": "Same family as the held-out dataset `murder`: both are US state-year murder rates per 100,000 from the FBI Uniform Crime Reports, and murder's years (1987, 1990, 1993) fall inside Guns' 1977-1999. The rule that dropped Fatalities against usseatbelts applies; the held-out split has been opened, so this family is spent. Replaced in held_out_2 by imf_weo. The file was downloaded once (sha256 177921ab3faa86cab3588e6c996ef10c39d6b4497555cc26c5a6ba223ba66cf4) for its shape only; nothing was run on it."
+    },
+    {
+      "id": "fatalities",
+      "considered_for": "held_out_2",
+      "source": "R package AER, dataset Fatalities (Ruhm 1996)",
+      "family_id": "us_traffic_fatalities",
+      "reason": "Rejected again for held_out_2 for the reason recorded above: same family as the held-out `usseatbelts`."
     }
   ],
   "license_notes": {

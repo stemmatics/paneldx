@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Iterable
 from html import escape
+
+import numpy as np
 
 from .audit import AuditResult
 from .keys import KeyReport
@@ -74,12 +77,44 @@ footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border
 """
 
 _LABEL = {"fail": "FAIL", "warn": "WARN", "pass": "PASS", "inconclusive": "INCONCLUSIVE"}
-_BANNER = {
-    "fail": "The audit found at least one failure.",
-    "warn": "The audit found conditions requiring review.",
-    "pass": "All completed checks passed.",
-    "inconclusive": "At least one required check was inconclusive.",
+# Which check each finding code belongs to. The banner reports one status per
+# check rather than a single overall word, so a reader can see which check
+# failed without reading the findings first.
+_CHECK = {
+    "key_supported": "Entity key",
+    "key_not_verified": "Entity key",
+    "key_checked_against": "Entity key",
+    "key_weak": "Entity key",
+    "key_inconclusive": "Entity key",
+    "key_contradicted": "Entity key",
+    "key_positional": "Entity key",
+    "key_missing": "Entity key",
+    "discovery_inconclusive": "Entity key",
+    "leakage": "Target reconstruction",
+    "leakage_suspect": "Target reconstruction",
+    "leakage_inconclusive": "Target reconstruction",
+    "leakage_clean": "Target reconstruction",
+    "baseline": "Persistence baseline",
+    "baseline_inconclusive": "Persistence baseline",
+    "counters": "Cumulative counters",
+    "counters_inconclusive": "Cumulative counters",
 }
+
+
+def _banner(findings) -> str:
+    """One status per check, worst first.
+
+    `result.worst` is still what drives the exit code; this is for the reader,
+    who otherwise learns only that something failed.
+    """
+    seen: dict[str, str] = {}
+    for finding in findings:
+        check = _CHECK.get(finding.code, "Other checks")
+        if check not in seen:
+            seen[check] = finding.status
+    if not seen:
+        return "Nothing to report."
+    return " &middot; ".join(f"{check}: {_LABEL[status]}" for check, status in seen.items())
 
 
 def _num(value: float, digits: int = 3) -> str:
@@ -94,18 +129,35 @@ def _rows(pairs: Iterable[tuple[str, str]]) -> str:
     )
 
 
-def _key_card(rep: KeyReport, *, primary: bool) -> str:
-    title = " + ".join(rep.key)
-    pairs = [
-        ("verdict", rep.verdict),
-        ("reason", rep.reason),
+_MEASUREMENT_NOTE = {
+    "declared_invariant_broken": "the key was already contradicted by the declared invariant",
+    "positional_key_detected": "the key was already identified as a row numbering",
+    "declared_monotone_broken": "the key was already contradicted by the declared counter",
+    "duplicate_entity_period": "the key already repeats within a period",
+    "too_few_entities": "there are too few entities to judge",
+    "too_few_periods": "there are too few periods to judge",
+    "too_few_transitions": "there are too few within-entity transitions to judge",
+    "no_usable_columns": "no column outside the key and period carries evidence",
+    "no_complete_rows": "no row carries both a complete key and a period",
+}
+
+
+def _measurement_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """The measured evidence, or one line saying why there is none.
+
+    A key settled by a contradiction is never measured, so its evidence fields
+    hold defaults. Printing them would read as "explained 0 of 0 columns",
+    which is a measurement that did not happen.
+    """
+    if not rep.was_measured:
+        why = _MEASUREMENT_NOTE.get(rep.blocked_by or "", "the check stopped before measuring")
+        return [("measurement", f"skipped - {why}")]
+    rows = [
         (
-            "columns explained",
+            "columns supporting",
             f"{rep.evidence:.0f} of {rep.n_usable_cols} ({rep.evidence_frac:.0%})",
         ),
-        ("entities", f"{rep.n_entities:,}"),
-        ("row coverage", f"{rep.coverage:.1%}"),
-        ("duplicate cells", f"{rep.duplicate_rate:.2%}"),
+        ("entities without continuity", _contamination_cell(rep.contamination)),
         (
             "invariance breach",
             f"{_num(rep.invariance_violation)} (shuffled {_num(rep.null_invariance_violation)})",
@@ -115,6 +167,173 @@ def _key_card(rep: KeyReport, *, primary: bool) -> str:
             f"{_num(rep.monotonicity_violation)} "
             f"(shuffled {_num(rep.null_monotonicity_violation)})",
         ),
+    ]
+    if rep.fingerprint is not None:
+        rows.append(("reproduces the order of", rep.fingerprint.column))
+    if rep.reviewed is not None:
+        rows.append(
+            (
+                "before review",
+                f"{rep.reviewed.fraction:.0%} "
+                f"(95% interval {rep.reviewed.low:.0%}-{rep.reviewed.high:.0%}); "
+                f"{rep.review_confirmed} of {rep.review_answered} reviewed confirmed real",
+            )
+        )
+    if rep.contamination.entities:
+        shown = ", ".join(str(item) for item in rep.contamination.entities[:10])
+        more = len(rep.contamination.entities) - 10
+        rows.append(("most likely mislinked", shown + (f" and {more} more" if more > 0 else "")))
+    if rep.contamination.entities_too_short:
+        # A real finding for the reader, not an aside: an entity seen once
+        # cannot have its links checked, and knowing how many of those there
+        # are says something about the data no verdict does.
+        total = rep.contamination.entities_too_short + rep.contamination.scored_count
+        rows.append(
+            (
+                "entities seen too few times to check",
+                f"{rep.contamination.entities_too_short:,} of {total:,}",
+            )
+        )
+    rows.extend(_sample_rows(rep.sample))
+    return rows
+
+
+_CONTAMINATION_NOTE = {
+    "contamination_not_identifiable": (
+        "not estimated - the fit could not separate mislinked entities from the rest"
+    ),
+    "not_measured": "not estimated",
+}
+
+
+def _contamination_cell(estimate) -> str:
+    """The share of mislinked entities, or why there is no share to give.
+
+    Never a number from a fit that failed. A failed fit returns whatever the
+    search started from, and 0.00 or 0.50 printed in this row reads as a
+    measurement rather than as its absence.
+    """
+    if not estimate.measured:
+        return _CONTAMINATION_NOTE.get(estimate.status, "not estimated")
+    return f"{estimate.fraction:.0%} (95% interval {estimate.low:.0%}-{estimate.high:.0%})"
+
+
+def _sample_rows(sample) -> list[tuple[str, str]]:
+    """What the measurement ran on, when it did not run on everything.
+
+    Said plainly: a rate measured on part of a panel is not the rate on the
+    whole one, and a reader should not have to assume either way. The windows
+    are named so the same answer can be reproduced.
+    """
+    if not sample.sampled:
+        return []
+    rows = [("measured on", sample.describe())]
+    if sample.windows:
+        spans = ", ".join(f"{first}..{last}" for first, last in sample.windows[:4])
+        more = len(sample.windows) - 4
+        rows.append(("period windows", spans + (f" and {more} more" if more > 0 else "")))
+    return rows
+
+
+def _declared_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """What the caller declared, and by how much the key broke it."""
+    rows = []
+    for column, rate in sorted(rep.declared_violations.items()):
+        affected = rep.declared_violation_entities.get(column)
+        count = f" ({affected:,} affected)" if affected is not None else ""
+        rows.append((f"declared column broken: {column}", f"{rate:.1%}{count}"))
+    return rows
+
+
+def _linkage_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """Linkage against random assignment, and the split check as a measurement."""
+    rows: list[tuple[str, str]] = []
+    link = rep.linkage
+    if link.measured:
+        rows.append(
+            (
+                "linkage vs random",
+                f"next row closest of {link.alternatives + 1} in {link.share:.0%} of transitions "
+                f"(chance {link.chance:.0%}, p={link.p:.3f})",
+            )
+        )
+    sp = rep.split
+    if sp.measured and sp.suspected:
+        rows.append(
+            (
+                "split check (not a verdict)",
+                f"leavers matched by arrivers in {sp.periods_flagged} of {sp.periods_tested} "
+                f"periods; {len(sp.pairs)} pairs named. On churny panels this is what ordinary "
+                f"turnover looks like too",
+            )
+        )
+    return rows
+
+
+def _confirmation_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """Confirmations that were offered and could not be used, shown as a row.
+
+    Never omitted when it happened. A reader who supplied twenty entities and
+    sees no mention of them has been told the tool used something it did not.
+    """
+    refusal = getattr(rep, "review_refusal", "")
+    return [("confirmations refused", refusal)] if refusal else []
+
+
+def _anchor_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """Anchor lookups and their exact tests, when an anchor was given.
+
+    The interval on the estimate is asymptotic, so it is labelled approximate
+    and the row says it drives nothing; the two exact tests are what decide.
+    """
+    result = rep.anchor
+    if result is None:
+        return []
+    low, high = result.approx_interval
+    return [
+        ("anchor", f"{result.verdict} - {result.reason}"),
+        (
+            "anchor lookups",
+            f"{result.asked} asked, {result.answered} answered, {result.no_answers} not one entity",
+        ),
+        (
+            "anchor fail test (exact)",
+            f"p = {result.fail_p_value:.3g}; fails at {result.alpha:g} or less, "
+            f"for a source wrong at most {result.source_error:.0%} of the time",
+        ),
+        (
+            "anchor upper bound (exact)",
+            f"{result.verified_upper:.1%} of IDs mislinked at {1 - result.alpha:.0%} "
+            f"confidence, from {result.uniform_asked} uniform lookups "
+            f"({result.uniform_no} not same or unanswered); verified below "
+            f"{result.verify_share:.0%}",
+        ),
+        (
+            "anchor estimate (approximate)",
+            f"{result.theta_hat:.1%} mislinked, approximate 95% interval "
+            f"{low:.1%}-{high:.1%}; reported, not used for the verdict",
+        ),
+    ]
+
+
+def _key_card(rep: KeyReport, *, primary: bool) -> str:
+    title = " + ".join(rep.key)
+    pairs = [
+        ("verdict", rep.verdict),
+        ("reason", rep.reason),
+        # What the verdict rests on, named. A pass with nothing independent
+        # behind it is `not verified`, and a reader has to be able to see that
+        # without reading the sentence closely.
+        ("verification", rep.verification.outcome),
+        ("checked against", rep.verification.checked_against or "nothing independent"),
+        *_anchor_rows(rep),
+        *_linkage_rows(rep),
+        *_confirmation_rows(rep),
+        *_declared_rows(rep),
+        *_measurement_rows(rep),
+        ("entities", f"{rep.n_entities:,}"),
+        ("row coverage", f"{rep.coverage:.1%}"),
+        ("duplicate cells", f"{rep.duplicate_rate:.2%}"),
     ]
     extra = ""
     if primary:
@@ -155,7 +374,7 @@ def to_html(result: AuditResult, *, title: str = "paneldx audit") -> str:
     body = [
         f"<h1>{escape(title)}</h1>",
         f"<p class='sub'>{sub}</p>",
-        f"<div class='banner {result.worst}'>{escape(_BANNER[result.worst])}</div>",
+        f"<div class='banner {result.worst}'>{_banner(result.findings)}</div>",
         "<h2>Findings</h2>",
         findings or "<p class='sub'>Nothing to report.</p>",
     ]
@@ -235,3 +454,110 @@ def to_html(result: AuditResult, *, title: str = "paneldx audit") -> str:
         f"<title>{escape(title)}</title><style>{_CSS}</style></head>"
         f"<body><div class='wrap'>{''.join(body)}</div></body></html>"
     )
+
+
+def to_json(result: AuditResult) -> str:
+    """The audit as JSON, with what each verdict rests on.
+
+    Added because a machine-readable result that says `pass` and nothing else
+    would repeat, in a form other programs consume, exactly the claim this
+    release exists to stop making: that a key nothing contradicted is a key
+    known to be right.
+    """
+    return json.dumps(
+        {
+            "findings": [
+                {
+                    "code": f.code,
+                    "status": f.status,
+                    "headline": f.headline,
+                    "detail": f.detail,
+                }
+                for f in result.findings
+            ],
+            "keys": [_key_json(rep) for rep in result.key_reports],
+        },
+        indent=2,
+        sort_keys=False,
+    )
+
+
+def _key_json(rep: KeyReport) -> dict:
+    check = rep.verification
+    reference = rep.reference
+    return {
+        "key": list(rep.key),
+        "status": rep.status,
+        "reason": rep.reason,
+        "verdict": rep.verdict,
+        # What it rests on, beside what it says. `not_verified` is a pass with
+        # nothing independent behind it, and it must never be read as "fine".
+        "verification": check.outcome,
+        "checked_against": check.checked_against or None,
+        "confirmations_refused": rep.review_refusal or None,
+        "reference": {
+            "usable": bool(reference.usable),
+            "source": reference.source or None,
+            "reason": reference.reason or None,
+            "rise": _finite(reference.rise),
+            "rise_low": _finite(reference.rise_low),
+        },
+        "anchor": _anchor_json(rep.anchor),
+        # Protocol 3.30.2: both exploratory measurements are reported, not verdicts.
+        "linkage": {
+            "measured": bool(rep.linkage.measured),
+            "share_closest": _finite(rep.linkage.share),
+            "drives_verdict": False,
+            "chance": _finite(rep.linkage.chance),
+            "n": rep.linkage.n,
+            "p": _finite(rep.linkage.p),
+            "reason": rep.linkage.reason or None,
+        },
+        "split": {
+            "measured": bool(rep.split.measured),
+            "suspected": bool(rep.split.suspected),
+            "periods_tested": rep.split.periods_tested,
+            "periods_flagged": rep.split.periods_flagged,
+            "pairs": [[str(a), str(b), int(t)] for a, b, t in rep.split.pairs],
+            "drives_verdict": False,
+            "reason": rep.split.reason or None,
+        },
+        # The raw measurements stay, so nothing is replaced by the summary above.
+        "n_entities": rep.n_entities,
+        "evidence_frac": _finite(rep.evidence_frac),
+        "contamination": {
+            "fraction": _finite(rep.contamination.fraction),
+            "low": _finite(rep.contamination.low),
+            "high": _finite(rep.contamination.high),
+            "status": rep.contamination.status,
+        },
+    }
+
+
+def _anchor_json(result) -> dict | None:
+    """The anchor's exact tests and its estimate, or None when none was given."""
+    if result is None:
+        return None
+    low, high = result.approx_interval
+    return {
+        "verdict": result.verdict,
+        "reason": result.reason,
+        "asked": result.asked,
+        "answered": result.answered,
+        "no_answers": result.no_answers,
+        "uniform_asked": result.uniform_asked,
+        "uniform_no": result.uniform_no,
+        "fail_p_value": _finite(result.fail_p_value),
+        "verified_upper": _finite(result.verified_upper),
+        "theta_hat": _finite(result.theta_hat),
+        # Asymptotic, as in the active-inference papers; never used for a verdict.
+        "approximate_interval_95": [_finite(low), _finite(high)],
+        "alpha": result.alpha,
+        "source_error": result.source_error,
+        "verify_share": result.verify_share,
+    }
+
+
+def _finite(value) -> float | None:
+    """None rather than NaN, which JSON cannot represent."""
+    return float(value) if np.isfinite(value) else None

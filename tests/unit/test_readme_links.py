@@ -239,7 +239,12 @@ def test_the_remote_check_visits_each_url_once(tmp_path, monkeypatch):
 def test_the_shipped_readme_has_pinned_urls_to_verify():
     urls = links.pinned_urls()
 
-    assert len(urls) == 17
-    assert len(set(urls)) == 13
+    # 18 since 0.6.0: the review-mode paragraph links to how-it-works.
+    # 19 links and 14 distinct targets since cef7d6c and 4fd0a19 (2026-09-19):
+    # REPRODUCE.md is linked, and LICENSE twice.
+    assert len(urls) == 19
+    assert len(set(urls)) == 14
     assert all("/blob/v" in url for url in urls)
-    assert "https://github.com/stemmatics/paneldx/blob/v0.5.2/LICENSE" in urls
+    import paneldx
+
+    assert f"https://github.com/stemmatics/paneldx/blob/v{paneldx.__version__}/LICENSE" in urls

@@ -17,8 +17,8 @@ what it touched. Provenance is recorded by the runner.
 from __future__ import annotations
 
 import zlib
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Callable
 
 import numpy as np
 import pandas as pd
@@ -43,6 +43,9 @@ class Corrupted:
     # frame it returns is identical to the level below.
     columns_changed: int = 0
     achieved_level: int | float | None = None
+    # When set, `achieved_level` is a share to clear rather than a count to
+    # match exactly. A rekey that moves almost nothing is not a broken key.
+    minimum_effect: float | None = None
 
     @property
     def changed_anything(self) -> bool:
@@ -61,6 +64,18 @@ def rng_for(dataset: str, corruption: str, level: float, seed: int) -> np.random
 
 def _entities(df: pd.DataFrame, key: list[str]) -> pd.Series:
     return df.groupby(key, sort=False, dropna=False).ngroup()
+
+
+def same_entity_partition(original, changed, key) -> bool:
+    """Whether aligned rows form identical histories, allowing a bijective rename.
+
+    Applicable to label-only corruptions that preserve row order. Canonical
+    first-occurrence group codes avoid treating a consistent ID rename as a
+    change in which rows belong together; composite keys need no string join.
+    """
+    if len(original) != len(changed):
+        return False
+    return bool(np.array_equal(_entities(original, key), _entities(changed, key)))
 
 
 def _pick(
@@ -101,12 +116,44 @@ def _derange(block: np.ndarray, rng: np.random.Generator, attempts: int = 32) ->
 
 
 def _sortable_column(df: pd.DataFrame, key: list[str], time_column: str) -> str | None:
+    """A column a real pipeline could have sorted each period by.
+
+    Taking the first numeric column produced rekeys that changed almost nothing.
+    On produc that column is `region`, an integer category constant within each
+    state: sorting by it with a stable sort leaves every entity in the same
+    position every period, so the "corrupted" key was very nearly the original.
+    The measurement then said the detector had caught a rekey when what it had
+    caught was an almost intact key.
+
+    So the column must vary within an entity, and must actually order the rows
+    rather than tie most of them. Among those, the one that spreads the rows
+    furthest is chosen, because that is the sort a pipeline would produce.
+    """
+    entity = _entities(df, key)
+    best, best_spread = None, -1.0
     for column in df.columns:
         if column in key or column == time_column:
             continue
-        if pd.api.types.is_numeric_dtype(df[column]):
-            return column
-    return None
+        if not pd.api.types.is_numeric_dtype(df[column]):
+            continue
+        values = pd.to_numeric(df[column], errors="coerce")
+        # Constant within an entity: sorting by it cannot move entities between
+        # positions, so it cannot produce a positional key.
+        if bool(values.groupby(entity).nunique(dropna=False).max() <= 1):
+            continue
+        # How much of the ordering the column actually decides. Preferred
+        # rather than required: `laborsupply` records rounded log hours and
+        # wages, so its most distinct column ties three rows in four, and
+        # excluding it outright would leave the panel with no rekey at all.
+        # `achieved_level` below is what stops a weak sort being scored.
+        distinct = float(
+            values.groupby(df[time_column])
+            .apply(lambda block: block.nunique(dropna=False) / max(len(block), 1))
+            .min()
+        )
+        if np.isfinite(distinct) and distinct > best_spread:
+            best, best_spread = column, distinct
+    return best
 
 
 def positional_rekey(df, key, time_column, level, rng) -> Corrupted:
@@ -119,8 +166,26 @@ def positional_rekey(df, key, time_column, level, rng) -> Corrupted:
         raise ValueError("positional_rekey needs a numeric column to sort within a period")
     out = df.sort_values([time_column, column], ascending=[True, False]).reset_index(drop=True)
     out[POSITIONAL_KEY] = out.groupby(time_column, sort=False).cumcount()
+
+    # How much of the panel the rekey actually moved: the share of rows whose
+    # position now belongs to a different entity than it did. A rekey that moves
+    # almost nothing is not a broken key, and scoring it as one credits the
+    # detector for a case that was never broken.
+    original = _entities(out, key)
+    first_seen = original.groupby(out[POSITIONAL_KEY]).transform("first")
+    moved = float((original != first_seen).mean())
+
     out = out.drop(columns=key)
-    return Corrupted(out, [POSITIONAL_KEY], time_column, _entities(df, key).nunique(), len(df))
+    return Corrupted(
+        out,
+        [POSITIONAL_KEY],
+        time_column,
+        _entities(df, key).nunique(),
+        len(df),
+        columns_changed=1,
+        achieved_level=moved,
+        minimum_effect=0.5,
+    )
 
 
 def within_period_shuffle(df, key, time_column, level, rng) -> Corrupted:
@@ -146,6 +211,45 @@ def partial_corruption(df, key, time_column, level, rng) -> Corrupted:
     for _, index in out.loc[affected].groupby(time_column, sort=False).groups.items():
         # copy=True: pandas can hand back a read-only view, and the generator
         # refuses to shuffle one.
+        block = out.loc[index, key].to_numpy(dtype=object, copy=True)
+        deranged = _derange(block, rng)
+        if deranged is None:
+            continue
+        out.loc[index, key] = deranged
+        rows += len(index)
+    return Corrupted(out, list(key), time_column, len(chosen), rows)
+
+
+def late_window_damage(df, key, time_column, level, rng) -> Corrupted:
+    """Deranged labels in the later half of the periods, the earlier half left alone.
+
+    Every other corruption here damages the whole file, so the panel is equally
+    wrong in its first period and its last. That is one of the two shapes real
+    damage takes, and it is the one a within-file comparison cannot see: if both
+    halves are equally bad, nothing rises between them.
+
+    This is the other shape. A key that was fine and went wrong - a pipeline
+    change, a system migration, a vendor switch - leaves the early periods
+    intact. The early window is then a reference the file carries inside itself,
+    and the damage shows as a rise above it.
+
+    The split is by period, not by row, so an entity's early rows keep their
+    real labels and its later rows do not.
+    """
+    out = df.copy()
+    periods = np.sort(pd.unique(out[time_column].dropna().to_numpy()))
+    if len(periods) < 4:  # too few to leave a reference window and damage the rest
+        return Corrupted(out, list(key), time_column, 0, 0)
+    late = set(periods[len(periods) // 2 :])
+
+    labels = out[key].drop_duplicates()
+    chosen = set(map(tuple, _pick(labels.to_numpy(), level, rng, minimum=2)))
+    if not chosen:
+        return Corrupted(out, list(key), time_column, 0, 0)
+
+    affected = out[key].apply(tuple, axis=1).isin(chosen) & out[time_column].isin(late)
+    rows = 0
+    for _, index in out.loc[affected].groupby(time_column, sort=False).groups.items():
         block = out.loc[index, key].to_numpy(dtype=object, copy=True)
         deranged = _derange(block, rng)
         if deranged is None:
@@ -344,6 +448,7 @@ CORRUPTIONS: dict[str, Corruption] = {
     "entity_merge": entity_merge,
     "entity_split": entity_split,
     "partial_corruption": partial_corruption,
+    "late_window_damage": late_window_damage,
     "duplicate_entity_periods": duplicate_entity_periods,
     "missing_entity_keys": missing_entity_keys,
     "missing_time_values": missing_time_values,

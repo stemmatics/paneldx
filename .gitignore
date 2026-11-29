@@ -41,3 +41,10 @@ tests/validation/data/
 !validation/results/**/*.csv
 !validation/results/*.csv.gz
 !validation/results/**/*.csv.gz
+
+# macOS Finder metadata
+.DS_Store
+
+# Local assistant and planning folders, never part of the project
+.claude/
+Claude outputs/

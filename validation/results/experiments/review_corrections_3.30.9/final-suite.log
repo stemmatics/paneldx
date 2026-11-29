@@ -1,0 +1,23 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+......................................x.s............................... [ 27%]
+.....................................................................xxx [ 36%]
+........................................................................ [ 45%]
+..............................x.............x........................... [ 55%]
+........................................................................ [ 64%]
+...............x.x.................s.................................... [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+..........................s.......x......................x.......        [100%]
+=============================== warnings summary ===============================
+tests/unit/test_benchmark_runner.py: 69 warnings
+tests/unit/test_fingerprints.py: 1 warning
+tests/unit/test_review.py: 1 warning
+tests/validation/test_public_panels.py: 4 warnings
+tests/validation/test_raw_panels.py: 7 warnings
+tests/validation/test_trim_defect.py: 6 warnings
+  ~/Desktop/Paneldx-git/.venv/lib/python3.12/site-packages/pyarrow/compute.py:230: FutureWarning: Specifying null_placement in RankOptions is deprecated as of 25.0.0. Specify null_placement per sort_key instead.
+    return options_class(*args, **kwargs)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+772 passed, 3 skipped, 10 xfailed, 88 warnings in 406.11s (0:06:46)

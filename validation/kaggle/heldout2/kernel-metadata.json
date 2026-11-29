@@ -1,0 +1,18 @@
+{
+ "id": "__USER__/paneldx-heldout2-shard-__K__-of-__N__",
+ "title": "paneldx heldout2 shard __K__ of __N__",
+ "code_file": "run_shard.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_tpu": false,
+ "enable_internet": false,
+ "dataset_sources": [
+  "__USER__/__CODE_DATASET__",
+  "__USER__/__DATA_DATASET__"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "budget": 10,
+  "false_fail": 0.6415,
+  "asked_mean": 6.8455
+ },
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "budget": 20,
+  "false_fail": 0.057,
+  "asked_mean": 11.649
+ },
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "budget": 30,
+  "false_fail": 0.0015,
+  "asked_mean": 16.392
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "budget": 10,
+  "false_fail": 1.0,
+  "asked_mean": 7.749
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "budget": 20,
+  "false_fail": 0.9345,
+  "asked_mean": 12.415
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "budget": 30,
+  "false_fail": 0.4355,
+  "asked_mean": 17.058
+ }
+]

@@ -37,11 +37,31 @@ REQUIRED_FIELDS = (
 # Fields that only a downloadable dataset can have, and must.
 PUBLIC_ONLY_FIELDS = ("file", "sha256", "source_url", "bytes", "shape")
 
-ALLOWED_ROLES = frozenset({"development", "calibration", "held_out", "external", "case_study"})
+ALLOWED_ROLES = frozenset(
+    {"development", "calibration", "held_out", "held_out_2", "external", "case_study"}
+)
 # Fetched when no role is asked for. held_out is not here, and adding it needs
 # --include-held-out as well.
 DEFAULT_FETCH_ROLES = ("development", "calibration")
-GATED_ROLES = frozenset({"held_out"})
+GATED_ROLES = frozenset({"held_out", "held_out_2"})
+# The locked final test's panels (protocol 3.33.0). Built from recorded raw
+# files by scripts/prepare_heldout2.py, never fetched: the fetcher refuses them
+# whatever flags it is given, and only validation/harness/locked_final.py with
+# --open-held-out-2 runs anything on them.
+HELD_OUT_2_ROLES = frozenset({"held_out_2"})
+# External panels are registered for the cross-domain evaluation and not run
+# until the 0.7 freeze. Fetching one is allowed, so its checksum can be
+# verified, but it has to be asked for by name.
+EXTERNAL_ROLES = frozenset({"external"})
+# A dataset that arrives as an archive and is prepared into the panel file.
+# The raw archive is checksummed too, so a change upstream is caught before
+# the preparation runs rather than after it produces a different file.
+PREPARED_FIELDS = ("raw_url", "raw_sha256", "raw_bytes", "prepare")
+# A raw archive above this many bytes is not fetched by a bare
+# `fetch_validation_data`; it has to be named with --dataset or allowed with
+# --include-large. Pull-request CI fetches the rest; the scheduled stress job
+# fetches these.
+LARGE_ARCHIVE_BYTES = 100 * 1024 * 1024
 # Roles whose results may enter an evaluation metric. A case study may not, so
 # it is the only role allowed to carry an unknown key.
 EVALUATED_ROLES = ALLOWED_ROLES - {"case_study"}
@@ -155,6 +175,26 @@ def _check_restricted(dataset: dict, where: str) -> list[str]:
     ]
 
 
+def _check_prepared(dataset: dict, where: str) -> list[str]:
+    """A prepared dataset names its raw archive, its checksum, and the script."""
+    present = [field for field in PREPARED_FIELDS if field in dataset]
+    if not present:
+        return []
+    problems = []
+    missing = [field for field in PREPARED_FIELDS if field not in dataset]
+    if missing:
+        problems.append(f"{where}: prepared dataset missing {', '.join(missing)}")
+        return problems
+    problems += _https_url(dataset["raw_url"], "raw_url", where)
+    if not (isinstance(dataset["raw_sha256"], str) and SHA256_RE.match(dataset["raw_sha256"])):
+        problems.append(f"{where}: raw_sha256 is not a lowercase 64-hex digest")
+    problems += _positive_int(dataset["raw_bytes"], "raw_bytes", where)
+    prepare = dataset["prepare"]
+    if not (isinstance(prepare, str) and prepare.startswith("scripts.prepare_")):
+        problems.append(f"{where}: prepare must name a module scripts.prepare_<name>")
+    return problems
+
+
 def _check_public(dataset: dict, where: str) -> list[str]:
     """The fields a downloadable dataset needs, and the shape of each."""
     missing = [field for field in PUBLIC_ONLY_FIELDS if dataset.get(field) is None]
@@ -208,6 +248,7 @@ def _check_dataset(dataset: Any, index: int) -> list[str]:
         problems.extend(_check_restricted(dataset, where))
     elif access == "public":
         problems.extend(_check_public(dataset, where))
+        problems.extend(_check_prepared(dataset, where))
 
     problems.extend(_check_panel(dataset, where))
     if "correct_key_evidence" in dataset:
@@ -424,14 +465,34 @@ def _by_ids(datasets: list[dict[str, Any]], ids: list[str]) -> list[dict[str, An
     return [dataset for dataset in datasets if dataset["id"] in set(ids)]
 
 
-def _check_gate(chosen: list[dict[str, Any]], include_held_out: bool) -> None:
-    gated = sorted(d["id"] for d in chosen if d["role"] in GATED_ROLES)
+def _check_gate(
+    chosen: list[dict[str, Any]], include_held_out: bool, include_external: bool = False
+) -> None:
+    locked = sorted(d["id"] for d in chosen if d["role"] in HELD_OUT_2_ROLES)
+    if locked:
+        raise ManifestError(
+            f"refusing to touch the locked final test's panels: {', '.join(locked)}\n"
+            "        They are prepared by scripts/prepare_heldout2.py from recorded raw files,\n"
+            "        never fetched, and run once by validation/harness/locked_final.py."
+        )
+    gated = sorted(d["id"] for d in chosen if d["role"] in GATED_ROLES - HELD_OUT_2_ROLES)
     if gated and not include_held_out:
         raise ManifestError(
             f"refusing to touch held-out data without --include-held-out: {', '.join(gated)}\n"
             "        The held-out split is opened once, after the method is frozen.\n"
             "        See validation/protocol/protocol.md section 3."
         )
+    external = sorted(d["id"] for d in chosen if d["role"] in EXTERNAL_ROLES)
+    if external and not include_external:
+        raise ManifestError(
+            f"refusing to touch external data without --include-external: {', '.join(external)}\n"
+            "        External panels are registered and not evaluated until the 0.7 freeze."
+        )
+
+
+def is_large(dataset: dict[str, Any]) -> bool:
+    """Whether fetching this dataset means downloading a large raw archive."""
+    return int(dataset.get("raw_bytes", 0)) > LARGE_ARCHIVE_BYTES
 
 
 def select(
@@ -439,6 +500,8 @@ def select(
     ids: list[str] | None,
     roles: list[str] | None,
     include_held_out: bool,
+    include_external: bool = False,
+    include_large: bool = False,
 ) -> list[dict[str, Any]]:
     """Pick the datasets to act on, refusing a gated split unless it was asked
     for explicitly. The gate is on selection rather than on downloading."""
@@ -457,6 +520,10 @@ def select(
     else:
         wanted = set(roles) if roles else set(DEFAULT_FETCH_ROLES)
         chosen = [dataset for dataset in datasets if dataset["role"] in wanted]
+        # Named explicitly, a large archive is fetched; swept up by a role, it
+        # is left for the scheduled job unless asked for.
+        if not include_large:
+            chosen = [dataset for dataset in chosen if not is_large(dataset)]
 
-    _check_gate(chosen, include_held_out)
+    _check_gate(chosen, include_held_out, include_external)
     return chosen

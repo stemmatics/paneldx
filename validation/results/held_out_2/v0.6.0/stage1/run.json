@@ -1,0 +1,65 @@
+{
+  "profile": "development settings (locked_final.STAGE1_PROFILE), role held_out_2",
+  "protocol_version": "3.33.0",
+  "manifest_version": "1.4.0",
+  "paneldx_version": "0.5.2",
+  "policy": {
+    "invariant_violation_rate": 0.02,
+    "monotone_violation_rate": 0.05,
+    "duplicate_cell_rate": 0.01,
+    "merge_entities": 2,
+    "merge_periods": 3,
+    "linkage_alternatives": 20,
+    "alpha": 0.05,
+    "pass_supported_fraction": 0.4,
+    "pass_minimum_supported_columns": 2,
+    "warn_supported_fraction": 0.15,
+    "minimum_usable_columns": 3,
+    "fail_discontinuous_share": 0.3,
+    "warn_discontinuous_share": 0.15,
+    "fail_contaminated_low": 0.35,
+    "warn_contaminated_fraction": 0.06,
+    "warn_contaminated_low": 0.05,
+    "contamination_rise_warn": 0.1,
+    "stranger_persistence_margin": 0.5,
+    "no_continuity_share": 0.7,
+    "minimum_entities": 20,
+    "minimum_periods_per_entity": 2,
+    "minimum_steps": 20,
+    "sample_cells": 200000,
+    "sample_entities": 5000,
+    "sample_minimum_periods": 30
+  },
+  "held_out_excluded": [
+    "airfare",
+    "jtrain",
+    "males",
+    "municipalities",
+    "murder",
+    "usseatbelts"
+  ],
+  "held_out_2_opened_at": "2026-11-29T06:19:20+00:00",
+  "held_out_2_opened_under": "protocol 3.33.0",
+  "held_out_2_panels": [
+    "wdi_population",
+    "imf_weo",
+    "bea_state_income"
+  ],
+  "datasets": [
+    "wdi_population",
+    "imf_weo",
+    "bea_state_income"
+  ],
+  "cases": 1164,
+  "cases_excluded_no_effect": 11,
+  "corruptions_declared_not_run": [
+    {
+      "id": "future_information_injection",
+      "implemented_in": "0.6.0 Workstream B (Task 7); until then the benchmark records it as declared and not run"
+    }
+  ],
+  "plan_sha256": "0e372046fde08253213101d655a4f22ac1812ca273a24c583cf7687b2dba8d8c",
+  "shards": 4,
+  "workers": "per shard; see shard records",
+  "elapsed_seconds": 2690.6
+}

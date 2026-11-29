@@ -9,7 +9,7 @@ description = "Validate that a longitudinal dataset is what it claims to be, bef
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 authors = [{ name = "Muhammad Umer Imran" }]
 keywords = [
     "panel data",
@@ -26,13 +26,17 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering",
 ]
-dependencies = ["numpy>=1.21", "pandas>=1.3"]
+dependencies = ["numpy>=1.23.2", "pandas>=1.5"]
 
 [project.optional-dependencies]
 excel = ["openpyxl"]
-# The patched PyArrow releases require Python 3.10+. PanelDX itself remains
-# compatible with Python 3.9; only the optional Parquet/Feather reader does not.
-parquet = ['pyarrow>=23.0.1; python_version >= "3.10"']
+parquet = ["pyarrow>=23.0.1"]
+# Optional diagnostics. The base install stays numpy and pandas only: paneldx
+# is run before a modelling stack is chosen, so it must not drag one in.
+# scikit-learn is what sets the 3.11 floor; running a different algorithm on a
+# different Python version would make results depend on the interpreter.
+ml = ["scikit-learn>=1.9,<2"]
+full = ["paneldx[excel,parquet,ml]"]
 dev = [
     "pytest>=7.0",
     "pytest-cov",
@@ -41,8 +45,7 @@ dev = [
     # fail `ruff format --check` in CI.
     "ruff==0.9.4",
     # Bounded so a major release cannot change the typecheck gate underneath a
-    # pull request. pandas-stubs is left open: pinning it up would drop the
-    # Python 3.9 dev install, which this project still supports.
+    # pull request.
     "mypy>=1.11,<2",
     "pandas-stubs",
     "pre-commit",
@@ -65,33 +68,82 @@ path = "paneldx/__init__.py"
 [tool.hatch.build.targets.wheel]
 packages = ["paneldx"]
 
+# The sdist is the package, its tests and docs, and the validation code the
+# tests import. The recorded results (about 290 MB) are not in it: the full
+# validation package is in the GitHub repository and its Zenodo archive.
+# Listed file by file where a directory could pick up untracked local files.
+[tool.hatch.build.targets.sdist]
+# .gitignore re-includes recorded results with negated patterns, which would override the
+# exclude list below; the lists here are the whole definition of the sdist.
+ignore-vcs = true
+include = [
+    "/paneldx",
+    "/tests",
+    "/docs",
+    "/examples/synthetic_panel.py",
+    "/scripts",
+    "/validation",
+    "/README.md",
+    "/LICENSE",
+    "/NOTICE",
+    "/CHANGELOG.md",
+    "/CITATION.cff",
+    "/pyproject.toml",
+]
+exclude = [
+    "/validation/results",
+    "/tests/validation/data",
+    "/.claude",
+    "/Claude outputs",
+    "/reports",
+    "/research_notes",
+    "__pycache__",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py311"
+# Recorded results are evidence, kept byte for byte as they ran; never lint or reformat them.
+extend-exclude = ["validation/results/"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
-ignore = ["B905"]  # zip(strict=) is 3.10+
+ignore = []  # zip(strict=) is available on the 3.11 floor
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E731"]  # lambda assignment is fine in test setup
 
 [tool.mypy]
-python_version = "3.9"
+# 3.12, not the 3.11 package floor: current NumPy stubs use `type` statements,
+# which mypy will not parse under an older target. What actually holds the
+# floor is the CI matrix and the lower-bounds job, which run the code on 3.11 —
+# ruff's target-version does not reject every 3.12-only construct.
+python_version = "3.12"
 # The validation harness and the repository scripts are checked too: they
 # produce the evidence behind the release, and a wrong annotation there is as
 # expensive as one in the package.
 files = ["paneldx", "scripts", "validation"]
+# validation/baselines runs the competitor tools in their own environment -
+# deepchecks needs numpy < 2 and an exact scikit-learn - so their imports are
+# not resolvable from paneldx's environment and are not checked here. Its own
+# code is still linted; only the third-party imports are out of reach.
+# validation/results holds recorded experiment scripts, kept byte for byte as they ran.
+exclude = ["validation/baselines/", "validation/results/"]
 check_untyped_defs = true
 no_implicit_optional = true
 strict_equality = true
 warn_redundant_casts = true
 warn_return_any = true
 warn_unused_configs = true
+
+# scikit-learn is an optional extra with no type information; CI type-checks without it.
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*"]
+ignore_missing_imports = true
 warn_unused_ignores = true
 # Next ratchet: `disallow_untyped_defs`. It currently reports 27 missing
 # annotations across describe.py, keys.py, traps.py and audit.py; turn it on

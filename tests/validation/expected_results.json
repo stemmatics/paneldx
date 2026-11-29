@@ -13,22 +13,40 @@
       "note": "10 firms, below the 20-entity minimum, so no verdict is issued. Many classic econometrics panels are this small."
     },
     "emplUK": {
-      "status": "warn",
+      "status": "pass",
       "n_entities": 140,
       "agrees_with_correct_key": true,
-      "note": "Only `sector` is invariant within a firm, 1 of 5 usable columns, which scores between the weak and supported thresholds."
+      "note": "0.6.0: persistence supports every usable column alongside the invariant `sector`, so the key reaches `pass`. Through 0.5.x only `sector` counted, 1 of 5, which scored between the weak and supported thresholds."
     },
     "produc": {
-      "status": "inconclusive",
+      "status": "pass",
       "n_entities": 48,
       "agrees_with_correct_key": null,
-      "note": "Was `fail` under 0.4.0 and is the false rejection 0.5.0 was written to remove. Only `region` is invariant within a state, 1 of 9 usable columns, which is below the weak threshold. Under 0.5.0 a low evidence share is an absence of evidence rather than evidence against, so the verdict is `inconclusive`. It is deliberately not forced to `pass`: nothing in the panel supports the key either."
+      "note": "0.6.0: was the documented false abstention. Nothing in this panel is invariant within a state except `region`, so through 0.5.x it had no evidence at all. Persistence reads the ordinary columns and the key is now supported."
     },
     "gasoline": {
       "status": "inconclusive",
       "n_entities": 18,
       "agrees_with_correct_key": null,
       "note": "18 countries, below the 20-entity minimum, so no verdict is issued."
+    },
+    "beijing_air_quality": {
+      "status": "inconclusive",
+      "n_entities": 12,
+      "agrees_with_correct_key": false,
+      "note": "0.6.0, first run after registration under protocol 3.8.0: insufficient_evidence. too few entities to judge: 12 observed in at least 2 periods, 20 needed"
+    },
+    "online_retail_ii": {
+      "status": "warn",
+      "n_entities": 4100,
+      "agrees_with_correct_key": true,
+      "note": "0.6.0, first run after registration under protocol 3.8.0: partial_discontinuity. weak - an estimated 19% of entities show no continuity between periods (95% interval 10%-24%); the 50 most likely are listed, which is short of a contradiction "
+    },
+    "electricity_load": {
+      "status": "warn",
+      "n_entities": 370,
+      "agrees_with_correct_key": true,
+      "note": "0.6.0, first run after registration under protocol 3.8.0: persistence_only. weak - 67% of usable columns persist within this key, but nothing here can be broken by a partly corrupted key; declare an invariant or a counter to get a defin"
     }
   },
   "baseline_comparison": "validation/results/development/v0.4.0/ holds the same benchmark run under 0.4.0. The only development-panel verdict that changed is produc, fail -> inconclusive."

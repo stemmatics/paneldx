@@ -1,7 +1,9 @@
+from .active_anchor import AnchorDesign, AnchorResult
+from .anchor import Anchor, AnchorMismatch, draw_anchor, load_anchor, read_answers
 from .audit import AuditResult, Finding, audit
 from .keys import KeyReport, discover_keys, entity_key, validate_key
 from .policy import DEFAULT_KEY_POLICY, DEFAULT_TRAP_POLICY, KeyValidationPolicy, TrapPolicy
-from .report import to_html
+from .report import to_html, to_json
 from .status import FAIL, INCONCLUSIVE, PASS, WARN, Status
 from .traps import (
     BaselineReport,
@@ -19,6 +21,10 @@ __all__ = [
     "INCONCLUSIVE",
     "PASS",
     "WARN",
+    "Anchor",
+    "AnchorDesign",
+    "AnchorMismatch",
+    "AnchorResult",
     "AuditResult",
     "BaselineReport",
     "CounterReport",
@@ -31,10 +37,14 @@ __all__ = [
     "audit",
     "detect_counters",
     "discover_keys",
+    "draw_anchor",
     "entity_key",
+    "load_anchor",
     "persistence_baseline",
+    "read_answers",
     "target_leakage",
     "to_html",
+    "to_json",
     "validate_key",
 ]
-__version__ = "0.5.2"
+__version__ = "0.6.0"

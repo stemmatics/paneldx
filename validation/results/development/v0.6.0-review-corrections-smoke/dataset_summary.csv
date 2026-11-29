@@ -1,0 +1,8 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+beijing_air_quality,uci_beijing_air_quality,development,inconclusive,False,0,0,7,3,0.0,0.8214285714285714,0,0,False,0.4302,25
+electricity_load,uci_electricity_load_diagrams,development,warn,False,0,6,1,3,0.5,0.11538461538461539,0,0,False,2.1494,25
+emplUK,arellano_bond_uk_firms,development,pass,False,4,2,1,3,0.5,0.10714285714285714,0,0,False,0.6348,25
+gasoline,baltagi_griffin_oecd_gasoline,development,inconclusive,False,0,1,6,3,0.08333333333333333,0.7692307692307693,0,0,False,0.0473,25
+grunfeld,grunfeld_investment,development,inconclusive,False,0,0,7,3,0.0,0.8076923076923077,0,0,False,0.035,25
+online_retail_ii,uci_online_retail_ii,development,pass,False,2,5,1,2,0.4166666666666667,0.10714285714285714,0,0,False,10.2464,25
+produc,munnell_us_state_production,development,pass,False,3,3,1,3,0.5,0.10714285714285714,0,0,False,0.3978,25

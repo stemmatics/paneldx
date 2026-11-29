@@ -1,0 +1,47 @@
+{
+  "date": "2026-09-21",
+  "status": "development experiment, recorded before execution; not a shipped rule",
+  "datasets": "all development and calibration panels; no held-out or external panels",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "conditions": {
+    "none": [
+      0
+    ],
+    "partial_corruption": [
+      0.1,
+      0.2,
+      0.5
+    ],
+    "period_gaps": [
+      0.1
+    ],
+    "panel_attrition": [
+      0.1
+    ],
+    "missing_entity_keys": [
+      0.1
+    ],
+    "missing_time_values": [
+      0.1
+    ]
+  },
+  "anchor_budgets": [
+    20,
+    50,
+    100
+  ],
+  "method": "Existing trimmed entity step score, computed on one common sampled frame. Select confirmed untouched entity histories independently of scores, then compare their scores to disjoint unconfirmed scores using a one-sided empirical CDF difference. A positive difference means confirmed scores are smaller. Calibrate by 999 entity-label permutations, including tie handling. Estimate a descriptive mixture fraction by projecting target-minus-anchor empirical CDF onto stranger-minus-anchor empirical CDF; no interval or validity claim for that estimate.",
+  "permutations": 999,
+  "alpha": 0.05,
+  "minimum_usable_anchors": 20,
+  "promotion_gate": "For the fixed primary budget 20: no clean/control damage claims on tested seeds; at least 80% of assessable 10% damage cases detected on each of the five clean gate panels; retail sensitivity reported separately and no claim of retail repair without >=80% detection at 10%. Unassessable counts always shown. Budgets 50/100 are sensitivity analyses and cannot rescue the primary gate.",
+  "assumptions": "Trusted histories must be representative of the unconfirmed population under the clean null; arbitrary user-selected histories do not establish this. Never classify a difference alone as proof of mislinking. This experiment tests feasibility and does not relax Gate A.",
+  "reference": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html",
+  "stranger_reference": "one independently seeded within-period shuffle per case; descriptive estimate only"
+}

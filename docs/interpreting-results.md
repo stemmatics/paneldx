@@ -2,15 +2,37 @@
 
 What each verdict means and what to do about it.
 
+## Read two things: the status, and what it rests on
+
+Every key report carries a `status` (`pass`, `warn`, `fail`, `inconclusive`)
+and a `verification` saying what that status was checked against:
+
+| `verification` | Meaning |
+|---|---|
+| `checked_against` | Something independent of the file agreed: entities you confirmed, a trusted stored level, or anchor lookups. `checked_against` names which. |
+| `not_verified` | No contradiction was found, **but nothing here can rule out damage that was present from the first period.** Never read this as fine, valid or correct. |
+| `damage_suspected` | A `warn` whose reason names damage (`partial_discontinuity`, `reviewed_pair_mismatch`). |
+| `contradicted` | A `fail`. |
+| `checks_did_not_run` | An `inconclusive`. |
+
+`not_verified` is the common case, and the important one. Every check compares
+an entity with its own past, so a key that was already wrong when the file
+began agrees with itself. On balanced academic panels a key that was partly
+wrong from the start is usually accepted, as `pass / supported` or
+`warn / persistence_only`. If you need more than
+"nothing contradicted it", give the tool something independent: confirmed
+entities, or anchor lookups (below).
+
 ## Key verdicts
 
 ### `supported by the data`
 
-The key resolves 40% or more of the table into invariants or counters, well
-above what shuffled labels achieve. Within-entity arithmetic is safe.
+The key resolves 40% or more of the usable columns into evidence, including at
+least one invariant or counter, well above what shuffled labels achieve. No
+contradiction was found.
 
-This is not a proof. If domain knowledge says the key is wrong, trust domain
-knowledge.
+This is not a proof, and on its own it is `not verified`. If domain knowledge
+says the key is wrong, trust domain knowledge.
 
 ### `weak - inspect manually`
 
@@ -43,17 +65,24 @@ nothing in the table can ever support a key, the data may be repeated
 cross-sections rather than a panel, in which case within-entity analysis was
 never available.
 
-### `INCONCLUSIVE - the key cannot be told apart from shuffled labels`
+### `INCONCLUSIVE - no linkage information` (`no_linkage_information`)
 
-The key explains no invariants at all, and its invariance rate matches what you
-get by shuffling the labels within each period.
+Each row's assigned next row is no closer than rows drawn at random from the
+same period, and no invariant or counter corroborates the key.
 
-This is the signature of a key built from row position or rank. Any monotonicity
-it shows comes from the sort order rather than from entities. It is also what a
-panel with no stable attributes looks like under a perfectly good key, which is
-why the verdict abstains rather than rejects. Declare an invariant column to
-tell the two apart: if one exists and the key breaks it, the verdict becomes
-`fail`.
+This is what a fully shuffled key looks like. It is also what a panel of pure
+noise looks like under a perfectly good key, which is why the verdict abstains
+rather than rejects. It still exits 2, so a pipeline stops. Declare an
+invariant column to tell the two apart: if one exists and the key breaks it,
+the verdict becomes `fail`. A key built from row position or rank is a
+different case; it is caught by the fingerprint (`positional_key_detected`).
+
+### `INCONCLUSIVE - no column holds its shape` (`no_within_entity_continuity`)
+
+Every column was measurable, and none stays closer to the same entity's
+previous value than to another entity's. Nothing in this panel can check a key
+from continuity; that is a finding about the data. Declare what you know, or
+use anchor lookups.
 
 ### `contradicted - <column> was declared invariant but changes`
 
@@ -81,17 +110,54 @@ abstention.
 Every report carries a `reason` alongside its status, so a caller can branch on
 the cause without matching on wording:
 
-| Reason | Status |
-|---|---|
-| `supported` | `pass` |
-| `weak_support` | `warn` |
-| `insufficient_evidence` | `inconclusive` |
-| `duplicate_entity_period` | `fail` |
-| `declared_invariant_broken` | `fail` |
-| `declared_monotone_broken` | `fail` |
+| Reason | Status | Meaning |
+|---|---|---|
+| `supported` | `pass` | Enough columns support the key, at least one an invariant or counter |
+| `weak_support` | `warn` | 15–40% of usable columns support it; inspect them |
+| `persistence_only` | `warn` | Supported by persistence alone, which cannot see a partly corrupted key; `not_verified`, not a damage claim |
+| `partial_discontinuity` | `warn` | The mislinked share rose at least 0.10 above a reference and the flagged entities behave like strangers; evidence *against* the key |
+| `reviewed_pair_mismatch` | `warn` | You marked a reviewed pair of rows as different entities; your judgement, not a contradiction the tool established |
+| `insufficient_evidence` | `inconclusive` | Too few usable columns, or too little support, to judge |
+| `no_within_entity_continuity` | `inconclusive` | No column holds its shape within an entity |
+| `no_linkage_information` | `inconclusive` | The key does no better than chance and nothing corroborates it |
+| `duplicate_entity_period` | `fail` | Duplicate entity-period cells above 1%, or two merge-shaped entities |
+| `declared_invariant_broken` | `fail` | A column you declared invariant changes |
+| `declared_monotone_broken` | `fail` | A column you declared monotone falls |
+| `positional_key_detected` | `fail` | The key reproduces a column's within-period order in every period |
+| `entity_discontinuity` | `fail` | The *lower bound* of the rise above a reference clears 0.10 and the flagged entities behave like strangers |
+| `reviewed_history_mismatch` | `fail` | A trusted external source says an entity's history is not one entity |
+| `anchor_mislinked` | `fail` | More anchor lookups said "not one entity" than a correct key gives at the stated source error, by an exact test at alpha |
+| `anchor_verified` | `pass` | The measurement could not decide, and the uniform anchor lookups bound the mislinked share below the 10% claim |
 
-The three `fail` reasons are the complete list. If a report says `fail`, one of
-them holds.
+The `fail` reasons above are the complete list. If a report says `fail`, one of
+them holds. `entity_split_suspected` is defined but not emitted in 0.6.0: the
+exit/re-entry split check is measured and shown in the report with
+`drives_verdict: false`, because it failed its gate on the customer-shaped
+panel (protocol 3.30.1).
+
+## Anchor results
+
+An anchor (`paneldx anchor`, then `audit --anchor`) is reported on its own,
+whatever it did to the status: lookups asked and answered, `different`
+answers, the fail test's p-value and which test was used (`independent_errors`),
+the verified upper bound, and an estimate of the mislinked share whose interval
+is approximate and drives nothing.
+
+**First question: was the source error measured?** Every anchor verdict is
+conditional on the `source_error` recorded in the design. If that number came
+from documentation rather than from looking up IDs whose key you trust, treat
+an anchor `fail` as a prompt to look, not a finding: in the locked final test a
+correct key was wrongly failed up to 45% of the time with a source twice as
+noisy as stated. See [Measure your source first](how-it-works.md#measure-your-source-first).
+
+| Anchor verdict | What happens to the key | What to do |
+|---|---|---|
+| `fail` | `fail / anchor_mislinked`, unless it had already failed for another reason | Read the `different` answers: which IDs, which periods. Several in one period, or the same entities across years, point at a source problem rather than the key. Otherwise the key links rows of different entities. |
+| `verified` | `checked_against` gains `anchor_lookups`; an `inconclusive` key becomes `pass / anchor_verified`; a structural `fail` or a damage `warn` stands | Fewer than 10% of IDs are mislinked, at 95% confidence, if the source misses damage at most e of the time. |
+| `inconclusive` | Nothing | The lookups could neither fail nor verify the key. More lookups, or a source with a smaller measured error, are the only remedies; never redraw the design. |
+
+A blank answer counts against whichever claim is being made: blanks can stop a
+key being verified, but they can never fail one.
 
 ## Trap verdicts
 

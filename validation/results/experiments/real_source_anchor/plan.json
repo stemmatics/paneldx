@@ -1,0 +1,89 @@
+{
+ "date": "2026-11-29",
+ "amendment": "3.32.1 (proposed; protocol.md text inserted by the maintainer)",
+ "status": "development experiment, written and committed before any lookup answer, source error or anchor result was computed",
+ "base": "release/0.6.0 at bf5d47a (paneldx.active_anchor as merged there)",
+ "question": "Does Stage 2 (paneldx.active_anchor) keep its fail guarantee and find damage when every lookup is a real comparison against an official second source rather than a simulated coin?",
+ "harness": "validation/harness/real_source_anchor.py (lookup rule unit-tested in tests/unit/test_real_source_anchor.py)",
+ "panels": {
+  "produc": {"split": "development", "ids": 48, "periods": "1970-1986", "key": "state (names)",
+   "second_source": "BLS CES state total nonfarm employment, not seasonally adjusted, via FRED series {USPS}NAN, annual mean of the 12 months; secondary also BLS LAUS annual unemployment rate via FRED LAUST{FIPS}0000000000003A (1976 on)",
+   "crosswalk": "Produc state name -> USPS/FIPS code, fixed table in the harness (Produc's 'TENNESSE' spelling mapped to TN)"},
+  "cigar": {"split": "calibration", "ids": 46, "periods": "1963-1992 (two-digit years + 1900); compared 1970-1992", "key": "state (integer code)",
+   "second_source": "Orzechowski and Walker, The Tax Burden on Tobacco, as published by CDC STATE System (data.cdc.gov dataset 7nwe-3aj9), 1970-2019",
+   "crosswalk": "code k -> k-th of the 50 states + DC in alphabetical order of name. This is an assumption: the plm/Rdatasets documentation calls the column a 'state abbreviation' but it holds integers 1-51 with 2, 6, 12, 34, 38 absent (AK, CO, HI, NC, OR under this reading). No documentation found confirms the coding. If the crosswalk is wrong the measured source error will show it, and that is reported, not repaired."},
+  "sumhes": {"split": "calibration", "ids": 125, "periods": "1960-1985", "key": "country (names)",
+   "second_source": "Penn World Table 5.6 (the issuer's successor release to Mark 5), University of Groningen, columns POP and RGDPL",
+   "crosswalk": "exact name match after strip/upper-case; two renames by name only: 'GERMANY WEST' -> 'GERMANY, WEST', 'KOREA' -> 'KOREA, REP.'"}
+ },
+ "not_used": "gasoline (no downloadable OECD/IEA series without credentials found), parity. No held-out dataset is read.",
+ "sources_downloaded": {
+  "location": "tests/validation/data/real_source/ in the main checkout (gitignored via tests/validation/data/); not committed",
+  "produc": {"url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id={USPS}NAN and ...?id=LAUST{FIPS}0000000000003A (96 files)", "combined_sha256": "ac676ce8b0bdc6f38c83c4e3b0c5545e1bf1dd3b9e507743fbf1ceace08bd21e", "note": "per-file SHA-256 written to results.json"},
+  "cigar": {"url": "https://data.cdc.gov/api/views/7nwe-3aj9/rows.csv?accessType=DOWNLOAD", "sha256": "400370089bdee037635ebff84d13520ca1004b1d473de7b2c4afbdf8244f8410"},
+  "sumhes": {"url": "https://www.rug.nl/ggdc/docs/pwt56_forweb.xls", "sha256": "a6627ce14a4d86d984de38bb5be02def3d380931a1abdf6ccbcf8fddebf93782",
+   "extract": "pwt56_pop_rgdpl.csv (Country, Year, POP, RGDPL copied by prepare_pwt), sha256 babd353666a64a50a7f3e041cb7d83d43fba3344f9296e0dd4371f11a35e2307"}
+ },
+ "seen_before_this_plan": [
+  "schemas: TBOT column names and SubMeasureDesc list, years 1970-2019, 51 locations; PWT 5.6 column names, years 1950-1992, country-name list; FRED first observation dates per series (all NAN series start 1939-1956; LAUS 1976)",
+  "while checking a shell command, a frequency count of some TBOT 'Average Cost per pack' values (no state or year attached)",
+  "while probing the World Bank API (not used here): WDI population for Algeria 1961-62 (11.6M, 11.8M), which sits about 5% above SumHes's 1961-62 values. This is the only panel-vs-source comparison seen, it is for a source not used, and it is disclosed because it bears on a population tolerance",
+  "no comparison of any panel value with any of the three sources used was computed before this commit"
+ ],
+ "lookup_rule": {
+  "statement": "For an ID claiming entity E, the lookup answers 'not one entity' when any clause fires; otherwise 'one entity'.",
+  "R1_unresolved": "the ID is not in the crosswalk, or E has no official record overlapping the panel's periods",
+  "R2_coverage": "window W = periods where the official record has a value of the first compared column AND the panel has rows. The ID lacks a row in some period of W, or has more than one row in a period of W (the official record has one value per period)",
+  "R3_values": "in at least one period of W, some compared column differs from the official value by more than its tolerance (relative |x-o|/|o|, or absolute where stated); a missing value on either side is not compared",
+  "primary_checks": {"produc": "emp vs CES annual mean, relative 5%", "cigar": "sales vs TBOT pack sales per capita, relative 5%", "sumhes": "pop vs PWT 5.6 POP, relative 10%"},
+  "secondary_checks": {"produc": "primary + unemp vs LAUS annual rate, absolute 1.0 percentage point", "cigar": "primary + price (cents) vs TBOT average cost per pack x 100, relative 5%", "sumhes": "primary + gdp vs PWT 5.6 RGDPL, relative 15%"},
+  "tolerance_basis": {
+   "produc_emp": "CES state totals are re-benchmarked annually (typical state revisions of a percent or two) and pre-1990 history was linked to the NAICS reconstruction; 0.1 thousand rounding is negligible. 5% covers vintage differences while staying far below typical between-state gaps in employment level",
+   "produc_unemp": "LAUS state history from 1976 was re-estimated in later model redesigns; published to 0.1 point. 1.0 point allows for vintage changes. Unemployment rates are similar across states, so this check adds little detection and is secondary only",
+   "cigar_sales": "per-capita sales are tax-paid packs over Census population; later TBOT editions use revised intercensal population estimates (a few percent). 5%",
+   "cigar_price": "weighted average price, rounded to 0.1 cent in TBOT; definitional changes between editions possible. 5%, secondary only",
+   "sumhes_pop": "Mark 5 (1991) and 5.6 (1995) take population from UN/World Bank estimates of different vintages; developing-country estimates for 1960-85 are revised after census rounds by several percent and occasionally more. 10%",
+   "sumhes_gdp": "5.6 re-based benchmarks and national accounts; per-capita income revisions of 10% and more are documented between PWT releases. 15%, secondary only"
+  }
+ },
+ "truth": "Each row carries a hidden column with its true entity (invisible to the lookup and the score). An ID is damaged unless its rows are exactly all rows of one true entity. So merged IDs, both split fragments, shuffled/partial/late-window IDs, and rekeyed positions held by more than one entity are damaged. theta_true = damaged IDs / IDs in the corrupted panel.",
+ "corruptions": {
+  "source": "validation/harness/corruptions.py, unchanged",
+  "cells": [
+   "clean",
+   "rekey: positional_rekey, then each position labelled with the name it held in the first period, so IDs look valid (deterministic: one panel)",
+   "shuffle: within_period_shuffle (all IDs)",
+   "merge at 10% and 20% (entity_merge)",
+   "split at 10% and 20% (entity_split; the late fragment gets a new label '<id>__split')",
+   "partial_first at 10% and 20% (partial_corruption: deranged labels in every period for the chosen IDs)",
+   "late_window at 10% and 20% (late_window_damage: deranged labels in the later half of the periods only)"
+  ],
+  "corruption_seeds": "0-9 for random corruptions; clean and rekey are one panel each",
+  "designs": "200 designs per corrupted panel per arm per budget (2000 per cell); clean and rekey get 2000 designs on their single panel"
+ },
+ "arms": {
+  "none": "uniform only (scores=None)",
+  "paneldx": "paneldx.evidence.worst_transition_scores on the panel's numeric columns, turned into [0,1] as the mid-rank percentile among the same scores computed under 5 within-period label shuffles (seed 0). Same measurement review already uses to rank questions. Never sees the source or the truth. Unscored IDs get 0.5",
+  "adversarial": "1 - paneldx score",
+  "design_settings": "paneldx.active_anchor.design defaults: uniform_share 0.5, aim 'detect'"
+ },
+ "budgets": "10, 20, 30 expected lookups, capped at the number of IDs. With 42-58 IDs on produc and cigar a budget of 30 is more than half the panel; on sumhes (113-150 IDs) it is a quarter. This is a small-population test, not the 400-ID simulation.",
+ "estimate_settings": {"alpha": 0.05, "stated_source_error": 0.05, "verify_share": 0.10,
+  "verified_bound": "computed with the corrected bound min(1, chernoff_upper / (1 - source_error)) announced for 0.6.0 (applied in the harness, since this branch's active_anchor predates it); the rate under the bound as shipped at bf5d47a is also recorded"},
+ "outcomes": [
+  "empirical source error on the clean key: share of IDs whose primary lookup says 'not one entity' (false-alarm rate), with the IDs and clauses; also for the secondary rule",
+  "source miss rate: share of truly damaged IDs the primary lookup answers 'one entity', per corrupted cell; source false-alarm rate on the undamaged IDs of corrupted panels",
+  "false fail rate on the clean key per panel x arm x budget",
+  "detection (fail) rate per panel x corruption cell x arm x budget",
+  "verified rate on the clean key (corrected bound) and on damaged keys",
+  "mean theta_hat vs mean theta_true, budget 30, per arm",
+  "AUC of the paneldx score for damaged vs undamaged IDs per cell"
+ ],
+ "gates": {
+  "G1_source": "per panel, empirical clean source error (primary rule) <= 0.05. Reported; where it fails, the anchor's guarantee is not claimed for that panel and G2 is descriptive only",
+  "G2_validity": "for panels passing G1: clean false fail <= 0.05 in every arm and budget. A cell violates G2 only if the Wilson 95% lower bound of its false-fail rate exceeds 0.05 (Monte Carlo noise otherwise)",
+  "G2_watch": "a real source errs on fixed IDs, not by independent coins. The fail test assumes each asked ID errs with probability <= e whichever IDs are chosen; a targeted arm that prefers the IDs on which the source errs can exceed alpha even when the average error is below e. The clean false fail of the paneldx and adversarial arms against none is the pre-declared check of this",
+  "G3_power_expectations": "descriptive, not shipping gates: (a) shuffle and rekey detected at >= 0.95 at budget 10 in every arm where the source passes G1; (b) at budget 30, partial_first_20 and late_window_20 detected at >= 0.5 by the none arm; (c) paneldx arm detection >= none arm on partial_first and late_window at 10%; (d) adversarial arm never needed for validity: its clean false fail obeys G2 like the others"
+ },
+ "deviations_policy": "Tolerances, crosswalks, cells, arms, seeds and gates above do not change after results are seen. A bug fix after the first run is listed in results.md with its effect; any post-hoc analysis is labelled exploratory."
+}

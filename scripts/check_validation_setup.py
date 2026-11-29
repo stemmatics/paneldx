@@ -22,14 +22,35 @@ from pathlib import Path
 
 from validation.manifest import (
     GATED_ROLES,
+    HELD_OUT_2_ROLES,
     ROOT,
     ManifestError,
     load_manifest,
+    select,
     sha256_file,
 )
 
 MANIFEST = ROOT / "validation" / "manifests" / "datasets.json"
 PROTOCOL = ROOT / "validation" / "protocol" / "protocol.json"
+EXPERIMENTS = ROOT / "validation" / "protocol" / "experiments-0.6.0.json"
+
+# Top-level keys of the experiment specification that are not diagnostics.
+_SPEC_SECTIONS = frozenset(
+    {
+        "schema_version",
+        "protocol_version",
+        "frozen_on",
+        "frozen_before_any_result",
+        "note",
+        "seeds",
+        "aggregation",
+        "ablations",
+        "synthetic_cases",
+        "synthetic_leakage_cases",
+        "control_cases_that_must_not_be_flagged",
+    }
+)
+RESULTS = ROOT / "validation" / "results"
 PROTOCOL_DOCUMENT = ROOT / "validation" / "protocol" / "protocol.md"
 REQUIREMENTS = ROOT / "validation" / "requirements.txt"
 EXPECTED_RESULTS = ROOT / "tests" / "validation" / "expected_results.json"
@@ -128,8 +149,20 @@ def _split_membership(protocol: dict, known: dict) -> list[str]:
     problems.extend(
         f"{dataset_id} is in datasets.json but in no protocol split"
         for dataset_id in sorted(set(known) - placed)
+        if not _awaiting_its_amendment(known[dataset_id], protocol)
     )
     return problems
+
+
+def _awaiting_its_amendment(dataset: dict, protocol: dict) -> bool:
+    """A locked-split panel registered before protocol.json names its split.
+
+    The panels of the locked final test (protocol 3.33.0) are registered with
+    their checksums before the amendment that names the split is inserted. Until
+    protocol.json has a `held_out_2` split they are exempt from this check; once
+    it does, every one of them must be listed in it like any other dataset.
+    """
+    return dataset["role"] in HELD_OUT_2_ROLES and dataset["role"] not in protocol["splits"]
 
 
 def _expectations_match(manifest: dict) -> list[str]:
@@ -171,27 +204,173 @@ def check_protocol(protocol: dict, manifest: dict) -> list[str]:
     return problems
 
 
+def _spec_matches_protocol(spec: dict, protocol: dict, name: str) -> list[str]:
+    """Versions and schema agree between the two files."""
+    problems = []
+    if spec.get("protocol_version") != protocol["protocol_version"]:
+        problems.append(
+            f"{name} is written for protocol {spec.get('protocol_version')}, "
+            f"but the protocol is {protocol['protocol_version']}"
+        )
+    if spec.get("schema_version") != protocol["result_schema"]["schema_version"]:
+        problems.append(
+            f"{name} declares schema {spec.get('schema_version')}, "
+            f"but the protocol's result schema is {protocol['result_schema']['schema_version']}"
+        )
+    return problems
+
+
+def _diagnostics_match(spec: dict, protocol: dict, name: str) -> list[str]:
+    """Each declared diagnostic is specified, with the primary result the
+    protocol names, and nothing else is specified.
+
+    The names come from the protocol rather than a list here, so an amendment
+    that renames or replaces a diagnostic cannot slip past this check.
+    """
+    declared = {k: v for k, v in protocol["diagnostics"].items() if isinstance(v, dict)}
+    problems = []
+    for diagnostic, definition in declared.items():
+        expected = definition["primary_result"]
+        found = spec.get(diagnostic, {}).get("primary_result")
+        if found != expected:
+            problems.append(
+                f"{name}: {diagnostic} names {found!r} as primary, "
+                f"but the protocol names {expected!r}"
+            )
+    problems.extend(
+        f"{name}: {extra} is specified but the protocol declares no such diagnostic"
+        for extra in sorted(set(spec) - set(declared) - _SPEC_SECTIONS)
+    )
+    return problems
+
+
+def _permutations_meet_the_floor(spec: dict, protocol: dict, name: str) -> list[str]:
+    floor = protocol["permutation_rules"]["permutations"]["runs"]
+    problems = []
+    for diagnostic, definition in spec.items():
+        if not isinstance(definition, dict):
+            continue
+        runs = definition.get("permutations", {}).get("runs")
+        if runs is None:
+            continue
+        if runs < floor:
+            problems.append(
+                f"{name}: {diagnostic} runs {runs} permutations, but the protocol floor is {floor}"
+            )
+        problems.extend(_alpha_is_reachable(definition, diagnostic, runs, name))
+    return problems
+
+
+def _alpha_is_reachable(definition: dict, diagnostic: str, runs: int, name: str) -> list[str]:
+    """An alpha below the permutation floor can never be met.
+
+    With `runs` shuffles the smallest p a permutation test can report is
+    1/(runs+1). An alpha under that is unreachable however extreme the
+    observation, so the diagnostic can never support anything and quietly
+    returns nothing instead of failing. Protocol 3.2.0 exists because that had
+    happened, and this check is what would have caught it.
+    """
+    alpha = definition.get("alpha")
+    if alpha is None:
+        return []
+    smallest = 1 / (runs + 1)
+    if smallest <= alpha:
+        return []
+    return [
+        f"{name}: {diagnostic} sets alpha {alpha}, but {runs} permutations "
+        f"cannot report a p below {smallest:.4f}"
+    ]
+
+
+def check_experiments(protocol: dict, path: Path = EXPERIMENTS) -> list[str]:
+    """The experiment specification must agree with the protocol it implements.
+
+    The specification fixes measures, thresholds, seeds and permutation counts
+    before any result exists. If it drifts from the protocol, the
+    pre-registration stops meaning anything.
+    """
+    if not path.exists():
+        return [f"{path.name} is missing"]
+    try:
+        spec = json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        return [f"{path.name} is not valid JSON: {error}"]
+
+    return [
+        *_spec_matches_protocol(spec, protocol, path.name),
+        *_diagnostics_match(spec, protocol, path.name),
+        *_permutations_meet_the_floor(spec, protocol, path.name),
+    ]
+
+
+def _relative(path: Path) -> str:
+    """Repository-relative where possible; a test directory is not inside it."""
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return path.name
+
+
+def check_result_schema(protocol: dict, results: Path = RESULTS) -> list[str]:
+    """Every recorded 0.6.0 result must carry its provenance.
+
+    Results predating the schema are left alone: they are identified by having
+    no schema_version at all, and rewriting them would falsify the record.
+    """
+    schema = protocol["result_schema"]
+    required = set(schema["required_fields"])
+    problems = []
+
+    for path in sorted(results.rglob("*.json")):
+        try:
+            payload = json.loads(path.read_text())
+        except json.JSONDecodeError as error:
+            problems.append(f"{_relative(path)} is not valid JSON: {error}")
+            continue
+        if not isinstance(payload, dict) or "schema_version" not in payload:
+            continue  # written before the schema existed
+        missing = sorted(required - set(payload))
+        if missing:
+            problems.append(f"{_relative(path)} is missing {', '.join(missing)}")
+    return problems
+
+
 def check_data(manifest: dict) -> list[str]:
     """Every dataset that should be present must match its digest.
 
     Held-out panels are registered rather than fetched, so their absence is the
-    expected state and not a problem. One that is present is still verified:
-    the checksum is what makes the registration worth anything.
+    expected state and not a problem. The same holds for anything a default
+    `fetch_validation_data` run leaves out on purpose (a large raw archive, an
+    external panel): absent, it is not required; present, it is verified like
+    any other file. The checksum is what makes the registration worth anything.
     """
     problems = []
     data = ROOT / manifest["download_directory"]
+    fetched_by_default = {d["id"] for d in select(manifest["datasets"], None, None, False)}
     for dataset in manifest["datasets"]:
         if dataset["access"] != "public":
             continue
         path = data / dataset["file"]
         if not path.exists():
-            if dataset["role"] not in GATED_ROLES:
+            if dataset["role"] not in GATED_ROLES and dataset["id"] in fetched_by_default:
                 problems.append(
                     f"{dataset['file']} has not been fetched (run scripts/fetch_validation_data.py)"
                 )
         elif sha256_file(path) != dataset["sha256"]:
             problems.append(f"{dataset['file']} does not match its recorded sha256")
     return problems
+
+
+def _print_gated(manifest: dict, protocol: dict) -> None:
+    roles = {d["id"]: d["role"] for d in manifest["datasets"] if d["role"] in GATED_ROLES}
+    held = sorted(i for i, role in roles.items() if role not in HELD_OUT_2_ROLES)
+    locked = sorted(i for i, role in roles.items() if role in HELD_OUT_2_ROLES)
+    if held:
+        status = protocol.get("held_out_status", "registered and not evaluated")
+        print(f"Held out ({status}): {', '.join(held)}.")
+    if locked:
+        status = protocol.get("held_out_2_status", "registered, not run; protocol 3.33.0")
+        print(f"Locked final test ({status}): {', '.join(locked)}.")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -212,6 +391,11 @@ def main(argv: list[str] | None = None) -> int:
         (f"pinned packages ({len(pins)})", check_packages(pins)),
         ("protocol document and protocol.json agree", check_documents(protocol)),
         ("protocol and manifest agree", check_protocol(protocol, manifest)),
+        ("experiment specification agrees", check_experiments(protocol, EXPERIMENTS)),
+        (
+            "recorded results carry their provenance",
+            check_result_schema(protocol, RESULTS),
+        ),
         ("dataset checksums", check_data(manifest)),
     ]
 
@@ -233,9 +417,7 @@ def main(argv: list[str] | None = None) -> int:
             f"({protocol.get('status', 'unknown')}), baseline "
             f"paneldx {protocol['baseline']['release']}."
         )
-        registered = sorted(d["id"] for d in manifest["datasets"] if d["role"] in GATED_ROLES)
-        if registered:
-            print(f"Held out, registered and not evaluated: {', '.join(registered)}.")
+        _print_gated(manifest, protocol)
     return 1 if failed else 0
 
 

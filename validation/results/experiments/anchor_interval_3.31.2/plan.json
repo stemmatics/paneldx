@@ -1,0 +1,10 @@
+{
+ "date":"2026-09-21",
+ "status":"development candidate, fixed before reading its results; not shipped",
+ "source":"13 development/calibration panels, seeds 0..4, no held-out or external data",
+ "conditions":{"none":[0],"partial_corruption":[0.1,0.2,0.5],"period_gaps":[0.1],"panel_attrition":[0.1],"missing_entity_keys":[0.1],"missing_time_values":[0.1]},
+ "anchors":20,
+ "rule":"Preserve existing damage flags. Add a warning only with a usable external confirmed-history reference, at least twenty actually scored anchor histories (3.30.10 fix), a strictly positive lower endpoint of the existing rise interval, and a finite persistence margin below the unchanged 0.5 guard. No threshold search. The interval is the existing approximate interval, not a new coverage guarantee.",
+ "rationale":"Separate evidence of a positive increase from the current minimum 0.1 point increase; evaluate whether using uncertainty improves sensitivity without false flags. The 10% target itself is unchanged.",
+ "gate":"No false damage flags on any assessable clean/control case; >=80% of 10% cases on each five clean benchmark panels; >=80% retail detection required to claim retail repair. Any false alarm blocks promotion. Count unsupported anchor comparisons explicitly."
+}

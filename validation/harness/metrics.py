@@ -10,12 +10,41 @@ from __future__ import annotations
 import math
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
+from itertools import pairwise
 
 import numpy as np
+
+from paneldx.verify import DAMAGE_REASONS
 
 STATUSES = ("pass", "warn", "inconclusive", "fail")
 UNSAFE_ACCEPTANCE = ("pass", "warn")
 SAFE_STOP = ("fail", "inconclusive")
+
+# A `warn` is not one thing. One kind says the evidence *for* the key is thin
+# (`weak_support`, `persistence_only`); a pipeline that proceeds on it has
+# accepted a key the data did not support, and that is unsafe acceptance. The
+# other kind says there is evidence *against* the key (`partial_discontinuity`);
+# that is a flag, and a flag is a safe stop. Scoring both the same, as the
+# tuple above does, made the headline blind to the engine learning to flag.
+# v0.5.0 had no such reasons, so its `warn` stays acceptance when compared.
+# The warn reasons that are evidence against the key, read from the
+# verification contract itself (paneldx.verify.DAMAGE_REASONS) so the harness
+# and the tool cannot disagree. Until 3.30.8 this was a hand-copied set holding
+# only partial_discontinuity, and the harness scored a
+# warn / no_linkage_information as an unsafe acceptance.
+EVIDENCE_AGAINST = frozenset(DAMAGE_REASONS)
+
+
+def is_unsafe(status: str, reason: str | None = None) -> bool:
+    """Whether a verdict lets a broken key through."""
+    if status == "pass":
+        return True
+    return status == "warn" and reason not in EVIDENCE_AGAINST
+
+
+def is_flagged(status: str, reason: str | None = None) -> bool:
+    """Whether a verdict stopped on evidence against the key."""
+    return status == "fail" or (status == "warn" and reason in EVIDENCE_AGAINST)
 
 
 def status_counts(statuses: Iterable[str]) -> dict[str, int]:
@@ -48,7 +77,7 @@ def summarise(statuses: Iterable[str]) -> dict[str, float | int | None]:
     return rates(status_counts(statuses))
 
 
-def mean_of_group_means(groups: dict[str, list[str]], predicate) -> float | None:
+def mean_of_group_means(groups: dict[str, list], predicate) -> float | None:
     """Average within each group, then across groups.
 
     Without this the aggregate is a case-weighted mixture: `partial_corruption`
@@ -57,26 +86,38 @@ def mean_of_group_means(groups: dict[str, list[str]], predicate) -> float | None
     than how the tool behaves.
     """
     per_group = [
-        float(np.mean([predicate(status) for status in statuses]))
-        for statuses in groups.values()
-        if statuses
+        float(np.mean([predicate(item) for item in items])) for items in groups.values() if items
     ]
     return float(np.mean(per_group)) if per_group else None
 
 
-def unsafe_acceptance(groups: dict[str, list[str]]) -> float | None:
+def _pair(item) -> tuple[str, str | None]:
+    """Groups may hold bare statuses or (status, reason) pairs."""
+    return (item, None) if isinstance(item, str) else (item[0], item[1])
+
+
+def unsafe_acceptance(groups: dict[str, list]) -> float | None:
     """Unsafe acceptance, weighting each corruption procedure equally."""
-    return mean_of_group_means(groups, lambda status: status in UNSAFE_ACCEPTANCE)
+    return mean_of_group_means(groups, lambda item: is_unsafe(*_pair(item)))
 
 
-def inconclusive_rate(groups: dict[str, list[str]]) -> float | None:
+def flag_rate(groups: dict[str, list]) -> float | None:
+    """Share stopped on evidence against the key, procedure-weighted.
+
+    The complement of unsafe acceptance would count abstention as success.
+    This counts only the cases where the tool said something was wrong.
+    """
+    return mean_of_group_means(groups, lambda item: is_flagged(*_pair(item)))
+
+
+def inconclusive_rate(groups: dict[str, list]) -> float | None:
     """Inconclusive, weighting each corruption procedure equally.
 
     Reported next to unsafe acceptance under the same weighting: a tool can
     drive acceptance to zero by declining to judge, and the two rates only mean
     something together.
     """
-    return mean_of_group_means(groups, lambda status: status == "inconclusive")
+    return mean_of_group_means(groups, lambda item: _pair(item)[0] == "inconclusive")
 
 
 def by_family(dataset_values: dict[str, float], families: dict[str, str]) -> dict[str, float]:
@@ -157,7 +198,7 @@ def sensitivity(levels: dict[float, float]) -> dict:
     series = [levels[level] for level in ordered]
     if len(series) < 2:
         return {"levels": ordered, "series": series, "monotone": None, "moves": None, "ok": None}
-    monotone = all(later <= earlier + 1e-12 for earlier, later in zip(series, series[1:]))
+    monotone = all(later <= earlier + 1e-12 for earlier, later in pairwise(series))
     moves = series[-1] < series[0] - 1e-12
     return {
         "levels": ordered,

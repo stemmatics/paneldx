@@ -1,0 +1,43 @@
+{
+  "protocol": "3.29.0",
+  "seed": 0,
+  "plan": {
+    "none": null,
+    "positional_rekey": 1.0,
+    "within_period_shuffle": 1.0,
+    "partial_corruption": 0.5,
+    "entity_merge": 0.1,
+    "entity_split": 0.1,
+    "late_window_damage": 0.5,
+    "missing_entity_keys": 0.1,
+    "missing_time_values": 0.1,
+    "period_gaps": 0.2,
+    "panel_attrition": 0.2,
+    "duplicate_entity_periods": 0.05
+  },
+  "versions": {
+    "great_expectations": "1.23.1",
+    "pandera": "0.33.1",
+    "deepchecks": "0.19.1",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "sklearn": "1.6.1"
+  },
+  "panels": [
+    "grunfeld",
+    "emplUK",
+    "produc",
+    "gasoline",
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes",
+    "beijing_air_quality",
+    "online_retail_ii",
+    "electricity_load"
+  ],
+  "results": 936,
+  "elapsed_seconds": 3032.1
+}

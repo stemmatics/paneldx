@@ -1,0 +1,81 @@
+{
+  "frozen_on": "2026-09-06",
+  "supersedes": "calibration_grid_0.6.0.json (protocol 3.6.0 continuity count), whose result stands as a record and is no longer the source of any default",
+  "note": "Frozen before the calibration was run. The estimate, the grid, the metrics, the seeds and the selection rule are recorded here rather than read from the running code, so a later change to a default cannot rewrite what this was measured against.",
+  "protocol_version_at_freeze": "3.7.0",
+  "split": "calibration",
+  "datasets": [
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes"
+  ],
+  "development_and_held_out_are_excluded": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "levels": "as declared per corruption in protocol.json",
+  "statistic": "contaminated_fraction with a 95% bootstrap interval, 5 shuffles, 100 draws",
+  "grid": {
+    "fail_contaminated_low": [
+      0.3,
+      0.35,
+      0.4
+    ],
+    "warn_contaminated_fraction": [
+      0.06,
+      0.08,
+      0.1
+    ],
+    "stranger_persistence_margin": [
+      0.0,
+      0.25,
+      0.5
+    ]
+  },
+  "fixed": {
+    "warn_requires_low_at_least": 0.05,
+    "note": "The warn rule also needs the interval's lower end at or above 0.05, so a point estimate with an interval reaching zero cannot warn. Fixed rather than gridded: it is a statement about what an interval means, not a threshold."
+  },
+  "constraints": [
+    "warn_contaminated_fraction < fail_contaminated_low"
+  ],
+  "metrics": {
+    "unsafe_acceptance": "share of broken-key cases reported pass, or warn with a reason that is evidence for the key, averaged within a dataset, then within a family",
+    "false_rejection": "share of correct-key cases reported fail, averaged within a dataset, then within a family",
+    "inconclusive": "share of all cases reported inconclusive, averaged within a dataset, then within a family",
+    "flag_rate": "share of broken-key cases reported fail, or warn with a reason that is evidence against the key"
+  },
+  "selection_order": [
+    "false rejection of zero is a hard constraint, not a tie-break",
+    "lowest unsafe acceptance",
+    "highest flag rate",
+    "lowest inconclusive rate",
+    "fewest thresholds moved from the provisional values 0.35 / 0.08 / 0.25",
+    "lexicographic on the threshold values, so the choice is deterministic"
+  ],
+  "provisional_defaults": {
+    "fail_contaminated_low": 0.35,
+    "warn_contaminated_fraction": 0.08,
+    "stranger_persistence_margin": 0.25
+  },
+  "prohibited": "Any weighted score invented after seeing results. The order above is a strict lexicographic tie-break, decided in advance.",
+  "status": "run 2026-09-06; result in validation/results/calibration/v0.6.0b/calibration.json",
+  "amended_before_run": {
+    "date": "2026-09-06",
+    "what": "Added stranger_persistence_margin as a third axis, still before the grid was run.",
+    "why": "The mixture alone cannot tell half a panel of restless entities from half a panel of swapped ones: both give the same step sizes, and it read 50% [45-55%] on a correct synthetic key with half its entities at rho 0.3. Swapped entities lose their within-entity persistence entirely; restless ones keep some. The margin is where the flagged set sits between strangers (0) and the rest of the panel (1). Measured before freezing this axis: heterogeneous correct keys 0.33-0.67, planted 50% corruption 0.00, real panels at 50% corruption -0.05 to 0.16 except cigar at 0.27, real correct keys crime 0.50 and laborsupply 0.58. The gap is narrow enough that a constant chosen by eye would be a fit to those cases, so it is gridded. At 0.0 the estimate never drives a verdict."
+  },
+  "known_gap": "The calibration split holds no heterogeneous synthetic panel, so nothing here penalises a margin low enough to fail the rho-0.3 case. If the grid picks 0.0 or 0.25 that case stays an expected failure in the test suite, and human review (Task 3c) is its remedy."
+}

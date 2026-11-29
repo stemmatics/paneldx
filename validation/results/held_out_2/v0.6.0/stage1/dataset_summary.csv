@@ -1,0 +1,4 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+bea_state_income,bea_regional_accounts,held_out_2,pass,False,42,56,10,43,0.4166666666666667,0.1282051282051282,0,0,False,0.7314,388
+imf_weo,imf_world_economic_outlook,held_out_2,inconclusive,False,0,0,127,36,0.0,0.7967948717948717,0,0,False,1.376,388
+wdi_population,world_bank_wdi,held_out_2,inconclusive,False,0,0,130,31,0.0,0.791025641025641,0,0,False,1.2841,388

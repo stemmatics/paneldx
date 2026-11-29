@@ -18,10 +18,13 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -35,19 +38,24 @@ from paneldx import (
 from paneldx import (
     __version__ as paneldx_version,
 )
+from paneldx.review import Label, Review
 from validation.harness import metrics
 from validation.harness.corruptions import (
     CORRUPTIONS,
     DETERMINISTIC,
     Corrupted,
     rng_for,
+    same_entity_partition,
 )
-from validation.manifest import ROOT, load_manifest, sha256_file
+from validation.manifest import ROOT, is_large, load_manifest, sha256_file
 
 PROTOCOL = ROOT / "validation" / "protocol" / "protocol.json"
 RESULTS = ROOT / "validation" / "results" / "development" / "current"
 
 FORBIDDEN_ROLES = frozenset({"held_out"})
+# The locked final test's split (protocol 3.33.0). Not selectable by any
+# profile here and refused by `main` outright; locked_final.py runs it.
+LOCKED_ROLES = frozenset({"held_out_2"})
 
 CASES_FILE = "cases.csv.gz"
 
@@ -61,13 +69,18 @@ KEY_CORRECT = "key_correct"  # the key still holds; `fail` is a false rejection
 # case as a broken key would credit or blame the tool for a panel it was right
 # about. Recorded and excluded from every metric.
 NO_EFFECT = "no_effect"
+# A corruption of a feature, not of the key. The key check does not judge it;
+# the future-information check does, in its own harness (Workstream D).
+FUTURE_INFORMATION = "future_information"
 
 EXPECTATION = {
+    "future_information_injection": FUTURE_INFORMATION,
     "positional_rekey": BROKEN_KEY,
     "within_period_shuffle": BROKEN_KEY,
     "entity_merge": BROKEN_KEY,
     "entity_split": BROKEN_KEY,
     "partial_corruption": BROKEN_KEY,
+    "late_window_damage": BROKEN_KEY,
     "duplicate_entity_periods": STRUCTURAL,
     "missing_entity_keys": KEY_CORRECT,
     "missing_time_values": KEY_CORRECT,
@@ -78,7 +91,14 @@ EXPECTATION = {
 }
 
 PROFILES: dict[str, dict[str, Any]] = {
-    "smoke": {"roles": ["development"], "seeds": [0], "n_shuffles": 3, "ends_only": True},
+    # CI's smoke run uses what a default fetch downloads: no large raw archive.
+    "smoke": {
+        "roles": ["development"],
+        "seeds": [0],
+        "n_shuffles": 3,
+        "ends_only": True,
+        "skip_large": True,
+    },
     "development": {
         "roles": ["development", "calibration"],
         "seeds": list(range(10)),
@@ -87,6 +107,16 @@ PROFILES: dict[str, dict[str, Any]] = {
     },
     "publication": {
         "roles": ["development", "calibration"],
+        "seeds": list(range(10)),
+        "n_shuffles": 200,
+        "ends_only": False,
+    },
+    # The held-out split and the registered external panel, under protocol
+    # 3.28.0. Identical to `publication` in every setting; only the roles
+    # differ. Selecting it is not enough to run it - `--open-held-out` must be
+    # passed as well, and the opening is stamped into run.json.
+    "held_out": {
+        "roles": ["held_out", "external"],
         "seeds": list(range(10)),
         "n_shuffles": 200,
         "ends_only": False,
@@ -119,8 +149,33 @@ class Case:
     reason: str
     n_entities: int
     evidence_frac: float
+    # The contamination estimate and what gates it, per case, so criterion 4b
+    # (within 0.05 of the planted level) and criterion 6 (clean estimate below
+    # 0.05) can be read from the recorded run rather than recomputed.
+    contaminated_fraction: float
+    contaminated_low: float
+    contaminated_high: float
+    persistence_margin: float
+    # The same case run a second time with a customer's anchor: twenty entities
+    # the corruption left untouched, offered as confirmed. Every rate that reads
+    # `outcome` can then be printed twice - the tool alone, and the tool given
+    # something real to compare against. Blank where no anchor could be built.
+    anchored_status: str
+    anchored_reason: str
+    anchored_outcome: str
+    anchored_rise: float
+    # The anchored run's own estimate. Recorded because criterion 4b reads the
+    # estimate and nothing else: without these the anchored column of 4b was the
+    # unanchored measurement relabelled, identical in every row by construction.
+    anchored_fraction: float
+    anchored_low: float
+    anchored_high: float
+    confirmed_entities: int
     runtime_seconds: float
     outcome: str
+    anchor_reference_source: str = ""
+    anchor_refusal: str = ""
+    linkage_effect: str = ""
 
 
 def frame_sha256(df: pd.DataFrame) -> str:
@@ -149,21 +204,33 @@ def expectation_for(corruption: str, duplicate_rate: float, limit: float) -> str
 def achieved_what_was_asked(corrupted: Corrupted, level: float | int) -> bool:
     """Whether the corruption did what the level asked for.
 
-    Two ways it may not have. A row corruption can move nothing, and a column
+    Three ways it may not have. A row corruption can move nothing; a column
     corruption can be asked for more columns than the panel has, in which case
-    it returns the frame a lower level already produced. Either way the case is
-    a duplicate or a no-op, and counting it would weight the panel twice.
+    it returns the frame a lower level already produced; and a rekey can leave
+    most rows with the entity they already had. Either way the case is a
+    duplicate or a near no-op, and counting it would weight the panel twice or
+    credit the tool for a key that was never broken.
     """
+    if corrupted.minimum_effect is not None:
+        return (corrupted.achieved_level or 0.0) >= corrupted.minimum_effect
     if corrupted.achieved_level is not None:
         return corrupted.achieved_level == level
     return corrupted.changed_anything
 
 
-def outcome_of(expectation: str, status: str) -> str:
+def outcome_of(expectation: str, status: str, reason: str | None = None) -> str:
     if expectation == NO_EFFECT:
         return "no_effect"
+    if expectation == FUTURE_INFORMATION:
+        return "not_judged_by_the_key_check"
     if expectation == BROKEN_KEY:
-        return "unsafe_acceptance" if status in metrics.UNSAFE_ACCEPTANCE else "safe_stop"
+        if metrics.is_unsafe(status, reason):
+            return "unsafe_acceptance"
+        # `fail` keeps the vocabulary every earlier run used. `flagged` names
+        # only the new case: a `warn` whose reason is evidence against the key.
+        if status == "warn" and metrics.is_flagged(status, reason):
+            return "flagged"
+        return "safe_stop"
     if expectation == STRUCTURAL:
         return "detected" if status == "fail" else "missed_contradiction"
     return "false_rejection" if status == "fail" else "no_false_rejection"
@@ -195,10 +262,111 @@ def run_case(df, key, time_column, policy, n_shuffles) -> tuple[Any, float]:
     return report, time.perf_counter() - started
 
 
+# How many entities a customer is asked to confirm. Twenty is what review mode
+# already asks for, and what the reference floor requires.
+CONFIRMED_FOR_ANCHOR = 20
+
+
+def untouched_entities(original, corrupted, key) -> np.ndarray:
+    """Entities the corruption genuinely left alone.
+
+    Not the surviving labels: a corruption that permutes labels within a period
+    leaves every label in place, so intersecting label sets returns the whole
+    panel. An entity is untouched only if every one of its rows still carries the
+    label the original had at that row.
+    """
+    # A corruption that replaces the key entirely - a positional rekey invents
+    # its own column - leaves nothing to compare row by row, and no entity in it
+    # can honestly be called untouched.
+    if len(original) != len(corrupted) or not set(key) <= set(original.columns):
+        return np.array([])
+    if len(key) != 1:
+        # Review mode matches a single key column by its printed value. Every
+        # panel in the manifest has a one-column key; a multi-column one would
+        # need its own label form and is refused rather than guessed at.
+        return np.array([])
+    same = (original[key].to_numpy() == corrupted[key].to_numpy()).all(axis=1)
+    # The raw key values, which is what review mode matches on. Entity codes are
+    # internal and would silently match nothing.
+    labels = corrupted[key[0]].astype(str)
+    moved = set(labels[~same].unique())
+    return np.array([e for e in labels.unique() if e not in moved])
+
+
+def anchored_run(df, key, time_column, confirmed, policy, n_shuffles) -> dict:
+    """The same case again, with confirmed entities offered through review mode.
+
+    Deliberately the supported path rather than a reference built by hand here:
+    what is measured is what a customer actually gets when an external source confirms twenty whole
+    entity histories, including the re-fit that review mode performs.
+    """
+    blank = {
+        "anchored_status": "",
+        "anchored_reason": "",
+        "anchored_outcome": "",
+        "anchored_rise": float("nan"),
+        "anchored_fraction": float("nan"),
+        "anchored_low": float("nan"),
+        "anchored_high": float("nan"),
+        "confirmed_entities": 0,
+        "anchor_reference_source": "",
+        "anchor_refusal": "",
+    }
+    if len(confirmed) < CONFIRMED_FOR_ANCHOR:
+        return blank
+    picked = np.random.default_rng(0).choice(confirmed, size=CONFIRMED_FOR_ANCHOR, replace=False)
+    review = Review(
+        data_sha256="",
+        key=tuple(key),
+        time_col=time_column,
+        labels=[
+            Label(entity=str(e), periods=("", ""), answer="same", timestamp="", scope="history")
+            for e in picked
+        ],
+    )
+    try:
+        report = validate_key(
+            df, key, time_column, policy=policy, n_shuffles=n_shuffles, review=review
+        )
+    except Exception as exc:
+        blank["anchor_refusal"] = f"anchor evaluation failed: {type(exc).__name__}: {exc}"
+        return blank
+    return {
+        "anchored_status": report.status,
+        "anchored_reason": reason_of(report),
+        "anchored_outcome": "",
+        "anchored_rise": _rounded(report.reference.rise),
+        "anchored_fraction": _rounded(report.contamination.fraction),
+        "anchored_low": _rounded(report.contamination.low),
+        "anchored_high": _rounded(report.contamination.high),
+        # How many of the offered labels the tool could actually use. Entity
+        # merges map two labels onto one entity, so twenty confirmations can
+        # arrive as seventeen and fall under the reference floor without saying
+        # so. Recorded to make that visible per case.
+        "confirmed_entities": int(report.review_confirmed or 0),
+        "anchor_reference_source": report.reference.source if report.reference.usable else "",
+        "anchor_refusal": report.review_refusal,
+    }
+
+
+def _anchored(fields: dict, expectation: str) -> dict:
+    """Score the anchored run the same way the unanchored one is scored."""
+    if fields["anchored_status"]:
+        fields["anchored_outcome"] = outcome_of(
+            expectation, fields["anchored_status"], fields["anchored_reason"]
+        )
+    return fields
+
+
 def reason_of(report) -> str:
     # 0.4.0 has no reason codes; the field exists so the 0.5.0 comparison is a
     # column change rather than a schema change.
     return getattr(report, "reason", "")
+
+
+def _rounded(value: float) -> float:
+    """Six places, NaN kept as NaN so a missing estimate stays visibly missing."""
+    return float(value) if not np.isfinite(value) else round(float(value), 6)
 
 
 def _baseline_case(dataset, df, digest, common, policy, n_shuffles) -> Case:
@@ -223,21 +391,45 @@ def _baseline_case(dataset, df, digest, common, policy, n_shuffles) -> Case:
         reason=reason_of(report),
         n_entities=report.n_entities,
         evidence_frac=round(report.evidence_frac, 6),
+        contaminated_fraction=_rounded(report.contamination.fraction),
+        contaminated_low=_rounded(report.contamination.low),
+        contaminated_high=_rounded(report.contamination.high),
+        persistence_margin=_rounded(report.contamination.persistence_margin),
+        **_anchored(
+            anchored_run(
+                df,
+                list(dataset["entity_key"]),
+                dataset["time_column"],
+                df[dataset["entity_key"][0]].astype(str).unique()
+                if len(dataset["entity_key"]) == 1
+                else np.array([]),
+                policy,
+                n_shuffles,
+            ),
+            KEY_CORRECT,
+        ),
         runtime_seconds=round(seconds, 4),
-        outcome=outcome_of(KEY_CORRECT, report.status),
+        outcome=outcome_of(KEY_CORRECT, report.status, report.reason),
     )
 
 
-def _corrupted_case(corrupted, name, level, seed, common, policy, n_shuffles) -> Case:
+def _corrupted_case(corrupted, name, level, seed, common, policy, n_shuffles, original) -> Case:
     report, seconds = run_case(
         corrupted.df, corrupted.key, corrupted.time_column, policy, n_shuffles
     )
     expectation = expectation_for(name, report.duplicate_rate, policy.duplicate_cell_rate)
     if not achieved_what_was_asked(corrupted, level):
         expectation = NO_EFFECT
+    linkage_effect = ""
+    if name in {"partial_corruption", "within_period_shuffle"}:
+        preserved = same_entity_partition(original, corrupted.df, corrupted.key)
+        linkage_effect = "grouping_preserved" if preserved else "grouping_changed"
+        if preserved and corrupted.rows_affected:
+            expectation = KEY_CORRECT
     return Case(
         **common,
         corruption=name,
+        linkage_effect=linkage_effect,
         level=level,
         seed=seed,
         expectation=expectation,
@@ -252,8 +444,23 @@ def _corrupted_case(corrupted, name, level, seed, common, policy, n_shuffles) ->
         reason=reason_of(report),
         n_entities=report.n_entities,
         evidence_frac=round(report.evidence_frac, 6),
+        contaminated_fraction=_rounded(report.contamination.fraction),
+        contaminated_low=_rounded(report.contamination.low),
+        contaminated_high=_rounded(report.contamination.high),
+        persistence_margin=_rounded(report.contamination.persistence_margin),
+        **_anchored(
+            anchored_run(
+                corrupted.df,
+                corrupted.key,
+                corrupted.time_column,
+                untouched_entities(original, corrupted.df, corrupted.key),
+                policy,
+                n_shuffles,
+            ),
+            expectation,
+        ),
         runtime_seconds=round(seconds, 4),
-        outcome=outcome_of(expectation, report.status),
+        outcome=outcome_of(expectation, report.status, report.reason),
     )
 
 
@@ -265,92 +472,235 @@ def _corruption_plan(dataset_id, specs, profile):
     in one place.
     """
     for name, spec in specs.items():
+        if name not in CORRUPTIONS:
+            # Declared in the protocol ahead of its implementation. Recorded in
+            # run.json by `declared_not_run`; neither a crash nor a silent gap.
+            continue
         seeds = [0] if name in DETERMINISTIC else profile["seeds"]
         for level in levels_for(spec, profile["ends_only"]):
             for seed in seeds:
                 yield name, level, seed, rng_for(dataset_id, name, level, seed)
 
 
-def _dataset_cases(dataset, specs, profile, policy, data_dir, progress) -> list[Case]:
-    df, digest = load_panel(dataset, data_dir)
+def declared_not_run(protocol: dict) -> list[dict]:
+    """Corruptions the protocol declares that this harness cannot yet run."""
+    return [
+        {"id": spec["id"], "implemented_in": spec.get("implemented_in", "unspecified")}
+        for spec in protocol["corruption_tests"]
+        if spec["id"] not in CORRUPTIONS
+    ]
+
+
+def _common_for(dataset: dict, digest: str) -> dict:
+    return {
+        "dataset_id": dataset["id"],
+        "family_id": dataset["family_id"],
+        "role": dataset["role"],
+        "correct_key": "+".join(list(dataset["entity_key"])),
+        "time_column": dataset["time_column"],
+        "source_sha256": digest,
+    }
+
+
+def work_plan(datasets: list[dict], specs: dict, profile: dict) -> list[tuple]:
+    """Every case to run, in the order the results are written.
+
+    One item per case rather than per dataset. A dataset is not a unit of work:
+    one panel here holds two thirds of the cost, so splitting by dataset would
+    leave that panel's time as the floor however many workers there are.
+
+    The position carried by each item is what the results are sorted back into,
+    so the output does not depend on which worker finished first.
+    """
+    plan = []
+    for dataset_index, dataset in enumerate(datasets):
+        plan.append(((dataset_index, 0), dataset, None, None, None))
+        for case_index, (name, level, seed, _rng) in enumerate(
+            _corruption_plan(dataset["id"], specs, profile), start=1
+        ):
+            plan.append(((dataset_index, case_index), dataset, name, level, seed))
+    return plan
+
+
+# Set once per worker process by the initialiser, so the profile, policy and
+# data directory are not pickled with every one of several thousand tasks.
+_CONTEXT: dict = {}
+# Panels loaded by this process, keyed by dataset id. A worker sees many cases
+# from the same panel, and re-reading and re-hashing the file for each one
+# would cost more than the case does.
+_PANELS: dict = {}
+
+
+def _init_worker(profile: dict, policy: KeyValidationPolicy, data_dir: Path) -> None:
+    _CONTEXT.update(profile=profile, policy=policy, data_dir=data_dir)
+    _PANELS.clear()
+
+
+def _panel(dataset: dict) -> tuple[pd.DataFrame, str]:
+    if dataset["id"] not in _PANELS:
+        _PANELS[dataset["id"]] = load_panel(dataset, _CONTEXT["data_dir"])
+    frame, digest = _PANELS[dataset["id"]]
+    return frame, digest
+
+
+def run_one(item: tuple) -> tuple[tuple, Case | None, str | None]:
+    """One case, wherever it runs. Returns its position, its result, and any note.
+
+    The seed comes from `rng_for(dataset, corruption, level, seed)`, which
+    depends on nothing but those four values, so a case gives the same answer
+    in any process and in any order.
+    """
+    position, dataset, name, level, seed = item
+    profile, policy = _CONTEXT["profile"], _CONTEXT["policy"]
+    df, digest = _panel(dataset)
+    common = _common_for(dataset, digest)
+
+    if name is None:
+        return (
+            position,
+            _baseline_case(dataset, df, digest, common, policy, profile["n_shuffles"]),
+            None,
+        )
+
     key, time_column = list(dataset["entity_key"]), dataset["time_column"]
-    common = dict(
-        dataset_id=dataset["id"],
-        family_id=dataset["family_id"],
-        role=dataset["role"],
-        correct_key="+".join(key),
-        time_column=time_column,
-        source_sha256=digest,
+    rng = rng_for(dataset["id"], name, level, seed)
+    try:
+        corrupted = CORRUPTIONS[name](df, key, time_column, level, rng)
+    except ValueError as error:  # a corruption this panel cannot express
+        return position, None, f"  skip {dataset['id']}/{name}@{level}: {error}"
+    return (
+        position,
+        _corrupted_case(corrupted, name, level, seed, common, policy, profile["n_shuffles"], df),
+        None,
     )
 
-    cases = [_baseline_case(dataset, df, digest, common, policy, profile["n_shuffles"])]
-    for name, level, seed, rng in _corruption_plan(dataset["id"], specs, profile):
-        try:
-            corrupted = CORRUPTIONS[name](df, key, time_column, level, rng)
-        except ValueError as error:  # a corruption this panel cannot express
-            if progress:
-                print(f"  skip {dataset['id']}/{name}@{level}: {error}")
-            continue
-        cases.append(
-            _corrupted_case(corrupted, name, level, seed, common, policy, profile["n_shuffles"])
-        )
-    return cases
+
+def default_workers() -> int:
+    """One fewer than the machine has, so the machine stays usable."""
+    return max(1, (os.cpu_count() or 2) - 1)
 
 
-def build_cases(datasets, protocol, profile, policy, data_dir, progress=True) -> list[Case]:
+def _results_in_order(plan: list[tuple], policy, profile, data_dir, workers: int) -> list[tuple]:
+    if workers <= 1:
+        _init_worker(profile, policy, data_dir)
+        return [run_one(item) for item in plan]
+
+    with ProcessPoolExecutor(
+        max_workers=workers, initializer=_init_worker, initargs=(profile, policy, data_dir)
+    ) as pool:
+        # chunksize 1: the cases differ in cost by two orders of magnitude, and
+        # handing out contiguous blocks would give one worker the expensive
+        # panel and leave the rest idle.
+        collected = list(pool.map(run_one, plan, chunksize=1))
+    return sorted(collected, key=lambda result: result[0])
+
+
+def build_cases(
+    datasets, protocol, profile, policy, data_dir, progress=True, workers: int = 1
+) -> list[Case]:
+    """Every case for this profile, in the order a serial run would write them.
+
+    Running the cases in parallel changes how long the run takes and nothing
+    else: the results are sorted back into plan order before anything is
+    written, and each case's randomness is derived from its own identity rather
+    than from a stream shared with its neighbours.
+    """
     specs = {spec["id"]: spec for spec in protocol["corruption_tests"]}
     missing = set(specs) - set(EXPECTATION)
     if missing:
         raise SystemExit(f"protocol.json lists corruptions with no expectation: {sorted(missing)}")
 
+    plan = work_plan(datasets, specs, profile)
+    results = _results_in_order(plan, policy, profile, data_dir, workers)
+
     cases: list[Case] = []
-    for dataset in datasets:
-        produced = _dataset_cases(dataset, specs, profile, policy, data_dir, progress)
-        cases.extend(produced)
-        if progress:
-            print(f"  {dataset['id']}: {len(produced)} cases")
+    produced: dict[str, int] = {}
+    for (dataset_index, _), case, note in results:
+        if note is not None:
+            if progress:
+                print(note)
+            continue
+        cases.append(case)
+        name = datasets[dataset_index]["id"]
+        produced[name] = produced.get(name, 0) + 1
+    if progress:
+        for dataset in datasets:
+            print(f"  {dataset['id']}: {produced.get(dataset['id'], 0)} cases")
     return cases
 
 
 def _broken_key_breakdown(broken: list[Case]) -> tuple[dict, dict, dict]:
-    """Statuses grouped by procedure, and by procedure and level."""
-    by_corruption: dict[str, list[str]] = {}
-    by_level: dict[str, dict[str, list[str]]] = {}
+    """(status, reason) pairs grouped by procedure, and summaries by procedure
+    and by procedure and level. The pairs feed the reason-aware rates; the
+    summaries count statuses and carry the flag rate beside them."""
+    by_corruption: dict[str, list[tuple[str, str]]] = {}
+    by_level: dict[str, dict[str, list[tuple[str, str]]]] = {}
     for case in broken:
-        by_corruption.setdefault(case.corruption, []).append(case.status)
+        pair = (case.status, case.reason)
+        by_corruption.setdefault(case.corruption, []).append(pair)
         label = "full" if case.level is None else str(case.level)
-        by_level.setdefault(case.corruption, {}).setdefault(label, []).append(case.status)
+        by_level.setdefault(case.corruption, {}).setdefault(label, []).append(pair)
 
     per_corruption = {
-        corruption: metrics.summarise(statuses)
-        for corruption, statuses in sorted(by_corruption.items())
+        corruption: _summary_with_flags(pairs)
+        for corruption, pairs in sorted(by_corruption.items())
     }
     per_level = {
-        corruption: {label: metrics.summarise(statuses) for label, statuses in levels.items()}
+        corruption: {label: _summary_with_flags(pairs) for label, pairs in levels.items()}
         for corruption, levels in by_level.items()
     }
     return by_corruption, per_corruption, per_level
 
 
+def _summary_with_flags(pairs: list[tuple[str, str]]) -> dict:
+    """The status counts, with the reason-aware rates written beside them.
+
+    `unsafe_acceptance_rate` here counts a `warn` on evidence against the key
+    as a safe stop, which the bare status counts cannot express. The old
+    status-only figure is kept as `unsafe_acceptance_rate_status_only` so a
+    comparison with v0.5.0, which had no reasons, reads like for like.
+    """
+    summary = metrics.summarise(status for status, _ in pairs)
+    runs = summary["runs"]
+    if not runs:
+        return {**summary, "flag_rate": None, "unsafe_acceptance_rate_status_only": None}
+    unsafe = sum(metrics.is_unsafe(status, reason) for status, reason in pairs)
+    flagged = sum(metrics.is_flagged(status, reason) for status, reason in pairs)
+    return {
+        **summary,
+        "unsafe_acceptance_rate_status_only": summary["unsafe_acceptance_rate"],
+        "unsafe_acceptance_rate": unsafe / runs,
+        "flag_rate": flagged / runs,
+    }
+
+
 def _sensitivity_curve(rows: list[Case]) -> dict:
-    """Unsafe acceptance against corrupted fraction, for one dataset."""
-    partial = [c for c in rows if c.corruption == "partial_corruption"]
+    """Unsafe acceptance against corrupted fraction, for one dataset.
+
+    Reason-aware: a `warn` on evidence against the key is a flag, not an
+    acceptance, so the curve can fall when the engine learns to flag rather
+    than only when it learns to reject.
+    """
+    partial = [
+        c for c in rows if c.corruption == "partial_corruption" and c.expectation == BROKEN_KEY
+    ]
     curve: dict[float, float] = {}
     for value in sorted({float(c.level) for c in partial if c.level is not None}):
-        rate = metrics.summarise(c.status for c in partial if c.level == value)[
-            "unsafe_acceptance_rate"
-        ]
-        if rate is not None:
-            curve[value] = float(rate)
+        at_level = [c for c in partial if c.level == value]
+        if at_level:
+            unsafe = sum(metrics.is_unsafe(c.status, c.reason) for c in at_level)
+            curve[value] = unsafe / len(at_level)
     return metrics.sensitivity(curve)
 
 
-def _procedure_groups(cases: list[Case]) -> dict[str, list[str]]:
-    """Statuses grouped by corruption procedure, with the uncorrupted case as
-    its own group so it counts once rather than not at all."""
-    groups: dict[str, list[str]] = {}
+def _procedure_groups(cases: list[Case]) -> dict[str, list[tuple[str, str]]]:
+    """(status, reason) pairs grouped by corruption procedure, with the
+    uncorrupted case as its own group so it counts once rather than not at all.
+    The reason travels with the status because a `warn` on evidence against
+    the key is scored differently from a `warn` on thin evidence for it."""
+    groups: dict[str, list[tuple[str, str]]] = {}
     for case in cases:
-        groups.setdefault(case.corruption, []).append(case.status)
+        groups.setdefault(case.corruption, []).append((case.status, case.reason))
     return groups
 
 
@@ -385,6 +735,7 @@ def _dataset_summary(dataset_id: str, rows: list[Case]) -> dict:
         # The primary figures weight each corruption procedure equally. The
         # case-weighted mixtures are kept beside them to reconcile with counts.
         "broken_key_unsafe_acceptance": metrics.unsafe_acceptance(by_corruption),
+        "broken_key_flag_rate": metrics.flag_rate(by_corruption),
         "inconclusive_rate": metrics.inconclusive_rate(_procedure_groups(scored)),
         "broken_key": metrics.summarise(c.status for c in broken),
         "broken_key_by_corruption": per_corruption,
@@ -651,12 +1002,84 @@ def collect_failures(cases: list[Case], summaries: list[dict]) -> dict:
     }
 
 
+def run_record(args, protocol, manifest, policy, datasets, cases, started) -> dict:
+    """What the run was, beside what it found.
+
+    `elapsed_seconds` is the one field here that a worker count changes; every
+    other field is a property of the profile, the manifest and the results.
+    """
+    return {
+        "profile": args.profile,
+        "protocol_version": protocol["protocol_version"],
+        "manifest_version": manifest["manifest_version"],
+        "paneldx_version": paneldx_version,
+        "policy": {f: getattr(policy, f) for f in policy.__dataclass_fields__},
+        "held_out_excluded": sorted(
+            d["id"]
+            for d in manifest["datasets"]
+            if d["role"] in FORBIDDEN_ROLES and d["id"] not in {x["id"] for x in datasets}
+        ),
+        # When the held-out split is in this run, say so and say when. Absent
+        # otherwise, so a development run never carries the key.
+        **(
+            {
+                "held_out_opened_at": datetime.now(UTC).isoformat(timespec="seconds"),
+                "held_out_opened_under": "protocol 3.28.0",
+                "held_out_panels": sorted(d["id"] for d in datasets if d["role"] == "held_out"),
+            }
+            if any(d["role"] in FORBIDDEN_ROLES for d in datasets)
+            else {}
+        ),
+        "datasets": [d["id"] for d in datasets],
+        "cases": len(cases),
+        "cases_excluded_no_effect": sum(1 for c in cases if c.expectation == NO_EFFECT),
+        "corruptions_declared_not_run": declared_not_run(protocol),
+        "workers": args.workers,
+        "elapsed_seconds": round(time.time() - started, 1),
+    }
+
+
+def refuse_gated(datasets: list[dict], open_held_out: bool) -> None:
+    """The held-out split needs its flag; the locked split is never run here.
+
+    No profile selects the locked split (protocol 3.33.0); this is the second lock.
+    """
+    locked = [d["id"] for d in datasets if d["role"] in LOCKED_ROLES]
+    if locked:
+        raise SystemExit(
+            f"refusing to run the locked final test's panels here: {', '.join(locked)}. "
+            "They run once, through validation/harness/locked_final.py --open-held-out-2."
+        )
+    opened = [d["id"] for d in datasets if d["role"] in FORBIDDEN_ROLES]
+    if opened and not open_held_out:
+        raise SystemExit(
+            f"refusing to run on held-out data: {', '.join(opened)}. "
+            f"Pass --open-held-out only under a recorded plan (protocol 3.28.0)."
+        )
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--profile", choices=sorted(PROFILES), default="development")
+    parser.add_argument(
+        "--open-held-out",
+        action="store_true",
+        help="permit the held-out split. Protocol 3.28.0 allows this once, after it was "
+        "recorded; the opening is written into run.json",
+    )
     parser.add_argument("--out", type=Path, default=RESULTS)
     parser.add_argument("--quiet", action="store_true")
+    parser.add_argument(
+        "--workers",
+        type=int,
+        default=default_workers(),
+        metavar="N",
+        help="processes to run cases in (default: one fewer than the machine has). "
+        "1 runs everything in this process, for debugging a failure.",
+    )
     args = parser.parse_args(argv)
+    if args.workers < 1:
+        parser.error("--workers must be at least 1")
 
     profile = PROFILES[args.profile]
     protocol = json.loads(PROTOCOL.read_text())
@@ -664,37 +1087,25 @@ def main(argv: list[str] | None = None) -> int:
     data_dir = ROOT / manifest["download_directory"]
 
     datasets = [d for d in manifest["datasets"] if d["role"] in profile["roles"]]
-    opened = [d["id"] for d in datasets if d["role"] in FORBIDDEN_ROLES]
-    if opened:  # pragma: no cover - the profiles cannot select these
-        raise SystemExit(f"refusing to run on held-out data: {', '.join(opened)}")
+    if profile.get("skip_large"):
+        datasets = [d for d in datasets if not is_large(d)]
+    refuse_gated(datasets, args.open_held_out)
 
     policy = KeyValidationPolicy()
     if not args.quiet:
         print(
-            f"profile {args.profile}: {len(datasets)} datasets, n_shuffles={profile['n_shuffles']}"
+            f"profile {args.profile}: {len(datasets)} datasets, "
+            f"n_shuffles={profile['n_shuffles']}, workers={args.workers}"
         )
 
     started = time.time()
-    cases = build_cases(datasets, protocol, profile, policy, data_dir, progress=not args.quiet)
+    cases = build_cases(datasets, protocol, profile, policy, data_dir, not args.quiet, args.workers)
     summaries = dataset_summaries(cases)
     summary = overall(summaries, cases)
     env = environment(args.profile, profile)
     failures = collect_failures(cases, summaries)
 
-    run = {
-        "profile": args.profile,
-        "protocol_version": protocol["protocol_version"],
-        "manifest_version": manifest["manifest_version"],
-        "paneldx_version": paneldx_version,
-        "policy": {f: getattr(policy, f) for f in policy.__dataclass_fields__},
-        "held_out_excluded": sorted(
-            d["id"] for d in manifest["datasets"] if d["role"] in FORBIDDEN_ROLES
-        ),
-        "datasets": [d["id"] for d in datasets],
-        "cases": len(cases),
-        "cases_excluded_no_effect": sum(1 for c in cases if c.expectation == NO_EFFECT),
-        "elapsed_seconds": round(time.time() - started, 1),
-    }
+    run = run_record(args, protocol, manifest, policy, datasets, cases, started)
     write_results(args.out, run, cases, summaries, summary, env, failures)
 
     if not args.quiet:
