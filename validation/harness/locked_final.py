@@ -49,6 +49,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -102,7 +103,7 @@ def stage1_items(datasets: list[dict], protocol: dict) -> list[tuple]:
 
 
 def stage2_units(panels: list[str]) -> list[list]:
-    units = []
+    units: list[list] = []
     for panel in panels:
         for name, kind, _ in CELLS:
             seeds = (0,) if kind in ("clean", "rekey") else CORRUPTION_SEEDS
@@ -180,7 +181,7 @@ def verify_bundle(data_dir: Path, datasets: list[dict]) -> dict:
             problems.append(f"{spec.official_file} (second source) is not in the bundle")
     if problems:
         raise SystemExit("refusing to run on this data directory:\n  " + "\n  ".join(problems))
-    return bundle
+    return dict(bundle)
 
 
 # --------------------------------------------------------------------------
@@ -284,7 +285,7 @@ def run_shipped(frame, key, tc, answers, scores, budget, designs, seed_base, e) 
     """The same seeds drawn through `paneldx.anchor.draw_anchor`, each rule as the user would."""
     by_text = {str(i): bool(v) for i, v in answers.items()}
     mapping = None if scores is None else {str(i): float(v) for i, v in scores.items()}
-    out = {"fail": dict.fromkeys(RULES, 0), "verified": dict.fromkeys(RULES, 0)}
+    out: dict[str, Any] = {"fail": dict.fromkeys(RULES, 0), "verified": dict.fromkeys(RULES, 0)}
     out.update(all_uniform=dict.fromkeys(RULES, 0), asked=dict.fromkeys(RULES, 0), checks=0)
     for rule in RULES:
         for k in range(designs):
@@ -487,7 +488,7 @@ def run_shard(args: argparse.Namespace) -> Path:
     with gzip.open(out, "wt") as handle:
         json.dump(record, handle)
     print(f"wrote {out} in {record['elapsed_seconds']} s")
-    return out
+    return Path(out)
 
 
 # --------------------------------------------------------------------------

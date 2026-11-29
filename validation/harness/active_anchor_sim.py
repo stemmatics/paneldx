@@ -60,7 +60,7 @@ def truth(share: float, rng) -> np.ndarray:
 
 def scores(y: np.ndarray, quality: float, rng) -> np.ndarray:
     logit = quality * (y.astype(float) * 2 - 1) + rng.normal(0, 1, len(y))
-    return 1 / (1 + np.exp(-logit))
+    return np.asarray(1 / (1 + np.exp(-logit)), dtype=float)
 
 
 def auc(y: np.ndarray, s: np.ndarray) -> float:

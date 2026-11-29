@@ -165,7 +165,7 @@ def _scores(scores, n: int) -> np.ndarray:
         raise ValueError(f"scores must have one value per ID ({n}), got shape {s.shape}")
     if not np.all(np.isfinite(s)):
         raise ValueError("scores must be finite")
-    return np.clip(s, 0.0, 1.0)
+    return np.asarray(np.clip(s, 0.0, 1.0), dtype=float)
 
 
 def _capped(weights: np.ndarray, budget: float) -> np.ndarray:

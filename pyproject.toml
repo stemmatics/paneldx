@@ -131,7 +131,8 @@ files = ["paneldx", "scripts", "validation"]
 # deepchecks needs numpy < 2 and an exact scikit-learn - so their imports are
 # not resolvable from paneldx's environment and are not checked here. Its own
 # code is still linted; only the third-party imports are out of reach.
-exclude = ["validation/baselines/"]
+# validation/results holds recorded experiment scripts, kept byte for byte as they ran.
+exclude = ["validation/baselines/", "validation/results/"]
 check_untyped_defs = true
 no_implicit_optional = true
 strict_equality = true

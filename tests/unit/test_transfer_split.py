@@ -1,6 +1,10 @@
 """Candidate safeguards: no group leakage and no matching through tied alternatives."""
 
 import numpy as np
+import pytest
+
+# The harness fits a scikit-learn model; it is an optional extra (`paneldx[ml]`).
+pytest.importorskip("sklearn")
 
 from validation.harness import transfer_split
 

@@ -26,6 +26,7 @@ from validation.manifest import (
     ROOT,
     ManifestError,
     load_manifest,
+    select,
     sha256_file,
 )
 
@@ -338,17 +339,20 @@ def check_data(manifest: dict) -> list[str]:
     """Every dataset that should be present must match its digest.
 
     Held-out panels are registered rather than fetched, so their absence is the
-    expected state and not a problem. One that is present is still verified:
-    the checksum is what makes the registration worth anything.
+    expected state and not a problem. The same holds for anything a default
+    `fetch_validation_data` run leaves out on purpose (a large raw archive, an
+    external panel): absent, it is not required; present, it is verified like
+    any other file. The checksum is what makes the registration worth anything.
     """
     problems = []
     data = ROOT / manifest["download_directory"]
+    fetched_by_default = {d["id"] for d in select(manifest["datasets"], None, None, False)}
     for dataset in manifest["datasets"]:
         if dataset["access"] != "public":
             continue
         path = data / dataset["file"]
         if not path.exists():
-            if dataset["role"] not in GATED_ROLES:
+            if dataset["role"] not in GATED_ROLES and dataset["id"] in fetched_by_default:
                 problems.append(
                     f"{dataset['file']} has not been fetched (run scripts/fetch_validation_data.py)"
                 )
