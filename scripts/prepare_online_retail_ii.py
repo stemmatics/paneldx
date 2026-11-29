@@ -20,6 +20,7 @@ import hashlib
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any, cast
 
 import pandas as pd
 
@@ -63,7 +64,7 @@ def panel(lines: pd.DataFrame) -> pd.DataFrame:
             # The most frequent country on that month's lines; a customer's
             # country almost never changes, and this is what makes it a
             # column the key check can read as invariant.
-            "country": grouped["Country"].agg(lambda s: s.value_counts().idxmax()),
+            "country": grouped["Country"].agg(lambda s: cast(Any, s.value_counts().idxmax())),
         }
     ).reset_index()
     return out[COLUMNS].sort_values(["customer_id", "month"]).reset_index(drop=True)

@@ -7,7 +7,7 @@ import json
 from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingClassifier  # type: ignore[import-untyped]
+from sklearn.ensemble import HistGradientBoostingClassifier
 
 from paneldx import KeyValidationPolicy, sampling
 from paneldx.evidence import (

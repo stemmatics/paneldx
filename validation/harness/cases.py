@@ -47,7 +47,7 @@ from validation.harness.corruptions import (
     rng_for,
     same_entity_partition,
 )
-from validation.manifest import ROOT, load_manifest, sha256_file
+from validation.manifest import ROOT, is_large, load_manifest, sha256_file
 
 PROTOCOL = ROOT / "validation" / "protocol" / "protocol.json"
 RESULTS = ROOT / "validation" / "results" / "development" / "current"
@@ -91,7 +91,14 @@ EXPECTATION = {
 }
 
 PROFILES: dict[str, dict[str, Any]] = {
-    "smoke": {"roles": ["development"], "seeds": [0], "n_shuffles": 3, "ends_only": True},
+    # CI's smoke run uses what a default fetch downloads: no large raw archive.
+    "smoke": {
+        "roles": ["development"],
+        "seeds": [0],
+        "n_shuffles": 3,
+        "ends_only": True,
+        "skip_large": True,
+    },
     "development": {
         "roles": ["development", "calibration"],
         "seeds": list(range(10)),
@@ -1080,6 +1087,8 @@ def main(argv: list[str] | None = None) -> int:
     data_dir = ROOT / manifest["download_directory"]
 
     datasets = [d for d in manifest["datasets"] if d["role"] in profile["roles"]]
+    if profile.get("skip_large"):
+        datasets = [d for d in datasets if not is_large(d)]
     refuse_gated(datasets, args.open_held_out)
 
     policy = KeyValidationPolicy()

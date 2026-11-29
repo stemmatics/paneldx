@@ -139,6 +139,11 @@ strict_equality = true
 warn_redundant_casts = true
 warn_return_any = true
 warn_unused_configs = true
+
+# scikit-learn is an optional extra with no type information; CI type-checks without it.
+[[tool.mypy.overrides]]
+module = ["sklearn", "sklearn.*"]
+ignore_missing_imports = true
 warn_unused_ignores = true
 # Next ratchet: `disallow_untyped_defs`. It currently reports 27 missing
 # annotations across describe.py, keys.py, traps.py and audit.py; turn it on

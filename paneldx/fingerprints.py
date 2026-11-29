@@ -111,8 +111,11 @@ def orderable(key: pd.Series) -> pd.Series | None:
     """
     if _is_numeric(key):
         return key
+    # Sorting the distinct values with Python's own comparison, not
+    # `Series.rank`: pandas 1.5 ranks a mixed column after silently dropping
+    # what it cannot compare, where later versions raise.
     try:
-        key.rank()
+        sorted(pd.unique(key.dropna()))
     except TypeError:
         return None
     return key

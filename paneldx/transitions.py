@@ -266,7 +266,7 @@ def stranger_features(
     if not len(a):
         return np.empty((0, 0))
     matrix, _ = _featurise(frame, pos, numeric, categorical, a, b, rng, alternatives)
-    return matrix[np.isfinite(matrix).all(axis=1)]
+    return np.asarray(matrix[np.isfinite(matrix).all(axis=1)], dtype=float)
 
 
 def _log_density(x: np.ndarray, mean: np.ndarray, var: np.ndarray) -> np.ndarray:

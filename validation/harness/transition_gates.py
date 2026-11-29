@@ -10,6 +10,7 @@ from __future__ import annotations
 import sys
 from itertools import pairwise
 from pathlib import Path
+from typing import Any, cast
 
 import pandas as pd
 
@@ -36,7 +37,7 @@ def gate_1_no_false_fail(d: pd.DataFrame) -> tuple[bool, str]:
     clean = clean_by_panel(d)["median"]
     ctrl = d[d.condition == "control"].copy()
     ctrl["rise"] = ctrl.estimated_share - ctrl.dataset_id.map(clean)
-    worst = ctrl.loc[ctrl.rise.idxmax()]
+    worst = ctrl.loc[cast(Any, ctrl.rise.idxmax())]
     over = ctrl[ctrl.rise >= RISE_LINE]
     unmeasured = int(ctrl.estimated_share.isna().sum())
     return len(over) == 0, (
