@@ -91,8 +91,8 @@ def test_cli_exits_2_on_inconclusive(tmp_path, capsys):
 
 def test_html_does_not_show_pass_when_inconclusive():
     html = to_html(audit(tiny_panel(), "t", key="id"))
-    assert "All completed checks passed" not in html
-    assert "was inconclusive" in html
+    assert "Entity key: PASS" not in html
+    assert "Entity key: INCONCLUSIVE" in html
 
 
 def test_discovery_on_a_tiny_panel_is_inconclusive():
@@ -129,6 +129,10 @@ def test_untestable_counters_are_surfaced():
                     "id": np.arange(30),
                     "t": t,
                     "label": [f"L{i}" for i in range(30)],
+                    # A third usable column: below `minimum_usable_columns` the
+                    # key itself is inconclusive and the counter check never
+                    # runs, which is not what this test is about.
+                    "region": [f"R{i % 4}" for i in range(30)],
                     "noise": rng.normal(size=30),
                 }
             )

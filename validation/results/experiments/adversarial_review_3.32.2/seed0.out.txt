@@ -1,0 +1,9 @@
+seed 0: uniform size 28 disputes 12 verdict fail p 0.014584685197437821
+same disputes, random seed: P(fail)= 0.003
+K=1 redraws: P(some fail) <= 0.043 (worst exact per-draw 0.857*alpha)
+K=5 redraws: P(some fail) <= 0.197 (worst exact per-draw 0.857*alpha)
+K=20 redraws: P(some fail) <= 0.584 (worst exact per-draw 0.857*alpha)
+correlated misses (avg miss = e=0.2): P(false verified at theta=0.3)=0.1976 vs alpha=0.05
+correlated false alarms (avg = e): P(false fail)=0.2008
+independent_errors=True, aligned AI, fixed disputes: P(false fail)=0.8478
+PYTHONPATH=. .venv/bin/python $D/$s.py  69.07s user 2.52s system 21% cpu 5:30.76 total

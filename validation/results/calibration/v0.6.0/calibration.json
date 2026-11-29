@@ -1,0 +1,295 @@
+{
+  "protocol_version": "3.6.0",
+  "grid_frozen_on": "2026-09-06",
+  "split": "calibration",
+  "datasets": [
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes"
+  ],
+  "cases_measured": 2076,
+  "selection_order": [
+    "false rejection of zero is a hard constraint, not a tie-break",
+    "lowest unsafe acceptance",
+    "lowest inconclusive rate",
+    "fewest thresholds moved from the provisional values 0.30 / 0.15 / 0.60",
+    "lexicographic on the threshold values, so the choice is deterministic"
+  ],
+  "provisional_defaults": {
+    "fail_discontinuous_share": 0.3,
+    "warn_discontinuous_share": 0.15,
+    "no_continuity_share": 0.6,
+    "note": "The values the grid is measured against. Frozen here, not read from paneldx.policy, which this calibration may go on to change."
+  },
+  "chosen": {
+    "fail_discontinuous_share": 0.3,
+    "no_continuity_share": 0.7,
+    "warn_discontinuous_share": 0.15,
+    "unsafe_acceptance": 0.6641221374045801,
+    "false_rejection": 0.0,
+    "inconclusive": 0.030346820809248554
+  },
+  "runners_up": [
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    }
+  ],
+  "all_points": [
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6577608142493638,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6577608142493638,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6577608142493638,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03371868978805395
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03371868978805395
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.03371868978805395
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.029865125240847785
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.029865125240847785
+    },
+    {
+      "fail_discontinuous_share": 0.25,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6552162849872774,
+      "false_rejection": 0.00101010101010101,
+      "inconclusive": 0.029865125240847785
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6666666666666666,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6666666666666666,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6666666666666666,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.3,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6641221374045801,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6730279898218829,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6730279898218829,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.5,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6730279898218829,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03468208092485549
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.6,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.1,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.15,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    },
+    {
+      "fail_discontinuous_share": 0.35,
+      "no_continuity_share": 0.7,
+      "warn_discontinuous_share": 0.2,
+      "unsafe_acceptance": 0.6704834605597965,
+      "false_rejection": 0.0,
+      "inconclusive": 0.030346820809248554
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "scope": "Synthetic AR1 diagnostic only; seed 0, 3 shuffles. Not publication validation.",
+  "protocol": "3.30.9",
+  "rows": [
+    {
+      "fraction": 0,
+      "unanchored_status": "warn",
+      "unanchored_reason": "persistence_only",
+      "anchored_status": "warn",
+      "anchored_reason": "persistence_only",
+      "anchored_outcome": "",
+      "anchored_rise": -0.0,
+      "anchored_fraction": 0.0,
+      "anchored_low": 0.0,
+      "anchored_high": 0.0,
+      "confirmed_entities": 20
+    },
+    {
+      "fraction": 0.1,
+      "unanchored_status": "warn",
+      "unanchored_reason": "persistence_only",
+      "anchored_status": "warn",
+      "anchored_reason": "persistence_only",
+      "anchored_outcome": "",
+      "anchored_rise": 0.099992,
+      "anchored_fraction": 0.099992,
+      "anchored_low": 0.07618,
+      "anchored_high": 0.130242,
+      "confirmed_entities": 20
+    },
+    {
+      "fraction": 0.5,
+      "unanchored_status": "warn",
+      "unanchored_reason": "persistence_only",
+      "anchored_status": "fail",
+      "anchored_reason": "entity_discontinuity",
+      "anchored_outcome": "",
+      "anchored_rise": 0.499999,
+      "anchored_fraction": 0.499999,
+      "anchored_low": 0.466186,
+      "anchored_high": 0.546686,
+      "confirmed_entities": 20
+    }
+  ]
+}

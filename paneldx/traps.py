@@ -198,7 +198,11 @@ def target_leakage(
     report = LeakageReport(
         r2=r2,
         n_features=len(features),
-        top_contributors=sorted(zip(features, coefficients), key=lambda kv: -abs(kv[1]))[:5],
+        # strict: a coefficient without its feature name would silently
+        # mislabel the contributors this report is read for.
+        top_contributors=sorted(
+            zip(features, coefficients, strict=True), key=lambda kv: -abs(kv[1])
+        )[:5],
     )
     if not np.isfinite(r2):
         report.verdict = (

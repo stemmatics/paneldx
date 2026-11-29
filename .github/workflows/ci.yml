@@ -36,6 +36,13 @@ jobs:
       # standalone and a released description cannot be edited afterwards.
       - run: python -m scripts.check_readme_links
       - run: python -m scripts.check_release_metadata
+      # The pre-commit hooks enforced somewhere that cannot be skipped. Locally
+      # they run through core.hooksPath, which is a per-machine setting a fresh
+      # clone does not have until someone runs `pre-commit install`, and which
+      # `git commit --no-verify` steps around in any case. Running them here
+      # makes the same rules a required check: file hygiene, the two size
+      # limits, and the private-key scan.
+      - run: pre-commit run --all-files --show-diff-on-failure
       - name: AI code-quality gate
         run: >
           ai-slop-detector
@@ -53,13 +60,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.11", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e ".[dev,excel,parquet]"
+      - run: pip install -e ".[dev,full]"
       # fail_under lives in pyproject.toml [tool.coverage.report].
       - run: pytest -q tests/unit tests/regression --cov=paneldx --cov-report=term-missing
 
@@ -111,8 +118,8 @@ jobs:
         with:
           # Mypy targets the project's minimum supported Python version
           # (configured in pyproject.toml), so install dependencies under that
-          # same interpreter rather than parsing newer NumPy stubs as Python 3.9.
-          python-version: "3.9"
+          # same interpreter rather than parsing newer stubs as an older Python.
+          python-version: "3.11"
       # mypy and pandas-stubs are in [dev] now, so this job is reproducible
       # locally instead of pulling whatever released most recently.
       - run: pip install -e ".[dev]"
@@ -138,26 +145,49 @@ jobs:
           "$RUNNER_TEMP/clean/bin/paneldx" --help
           "$RUNNER_TEMP/clean/bin/python" -c "import paneldx; print(paneldx.__version__)"
 
-  # pyproject.toml claims numpy>=1.21 and pandas>=1.3. The matrix above only
+  # pyproject.toml claims numpy>=1.23.2 and pandas>=1.5. The matrix above only
   # ever proves that recent releases work, so this job installs the declared
-  # floors and holds them there. If it fails, the fix is to raise the lower
-  # bound in pyproject.toml, not to delete this job.
+  # floors on the declared minimum interpreter and holds them there. This job,
+  # not the draft in the roadmap, is what makes the lower bounds true: if it
+  # fails, the fix is to raise the bound in pyproject.toml, not to delete it.
   lower-bounds:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7
         with:
-          python-version: "3.9"
+          python-version: "3.11"
       - run: pip install -e . pytest
       - name: Pin the declared minimum runtime dependencies
-        run: pip install "numpy==1.21.*" "pandas==1.3.*"
+        run: pip install "numpy==1.23.*" "pandas==1.5.*"
       - name: Show what is actually installed
         run: pip list | grep -E "numpy|pandas"
       # Validation data is not fetched here: these tests are about the
       # dependency floor, and the public panels are covered by
       # `validation-data`.
       - run: pytest -q tests/unit tests/regression
+
+  # The base install must stay usable with numpy and pandas alone: paneldx is
+  # run before a modelling stack is chosen. This job installs no extra and
+  # imports the package, so a stray top-level import of scikit-learn or
+  # linearmodels fails here rather than for a user.
+  base-install:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        extras: ["", "[ml]", "[excel,parquet]", "[full]"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7
+        with:
+          python-version: "3.11"
+      - run: pip install ".${{ matrix.extras }}"
+      - name: Import and run the CLI without the dev extras
+        run: |
+          python -c "import paneldx; print(paneldx.__version__)"
+          python -c "from paneldx import optional; print(optional.installed())"
+          paneldx --help
 
   # Dependency security. audit_dependencies.py narrows the audit to the
   # closure of the runtime dependencies and the shipped extras: auditing the
@@ -172,7 +202,7 @@ jobs:
           python-version: "3.12"
       # Extras included: the audit covers what a user can install, and
       # pyarrow/openpyxl ship to users even though they are optional.
-      - run: pip install -e ".[excel,parquet]" pip-audit
+      - run: pip install -e ".[full]" pip-audit
       - name: Check for conflicting dependency versions
         run: pip check
       - name: Audit shipped dependencies for known vulnerabilities

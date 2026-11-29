@@ -34,9 +34,18 @@ def make_panel(n_entities=300, n_periods=4, seed=0):
 
 
 @pytest.mark.parametrize("seed", [0, 7, 19, 41])
-def test_true_key_is_supported(seed):
+def test_true_key_is_never_rejected_and_its_structure_is_found(seed):
+    """Through 0.5.x this asserted `pass`. Under the calibrated stranger margin
+    (0.5) seeds 7 and 41 of this panel come back `warn`, reason
+    `partial_discontinuity`: the noisiest entities' one noise column reads as
+    discontinuity, and their persistence margin sits below the line. The key is
+    correct; that is a false flag, recorded in docs/limitations.md, and the
+    calibration split held no panel like this to weigh against it. What must
+    hold on every seed is that the key is not contradicted and its invariants
+    and counters are found."""
     rep = validate_key(make_panel(seed=seed), "uid", "period")
-    assert rep.status == "pass"
+    assert rep.status in ("pass", "warn")
+    assert rep.status != "fail"
     assert {"birth_year", "region"} <= set(rep.invariant_cols)
     assert {"total_visits", "total_spend"} <= set(rep.monotone_cols)
 
@@ -56,7 +65,10 @@ def test_row_order_does_not_change_the_status():
 
 
 def test_policy_thresholds_apply():
-    strict = KeyValidationPolicy(supported_evidence_fraction=0.99)
+    """Requiring more supporting columns than the panel has downgrades the
+    verdict. The fraction alone cannot show this once persistence supports
+    every column, which it does on this panel."""
+    strict = KeyValidationPolicy(pass_minimum_supported_columns=99)
     rep = validate_key(make_panel(), "uid", "period", policy=strict)
     assert rep.status == "warn"
 

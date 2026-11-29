@@ -1,0 +1,10 @@
+{
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+ "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "cpus": 4,
+ "start": "2026-11-29T07:43:56Z",
+ "code": "ec1ed8f (paneldx/ = 85fc3ae)",
+ "seconds": 194.5,
+ "exit": 0,
+ "end": "2026-11-29T07:47:11Z"
+}

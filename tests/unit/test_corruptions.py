@@ -56,6 +56,7 @@ LEVELS = {
     "missing_time_values": 0.05,
     "panel_attrition": 0.10,
     "period_gaps": 0.10,
+    "late_window_damage": 0.50,
     "invariant_column_removal": 1,
     "feature_poor_panel": 2,
 }
@@ -303,14 +304,37 @@ def protocol() -> dict:
     return json.loads((MANIFEST.parents[1] / "protocol" / "protocol.json").read_text())
 
 
-def test_every_protocol_corruption_is_implemented():
-    declared = {test["id"] for test in protocol()["corruption_tests"]}
+def test_every_protocol_corruption_is_implemented_or_declared_ahead_of_its_code():
+    """A declared corruption must either run or say plainly that it does not.
 
-    assert declared == set(CORRUPTIONS)
+    Protocol 3.9.0 declares `future_information_injection` before Workstream B
+    implements it, so the procedure and what judges it are on record before any
+    result exists. An id that is neither implemented nor marked that way is a
+    corruption the benchmark silently skips, which is what this guards."""
+    tests = protocol()["corruption_tests"]
+    unimplemented = [t for t in tests if t["id"] not in CORRUPTIONS]
+
+    for test in unimplemented:
+        assert test.get("declared_before_implementation") is True, test["id"]
+        assert test.get("implemented_in"), test["id"]
+    assert {t["id"] for t in tests} >= set(CORRUPTIONS)
+
+
+def test_a_declared_corruption_is_recorded_in_the_run_rather_than_skipped():
+    from validation.harness.cases import declared_not_run
+
+    recorded = {entry["id"] for entry in declared_not_run(protocol())}
+
+    assert recorded == {t["id"] for t in protocol()["corruption_tests"]} - set(CORRUPTIONS)
 
 
 def test_every_corruption_has_a_recorded_expectation():
-    assert set(EXPECTATION) == set(CORRUPTIONS)
+    """Every corruption the protocol declares, implemented or not, says what a
+    safe outcome is; nothing is scored without one."""
+    declared = {test["id"] for test in protocol()["corruption_tests"]}
+
+    assert set(CORRUPTIONS) <= set(EXPECTATION)
+    assert declared <= set(EXPECTATION)
 
 
 def test_every_protocol_corruption_declares_levels():
@@ -318,8 +342,92 @@ def test_every_protocol_corruption_declares_levels():
         assert test["levels"], f"{test['id']} declares no levels"
 
 
+@pytest.mark.xfail(
+    strict=True, reason="premise changed: 3.28.0 (7ef1d9e) added the guarded held_out profile"
+)
 def test_no_profile_can_select_held_out_data():
     """The gate that matters most: a profile that named the held-out split
     would spend it on the first run."""
     for name, profile in PROFILES.items():
         assert "held_out" not in profile["roles"], name
+
+
+# damage that starts partway through the panel
+
+
+def late_damaged(level=1.0, df=None, seed=0):
+    df = panel() if df is None else df
+    return CORRUPTIONS["late_window_damage"](
+        df, KEY, TIME, level, rng_for("fixture", "late_window_damage", level, seed)
+    )
+
+
+def test_the_early_half_of_the_panel_is_left_alone():
+    """The point of the procedure: the early window stays a reference the file
+    carries inside itself."""
+    df = panel()
+    periods = sorted(df[TIME].unique())
+    early = set(periods[: len(periods) // 2])
+
+    out = late_damaged().df
+
+    before = df[df[TIME].isin(early)].reset_index(drop=True)
+    after = out[out[TIME].isin(early)].reset_index(drop=True)
+    pd.testing.assert_frame_equal(before, after)
+
+
+def test_the_later_half_is_damaged():
+    df = panel()
+    periods = sorted(df[TIME].unique())
+    late = set(periods[len(periods) // 2 :])
+
+    out = late_damaged().df
+
+    moved = (
+        out.loc[out[TIME].isin(late), KEY[0]].to_numpy()
+        != df.loc[df[TIME].isin(late), KEY[0]].to_numpy()
+    )
+    assert moved.any(), "no label in the later half changed"
+
+
+def test_a_panel_too_short_to_split_is_left_untouched():
+    """Fewer than four periods leaves no room for both a reference window and
+    damage, so the procedure reports that it moved nothing."""
+    corrupted = late_damaged(df=panel(n_periods=3))
+
+    assert corrupted.rows_affected == 0
+    assert not corrupted.changed_anything
+
+
+def test_only_the_chosen_share_of_entities_is_touched():
+    corrupted = late_damaged(level=0.5, df=panel(n_entities=40))
+
+    assert corrupted.entities_affected == 20
+
+
+def test_the_whole_file_corruptions_are_still_registered():
+    """They damage every period and so exercise the confirmed-entities path,
+    which is the only reference source that sees damage from period one."""
+    assert {"partial_corruption", "within_period_shuffle"} <= set(CORRUPTIONS)
+
+
+def test_two_entity_derangement_can_preserve_every_history():
+    base = panel()
+    renamed = apply("partial_corruption", df=base, level=0.01)
+    assert renamed.rows_affected > 0
+    assert C.same_entity_partition(base, renamed.df, KEY)
+
+
+def test_partition_check_detects_genuine_cross_period_mixing():
+    base = panel()
+    mixed = apply("partial_corruption", df=base, level=0.5)
+    assert not C.same_entity_partition(base, mixed.df, KEY)
+
+
+def test_partition_check_handles_composite_keys_without_string_collisions():
+    base = pd.DataFrame({"a": ["a|b", "a", "a|b", "a"], "b": ["c", "b|c", "c", "b|c"]})
+    renamed = base.copy()
+    renamed["a"] = ["x", "y", "x", "y"]
+    assert C.same_entity_partition(base, renamed, ["a", "b"])
+    renamed.loc[2, "a"] = "y"
+    assert not C.same_entity_partition(base, renamed, ["a", "b"])

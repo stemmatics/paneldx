@@ -1,0 +1,86 @@
+[
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "stated_source_error": 0.05,
+  "budget": 10,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.0,
+   "independent": 0.6415
+  },
+  "asked_mean": 6.8455,
+  "estimate_checks": 6
+ },
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "stated_source_error": 0.05,
+  "budget": 20,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.0,
+   "independent": 0.057
+  },
+  "asked_mean": 11.649,
+  "estimate_checks": 6
+ },
+ {
+  "panel": "produc",
+  "rule": "secondary",
+  "empirical_error": 0.041666666666666664,
+  "stated_source_error": 0.05,
+  "budget": 30,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.0,
+   "independent": 0.0015
+  },
+  "asked_mean": 16.392,
+  "estimate_checks": 6
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "stated_source_error": 0.05,
+  "budget": 10,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.0005,
+   "independent": 1.0
+  },
+  "asked_mean": 7.749,
+  "estimate_checks": 6
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "stated_source_error": 0.05,
+  "budget": 20,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.01,
+   "independent": 0.9345
+  },
+  "asked_mean": 12.415,
+  "estimate_checks": 6
+ },
+ {
+  "panel": "cigar",
+  "rule": "primary",
+  "empirical_error": 0.06521739130434782,
+  "stated_source_error": 0.05,
+  "budget": 30,
+  "designs": 2000,
+  "false_fail": {
+   "robust": 0.0,
+   "independent": 0.4355
+  },
+  "asked_mean": 17.058,
+  "estimate_checks": 6
+ }
+]

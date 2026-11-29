@@ -510,11 +510,19 @@ def write_manifest(sandbox, *datasets) -> list[str]:
 
 
 def fake_download(payload: bytes, calls: list):
-    def download(url, destination):
+    def download(url, destination, limit=None):
         calls.append(url)
         destination.write_bytes(payload)
 
     return download
+
+
+def test_a_registered_large_archive_raises_the_download_limit():
+    small = {"bytes": 1_000, "raw_bytes": 2_000}
+    large = {"bytes": 858_731, "raw_bytes": 261_335_609}  # electricity_load as registered
+    assert fetch.download_limit(small) == fetch.MAX_DOWNLOAD_BYTES
+    assert fetch.download_limit(large) == 261_335_609 + 26_133_560
+    assert fetch.download_limit({}) == fetch.MAX_DOWNLOAD_BYTES
 
 
 def test_a_valid_download_is_kept(sandbox, monkeypatch, capsys):
@@ -545,7 +553,7 @@ def test_a_corrupted_download_is_refused_and_left_unnamed(sandbox, monkeypatch, 
 
 
 def test_a_failed_download_reports_the_url_and_the_error(sandbox, monkeypatch, capsys):
-    def explode(url, destination):
+    def explode(url, destination, *_):
         raise OSError("connection reset")
 
     monkeypatch.setattr(fetch, "download", explode)
@@ -591,7 +599,7 @@ def test_check_never_downloads_and_fails_on_a_missing_file(sandbox, monkeypatch,
 
 
 def test_restricted_data_are_never_fetched(sandbox, monkeypatch, capsys):
-    def explode(url, destination):  # pragma: no cover - must not run
+    def explode(url, destination, *_):  # pragma: no cover - must not run
         raise AssertionError("restricted data must never be downloaded")
 
     monkeypatch.setattr(fetch, "download", explode)
@@ -622,7 +630,7 @@ def test_an_unknown_dataset_id_is_an_error(sandbox, capsys):
 
 
 def test_an_invalid_manifest_stops_before_any_download(sandbox, monkeypatch, capsys):
-    def explode(url, destination):  # pragma: no cover - must not run
+    def explode(url, destination, *_):  # pragma: no cover - must not run
         raise AssertionError("a malformed manifest is not a download to attempt")
 
     monkeypatch.setattr(fetch, "download", explode)
@@ -635,3 +643,152 @@ def test_an_invalid_manifest_stops_before_any_download(sandbox, monkeypatch, cap
 def test_download_refuses_a_non_https_url(tmp_path):
     with pytest.raises(ValueError, match="non-https"):
         fetch.download("http://example.test/data.csv", tmp_path / "out.csv")
+
+
+# external gate and prepared datasets
+
+
+def test_external_panels_are_refused_without_the_flag():
+    external = public_dataset(id="ext", file="ext.csv", role="external", family_id="ext_family")
+    with pytest.raises(ManifestError, match="refusing to touch external data"):
+        schema.select([external], ["ext"], None, include_held_out=False)
+
+
+def test_external_panels_are_selected_with_the_flag():
+    external = public_dataset(id="ext", file="ext.csv", role="external", family_id="ext_family")
+    chosen = schema.select([external], ["ext"], None, False, include_external=True)
+    assert [d["id"] for d in chosen] == ["ext"]
+
+
+def test_external_panels_are_not_fetched_by_default():
+    """The default roles are development and calibration; an external panel is
+    not swept up by a bare fetch."""
+    external = public_dataset(id="ext", file="ext.csv", role="external", family_id="ext_family")
+    chosen = schema.select([public_dataset(), external], None, None, include_held_out=False)
+    assert all(d["role"] != "external" for d in chosen)
+
+
+def prepared_fields(**overrides) -> dict:
+    fields = {
+        "raw_url": "https://example.org/archive.zip",
+        "raw_sha256": "b" * 64,
+        "raw_bytes": 1234,
+        "prepare": "scripts.prepare_example",
+    }
+    fields.update(overrides)
+    return fields
+
+
+def test_accepts_a_prepared_dataset():
+    assert check_manifest(manifest_of(public_dataset(**prepared_fields()))) == []
+
+
+@pytest.mark.parametrize("field", ["raw_url", "raw_sha256", "raw_bytes", "prepare"])
+def test_a_prepared_dataset_needs_every_raw_field(field):
+    fields = prepared_fields()
+    del fields[field]
+    problems = check_manifest(manifest_of(public_dataset(**fields)))
+    assert any("prepared dataset missing" in p for p in problems)
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("raw_url", "http://example.org/a.zip", "raw_url"),
+        ("raw_sha256", "nothex", "raw_sha256"),
+        ("raw_bytes", 0, "raw_bytes"),
+        ("prepare", "os.system", "scripts.prepare_"),
+    ],
+)
+def test_rejects_malformed_raw_fields(field, value, message):
+    problems = check_manifest(manifest_of(public_dataset(**prepared_fields(**{field: value}))))
+    assert any(message in p for p in problems)
+
+
+def test_fetch_and_prepare_verifies_both_checksums(tmp_path, monkeypatch):
+    """The raw archive is checked before preparation and the panel after it.
+
+    The preparation subprocess is faked: the installed package's import finder
+    resolves `scripts` to the repository, so a stub module elsewhere would not
+    be found, and what this test is about is the two checksums either side.
+    """
+    raw_bytes = b"raw archive bytes"
+    prepared = b"station,date,x\nA,2020-01-01,1\n"
+    monkeypatch.setattr(fetch, "download", lambda url, dest, *_: dest.write_bytes(raw_bytes))
+
+    def fake_run(command, **kwargs):
+        out = command[command.index("--out") + 1]
+        assert command[command.index("--raw") + 1].endswith("stub.raw.zip")
+        pathlib_out = fetch.Path(out)
+        pathlib_out.write_bytes(prepared)
+        return fetch.subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(fetch.subprocess, "run", fake_run)
+
+    dataset = public_dataset(
+        id="stub",
+        file="stub.csv",
+        sha256=hashlib.sha256(prepared).hexdigest(),
+        **prepared_fields(raw_sha256=hashlib.sha256(raw_bytes).hexdigest()),
+    )
+    ok, lines = fetch.process(dataset, tmp_path / "data", check_only=False)
+
+    assert ok, lines
+    assert (tmp_path / "data" / "stub.csv").read_bytes() == prepared
+    assert any("prepared and verified" in line for line in lines)
+
+
+def test_fetch_and_prepare_refuses_a_prepared_file_that_does_not_match(tmp_path, monkeypatch):
+    """A change in the preparation itself is caught by the second checksum."""
+    monkeypatch.setattr(fetch, "download", lambda url, dest, *_: dest.write_bytes(b"raw"))
+
+    def fake_run(command, **kwargs):
+        fetch.Path(command[command.index("--out") + 1]).write_bytes(b"something else")
+        return fetch.subprocess.CompletedProcess(command, 0, "", "")
+
+    monkeypatch.setattr(fetch.subprocess, "run", fake_run)
+    dataset = public_dataset(
+        id="stub",
+        file="stub.csv",
+        sha256="c" * 64,
+        **prepared_fields(raw_sha256=hashlib.sha256(b"raw").hexdigest()),
+    )
+    ok, lines = fetch.process(dataset, tmp_path / "data", check_only=False)
+
+    assert not ok
+    assert any("freshly prepared file" in line for line in lines)
+    assert not (tmp_path / "data" / "stub.csv").exists()
+
+
+def test_fetch_and_prepare_refuses_a_changed_raw_archive(tmp_path, monkeypatch):
+    monkeypatch.setattr(fetch, "download", lambda url, dest, *_: dest.write_bytes(b"different"))
+    dataset = public_dataset(
+        id="stub",
+        file="stub.csv",
+        **prepared_fields(raw_sha256="a" * 64, prepare="scripts.prepare_stub"),
+    )
+    ok, lines = fetch.process(dataset, tmp_path / "data", check_only=False)
+
+    assert not ok
+    assert any("sha256 mismatch" in line for line in lines)
+    assert not (tmp_path / "data" / "stub.csv").exists()
+
+
+# large raw archives
+
+
+def test_a_large_archive_is_not_swept_up_by_a_role_selection():
+    big = public_dataset(
+        id="big", file="big.csv", family_id="big_family", **prepared_fields(raw_bytes=300_000_000)
+    )
+    chosen = schema.select([public_dataset(), big], None, None, include_held_out=False)
+    assert [d["id"] for d in chosen] == [public_dataset()["id"]]
+
+
+def test_a_large_archive_is_fetched_when_named_or_allowed():
+    big = public_dataset(
+        id="big", file="big.csv", family_id="big_family", **prepared_fields(raw_bytes=300_000_000)
+    )
+    by_name = schema.select([big], ["big"], None, include_held_out=False)
+    by_flag = schema.select([big], None, None, False, include_large=True)
+    assert [d["id"] for d in by_name] == ["big"] == [d["id"] for d in by_flag]

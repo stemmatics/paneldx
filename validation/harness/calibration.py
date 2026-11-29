@@ -174,11 +174,18 @@ def collect(datasets, protocol, grid, data_dir, progress=True) -> list[Measureme
 
     The fixed values come from the grid file, so the measurement is the one the
     grid describes rather than the one today's defaults would produce.
+
+    The recorded 0.5.0 result is not reproducible from here. One of the grid's
+    four axes, `minimum_null_gap`, was removed in 0.6.0 when the per-column
+    permutation test replaced it, and evidence now counts persistence as well
+    as invariants. Re-running this module measures a different quantity; the
+    0.5.0 result stands as a record of what was decided then, and
+    validation/protocol/protocol.json marks it superseded.
     """
     fixed = grid["fixed"]
     permissive = KeyValidationPolicy(
         minimum_entities=1,
-        minimum_null_gap=-1.0,
+        minimum_usable_columns=1,
         invariant_violation_rate=fixed["invariant_violation_rate"],
         monotone_violation_rate=fixed["monotone_violation_rate"],
         minimum_periods_per_entity=fixed["minimum_periods_per_entity"],
@@ -242,7 +249,7 @@ def grid_points(grid: dict) -> list[dict]:
     fields = sorted(grid["grid"])
     points = []
     for values in product(*(grid["grid"][field] for field in fields)):
-        candidate = dict(zip(fields, values))
+        candidate = dict(zip(fields, values, strict=True))
         if candidate["weak_evidence_fraction"] >= candidate["supported_evidence_fraction"]:
             continue
         points.append(candidate)

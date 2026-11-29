@@ -11,8 +11,24 @@ repos:
       - id: check-yaml
       - id: check-toml
       - id: check-merge-conflict
+      # 200 KB for the project. Source, docs and manifests have no business
+      # being larger, and the limit is there to catch a binary committed by
+      # accident.
       - id: check-added-large-files
         args: [--maxkb=200]
+        exclude: ^validation/results/
+      # Recorded benchmark results are the exception, and they are excepted
+      # rather than allowed to erode the limit above. A run's cases.csv.gz
+      # holds one row per case, so it grows with the benchmark: 172 KB at
+      # v0.4.0, 250 KB at gateA2, 281 KB at gateA3 once late_window_damage
+      # added four levels per panel. These files are the evidence behind every
+      # claim in the protocol and they belong in the repository beside it.
+      # 2 MB leaves room for the benchmark to keep growing while still
+      # stopping a raw panel or a stray archive from being committed here.
+      - id: check-added-large-files
+        name: check for added large files (validation results)
+        args: [--maxkb=2048]
+        files: ^validation/results/
       # Cheap, offline, no baseline file to drift. The authoritative secret
       # gate is GitHub push protection plus the scan in security.yml; this
       # catches the one case that is unrecoverable once pushed.
@@ -25,16 +41,35 @@ repos:
         args: [--fix]
       - id: ruff-format
 
-  # Pre-push only. These run in the active environment, so install the dev
-  # extras first: pip install -e ".[dev,excel,parquet]"
+  # Pre-push only. `language: system` runs these with whatever `python3` is on
+  # PATH — running `.venv/bin/pre-commit` is not enough, because that does not
+  # put the virtualenv on PATH. Activate it first:
+  #
+  #     source .venv/bin/activate
+  #     pre-commit run --hook-stage pre-push --all-files
+  #
+  # The interpreter guard below turns the wrong python3 into one clear line
+  # instead of an ImportError from inside a test module.
   #
   # Order matters: the data fetch has to precede pytest, or the validation
   # tests skip and the coverage gate measures less than it claims to.
   - repo: local
     hooks:
+      - id: python-version
+        name: the hooks need the project interpreter, not the system one
+        entry: >-
+          python3 -c "import sys; sys.version_info >= (3, 11) or
+          sys.exit('paneldx needs Python 3.11+, but python3 here is %d.%d.
+          Activate the project virtualenv: source .venv/bin/activate'
+          % sys.version_info[:2])"
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]
+
       - id: validation-data
         name: fetch and verify validation panels (sha256)
-        entry: python3 scripts/fetch_validation_data.py
+        entry: python3 -m scripts.fetch_validation_data
         language: system
         pass_filenames: false
         always_run: true

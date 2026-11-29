@@ -1,0 +1,14 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+beijing_air_quality,uci_beijing_air_quality,development,inconclusive,False,0,0,140,31,0.0,0.8142857142857143,0,0,False,0.8068,388
+cigar,baltagi_us_state_cigarettes,calibration,pass,False,80,43,10,38,0.44166666666666665,0.1282051282051282,0,0,False,1.0111,388
+crime,cornwell_trumbull_nc_crime,calibration,pass,False,66,52,10,43,0.4083333333333334,0.11904761904761904,0,0,False,4.1166,388
+electricity_load,uci_electricity_load_diagrams,development,warn,False,0,138,9,24,0.5597222222222222,0.12051282051282051,0,0,False,6.3843,388
+emplUK,arellano_bond_uk_firms,development,pass,False,53,69,10,39,0.44305555555555554,0.11904761904761904,0,0,True,1.4869,388
+gasoline,baltagi_griffin_oecd_gasoline,development,inconclusive,False,0,8,132,31,0.044444444444444446,0.7794871794871795,0,0,False,0.1069,388
+grunfeld,grunfeld_investment,development,inconclusive,False,0,0,140,31,0.0,0.8,0,0,False,0.0501,388
+laborsupply,psid,calibration,pass,False,89,30,10,42,0.46388888888888885,0.1282051282051282,0,0,False,4.7111,388
+online_retail_ii,uci_online_retail_ii,development,pass,False,47,95,10,19,0.3833333333333333,0.11904761904761904,13,0,False,28.2441,388
+parity,coakley_fuertes_smith_parity,calibration,inconclusive,False,0,0,140,31,0.0,0.7846153846153846,0,0,False,0.1956,388
+produc,munnell_us_state_production,development,pass,False,60,60,10,41,0.4083333333333334,0.11904761904761904,0,0,False,1.1252,388
+snmesp,alonso_borrego_arellano_spain_firms,calibration,warn,False,0,119,10,42,0.4263888888888889,0.1282051282051282,0,0,False,5.6612,388
+sumhes,penn_world_table_mark5,calibration,pass,False,85,34,10,42,0.4263888888888889,0.11904761904761904,0,0,False,2.0924,388

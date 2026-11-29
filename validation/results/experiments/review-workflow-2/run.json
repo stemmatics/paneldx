@@ -1,0 +1,60 @@
+{
+  "commit": "021339e1da234cf610b8f91dddbdb7ccbe6d5c02",
+  "paneldx_version": "0.5.2",
+  "protocol_version": "3.26.0",
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "profile": "full",
+  "panels": [
+    "grunfeld",
+    "emplUK",
+    "produc",
+    "gasoline",
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes",
+    "beijing_air_quality",
+    "online_retail_ii",
+    "electricity_load"
+  ],
+  "plan": {
+    "none": [
+      0.0
+    ],
+    "partial_corruption": [
+      0.1,
+      0.3
+    ],
+    "late_window_damage": [
+      0.1,
+      0.3
+    ],
+    "entity_merge": [
+      0.05,
+      0.1
+    ],
+    "entity_split": [
+      0.05,
+      0.1
+    ]
+  },
+  "budgets": [
+    10,
+    20,
+    50
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "cases": 1053,
+  "elapsed_seconds": 2173.0,
+  "failures": [],
+  "held_out_opened": false
+}

@@ -1,0 +1,17 @@
+panel                  | clean                                  | shuffled
+grunfeld               | inconclusive/insufficient_evidence share n/a p n/a | inconclusive/insufficient_evidence share n/a p n/a   (0s)
+emplUK                 | pass/supported share 0.72 p 0.000      | warn/no_linkage_information share 0.05 p 0.611   (8s)
+produc                 | pass/supported share 0.82 p 0.000      | warn/no_linkage_information share 0.04 p 0.803   (8s)
+gasoline               | inconclusive/insufficient_evidence share n/a p n/a | inconclusive/insufficient_evidence share n/a p n/a   (1s)
+cigar                  | pass/supported share 0.87 p 0.000      | warn/no_linkage_information share 0.05 p 0.645   (12s)
+crime                  | pass/supported share 0.79 p 0.000      | warn/no_linkage_information share 0.04 p 0.855   (19s)
+laborsupply            | pass/supported share 0.73 p 0.000      | warn/no_linkage_information share 0.05 p 0.738   (27s)
+parity                 | inconclusive/insufficient_evidence share n/a p n/a | inconclusive/insufficient_evidence share n/a p n/a   (4s)
+snmesp                 | warn/persistence_only share 0.91 p 0.000 | warn/no_linkage_information share 0.05 p 0.431   (26s)
+sumhes                 | pass/supported share 0.79 p 0.000      | warn/no_linkage_information share 0.05 p 0.313   (12s)
+beijing_air_quality    | inconclusive/insufficient_evidence share n/a p n/a | inconclusive/insufficient_evidence share n/a p n/a   (52s)
+online_retail_ii       | pass/supported share 0.22 p 0.000      | warn/no_linkage_information share 0.05 p 0.793   (117s)
+electricity_load       | warn/persistence_only share 0.71 p 0.000 | inconclusive/no_within_entity_continuity share 0.05 p 0.001   (34s)
+
+clean panels claiming no linkage: 0 of 13  (gate: 0)
+shuffled panels caught: 8 of 9 that reach measurement

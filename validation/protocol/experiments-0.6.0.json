@@ -1,0 +1,248 @@
+{
+  "schema_version": "0.6.0",
+  "protocol_version": "3.33.3",
+  "frozen_on": "2026-09-06",
+  "frozen_before_any_result": true,
+  "note": "The 0.6.0 experiment specification. Measures, thresholds, seeds, folds and permutation counts are fixed here before any 0.6.0 result is produced, so that a comparison between alternatives cannot be chosen after the fact. Changing an entry is a protocol amendment, recorded with its date and reason.",
+  "seeds": {
+    "shuffle_seed": 0,
+    "split_random_state": 0,
+    "permutation_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "seed_stability_runs": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "Seed-stability runs report the full range across seeds, not the mean alone."
+  },
+  "persistence_evidence": {
+    "primary_result": "persistence_supported_fraction",
+    "permutations": {
+      "runs": 199,
+      "note": "One count for every run. Puts the p floor at 0.005, under the 0.05 alpha."
+    },
+    "control": "within_period_entity_shuffle",
+    "alpha": 0.05,
+    "multiplicity_correction": "benjamini_hochberg",
+    "numeric_measure": "within-entity lag-1 Pearson correlation over adjacent periods only",
+    "categorical_measure": "share of adjacent within-entity steps with an unchanged value",
+    "categorical_skip_if_distinct_fraction_above": 0.5,
+    "minimum_adjacent_steps": 20,
+    "minimum_usable_columns": 3,
+    "verdict_thresholds": {
+      "pass_supported_fraction": 0.4,
+      "pass_minimum_supported_columns": 2,
+      "warn_supported_fraction": 0.15,
+      "note": "Below the warn fraction, or with fewer than the minimum usable columns, the verdict is inconclusive. Persistence alone reaches at most warn; pass also requires an invariant or a counter. No threshold here can produce fail.",
+      "requires_corroboration_for_pass": true
+    },
+    "sampling": {
+      "max_cells": 200000,
+      "max_entities": 5000,
+      "minimum_periods": 30,
+      "windows": 20,
+      "minimum_window": 20,
+      "note": "Both axes. Periods in consecutive blocks; the windows are recorded in the report."
+    }
+  },
+  "rekey_fingerprint": {
+    "primary_result": "fingerprint_detection_rate",
+    "rank_correlation_threshold": 0.98,
+    "rank_correlation": "spearman, computed within each period; the weakest period decides",
+    "reason_code": "positional_key_detected",
+    "verdict": "fail",
+    "note": "One condition. The three-condition version caught three of ten rekeyed development panels; see protocol amendment 3.4.0.",
+    "minimum_periods": 3,
+    "single_column_keys_only": true,
+    "excludes_identifier_like_columns": true,
+    "identifier_like_share": 0.99
+  },
+  "future_information": {
+    "primary_result": "future_information_detection_rate",
+    "model": "ordinary least squares on the standardised feature, linear only in 0.6.0",
+    "splits": {
+      "folds": 5,
+      "repeats": 5,
+      "entity_grouped": true,
+      "note": "No entity appears in both training and test folds."
+    },
+    "comparison": "out-of-fold score predicting the target at t-1 against the score predicting it at t",
+    "flag_margin": 0.05,
+    "margin_note": "The t-1 score must exceed the t score by this margin before a feature is flagged, so ordinary noise does not.",
+    "also_flag_change_precedence": true,
+    "minimum_periods": 3,
+    "minimum_rows": 200,
+    "minimum_groups": 10,
+    "injection": {
+      "procedure": "future_information_injection",
+      "planted_forms": [
+        "shift_minus_one",
+        "centred_window",
+        "end_of_period_aggregate",
+        "next_period_flag",
+        "cumulative_to_end"
+      ],
+      "clean_controls": [
+        "lagged",
+        "current",
+        "past_only_entity_mean",
+        "random",
+        "autoregressive_term"
+      ],
+      "gate": "5 of 5 planted flagged and 0 of 5 clean flagged at default settings, seeds 0, 1, 2"
+    }
+  },
+  "synthetic_cases": {
+    "persistence": [
+      "ar1_rho_0.9",
+      "ar1_rho_0.5",
+      "ar1_rho_0.0",
+      "categorical_sticky",
+      "categorical_volatile",
+      "no_invariant_columns",
+      "feature_poor_panel",
+      "near_unique_column"
+    ],
+    "fingerprint": [
+      "positional_key_sorted_by_value",
+      "positional_key_sorted_by_rank",
+      "genuine_key_with_one_sticky_column",
+      "genuine_key_with_stable_id_range"
+    ],
+    "future_information": [
+      "shift_minus_one",
+      "centred_rolling_mean",
+      "end_of_year_aggregate_joined_to_mid_year",
+      "next_period_flag",
+      "cumulative_to_end"
+    ]
+  },
+  "control_cases_that_must_not_be_flagged": [
+    "ar1_rho_0.0",
+    "categorical_volatile",
+    "genuine_key_with_one_sticky_column",
+    "genuine_key_with_stable_id_range",
+    "sticky_target_no_leak",
+    "trend_target_no_leak",
+    "autoregressive_target_no_leak",
+    "lagged_feature_backward_only",
+    "null_features"
+  ],
+  "aggregation": {
+    "order": "within dataset, then within family, then across families",
+    "uncertainty": "bootstrap over families, reporting the number of families",
+    "abstention_reported_with_errors": true
+  },
+  "ablations": [
+    "persistence evidence on versus invariants and counters only",
+    "20 permutations versus 200",
+    "alpha 0.01 versus 0.05",
+    "fingerprint thresholds 0.98 versus 0.95",
+    "future information with and without change-precedence flagging"
+  ],
+  "target_reconstruction": {
+    "primary_result": "nonlinear_reconstruction_score",
+    "linear_model": {
+      "regression": "ridge",
+      "classification": "logistic_regression"
+    },
+    "nonlinear_model": {
+      "regression": "hist_gradient_boosting_regressor",
+      "classification": "hist_gradient_boosting_classifier",
+      "max_depth": 3,
+      "note": "Shallow and untuned. A deeper model would fit the fold rather than the composition."
+    },
+    "folds": 5,
+    "repeats": 5,
+    "split_views": [
+      "entity_grouped",
+      "forward_time"
+    ],
+    "forward_time_gap": 1,
+    "control": "within_entity_circular_shift",
+    "regression_scores": [
+      "r2",
+      "mae",
+      "constant_baseline_r2"
+    ],
+    "classification_scores": [
+      "roc_auc",
+      "balanced_accuracy",
+      "log_loss"
+    ],
+    "reports_every_fold_and_repeat": true,
+    "multiplicity_correction": "benjamini_hochberg",
+    "alpha": 0.05,
+    "minimum_entities": 20,
+    "minimum_rows_per_fold": 50,
+    "requires_extra": "ml",
+    "abstains_when": [
+      "the ml extra is absent",
+      "too few entities for entity-grouped folds",
+      "too few periods for forward-time folds with the declared gap",
+      "a classification target has fewer than two classes in a fold"
+    ],
+    "note": "No tuning on an evaluation fold. Preprocessing is fitted inside each training fold only. Every seed is recorded."
+  },
+  "synthetic_leakage_cases": {
+    "planted": [
+      "linear_sum",
+      "weighted_sum",
+      "product",
+      "xor",
+      "threshold",
+      "ratio",
+      "square",
+      "absolute_value",
+      "piecewise",
+      "periodic",
+      "direct_copy",
+      "lagged_target",
+      "future_target",
+      "post_outcome_variable",
+      "entity_id_proxy"
+    ],
+    "controls_that_must_not_be_flagged": [
+      "null_features",
+      "autoregressive_target_predictable_from_its_own_past",
+      "trending_target"
+    ],
+    "note": "Every planted case the linear model misses must be caught by the non-linear one. Every control must be reported as not leakage."
+  },
+  "entity_continuity": {
+    "primary_result": "contaminated_fraction",
+    "estimate": "two-component mixture in log step-size space; stranger density from the within-period shuffle; EM for the share, search for the real scale",
+    "shuffles": 5,
+    "bootstrap_draws": 100,
+    "kde_bandwidth": "1.06 * sd * n^(-1/5)",
+    "real_scale_range": [
+      0.02,
+      1.0
+    ],
+    "stranger_check": "flagged-set persistence placed between the stranger mean and the unflagged mean",
+    "verdict_thresholds": {
+      "fail_contaminated_low": 0.35,
+      "warn_contaminated_fraction": 0.06,
+      "warn_contaminated_low": 0.05,
+      "stranger_persistence_margin": 0.5,
+      "status": "margin and warn calibrated on the calibration split; fail line unidentified (0.30/0.35/0.40 scored identically) and kept provisional",
+      "note": "warn won from the grid's lower edge and is not extended post hoc. At margin 0 the estimate never drives a verdict."
+    },
+    "produces_fail": true,
+    "deprecated": "discontinuous_share, kept one release",
+    "does_not_detect": "entity_split; both halves keep coherent histories"
+  }
+}

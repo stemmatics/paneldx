@@ -1,0 +1,6 @@
+violations 0 []
+max ratio tail/bound 1.0000000000000384 (40, 0, 0, np.float64(0.030384615384615385), 35, np.float64(4.42590574766428e-48), 4.425905747664111e-48)
+random-vector violations of independent_trials_tail: 0
+n=50 e=0.05: k=3 in (ne, ne+1): code returns 1, sup over {0,a,1} vectors of P(S>=k)=0.579
+n=60 e=0.01: k=1 in (ne, ne+1): code returns 1, sup over {0,a,1} vectors of P(S>=k)=0.600
+PYTHONPATH=. .venv/bin/python $D/$s.py  401.37s user 12.47s system 14% cpu 46:23.14 total

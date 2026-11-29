@@ -1,0 +1,42 @@
+{
+  "commit": "12c18857437ea61a4b45a3965140a46b698c8e90",
+  "paneldx_version": "0.5.2",
+  "protocol_version": "3.26.0",
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "profile": "full",
+  "panels": [
+    "grunfeld",
+    "emplUK",
+    "produc",
+    "gasoline",
+    "beijing_air_quality",
+    "online_retail_ii",
+    "electricity_load"
+  ],
+  "damage": [
+    0.0,
+    0.1,
+    0.2,
+    0.5
+  ],
+  "controls": {
+    "missing_entity_keys": 0.1,
+    "missing_time_values": 0.1,
+    "period_gaps": 0.1,
+    "panel_attrition": 0.1
+  },
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "cases": 280,
+  "elapsed_seconds": 568.2,
+  "failures": [],
+  "held_out_opened": false
+}

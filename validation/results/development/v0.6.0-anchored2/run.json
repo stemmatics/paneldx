@@ -1,0 +1,63 @@
+{
+  "profile": "development",
+  "protocol_version": "3.19.2",
+  "manifest_version": "1.3.0",
+  "paneldx_version": "0.5.2",
+  "policy": {
+    "invariant_violation_rate": 0.02,
+    "monotone_violation_rate": 0.05,
+    "duplicate_cell_rate": 0.01,
+    "alpha": 0.05,
+    "pass_supported_fraction": 0.4,
+    "pass_minimum_supported_columns": 2,
+    "warn_supported_fraction": 0.15,
+    "minimum_usable_columns": 3,
+    "fail_discontinuous_share": 0.3,
+    "warn_discontinuous_share": 0.15,
+    "fail_contaminated_low": 0.35,
+    "warn_contaminated_fraction": 0.06,
+    "warn_contaminated_low": 0.05,
+    "contamination_rise_warn": 0.1,
+    "stranger_persistence_margin": 0.5,
+    "no_continuity_share": 0.7,
+    "minimum_entities": 20,
+    "minimum_periods_per_entity": 2,
+    "minimum_steps": 20,
+    "sample_cells": 200000,
+    "sample_entities": 5000,
+    "sample_minimum_periods": 30
+  },
+  "held_out_excluded": [
+    "airfare",
+    "jtrain",
+    "males",
+    "municipalities",
+    "murder",
+    "usseatbelts"
+  ],
+  "datasets": [
+    "grunfeld",
+    "emplUK",
+    "produc",
+    "gasoline",
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes",
+    "beijing_air_quality",
+    "online_retail_ii",
+    "electricity_load"
+  ],
+  "cases": 5044,
+  "cases_excluded_no_effect": 30,
+  "corruptions_declared_not_run": [
+    {
+      "id": "future_information_injection",
+      "implemented_in": "0.6.0 Workstream B (Task 7); until then the benchmark records it as declared and not run"
+    }
+  ],
+  "workers": 7,
+  "elapsed_seconds": 3725.2
+}

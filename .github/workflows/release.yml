@@ -44,7 +44,7 @@ jobs:
 
   # The whole of CI, not a subset of it. Calling the workflow instead of
   # copying its steps is what keeps release parity true as CI changes: lint,
-  # typecheck, the 3.9/3.11/3.13 matrix with coverage, the clean-wheel build,
+  # typecheck, the 3.11/3.12/3.13 matrix with coverage, the clean-wheel build,
   # the dependency floor and the security audit all run here.
   ci:
     needs: metadata

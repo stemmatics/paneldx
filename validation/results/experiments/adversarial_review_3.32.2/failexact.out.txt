@@ -1,0 +1,17 @@
+max P(fail)/alpha over 13728 configs:
+  ratio=0.8569 N=60 e=0.2 q=0.05 alpha=0.05 ones=0,r=60,a=0.2
+  ratio=0.8387 N=15 e=0.2 q=0.4 alpha=0.01 ones=0,r=15,a=0.2
+  ratio=0.8027 N=12 e=0.2 q=0.1 alpha=0.05 ones=0,r=12,a=0.2
+  ratio=0.7978 N=60 e=0.2 q=0.05 alpha=0.05 ones=1,r=59,a=0.186
+  ratio=0.7846 N=60 e=0.2 q=0.05 alpha=0.01 ones=0,r=60,a=0.2
+  ratio=0.7807 N=40 e=0.05 q=0.05 alpha=0.01 ones=0,r=40,a=0.05
+  ratio=0.7708 N=12 e=0.2 q=0.3 alpha=0.01 ones=0,r=12,a=0.2
+  ratio=0.7666 N=60 e=0.2 q=0.6 alpha=0.01 ones=0,r=60,a=0.2
+  ratio=0.7646 N=60 e=0.01 q=0.4 alpha=0.05 ones=0,r=60,a=0.01
+  ratio=0.7539 N=40 e=0.2 q=0.2 alpha=0.01 ones=0,r=40,a=0.2
+  ratio=0.7506 N=60 e=0.01 q=0.4 alpha=0.05 ones=0,r=30,a=0.02
+  ratio=0.7494 N=40 e=0.2 q=0.2 alpha=0.05 ones=0,r=40,a=0.2
+  ratio=0.7444 N=60 e=0.2 q=0.6 alpha=0.05 ones=0,r=60,a=0.2
+  ratio=0.7390 N=60 e=0.2 q=0.05 alpha=0.05 ones=2,r=58,a=0.172
+  ratio=0.7364 N=60 e=0.2 q=0.4 alpha=0.05 ones=0,r=60,a=0.2
+PYTHONPATH=. .venv/bin/python $D/$s.py  34.28s user 1.22s system 18% cpu 3:12.00 total

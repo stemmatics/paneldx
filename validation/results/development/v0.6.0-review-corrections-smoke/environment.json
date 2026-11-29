@@ -1,0 +1,15 @@
+{
+  "paneldx_version": "0.5.2",
+  "python": "3.12.13",
+  "numpy": "2.5.2",
+  "pandas": "3.0.5",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit",
+  "profile": "smoke",
+  "n_shuffles": 3,
+  "seeds": [
+    0
+  ],
+  "roles": [
+    "development"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "frozen_on": "2026-09-06",
+  "note": "Frozen before the calibration was run. The thresholds, the metrics, the seeds, the levels and the selection rule are recorded here rather than read from the running code, so a later change to a default cannot rewrite what this was measured against.",
+  "protocol_version_at_freeze": "3.6.0",
+  "split": "calibration",
+  "datasets": [
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes"
+  ],
+  "development_and_held_out_are_excluded": true,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "levels": "as declared per corruption in protocol.json",
+  "grid": {
+    "fail_discontinuous_share": [
+      0.25,
+      0.3,
+      0.35
+    ],
+    "warn_discontinuous_share": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "no_continuity_share": [
+      0.5,
+      0.6,
+      0.7
+    ]
+  },
+  "constraints": [
+    "warn_discontinuous_share < fail_discontinuous_share",
+    "fail_discontinuous_share < no_continuity_share"
+  ],
+  "fixed": {
+    "alpha": 0.05,
+    "pass_supported_fraction": 0.4,
+    "warn_supported_fraction": 0.15,
+    "minimum_usable_columns": 3,
+    "minimum_entities": 20,
+    "note": "Not in the grid: these enter the evidence verdict rather than the continuity decision."
+  },
+  "metrics": {
+    "unsafe_acceptance": "share of broken-key cases reported pass or warn, averaged within a dataset, then within a family",
+    "false_rejection": "share of correct-key cases reported fail, averaged within a dataset, then within a family",
+    "inconclusive": "share of all cases reported inconclusive, averaged within a dataset, then within a family"
+  },
+  "selection_order": [
+    "false rejection of zero is a hard constraint, not a tie-break",
+    "lowest unsafe acceptance",
+    "lowest inconclusive rate",
+    "fewest thresholds moved from the provisional values 0.30 / 0.15 / 0.60",
+    "lexicographic on the threshold values, so the choice is deterministic"
+  ],
+  "provisional_defaults": {
+    "fail_discontinuous_share": 0.3,
+    "warn_discontinuous_share": 0.15,
+    "no_continuity_share": 0.6,
+    "note": "The values the grid is measured against. Frozen here, not read from paneldx.policy, which this calibration may go on to change."
+  },
+  "prohibited": "Any weighted score invented after seeing results. The order above is a strict lexicographic tie-break, decided in advance.",
+  "status": "run 2026-09-06; result in validation/results/calibration/v0.6.0/calibration.json"
+}

@@ -1,0 +1,328 @@
+{
+  "protocol_version": "3.7.0",
+  "grid_frozen_on": "2026-09-06",
+  "split": "calibration",
+  "datasets": [
+    "cigar",
+    "crime",
+    "laborsupply",
+    "parity",
+    "snmesp",
+    "sumhes"
+  ],
+  "cases_measured": 2076,
+  "selection_order": [
+    "false rejection of zero is a hard constraint, not a tie-break",
+    "lowest unsafe acceptance",
+    "highest flag rate",
+    "lowest inconclusive rate",
+    "fewest thresholds moved from the provisional values 0.35 / 0.08 / 0.25",
+    "lexicographic on the threshold values, so the choice is deterministic"
+  ],
+  "provisional_defaults": {
+    "fail_contaminated_low": 0.35,
+    "warn_contaminated_fraction": 0.08,
+    "stranger_persistence_margin": 0.25
+  },
+  "chosen": {
+    "fail_contaminated_low": 0.35,
+    "stranger_persistence_margin": 0.5,
+    "warn_contaminated_fraction": 0.06,
+    "unsafe_acceptance": 0.4707379134860051,
+    "flag_rate": 0.4541984732824427,
+    "false_rejection": 0.0,
+    "inconclusive": 0.03420038535645472
+  },
+  "runners_up": [
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.4707379134860051,
+      "flag_rate": 0.4541984732824427,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.4707379134860051,
+      "flag_rate": 0.4541984732824427,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    }
+  ],
+  "all_points": [
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.707379134860051,
+      "flag_rate": 0.21755725190839695,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.5966921119592875,
+      "flag_rate": 0.3282442748091603,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.6043256997455471,
+      "flag_rate": 0.3206106870229008,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.6081424936386769,
+      "flag_rate": 0.31679389312977096,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.4707379134860051,
+      "flag_rate": 0.4541984732824427,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.3,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.4872773536895674,
+      "flag_rate": 0.4376590330788804,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.707379134860051,
+      "flag_rate": 0.21755725190839695,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.5966921119592875,
+      "flag_rate": 0.3282442748091603,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.6043256997455471,
+      "flag_rate": 0.3206106870229008,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.6081424936386769,
+      "flag_rate": 0.31679389312977096,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.4707379134860051,
+      "flag_rate": 0.4541984732824427,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.35,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.4872773536895674,
+      "flag_rate": 0.4376590330788804,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.7048346055979645,
+      "flag_rate": 0.22010178117048348,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.0,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.707379134860051,
+      "flag_rate": 0.21755725190839695,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.5966921119592875,
+      "flag_rate": 0.3282442748091603,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.6043256997455471,
+      "flag_rate": 0.3206106870229008,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.25,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.6081424936386769,
+      "flag_rate": 0.31679389312977096,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.06,
+      "unsafe_acceptance": 0.4707379134860051,
+      "flag_rate": 0.4541984732824427,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.08,
+      "unsafe_acceptance": 0.48346055979643765,
+      "flag_rate": 0.4414758269720102,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    },
+    {
+      "fail_contaminated_low": 0.4,
+      "stranger_persistence_margin": 0.5,
+      "warn_contaminated_fraction": 0.1,
+      "unsafe_acceptance": 0.4872773536895674,
+      "flag_rate": 0.4376590330788804,
+      "false_rejection": 0.0,
+      "inconclusive": 0.03420038535645472
+    }
+  ]
+}

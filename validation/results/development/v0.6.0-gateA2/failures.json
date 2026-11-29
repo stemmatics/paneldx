@@ -1,0 +1,4567 @@
+{
+  "note": "Every miss from the run, recorded rather than filtered out.",
+  "false_rejections_on_documented_keys": [],
+  "unsafe_acceptances": [
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "crime",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 5,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 6,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_merge",
+      "level": 0.1,
+      "seed": 8,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "within_period_shuffle",
+      "level": 1.0,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.05,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.02,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.05,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.1,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.2,
+      "seed": 9,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 1,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 2,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 3,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 4,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 5,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 6,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 7,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 8,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 9,
+      "status": "warn"
+    }
+  ],
+  "false_rejections_when_key_correct": [
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.005,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.005,
+      "seed": 1
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.01,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.05,
+      "seed": 2
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.05,
+      "seed": 7
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_entity_keys",
+      "level": 0.1,
+      "seed": 2
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.005,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.005,
+      "seed": 4
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.005,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.005,
+      "seed": 6
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.005,
+      "seed": 7
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.01,
+      "seed": 1
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.01,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.01,
+      "seed": 7
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.02,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.05,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.05,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.1,
+      "seed": 3
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.1,
+      "seed": 4
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.1,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "missing_time_values",
+      "level": 0.1,
+      "seed": 6
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.05,
+      "seed": 1
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.05,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.05,
+      "seed": 7
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.05,
+      "seed": 9
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.1,
+      "seed": 3
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.1,
+      "seed": 4
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.1,
+      "seed": 5
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.2,
+      "seed": 1
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "panel_attrition",
+      "level": 0.2,
+      "seed": 7
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.05,
+      "seed": 3
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.1,
+      "seed": 1
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.1,
+      "seed": 3
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.1,
+      "seed": 9
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.2,
+      "seed": 4
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "period_gaps",
+      "level": 0.2,
+      "seed": 8
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "feature_poor_panel",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "feature_poor_panel",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "panel_attrition",
+      "level": 0.2,
+      "seed": 3
+    }
+  ],
+  "missed_contradictions": [],
+  "excluded_no_effect": [
+    {
+      "dataset_id": "grunfeld",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "grunfeld",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "grunfeld",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "cigar",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "laborsupply",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "parity",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "parity",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "parity",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "snmesp",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "sumhes",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "beijing_air_quality",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "beijing_air_quality",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "invariant_column_removal",
+      "level": 2,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    }
+  ],
+  "sensitivity_failures": [
+    {
+      "dataset_id": "beijing_air_quality",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "cigar",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.1
+        ],
+        "monotone": false,
+        "moves": true,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "crime",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.2,
+          0.1,
+          0.0,
+          0.0
+        ],
+        "monotone": false,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "electricity_load",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "gasoline",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "grunfeld",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.1,
+          0.1,
+          0.0,
+          0.0,
+          0.1,
+          0.0
+        ],
+        "monotone": false,
+        "moves": true,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "parity",
+      "curve": {
+        "levels": [
+          0.01,
+          0.02,
+          0.05,
+          0.1,
+          0.2,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    }
+  ]
+}

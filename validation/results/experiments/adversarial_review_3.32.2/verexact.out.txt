@@ -1,0 +1,17 @@
+configs 27020
+  ratio=0.2916 P=0.01458 N=100 e=0.05 alpha=0.05 vs=0.330 theta=0.330 q=0.1 rand e
+  ratio=0.2897 P=0.01449 N=100 e=0.2 alpha=0.05 vs=0.360 theta=0.360 q=0.1 rand e
+  ratio=0.2889 P=0.01445 N=100 e=0.05 alpha=0.05 vs=0.300 theta=0.300 q=0.1 rand e
+  ratio=0.2874 P=0.01437 N=100 e=0.05 alpha=0.05 vs=0.330 theta=0.330 q=0.1 fixed+frac
+  ratio=0.2850 P=0.01425 N=100 e=0.05 alpha=0.05 vs=0.300 theta=0.300 q=0.1 fixed+frac
+  ratio=0.2786 P=0.01393 N=100 e=0.2 alpha=0.05 vs=0.400 theta=0.400 q=0.1 rand e
+  ratio=0.2760 P=0.01380 N=100 e=0.01 alpha=0.05 vs=0.290 theta=0.290 q=0.1 rand e
+  ratio=0.2757 P=0.01379 N=100 e=0.01 alpha=0.05 vs=0.290 theta=0.290 q=0.1 fixed+frac
+  ratio=0.2756 P=0.01378 N=100 e=0.05 alpha=0.05 vs=0.180 theta=0.180 q=0.2 rand e
+  ratio=0.2739 P=0.01370 N=100 e=0.01 alpha=0.05 vs=0.320 theta=0.320 q=0.1 rand e
+  ratio=0.2736 P=0.01368 N=100 e=0.01 alpha=0.05 vs=0.320 theta=0.320 q=0.1 fixed+frac
+  ratio=0.2730 P=0.01365 N=60 e=0.2 alpha=0.05 vs=0.300 theta=0.300 q=0.2 rand e
+  ratio=0.2729 P=0.01365 N=100 e=0.2 alpha=0.05 vs=0.440 theta=0.440 q=0.1 rand e
+  ratio=0.2718 P=0.01359 N=100 e=0.2 alpha=0.05 vs=0.360 theta=0.360 q=0.1 fixed+frac
+  ratio=0.2684 P=0.01342 N=100 e=0.2 alpha=0.05 vs=0.210 theta=0.210 q=0.2 rand e
+PYTHONPATH=. .venv/bin/python $D/$s.py  53.59s user 3.62s system 19% cpu 4:59.55 total

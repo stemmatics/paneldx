@@ -1,0 +1,1738 @@
+[
+  {
+    "dataset_id": "beijing_air_quality",
+    "family_id": "uci_beijing_air_quality",
+    "role": "development",
+    "documented_key_status": "inconclusive",
+    "documented_key_reason": "insufficient_evidence",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.0,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.8214285714285714,
+    "broken_key": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 7,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 2,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 13,
+      "fail": 0,
+      "runs": 13,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 0,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        0.0,
+        0.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 0.4302,
+    "cases": 25
+  },
+  {
+    "dataset_id": "electricity_load",
+    "family_id": "uci_electricity_load_diagrams",
+    "role": "development",
+    "documented_key_status": "warn",
+    "documented_key_reason": "persistence_only",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.5,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.11538461538461539,
+    "broken_key": {
+      "pass": 0,
+      "warn": 6,
+      "inconclusive": 1,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.6,
+      "safe_stop_rate": 0.4
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 2,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 0,
+        "warn": 2,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 2,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 0,
+        "warn": 2,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 0,
+      "warn": 11,
+      "inconclusive": 1,
+      "fail": 0,
+      "runs": 12,
+      "unsafe_acceptance_rate": 0.9166666666666666,
+      "safe_stop_rate": 0.08333333333333333
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 6,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        1.0,
+        1.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 2.1494,
+    "cases": 25
+  },
+  {
+    "dataset_id": "emplUK",
+    "family_id": "arellano_bond_uk_firms",
+    "role": "development",
+    "documented_key_status": "pass",
+    "documented_key_reason": "supported",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.5,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.10714285714285714,
+    "broken_key": {
+      "pass": 4,
+      "warn": 2,
+      "inconclusive": 1,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.6,
+      "safe_stop_rate": 0.4
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 1,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.5,
+        "safe_stop_rate": 0.5,
+        "unsafe_acceptance_rate_status_only": 0.5,
+        "flag_rate": 0.5
+      },
+      "entity_split": {
+        "pass": 2,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.5,
+        "safe_stop_rate": 0.5,
+        "unsafe_acceptance_rate_status_only": 0.5,
+        "flag_rate": 0.5
+      },
+      "partial_corruption": {
+        "pass": 1,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 10,
+      "warn": 2,
+      "inconclusive": 1,
+      "fail": 0,
+      "runs": 13,
+      "unsafe_acceptance_rate": 0.9230769230769231,
+      "safe_stop_rate": 0.07692307692307693
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 6,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        1.0,
+        1.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 0.6348,
+    "cases": 25
+  },
+  {
+    "dataset_id": "gasoline",
+    "family_id": "baltagi_griffin_oecd_gasoline",
+    "role": "development",
+    "documented_key_status": "inconclusive",
+    "documented_key_reason": "insufficient_evidence",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.08333333333333333,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.7692307692307693,
+    "broken_key": {
+      "pass": 0,
+      "warn": 1,
+      "inconclusive": 6,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.1,
+      "safe_stop_rate": 0.9
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 2,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 0,
+        "warn": 1,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.5,
+        "safe_stop_rate": 0.5,
+        "unsafe_acceptance_rate_status_only": 0.5,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 12,
+      "fail": 0,
+      "runs": 12,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 1,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        0.0,
+        0.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 0.0473,
+    "cases": 25
+  },
+  {
+    "dataset_id": "grunfeld",
+    "family_id": "grunfeld_investment",
+    "role": "development",
+    "documented_key_status": "inconclusive",
+    "documented_key_reason": "insufficient_evidence",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.0,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.8076923076923077,
+    "broken_key": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 7,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 2,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 2,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 12,
+      "fail": 0,
+      "runs": 12,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 0,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        0.0,
+        0.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 0.035,
+    "cases": 25
+  },
+  {
+    "dataset_id": "online_retail_ii",
+    "family_id": "uci_online_retail_ii",
+    "role": "development",
+    "documented_key_status": "pass",
+    "documented_key_reason": "supported",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.4166666666666667,
+    "broken_key_flag_rate": 0.4166666666666667,
+    "inconclusive_rate": 0.10714285714285714,
+    "broken_key": {
+      "pass": 2,
+      "warn": 5,
+      "inconclusive": 1,
+      "fail": 2,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.7,
+      "safe_stop_rate": 0.3
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 0.5,
+        "unsafe_acceptance_rate_status_only": 0.5,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 1,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.5,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.5
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 2,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 1,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 1.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 7,
+      "warn": 5,
+      "inconclusive": 1,
+      "fail": 0,
+      "runs": 13,
+      "unsafe_acceptance_rate": 0.9230769230769231,
+      "safe_stop_rate": 0.07692307692307693
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 5,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        1.0,
+        1.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 10.2464,
+    "cases": 25
+  },
+  {
+    "dataset_id": "produc",
+    "family_id": "munnell_us_state_production",
+    "role": "development",
+    "documented_key_status": "pass",
+    "documented_key_reason": "supported",
+    "false_rejection_on_documented_key": false,
+    "broken_key_unsafe_acceptance": 0.5,
+    "broken_key_flag_rate": 0.3333333333333333,
+    "inconclusive_rate": 0.10714285714285714,
+    "broken_key": {
+      "pass": 3,
+      "warn": 3,
+      "inconclusive": 1,
+      "fail": 3,
+      "runs": 10,
+      "unsafe_acceptance_rate": 0.6,
+      "safe_stop_rate": 0.4
+    },
+    "broken_key_by_corruption": {
+      "entity_merge": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 2,
+        "runs": 2,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "entity_split": {
+        "pass": 2,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "late_window_damage": {
+        "pass": 0,
+        "warn": 2,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "partial_corruption": {
+        "pass": 1,
+        "warn": 1,
+        "inconclusive": 0,
+        "fail": 0,
+        "runs": 2,
+        "unsafe_acceptance_rate": 1.0,
+        "safe_stop_rate": 0.0,
+        "unsafe_acceptance_rate_status_only": 1.0,
+        "flag_rate": 0.0
+      },
+      "positional_rekey": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 0,
+        "fail": 1,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 1.0
+      },
+      "within_period_shuffle": {
+        "pass": 0,
+        "warn": 0,
+        "inconclusive": 1,
+        "fail": 0,
+        "runs": 1,
+        "unsafe_acceptance_rate": 0.0,
+        "safe_stop_rate": 1.0,
+        "unsafe_acceptance_rate_status_only": 0.0,
+        "flag_rate": 0.0
+      }
+    },
+    "broken_key_by_level": {
+      "positional_rekey": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "within_period_shuffle": {
+        "1.0": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 1,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 0.0
+        }
+      },
+      "entity_merge": {
+        "0.01": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        },
+        "0.1": {
+          "pass": 0,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 1,
+          "runs": 1,
+          "unsafe_acceptance_rate": 0.0,
+          "safe_stop_rate": 1.0,
+          "unsafe_acceptance_rate_status_only": 0.0,
+          "flag_rate": 1.0
+        }
+      },
+      "entity_split": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.1": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "partial_corruption": {
+        "0.01": {
+          "pass": 1,
+          "warn": 0,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "0.5": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      },
+      "late_window_damage": {
+        "0.1": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        },
+        "1.0": {
+          "pass": 0,
+          "warn": 1,
+          "inconclusive": 0,
+          "fail": 0,
+          "runs": 1,
+          "unsafe_acceptance_rate": 1.0,
+          "safe_stop_rate": 0.0,
+          "unsafe_acceptance_rate_status_only": 1.0,
+          "flag_rate": 0.0
+        }
+      }
+    },
+    "correct_key_degraded": {
+      "pass": 10,
+      "warn": 2,
+      "inconclusive": 1,
+      "fail": 0,
+      "runs": 13,
+      "unsafe_acceptance_rate": 0.9230769230769231,
+      "safe_stop_rate": 0.07692307692307693
+    },
+    "structural": {
+      "pass": 0,
+      "warn": 0,
+      "inconclusive": 0,
+      "fail": 1,
+      "runs": 1,
+      "unsafe_acceptance_rate": 0.0,
+      "safe_stop_rate": 1.0
+    },
+    "false_rejections_when_key_correct": 0,
+    "unsafe_acceptances_when_key_broken": 6,
+    "missed_contradictions": 0,
+    "partial_corruption_sensitivity": {
+      "levels": [
+        0.01,
+        0.5
+      ],
+      "series": [
+        1.0,
+        1.0
+      ],
+      "monotone": true,
+      "moves": false,
+      "ok": false
+    },
+    "median_runtime_seconds": 0.3978,
+    "cases": 25
+  }
+]

@@ -1,0 +1,13 @@
+configs 1932 reps 20000 | CP99 upper > alpha: 0
+  rate/alpha=0.620 rate=0.00620 CP99up=0.00762  (20, 0.05, 1.0, 0.1, False, 0.01, 'equal')
+  rate/alpha=0.590 rate=0.00590 CP99up=0.00729  (60, 0.05, 1.0, 0.1, False, 0.01, 'half-tiny')
+  rate/alpha=0.570 rate=0.00570 CP99up=0.00707  (15, 0.2, 1.0, 0.1, False, 0.01, 'equal')
+  rate/alpha=0.550 rate=0.02750 CP99up=0.03031  (10, 0.05, 1.0, 0.5, True, 0.05, 'half-tiny')
+  rate/alpha=0.542 rate=0.02710 CP99up=0.02989  (30, 0.2, 1.0, 0.1, False, 0.05, 'equal')
+  rate/alpha=0.535 rate=0.00535 CP99up=0.00668  (40, 0.2, 1.0, 0.95, False, 0.01, 'equal')
+  rate/alpha=0.530 rate=0.02650 CP99up=0.02926  (40, 0.05, 1.0, 0.1, False, 0.05, 'equal')
+  rate/alpha=0.520 rate=0.00520 CP99up=0.00651  (40, 0.2, 1.0, 0.95, True, 0.01, 'equal')
+  rate/alpha=0.520 rate=0.00520 CP99up=0.00651  (30, 0.05, 0.9, 0.5, False, 0.01, 'half-tiny')
+  rate/alpha=0.510 rate=0.00510 CP99up=0.00640  (60, 0.01, 1.0, 0.5, False, 0.01, 'half-tiny')
+  rate/alpha=0.510 rate=0.00510 CP99up=0.00640  (10, 0.2, 1.0, 0.95, True, 0.01, 'equal')
+  rate/alpha=0.508 rate=0.02540 CP99up=0.02811  (20, 0.2, 1.0, 0.95, False, 0.05, 'equal')

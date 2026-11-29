@@ -1,0 +1,21 @@
+adaptive tail over q=(50, 75, 90, 95, 99), R=200 bootstrap resamples, damage 0.1
+
+panel                best q       gap   t_max       p
+grunfeld                  -    0.0000       -   1.000
+emplUK                   99    1.0757    5.44   0.005
+produc                   99    3.6162    4.88   0.010
+gasoline                  -    0.0000       -   1.000
+cigar                    99    0.2160    6.02   0.005
+crime                    50    0.1098    1.25   0.234
+laborsupply              75    0.3143    3.64   0.020
+parity                    -    0.0000       -   1.000
+snmesp                   95    1.4693    8.01   0.005
+sumhes                   99    2.0524   15.65   0.005
+beijing_air_quality       -    0.0000       -   1.000
+online_retail_ii         90    0.4838    2.24   0.119
+electricity_load         75    0.0208    2.47   0.065
+
+  BH at 0.05: 6 of 13 panels detected (emplUK, cigar, snmesp, sumhes, produc, laborsupply)
+  bar was 7 of 13
+
+  DECISION: ACCEPT THE ANCHOR REQUIREMENT - do not build the search

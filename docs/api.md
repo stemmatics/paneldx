@@ -8,6 +8,7 @@ from paneldx import (
     AuditResult,
     Finding,
     to_html,
+    to_json,
     validate_key,
     discover_keys,
     KeyReport,
@@ -23,6 +24,19 @@ from paneldx import (
     WARN,
     FAIL,
     INCONCLUSIVE,
+    # anchor lookups
+    Anchor,
+    AnchorDesign,
+    AnchorResult,
+    AnchorMismatch,
+    draw_anchor,
+    load_anchor,
+    read_answers,
+    # thresholds
+    KeyValidationPolicy,
+    TrapPolicy,
+    DEFAULT_KEY_POLICY,
+    DEFAULT_TRAP_POLICY,
 )
 ```
 
@@ -54,7 +68,7 @@ Thresholds are fields on two frozen dataclasses in `paneldx.policy`:
 
 ---
 
-## `audit(df, time_col, *, key=None, target=None, invariant_cols=None, monotone_cols=None, features=None, max_columns=2, top_k=3, period_step=None, allow_weak_key=False, key_policy=DEFAULT_KEY_POLICY, trap_policy=DEFAULT_TRAP_POLICY, source=None)`
+## `audit(df, time_col, *, key=None, target=None, invariant_cols=None, monotone_cols=None, features=None, max_columns=2, top_k=3, period_step=None, allow_weak_key=False, key_policy=DEFAULT_KEY_POLICY, trap_policy=DEFAULT_TRAP_POLICY, source=None, review=None, anchor=None)`
 
 Run every check in one pass. Validates `key` if given, otherwise searches for one
 and runs the rest under the best candidate.
@@ -66,6 +80,8 @@ test uses `features` when given; by default it uses every numeric column except
 the key columns, the time column and the target, since identifiers and time
 indexes are not predictors just because they are numeric. `period_step`
 declares the cadence for the persistence baseline (see `persistence_baseline`).
+`review` and `anchor` are passed to `validate_key`; an anchor needs `key`,
+because it was drawn for one key.
 
 Returns `AuditResult`. Raises `KeyError` if `time_col` is not in the frame.
 
@@ -93,23 +109,30 @@ identifier; headline and detail are prose and may change between releases.
 
 | Field | Notes |
 |-------|-------|
-| `code` | One of `key_supported`, `key_weak`, `key_unsupported`, `key_inconclusive`, `key_missing`, `discovery_inconclusive`, `leakage`, `leakage_suspect`, `leakage_clean`, `leakage_inconclusive`, `baseline`, `baseline_inconclusive`, `counters`, `counters_inconclusive` |
+| `code` | One of `key_not_verified`, `key_checked_against`, `key_weak`, `key_inconclusive`, `key_contradicted`, `key_positional`, `key_missing`, `discovery_inconclusive`, `leakage`, `leakage_suspect`, `leakage_clean`, `leakage_inconclusive`, `baseline`, `baseline_inconclusive`, `counters`, `counters_inconclusive`. 0.6.0 replaced `key_supported` with `key_not_verified` (nothing independent was checked) and `key_checked_against` (something was) |
 | `status` | See [Statuses](#statuses) |
 | `headline` | One-line summary |
 | `detail` | Explanation, including what additional data an inconclusive check needs |
 
 ---
 
-## `validate_key(df, key, time_col, *, invariant_cols=None, monotone_cols=None, policy=DEFAULT_KEY_POLICY, n_shuffles=3, random_state=0)`
+## `validate_key(df, key, time_col, *, invariant_cols=None, monotone_cols=None, policy=DEFAULT_KEY_POLICY, n_shuffles=3, random_state=0, review=None, anchor=None)`
 
 Test whether `key` identifies entities tracked across `time_col`. `key` is a
 column name or a sequence of them.
 
 `invariant_cols` names columns that cannot change within one entity;
 `monotone_cols` names columns that can never fall. Both are domain knowledge
-rather than hints, and they are the only route besides duplicate entity-period
-cells by which a key can be reported as contradicted (`fail`). Both accept a
-single column name or a sequence, and both default to none.
+rather than hints: a key that breaks one is reported as contradicted (`fail`).
+Both accept a single column name or a sequence, and both default to none. The
+other routes to `fail` are listed in
+[how-it-works](how-it-works.md#getting-to-fail).
+
+`review=` takes a file from `paneldx review` or a `Review`; `anchor=` takes a
+design from `paneldx anchor` (its filled sheet is read from beside it) or an
+`Anchor` (below). An anchor drawn under another key, period column or set of
+IDs raises `AnchorMismatch`, as does a design whose SHA-256 does not match
+`data_path`.
 
 Returns `KeyReport`. Raises `KeyError` for missing columns, and `ValueError`
 when a declared column is part of the key or the time column, or when a
@@ -126,8 +149,19 @@ declared monotone column is not numeric.
 | `invariant_cols` | `list[str]` | Constant within an entity, but not under the null |
 | `monotone_cols` | `list[str]` | Never decreasing, but not under the null |
 | `evidence` | `float` | Count of explained columns |
-| `evidence_frac` | `float` | **The headline.** Share of columns explained |
-| `reason` | `str` | Why the status was reached: `supported`, `weak_support`, `insufficient_evidence`, `duplicate_entity_period`, `declared_invariant_broken` or `declared_monotone_broken` |
+| `evidence_frac` | `float` | **The headline.** Share of usable columns supporting the key |
+| `reason` | `str` | Why the status was reached; every value is listed in [interpreting-results](interpreting-results.md#reason-codes) |
+| `verification` | `Verification` | What the status rests on: `outcome` (`checked_against`, `not_verified`, `damage_suspected`, `contradicted`, `checks_did_not_run`), `checked_against` (`confirmed_entities`, `previous_run`, `anchor_lookups`, joined with `+`), `refused`; `sentence()` gives it in words |
+| `contamination` | `Contamination` | Estimated share of entities linked to the wrong rows: `fraction`, `low`, `high` (95% bootstrap), `entities` (most likely, up to 50), `persistence_margin`, `identifiable`, `stranger_probability` (per scored entity) |
+| `reference` | `Reference` | What the estimate was compared with, and the rise above it that drives `partial_discontinuity` / `entity_discontinuity`; `usable` is false when there was none |
+| `linkage` | `Linkage` | The no-linkage test behind `no_linkage_information` |
+| `split` | `SplitCheck` | The exit/re-entry split check; reported, drives no verdict in 0.6.0 |
+| `reviewed` | `Contamination \| None` | The unreviewed estimate, kept when a review re-fitted `contamination`; `review_confirmed` and `review_answered` say how many a person looked at |
+| `anchor` | `AnchorResult \| None` | Anchor lookups and their exact tests; see [Anchor lookups](#anchor-lookups) |
+| `fingerprint` | `Fingerprint \| None` | Set when the key is a row numbering: the column it reproduces, the weakest period's rank correlation, the number of periods |
+| `supporting_cols` | `list[str]` | Columns that support the key by any route |
+| `evidence_detail` | `list[ColumnEvidence]` | Per-column persistence: observed, null mean and sd, p, adjusted p, whether it supports, or why it was skipped |
+| `discontinuous_share` | `float` | Deprecated in favour of `contamination`; removed in 0.7 |
 | `declared_violations` | `dict[str, float]` | Declared columns the key contradicts, and by how much |
 | `n_transitions` | `int` | Adjacent within-entity observations in different periods |
 | `n_usable_cols` | `int` | Denominator for `evidence_frac` |
@@ -137,6 +171,87 @@ declared monotone column is not numeric.
 | `verdict` | `str` | Prose explanation; see [interpreting-results](interpreting-results.md) |
 
 `print(report)` gives a readable summary.
+
+---
+
+## Anchor lookups
+
+Check a key against the system that issued its IDs. The method, its
+assumptions and how to choose `source_error` are in
+[how-it-works](how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them);
+**measure the source error on IDs you trust before relying on a verdict**
+([Measure your source first](how-it-works.md#measure-your-source-first)).
+
+```python
+from pathlib import Path
+from paneldx import draw_anchor, validate_key
+from paneldx.anchor import save_anchor, write_sheet
+
+design = Path("panel.csv.paneldx-anchor.json")
+sheet = Path("panel.csv.paneldx-anchor.csv")
+anchor = draw_anchor(df, "patient_id", "quarter", budget=30, source_error=0.06)
+save_anchor(anchor, design, sheet=sheet)
+write_sheet(anchor, sheet)
+# ... fill the `answer` column: same / different / blank ...
+report = validate_key(df, "patient_id", "quarter", anchor=design)
+print(report.anchor.verdict, report.anchor.reason)
+```
+
+### `draw_anchor(df, key, time_col, *, scores=None, score_source=None, score_note="", budget=30, seed=None, uniform_share=0.5, aim="detect", source_error=0.05, alpha=0.05, verify_share=0.10, data_sha256="", independent_errors=False)`
+
+Draw which IDs to look up; returns an `Anchor`. Keep it: the answers are scored
+against it. The population is every ID with at least two rows.
+
+- `scores`: suspicion per ID in [0, 1], a sequence in population order or a
+  mapping from ID to score. Without scores the whole budget is uniform.
+- `budget`: the expected number of lookups, capped at the number of IDs.
+- `seed`: `None` draws a fresh random seed and records it. Pass one only to
+  reproduce a draw.
+- `uniform_share`: share of the budget drawn uniformly; the `verified` claim
+  rests on that part alone. When the budget is no larger than
+  `active_anchor.robust_fail_threshold(N, source_error, alpha)` and errors are
+  not declared independent, it is set to 1 and the design note says why.
+- `source_error`, `alpha`, `verify_share`: fixed now, before any answer; they
+  can only be made stricter when the design is loaded.
+- `independent_errors`: declare that the source's errors are random slips,
+  independent of which IDs are asked. Selects the more powerful
+  Binomial(asked, e) fail test, which breaks when the suspicion scores point at
+  the IDs a source disputes. Recorded in the design.
+
+`paneldx.anchor.save_anchor(anchor, path, sheet=None)` writes the design,
+`write_sheet(anchor, path)` the lookup sheet, and `anchor.to_ask` lists the IDs.
+
+### `load_anchor(path, *, data_path=None, answers=None, source_error=None, alpha=None, verify_share=None)`
+
+Read a design and its answers. `data_path` checks the design's SHA-256 against
+the data file. `answers` is a filled sheet or a mapping from ID to `True` (not
+one entity) / `False` (one entity); without it the sheet named in the design is
+read from beside it. The three settings default to those recorded at the draw;
+a looser value raises `ValueError`.
+
+### `read_answers(path)`
+
+A filled lookup sheet as `{id: bool}`, `True` meaning the rows are not one
+entity. `same` / `yes` / `y` and `different` / `no` / `n` are accepted; blank or
+`skip` is unanswered. An ID answered both ways raises `ValueError`, and so does
+an answer for an ID that was not drawn, when the answers are applied.
+
+### `AnchorResult`
+
+| Attribute | Notes |
+|---|---|
+| `verdict` | `"fail"`, `"verified"` or `"inconclusive"` |
+| `reason` | The verdict in a sentence, with the counts behind it |
+| `asked`, `answered`, `no_answers` | Lookups drawn, answered, and answered `different` |
+| `uniform_asked`, `uniform_no` | The same for the uniform part, which `verified` rests on |
+| `fail_p_value` | Exact; the probability of this many `different` answers on a correct key at the stated source error |
+| `verified_upper` | Finite-sample (1 − alpha) upper bound on the mislinked share, divided by 1 − e |
+| `theta_hat`, `approx_interval` | Inverse-probability-weighted estimate of the mislinked share and an asymptotic 95% interval; reported, drives nothing |
+| `alpha`, `source_error`, `verify_share`, `independent_errors` | The settings the answers were scored under |
+
+The statistics are in `paneldx.active_anchor`: `design`, `estimate`,
+`fail_p_value`, `fail_threshold`, `robust_fail_threshold`, `chernoff_upper` and
+`plan_budget`.
 
 ---
 
@@ -161,7 +276,7 @@ for building your own grouped operations on a supported key.
 
 ---
 
-## `detect_counters(df, key, time_col, *, exclude=None)`
+## `detect_counters(df, key, time_col, *, exclude=None, policy=DEFAULT_TRAP_POLICY)`
 
 Find columns behaving as running totals. A counter is numeric, non-negative,
 actually moves, and essentially never decreases within an entity. Columns in
@@ -173,7 +288,7 @@ Returns `CounterReport` with `counters: list[str]`,
 
 ---
 
-## `target_leakage(df, target, features=None, *, random_state=0)`
+## `target_leakage(df, target, features=None, *, random_state=0, policy=DEFAULT_TRAP_POLICY)`
 
 Test whether the target is a linear restatement of its own features. With
 `features=None`, every numeric column except the target is used; prefer passing
@@ -187,7 +302,7 @@ or feature column and `ValueError` for a non-numeric requested feature.
 
 ---
 
-## `persistence_baseline(df, key, time_col, target, *, period_step=None)`
+## `persistence_baseline(df, key, time_col, target, *, period_step=None, policy=DEFAULT_TRAP_POLICY)`
 
 Score the carry-forward forecast, where next period equals this period, over
 exactly-adjacent period pairs only. Two observations of an entity are adjacent
@@ -221,13 +336,33 @@ all data-derived text is escaped.
 
 ---
 
+## `to_json(result)`
+
+Render an `AuditResult` as a JSON string: every finding, and for every key
+report its status, reason, `verification`, reference, linkage and split checks
+and anchor result. Non-finite numbers are written as `null`.
+
+---
+
 ## Command line
 
 ```
 paneldx audit DATA --time COL [--key COL ...] [--target COL] [--html PATH]
                    [--sheet NAME] [--max-columns N] [--top-k N]
-                   [--period-step STEP] [--quiet]
+                   [--period-step STEP] [--invariant COL ...] [--monotone COL ...]
+                   [--allow-weak-key] [--review PATH]
+                   [--anchor DESIGN [--anchor-answers CSV] [--source-error E]]
+                   [--quiet]
+paneldx review DATA --key COL ... --time COL [--sheet NAME] [--n 20] [--out PATH]
+paneldx anchor DATA --key COL ... --time COL [--sheet NAME] [--budget 30] [--seed N]
+                   [--scores CSV] [--uniform-share 0.5] [--source-error 0.05]
+                   [--independent-errors] [--out PATH]
 ```
+
+`paneldx anchor` draws the lookups: `--seed` defaults to a fresh random seed,
+recorded in the design; `--source-error` and `--independent-errors` are fixed
+in the design at the draw. On `audit`, `--source-error` may only raise the
+recorded value.
 
 Exits `1` when any finding is `FAIL`, `2` when the worst finding is
 `INCONCLUSIVE` (the evidence was insufficient to reach any verdict), and `0`

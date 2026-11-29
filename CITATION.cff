@@ -9,8 +9,9 @@ authors:
 repository-code: "https://github.com/stemmatics/paneldx"
 url: "https://github.com/stemmatics/paneldx"
 license: Apache-2.0
-version: 0.5.2
-date-released: 2026-09-05
+version: 0.6.0
+# RELEASE DAY: set date-released to the date the v0.6.0 tag is cut.
+date-released: 2026-11-29
 identifiers:
   - type: doi
     value: 10.5281/zenodo.22339487

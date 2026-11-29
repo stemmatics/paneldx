@@ -4,6 +4,9 @@
 # 3.12.13). These are exact pins, not a compatible range: a validation result
 # that cannot be reproduced from a recorded environment is an anecdote.
 #
+# The package floor is 3.11; the validation environment runs 3.12 and pins the
+# optional diagnostics too, so a 0.6.0 result names the exact stack behind it.
+#
 #     python3.12 -m venv .venv-validation
 #     .venv-validation/bin/pip install -r validation/requirements.txt -e .
 #     .venv-validation/bin/python scripts/check_validation_setup.py
@@ -17,6 +20,19 @@ numpy==2.5.2
 pandas==3.0.5
 python-dateutil==2.9.0.post0
 six==1.17.0
+
+# Optional diagnostics. Pinned here because a recorded result must name the
+# stack that produced it; pyproject.toml keeps bounded ranges for users.
+# 0.6.0 does not require these: persistence, the fingerprint and the
+# future-information detector all run on numpy and pandas alone.
+scikit-learn==1.9.0
+# Reads the Online Retail II workbook when the panel is prepared from its raw archive.
+openpyxl==3.1.5
+scipy==1.18.1
+joblib==1.6.0
+threadpoolctl==3.6.0
+narwhals==2.25.0
+typing_extensions==4.16.0
 
 # Test runner
 pytest==9.1.1

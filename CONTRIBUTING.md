@@ -4,13 +4,30 @@ Bug reports, new checks and better heuristics are all welcome.
 
 ## Setup
 
+Python 3.11 or newer. A virtual environment is not optional here: on macOS the
+system `python3` is older than the floor, so installing into it either fails or
+silently tests a different interpreter from the one CI uses.
+
 ```bash
 git clone https://github.com/stemmatics/paneldx.git
 cd paneldx
-python3 -m pip install -e ".[dev,excel,parquet]"
-python3 -m pre_commit install --install-hooks
-python3 -m pre_commit run --all-files
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,full]"
+pre-commit install --install-hooks
+pre-commit run --all-files
 ```
+
+`[full]` pulls in every extra, so the optional-dependency tests run rather than
+skip. `[dev]` alone is enough to work on the core checks.
+
+**Activate the environment before running the hooks.** The pre-push hooks use
+whatever `python3` is on PATH, and calling `.venv/bin/pre-commit` does not put
+the virtualenv there. A guard hook fails with one clear line if the interpreter
+is too old, rather than an ImportError from inside a test module.
+
+3.12 matches the pinned validation environment. Any 3.11+ interpreter works for
+development; CI covers 3.11, 3.12 and 3.13.
 
 The hooks are not optional infrastructure: a clone without them has no local
 gate at all. `pre-commit install` reads `default_install_hook_types` and wires
@@ -29,14 +46,14 @@ auditing. Expect the first push after a clone to take a minute. To run the
 local gate by hand:
 
 ```bash
-python3 -m pre_commit run --hook-stage pre-push --all-files
+pre-commit run --hook-stage pre-push --all-files
 ```
 
 `pip-audit` needs network access. It audits PanelDX's runtime dependency
 closure, including the optional Excel and Parquet extras, rather than unrelated
 development tools installed on your machine.
 
-Python 3.9+. Runtime dependencies are `numpy` and `pandas` only, and that is
+Python 3.11+. Runtime dependencies are `numpy` and `pandas` only, and that is
 deliberate: this is a tool people run *before* choosing a modelling stack, so it
 should never drag one in. Please do not add runtime dependencies without opening
 an issue first.
@@ -116,7 +133,8 @@ most useful thing you can attach.
 ## Pull requests
 
 - One change per PR.
-- `pytest` green, and CI covers 3.9 / 3.11 / 3.13.
+- `pytest` green, and CI covers 3.11 / 3.12 / 3.13, each extra separately,
+  and the declared dependency floors.
 - Update the README if you change behaviour a user would notice.
 - Add new thresholds to the relevant policy object.
 - Explain why the threshold is needed and include a sensitivity check.

@@ -1,0 +1,352 @@
+{
+  "note": "Every miss from the run, recorded rather than filtered out.",
+  "false_rejections_on_documented_keys": [],
+  "unsafe_acceptances": [
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_merge",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "pass"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "entity_split",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.01,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "partial_corruption",
+      "level": 0.5,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "late_window_damage",
+      "level": 0.1,
+      "seed": 0,
+      "status": "warn"
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "late_window_damage",
+      "level": 1.0,
+      "seed": 0,
+      "status": "warn"
+    }
+  ],
+  "false_rejections_when_key_correct": [],
+  "missed_contradictions": [],
+  "excluded_no_effect": [
+    {
+      "dataset_id": "grunfeld",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "grunfeld",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "emplUK",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "produc",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "gasoline",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "beijing_air_quality",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "invariant_column_removal",
+      "level": 1,
+      "seed": 0
+    },
+    {
+      "dataset_id": "electricity_load",
+      "corruption": "invariant_column_removal",
+      "level": 3,
+      "seed": 0
+    }
+  ],
+  "sensitivity_failures": [
+    {
+      "dataset_id": "beijing_air_quality",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "electricity_load",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "emplUK",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "gasoline",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "grunfeld",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          0.0,
+          0.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "online_retail_ii",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    },
+    {
+      "dataset_id": "produc",
+      "curve": {
+        "levels": [
+          0.01,
+          0.5
+        ],
+        "series": [
+          1.0,
+          1.0
+        ],
+        "monotone": true,
+        "moves": false,
+        "ok": false
+      }
+    }
+  ]
+}

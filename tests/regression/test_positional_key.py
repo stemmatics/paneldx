@@ -17,15 +17,18 @@ def positionally_linked(df):
 def test_positional_key_is_never_accepted():
     """A positional key is never returned as usable.
 
-    With no declared domain knowledge the data shows an absence of evidence
-    rather than a contradiction, so the status is `inconclusive`.
+    Through 0.5.x this was `inconclusive`: with no declared domain knowledge
+    the data showed an absence of evidence rather than a contradiction. From
+    0.6.0 the fingerprint recognises how the key was built, which is a positive
+    finding, so the same panel is contradicted and the sort column is named.
     """
     rep = validate_key(positionally_linked(make_panel()), "positional_id", "period")
 
     assert rep.status not in ("pass", "warn")
-    assert rep.status == "inconclusive"
-    assert rep.reason == "insufficient_evidence"
-    assert not rep.invariant_cols
+    assert rep.status == "fail"
+    assert rep.reason == "positional_key_detected"
+    assert rep.fingerprint is not None
+    assert rep.fingerprint.column == "total_spend"
 
 
 def test_a_declared_invariant_turns_the_positional_key_into_a_contradiction():
@@ -72,11 +75,12 @@ def test_the_correct_key_survives_the_same_declarations():
     assert rep.declared_violations == {}
 
 
-def test_audit_reports_the_key_as_unjudgeable():
+def test_audit_reports_the_key_as_manufactured():
     res = audit(positionally_linked(make_panel()), "period", key="positional_id")
 
-    assert res.worst == "inconclusive"
-    assert any(f.code == "key_inconclusive" for f in res.findings)
+    assert res.worst == "fail"
+    finding = next(f for f in res.findings if f.code == "key_positional")
+    assert "total_spend" in finding.detail
 
 
 def test_audit_reports_a_contradiction_when_an_invariant_is_declared():
@@ -106,14 +110,18 @@ def test_broken_key_deflates_the_baseline_so_the_audit_skips_it():
 
 
 def test_cli_refuses_a_positional_key(tmp_path, capsys):
-    """Exit 2, not 0: a pipeline gated on this command still refuses to train."""
+    """Exit 1, not 0: a pipeline gated on this command refuses to train.
+
+    0.5.x exited 2 here, for an unjudgeable key. The fingerprint makes it a
+    contradiction, which is exit 1.
+    """
     path = tmp_path / "panel.csv"
     positionally_linked(make_panel()).to_csv(path, index=False)
 
     code = main(["audit", str(path), "--time", "period", "--key", "positional_id"])
 
-    assert code == 2
-    assert "INCONCLUSIVE" in capsys.readouterr().out
+    assert code == 1
+    assert "row numbering" in capsys.readouterr().out
 
 
 def test_cli_exits_1_when_a_declared_invariant_is_broken(tmp_path, capsys):

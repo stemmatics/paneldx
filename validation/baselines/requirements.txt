@@ -1,0 +1,12 @@
+# The baseline tools' own environment. Separate from validation/requirements.txt
+# because deepchecks 0.19.1, its latest release, needs numpy < 2 (it uses
+# np.Inf), scikit-learn 1.6.x exactly (Tags appeared in 1.6, max_error left in
+# 1.7) and setuptools for pkg_resources. None of that suits paneldx's own stack.
+great_expectations==1.23.1
+pandera==0.33.1
+deepchecks==0.19.1
+scikit-learn==1.6.1
+setuptools<81
+pandas<3
+numpy<2
+pyarrow

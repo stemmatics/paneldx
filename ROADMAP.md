@@ -4,9 +4,51 @@ This roadmap shows the planned direction of `paneldx`. Version numbers are
 checkpoints, not fixed deadlines. Plans may change when testing finds a more
 important issue.
 
-## Current release: 0.5.2
+## Current release: 0.6.0, the publication release
 
-## Next release: 0.6.0
+0.6.0 was frozen under protocol 3.27.0 and tested once on panels nobody in the
+project had used (3.33.1). It ships persistence evidence, the rekey
+fingerprint, the rise-based contamination verdict, the `not verified`
+contract, review with pair and history scope, JSON output, and anchor lookups
+in the system that issued the IDs, with a fail test that holds for a source
+wrong on fixed IDs. Gate A is not green on any split, and that is published
+with its numbers. The locked final test's main lesson is that a source's error
+has to be measured, not taken from its documentation; the guide now says so.
+See `docs/roadmap-0.6.0.md` for how the scope was reached and `CHANGELOG.md`
+for what changed.
+
+## Next: 0.7.0, Paper 1 (no language models)
+
+Make the tool declare more of what a user knows, and make anchor lookups safe
+to rely on. In outline, with details in
+[docs/roadmap-0.7.0.md](docs/roadmap-0.7.0.md):
+
+- **Curated domain packs** that declare invariants, counters and orderings
+  automatically for common panel types: hospital and patient, laboratory,
+  finance (including recycled tickers), geography (code-change lists),
+  education and HR.
+- **Source cards**: a record of a lookup source and its *measured* error, with
+  any stated error below the measured bound refused.
+- **A shape-aware lookup rule**, so an anchor's lookups fit how the panel and
+  its source are shaped.
+- **A natural-experiments study** of real, documented ID breaks.
+- **Prevalence study, part A**: how often keys are broken in practice.
+- **A new locked test** on a third held-out split, `held_out_3`.
+
+## Then: 0.8.0, Paper 2 (language models)
+
+Whether language models can do safely what a person does today, measured against
+what 0.7.0 achieves without them: an LLM dispute judge for lookup disagreements,
+LLM-proposed rules, a fine-tuned open model (Qwen3.5-2B), prevalence study part
+B, and a held-out split of its own. Outline in
+[docs/roadmap-0.8.0.md](docs/roadmap-0.8.0.md).
+
+## Later
+
+A monitor, integrations and the workspace app, each one version later than
+previously planned.
+
+## History
 
 Version 0.4.0 is the behavioural baseline. Version 0.5.0 changed what the
 verdicts mean: `fail` says the data contradicts the key, and a shortage of
@@ -66,27 +108,11 @@ edited. Only a later release can carry the fix.
 - Refresh the remaining release action that used the old GitHub Actions runtime.
 - No diagnostic behaviour or scientific thresholds change in this release.
 
-## 0.6.x: broader diagnostics and validation
+## 0.6.0: the publication release
 
-- Measure top-1, top-3 and equivalent-partition recovery.
-- Check selection bias when many candidate keys are tested.
-- Report incorrect acceptance and runtime across datasets.
-- Keep the fast linear leakage screen and add optional non-linear detection
-  with entity-grouped and time-aware splits, repeated runs and permutation
-  controls.
-- Add optional Hausman and Mundlak panel-model diagnostics, checked against
-  independent reference implementations and known simulations.
-- Keep heavier machine-learning and econometric dependencies in optional
-  extras so the basic key checks remain small.
-- Extend calibration, seed-stability and ablation reporting without opening
-  the registered held-out datasets.
-
-## 0.7.x: publication candidate
-
-- Freeze the method before opening held-out results.
-- Run the final held-out and cross-domain external evaluation.
-- Generate tables and figures from machine-readable results.
-- Archive the tested code, protocol, results and environment details.
+Delivered: see "Current release" above. The held-out split (3.30.4) and the
+second held-out split of the locked final test (3.33.1) were each opened once
+and are now spent.
 
 ## 1.0
 

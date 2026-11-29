@@ -82,3 +82,58 @@ def test_the_complexity_gate_needs_thresholds(tmp_path):
 
     with pytest.raises(SystemExit, match="declares no god_function thresholds"):
         check_complexity.read_config(config)
+
+
+# two helpers with one name
+
+
+def _duplicate_top_level_names(path):
+    """Names defined twice at the top level of one module, in definition order.
+
+    Python keeps the last definition silently, so the first one stops existing
+    and every call in the file goes to the second. In a test file that means a
+    fixture can be replaced by an unrelated one further down and the tests that
+    used it change meaning rather than fail.
+    """
+    import ast
+
+    tree = ast.parse(path.read_text(), filename=str(path))
+    seen, repeated = set(), []
+    for node in tree.body:
+        if not isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
+            continue
+        if node.name in seen and node.name not in repeated:
+            repeated.append(node.name)
+        seen.add(node.name)
+    return repeated
+
+
+def test_no_test_module_defines_the_same_helper_twice():
+    """Caught in review, not by the suite: a helper added at the bottom of
+    test_corruptions.py shadowed a fixture of the same name near the top, and
+    two unrelated tests started running against the wrong panel. They failed
+    loudly that time. They might not next time."""
+    from validation.manifest import ROOT
+
+    offenders = {}
+    for path in sorted((ROOT / "tests").rglob("*.py")):
+        repeated = _duplicate_top_level_names(path)
+        if repeated:
+            offenders[str(path.relative_to(ROOT))] = repeated
+
+    assert not offenders, f"defined twice at module level: {offenders}"
+
+
+def test_the_check_finds_a_duplicate_when_there_is_one(tmp_path):
+    """The guard needs its own guard: a check that can never fail is not one."""
+    module = tmp_path / "test_example.py"
+    module.write_text("def panel():\n    return 1\n\n\ndef panel():\n    return 2\n")
+
+    assert _duplicate_top_level_names(module) == ["panel"]
+
+
+def test_the_check_allows_a_name_used_once(tmp_path):
+    module = tmp_path / "test_example.py"
+    module.write_text("def panel():\n    return 1\n\n\ndef other():\n    return 2\n")
+
+    assert _duplicate_top_level_names(module) == []

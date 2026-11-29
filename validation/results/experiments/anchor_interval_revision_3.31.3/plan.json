@@ -1,0 +1,9 @@
+{
+ "date":"2026-09-21",
+ "status":"development revision; not shipped; motivated by observed false warning on clean crime seed 4",
+ "prior_failure":"3.31.2 preserved existing warnings; clean crime seed 4 already warned on point rise 0.1163 with lower endpoint -0.1095. Keeping that warning cannot satisfy the control gate.",
+ "rule":"For external confirmed-history comparisons only: retain existing fail decisions; issue a candidate warning only when the reference is usable, the rise interval lower endpoint is strictly positive, and the finite stranger persistence margin is below the unchanged 0.5 guard. Existing anchor warnings with intervals including zero are removed. No point-effect threshold is searched. Structural and reviewed-mismatch decisions are not changed.",
+ "discovery":"Evaluate all saved 3.31.2 readings; these are reused development cases, not independent validation.",
+ "confirmation_if_discovery_gate_passes":"Repeat identical panels, conditions and anchor selection on seeds 5..9 under the same fixed rule, then evaluate the same gate. No confirmation run if discovery already fails.",
+ "gate":"Zero false damage flags on all assessable clean/control cases; >=80% 10%-damage detection separately on each five clean benchmark panels; retail >=80% required to claim retail repair; no promotion if unsupported cases make the rate look better. This does not replace unanchored Gate A."
+}

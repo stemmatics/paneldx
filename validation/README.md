@@ -40,14 +40,18 @@ python3.12 -m venv .venv-validation
 ```
 
 Profiles: `smoke` for CI, `development` for the full run, `publication` at 200
-shuffles for a final evaluation that has not happened.
+shuffles (run for 0.6.0 as `v0.6.0-publication` and for the held-out split).
 
 ## Two rules the code enforces
 
-**The held-out split is registered and not evaluated.** Its files were
-downloaded once and their shape and checksum recorded; `paneldx` has not been
-run on any of them. No profile can select the split, and the downloader refuses
-it without `--include-held-out`.
+**Held-out splits are opened once, under a plan recorded first.** The
+`held_out` split was opened under protocol 3.28.0 and its result recorded in
+3.30.4 (`results/held_out/v0.6.0/`); the `held_out_2` split of the locked final
+test was opened under 3.33.0 and recorded in 3.33.1
+(`results/held_out_2/v0.6.0/`). Both are now spent. No development profile can
+select either, the downloader refuses `held_out` without `--include-held-out`
+and refuses `held_out_2` outright, and only `locked_final.py
+--open-held-out-2` runs on the latter.
 
 **Related datasets share a split.** Every dataset carries a `family_id`, and a
 family may not span two splits: two panels from one survey are not independent,
@@ -57,8 +61,11 @@ manifest check rejects a manifest that breaks this.
 ## Results
 
 `results/development/v0.4.0/` and `results/development/v0.5.0/` hold the same
-3,480 cases under each release, with `comparison.md` between them.
-`results/calibration/v0.5.0/` holds the threshold search. Directories are
+3,480 cases under each release, with `comparison.md` between them; the 0.6.0
+runs (5,044 cases, thirteen panels) are under `results/development/v0.6.0-*`,
+the latest being `v0.6.0-final`. `results/calibration/` holds the threshold
+searches, `results/baselines/` the existing-tools comparison, and
+`results/experiments/` every preregistered experiment. Directories are
 versioned so a later release adds to the record rather than overwriting it.
 
 `failures.json` lists every false rejection, every accepted broken key and

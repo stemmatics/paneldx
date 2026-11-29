@@ -1,0 +1,267 @@
+{
+ "date": "2026-11-29",
+ "amendment": "3.33.0 - the locked final test, preregistered (proposed; protocol.md and protocol.json text inserted by the maintainer; draft in amendment_3.33.0_draft.md beside this file)",
+ "status": "PREREGISTRATION. Committed before paneldx, the benchmark harness or the real-source harness was run on any held_out_2 panel, and before any panel value was compared with any second-source value. Nothing in this file changes after the run starts.",
+ "question": "Do both stages of paneldx 0.6.0 hold, as shipped, on panels nobody in this project has used: Stage 1 (validate_key under the corruption benchmark, Gate A) and Stage 2 (the anchor's fail guarantee and power when every lookup is a real comparison with an official second source, including designs drawn by the shipped paneldx.anchor.draw_anchor)?",
+
+ "method_frozen_at": {
+  "paneldx": "85fc3ae (release/0.6.0: 'A fresh random seed for every anchor draw, and no Bonferroni factor without targeting'). release/0.6.0 up to bb7f22f is merged into this branch; bb7f22f changes only the protocol documents and stamps. `git diff 85fc3ae -- paneldx/` is empty at the harness commits and at this commit: the package under test is paneldx/ at 85fc3ae.",
+  "method_changes_since_branching": [
+   "3b85eab (already in a223fdc): draw_anchor gives the whole budget to the uniform part when budget <= robust_fail_threshold(N, e, alpha); recorded in score_note. Tested here by the shipped path.",
+   "85fc3ae: design(), draw_anchor() and the CLI default to a fresh random seed (secrets.randbits(63)) recorded in the design. THE SHIPPED DEFAULT IS RANDOM. This harness passes explicit, preregistered seeds to design() and draw_anchor() (stage2.seeds below), so the run is reproducible and shards are deterministic; a user's draw is a random member of the same family of designs.",
+   "85fc3ae: fail_p_value(..., targeted=...) drops the Bonferroni factor when no lookup was targeted; estimate() passes it. The harness's fast_estimate (real_source_anchor.py) was changed to pass targeted=bool(design.targeted.any()), so it agrees with estimate() (checked on the first designs of every group); without that change the cross-check would stop the run on every uniform design.",
+   "85fc3ae: docstrings state the load-bearing assumptions: IDs err independently of one another, and the miss rate bounds the panel's mislinked IDs. Addressed by the C1 correlated-errors diagnostic (gates) and the limitations below."
+  ],
+  "harness_commits": ["e054340 (harness, adapters, registration, tests)", "d074fd3 (fast_estimate targeted=, correlated-error diagnostic)", "84dd510 (setup check for the locked role)"],
+  "harness_commit_note": "exp/locked-final-test adds the harness only: validation/harness/locked_final.py and heldout2_sources.py, the targeted= alignment in real_source_anchor.py, scripts/prepare_heldout2.py, build_heldout2_bundle.py and make_heldout2_kernels.py, the Kaggle template, unit tests on synthetic frames, the held_out_2 role and locks in validation/manifest.py, cases.py and check_validation_setup.py, and the manifest registration. The run uses the code at THIS plan commit; locked_final records code_sha256 over paneldx/, validation/harness/, validation/manifest.py and scripts/ in every shard, and the merge refuses shards from different code.",
+  "merges": "7cb021f (release/0.6.0 at 5f6b72b) and a69f2eb (bb7f22f); the only conflict, datasets.json's header, was resolved to manifest_version 1.4.0 and protocol_version 3.32.2",
+  "code_sha256": "ca3566736d625a35d2bbf1d29bf90d7a10a9a113357460351bb2e9c997960d19",
+  "code_sha256_note": "locked_final.code_sha256() at this commit (paneldx/, validation/harness/, validation/manifest.py, scripts/); every shard must report this value",
+  "plan_sha256": "0e372046fde08253213101d655a4f22ac1812ca273a24c583cf7687b2dba8d8c",
+  "plan_sha256_note": "sha256 of the ordered unit list printed by `python -m validation.harness.locked_final --plan-only`; every shard records it and the merge refuses a mismatch"
+ },
+
+ "panels": {
+  "wdi_population": {
+   "role": "held_out_2", "family_id": "world_bank_wdi",
+   "panel": "World Bank WDI API, SP.POP.TOTL (population) and NY.GDP.MKTP.CD (GDP, current US$), 1990-2022, the 217 economies of the World Bank country classification (region != Aggregates); every economy-year the API returns is kept",
+   "file": "wdi_population.csv", "sha256": "55f6cf2e9af31e50aa1406489104cd5a4316f7ca695622d75dd2d474c7f1b761", "bytes": 234974,
+   "key": "country (countryiso3code)", "time": "year", "columns": ["country", "year", "population", "gdp_usd"],
+   "shape": {"rows": 7161, "entities": 217, "periods": 33, "period_range": "1990-2022", "balanced": true},
+   "licence": "CC BY 4.0",
+   "raw_inputs_sha256": {"wdi_SP.POP.TOTL.json": "42d30628b021d7dfa4966c9112b6b63de5a3ff8804a152aa32bc231c81f56382", "wdi_NY.GDP.MKTP.CD.json": "cd470868c51b4af352cacd845689f7dd8644cb9abad0e63f431388312f5da18d", "wb_country_classification.json": "c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce"},
+   "second_source": "UN World Population Prospects 2024, WPP2024_TotalPopulationBySex.csv.gz, Medium-variant rows of LocTypeName 'Country/Area', PopTotal (thousands, 1 July) x 1000; estimates only (1950-2023); CC BY 3.0 IGO",
+   "crosswalk": "identity on ISO3; World Bank CHI (Channel Islands) = WPP GGY (Guernsey) + JEY (Jersey) in the years both are published. Every other WB economy code is a WPP ISO3 code (checked on code lists only).",
+   "check": "population, relative tolerance 0.05",
+   "tolerance_basis": "WDI documents SP.POP.TOTL's sources as (1) UN WPP 2024, (2) national statistical offices' census reports, (3) Eurostat demographic statistics and others: the same UN estimates for most economies; where WDI uses a national or Eurostat figure (1 January rather than 1 July, a newer census) documented differences are a few percent.",
+   "stated_source_error": 0.05,
+   "source_error_basis": "paneldx's shipped default; the documentation gives no reason to expect the lookup to dispute more than one economy in twenty, since the two series share their main input."
+  },
+  "imf_weo": {
+   "role": "held_out_2", "family_id": "imf_world_economic_outlook",
+   "panel": "IMF World Economic Outlook (October 2026) through the IMF DataMapper API: LP (population, millions) and NGDPD (GDP, billions of US$), the 197 economies of the DataMapper country list carrying LP, 1980-2024, one row per economy-year with at least one value",
+   "file": "imf_weo.csv", "sha256": "f38ed4539daafed4a9e0653b3d6aa9ddd9a7dc3165f18c9267ebaaadc2b25ac5", "bytes": 178015,
+   "key": "country (IMF ISO-based code)", "time": "year", "columns": ["country", "year", "population", "gdp_usd_bn"],
+   "shape": {"rows": 8111, "entities": 197, "periods": 45, "period_range": "1980-2024", "balanced": false, "ids_with_fewer_than_45_rows": 50, "fewest_rows": 11},
+   "licence": "IMF copyright and usage terms (reuse with attribution; not redistributed here)",
+   "raw_inputs_sha256": {"imf_LP.json": "9ddc36efbd0d0e8166afa9d00e99526425b3c484daf83f5c230af38213410dd0", "imf_NGDPD.json": "7294ac0b3013e39b131f50f3aeb23eb31bfa30a3b77199538b1e05518ecb491c", "imf_countries.json": "dd2681215a17614e056ed15bdbab3fd1cf43f1d168920ff951cbe0f4f50dafb4"},
+   "second_source": "UN WPP 2024, the same extract as wdi_population, PopTotal / 1000 (millions)",
+   "crosswalk": "identity on ISO3, except IMF UVK -> WPP XKX (Kosovo) and IMF WBG -> WPP PSE (West Bank and Gaza / State of Palestine); every other IMF code is a WPP ISO3 code (checked on code lists only)",
+   "check": "population, relative tolerance 0.10",
+   "tolerance_basis": "different issuers: WEO population comes from national authorities through IMF country desks, UN WPP from the UN's census-based reconstruction; vintage and census-round revisions of several percent are documented for developing economies; the same 10% as the 3.32.1 country-population check (sumhes vs PWT 5.6).",
+   "stated_source_error": 0.10,
+   "source_error_basis": "above the shipped default because the two issuers document different territorial definitions for several economies (Sudan before/after South Sudan's 2011 secession, Serbia/Kosovo, Cyprus, Moldova, Ukraine after 2014, Tanzania, West Bank and Gaza) and different treatment of displacement and migration in conflict years (e.g. Syria, Lebanon, Venezuela, Ukraine 2022-); about ten of 197 economies are exposed, and 0.10 bounds that with margin. Disclosed: the Sudan case was also seen in data by accident (seen_before_plan item 3); the value 0.10 was chosen from this documentation list, which names more economies than Sudan."
+  },
+  "bea_state_income": {
+   "role": "held_out_2", "family_id": "bea_regional_accounts",
+   "panel": "BEA SAINC1 (release of September 30, 2026), lines 1-3 (personal income, millions of $; population, persons; per-capita personal income, $) for the 50 states and DC, 1950-2025 (Alaska and Hawaii are not published before 1950)",
+   "file": "bea_state_income.csv", "sha256": "318afa19eff24693c5c0dedf4ceb4529b38cf3f4f2965bf535ef41df63a9bd59", "bytes": 140413,
+   "key": "state (BEA GeoName, footnote markers removed; GeoFIPS dropped)", "time": "year", "columns": ["state", "year", "personal_income", "population", "per_capita_income"],
+   "shape": {"rows": 3876, "entities": 51, "periods": 76, "period_range": "1950-2025", "balanced": true},
+   "licence": "US federal government work",
+   "raw_inputs_sha256": {"SAINC.zip": "cb28a9a200c71b48e283c4e4e6ef1b18524cb6c1edc31d7b768862c766ff770f"},
+   "second_source": "Census Bureau midyear (1 July) state population: st7080ts.txt and st8090ts.txt (July estimates 1971-79, 1981-89; the April 1970/1980 census counts are not used, so 1970 and 1980 are outside the lookup window), stch-icen1990-1999 (intercensal, county files summed to states), st-est00int-alldata (intercensal 2000-2009), sc-est2020int-alldata6 (intercensal 2010-2019, summed over race and age at SEX=0, ORIGIN=0), NST-EST2025-ALLDATA (Vintage 2025, 2020-2025)",
+   "crosswalk": "fixed table: 50 state names and 'District of Columbia' -> USPS / FIPS",
+   "check": "population, relative tolerance 0.03",
+   "tolerance_basis": "SAINC1 footnote 1: 'U.S. Census Bureau midyear population estimates'. The lookup reads the same series, so differences come only from vintage (BEA's September 2026 release vs the Census files above) and rounding (older BEA years rounded to thousands: under 0.4% for the smallest state); postcensal-to-intercensal state revisions are documented at one to two percent, rarely more.",
+   "stated_source_error": 0.05,
+   "source_error_basis": "paneldx's shipped default (at most two of 51 states disputed); the series are the same issuer's, so more disputes would mean a vintage mismatch this plan did not foresee, which G1 reports."
+  }
+ },
+
+ "second_source_files": {
+  "location": "tests/validation/data/heldout2_sources/ in the downloading checkout (gitignored); extracts in the bundle",
+  "downloaded": "2026-11-29",
+  "unwpp": {"WPP2024_TotalPopulationBySex.csv.gz": {"url": "https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_TotalPopulationBySex.csv.gz", "sha256": "66b84489fd7875b62de9b40d960b803b8c8439367c98deab89c2f770970925b9", "vintage": "WPP 2024 (July 2024)"}},
+  "census": {
+   "base_url": "https://www2.census.gov/programs-surveys/popest/",
+   "sha256": {
+    "tables/1980-1990/state/asrh/st7080ts.txt": "4c832ebc3fca511742a1b2239efa82ec0aaa100228ffeadde89fab8278fd8117",
+    "tables/1980-1990/state/asrh/st8090ts.txt": "e073bee200879f4517cab91ca0d177997810f274f49931ffd68c158858319b1d",
+    "tables/1990-2000/intercensal/st-co/stch-icen1990.txt": "e816b7281b77e22492756a746569b151afed61f609eff654d4ca917cf0338150",
+    "tables/1990-2000/intercensal/st-co/stch-icen1991.txt": "5d54c7790ee215d9727dea60eda9bf3166fa34ba6d153b635d08ad5b47f0880f",
+    "tables/1990-2000/intercensal/st-co/stch-icen1992.txt": "10b8d37056b4cffe6acaa86cb5dad0fa53d29d6511ddb04a3f1b17524650451a",
+    "tables/1990-2000/intercensal/st-co/stch-icen1993.txt": "908827c70e25d9ff795d4e197e3114499ac40c59142fb3d441d4df32961b75ed",
+    "tables/1990-2000/intercensal/st-co/stch-icen1994.txt": "7f96f867e6c3428af41c6ccb2e043111672bc22822f8e27188b86307fce640ba",
+    "tables/1990-2000/intercensal/st-co/stch-icen1995.txt": "747f630b388b429812d83abcea0963784d4ef9f408613f638664312a9ebb31c7",
+    "tables/1990-2000/intercensal/st-co/stch-icen1996.txt": "a5f0fd2e37e55ba888444738f1a865122b27c6b398c12d307a7b3335d7a7fdbe",
+    "tables/1990-2000/intercensal/st-co/stch-icen1997.txt": "dee74e42ecac307ba5442fbedeb2d3ac7e98738b74a17d5b4a7b6733cd0d36a4",
+    "tables/1990-2000/intercensal/st-co/stch-icen1998.txt": "7ccb805361381b6f3bbbe38e8c2ae15b8217a7a4440102ce341e7d475f7a6727",
+    "tables/1990-2000/intercensal/st-co/stch-icen1999.txt": "3779df9cf70b6582d3e8d1b8e628b465e0d18e5d1d5d10ca4d873191e7fcfd27",
+    "datasets/2000-2010/intercensal/state/st-est00int-alldata.csv": "a83f02d9deca8bc02ba9b03d124a9b28906f4a17e831953cc42c86da2aef6a8a",
+    "datasets/2010-2020/intercensal/state/asrh/sc-est2020int-alldata6.csv": "a88c2879490e3283896e953d1aeddc8f9afb95cd90ab40f2910304a2548bd654",
+    "datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv": "92188e29cb0a67dcf95afa7d6c47359409782f086478b70ea4128eb70e223ca9"
+   }
+  }
+ },
+
+ "bundle": {
+  "builder": "python -m scripts.build_heldout2_bundle --raw-panels tests/validation/data/heldout_candidates --raw-sources tests/validation/data/heldout2_sources --out tests/validation/data/heldout2_bundle",
+  "bundle_json_sha256": "926e2e13a423bbc53dd8980cba767967f73bd8cae7805677e3bd21494c39f033",
+  "files_sha256": {
+   "wdi_population.csv": "55f6cf2e9af31e50aa1406489104cd5a4316f7ca695622d75dd2d474c7f1b761",
+   "imf_weo.csv": "f38ed4539daafed4a9e0653b3d6aa9ddd9a7dc3165f18c9267ebaaadc2b25ac5",
+   "bea_state_income.csv": "318afa19eff24693c5c0dedf4ceb4529b38cf3f4f2965bf535ef41df63a9bd59",
+   "official_unwpp_population.csv": "600f62bbdc0f9d6abaa0f0a62a080e8a41f85068f2ca5916a8558ad42360085b",
+   "official_census_state_population.csv": "f09ec0af89346d55959825893c4da64c86438511b7390881e0c94c57787b24a9",
+   "prepared.json": "da4fdc13c102687357dad02b4a0cd3ebb34fc183faa29d6fc944a6e48302d207"
+  },
+  "verification": "locked_final re-hashes every file against bundle.json and the three panels against the manifest before any unit runs, and refuses on any mismatch. The builder was run twice on the same raw files and produced identical panel bytes."
+ },
+
+ "substitutions": [
+  "guns DROPPED: its murder column is the FBI UCR state murder rate, as is the opened held-out panel murder (us_state_murder_rates), and murder's years (1987, 1990, 1993) lie inside Guns' 1977-1999. That is the rule that dropped fatalities against usseatbelts, applied the same way (agreed with the coordinator before any replacement was chosen). Registered in excluded_candidates. Its second source (FBI CDE) was never downloaded.",
+  "fatalities DROPPED (same family as held-out usseatbelts), as instructed; recorded again in excluded_candidates.",
+  "imf_weo INCLUDED as the third panel in Guns' place: the remaining documented candidate; not in any existing family; its second source (UN WPP 2024) downloads without credentials; its panel, listed as 'behind a JavaScript download page', was obtained headlessly from the official IMF DataMapper API (same WEO database, October 2026). It shares its second source and its domain (country population) with wdi_population; the two issuers and families differ, and results are reported per panel, never pooled."
+ ],
+
+ "stage1": {
+  "harness": "validation/harness/cases.py functions (work_plan, run_one, dataset_summaries, overall, collect_failures, write_results) driven by locked_final.py; Gate A by validation/harness/gate_a.py evaluate(), unchanged",
+  "profile": "development settings exactly as v0.6.0-final ran them: seeds 0-9, n_shuffles 3, ends_only false, every corruption and level declared in protocol.json corruption_tests; KeyValidationPolicy() defaults; roles [held_out_2]. (3.28.0 used the publication profile with 200 shuffles; this test follows the instruction to use the development profile so results read like for like with v0.6.0-final. Stated, not hidden.)",
+  "units": 1164,
+  "units_per_panel": 388,
+  "outputs": "stage1/ with run.json, cases.csv.gz, dataset_summary.{csv,json}, overall_summary.json, environment.json, failures.json, gate_a.md",
+  "gate_a": "the eight criteria (1, 2, 3, 4a, 4b, 4c, 4d, 5, 6) exactly as gate_a.py computes them, on held_out_2 alone, never pooled with development or the first held-out split"
+ },
+
+ "stage2": {
+  "harness": "locked_final.run_stage2_unit, reusing real_source_anchor (corruptions, truth column, suspicion, run_designs, fast_estimate, check_against_estimate, wilson) unchanged",
+  "lookup_rule": {
+   "statement": "For an ID claiming entity E the lookup answers 'not one entity' when any clause fires (3.32.1's rule):",
+   "R1_unresolved": "the ID is not in the crosswalk, or E has no official record overlapping the panel's periods",
+   "R2_coverage": "window W = periods where the official record has a value AND the panel has rows AND the period is at or after the ID's own first period. The ID lacks a row in some period of W, or has two rows in one. (The 'from the ID's first period' clause is new, fixed here before any run, because imf_weo is unbalanced; on a balanced panel it changes nothing for an undamaged ID, and a split's early fragment still lacks the later periods.)",
+   "R3_values": "in some period of W the population differs from the official value by more than the panel's relative tolerance; missing values on either side are not compared"
+  },
+  "truth": "hidden column of each row's true entity; an ID is damaged unless its rows are exactly all rows of one true entity (3.32.1)",
+  "cells": ["clean", "rekey", "shuffle", "merge_10", "merge_20", "split_10", "split_20", "partial_first_10", "partial_first_20", "late_window_10", "late_window_20"],
+  "rekey": "positional_rekey, each position then labelled with the name it held in the first period in which that position exists (valid-looking names; identical to 3.32.1's rule on a balanced panel)",
+  "corruption_seeds": "0-9 for the nine random cells; clean and rekey are one panel each",
+  "designs": "200 per corrupted panel per arm x budget x path (2,000 per cell); clean and rekey get 2,000 on their single panel",
+  "arms": {
+   "none": "no scores: a uniform sample",
+   "paneldx": "paneldx.evidence.worst_transition_scores on the panel's numeric columns, as a percentile among the same scores under 5 within-period label shuffles (3.32.1); never sees the source or the truth",
+   "adversarial": "1 - paneldx",
+   "aligned": "score 1 on exactly the IDs the source disputes on the documented key (its fixed false alarms), 0 elsewhere, carried to the corrupted panels by label. With no disputed ID it is all zeros and every design is uniform."
+  },
+  "paths": {
+   "direct": "paneldx.active_anchor.design(ids, scores, budget, uniform_share 0.5, aim 'detect', seed) and estimate under both rules, as 3.32.1/3.32.2 ran them",
+   "shipped": "paneldx.anchor.draw_anchor(frame, key, time, scores=..., budget, seed, source_error=e, alpha 0.05, verify_share 0.10, independent_errors=rule == 'independent'), scored under the rule it was drawn with. Population = IDs with at least two rows; the robust draw gives the whole budget to the uniform part when budget <= robust_fail_threshold(N, e, alpha)."
+  },
+  "seeds": "design seed = 1,000,000 (corruption seed + 1) + 1000 budget + arm index (none 0, paneldx 1, adversarial 2, aligned 3), designs k = 0..n-1 add k; the same seeds on both paths",
+  "budgets": [10, 20, 30],
+  "rules": {"robust": "estimate(independent_errors=False), the shipped default", "independent": "estimate(independent_errors=True)"},
+  "alpha": 0.05,
+  "verify_share": 0.10,
+  "stated_source_error": {"wdi_population": 0.05, "imf_weo": 0.10, "bea_state_income": 0.05},
+  "fallback_expected_from_thresholds": {
+   "note": "robust_fail_threshold(N, e, 0.05) on the documented key, computed from N and e only: bea 51 IDs, e 0.05 -> 7; wdi 217, 0.05 -> 19; imf 197, 0.10 -> 29. draw_anchor therefore draws every lookup uniformly at budget 10 on wdi, budgets 10 and 20 on imf, never on bea (corrupted panels change N a little)."
+  },
+  "cross_checks": "direct path: the first 3 designs of every (unit, arm, budget) recomputed with paneldx.active_anchor.estimate under both rules (rsa.check_against_estimate); shipped path: the first 3 per rule recomputed with Anchor.score(). Any difference stops the run.",
+  "metrics": [
+   "G1 input: the lookup's 'not one entity' rate on the documented key, with the disputed IDs and clauses",
+   "lookup miss rate on damaged IDs and false-alarm rate on undamaged IDs, per corrupted cell",
+   "fail rate per panel x cell x arm x budget x path x rule, with Wilson 95% intervals",
+   "verified rate (< 10% mislinked) per cell, both rules and paths",
+   "mean and sd of theta_hat (direct path) against the true damaged share",
+   "share of shipped designs drawn wholly uniformly, and lookups asked",
+   "AUC of the paneldx score, damaged vs undamaged IDs"
+  ],
+  "outputs": "stage2/results.json (one row per panel x cell x arm x budget x path) and gates.json"
+ },
+
+ "gates": {
+  "G1_source_error": {
+   "rule": "per panel, measured clean source error (primary check) <= stated e",
+   "consequence": "pass: the anchor's guarantee is claimed for that panel and G2 binds; fail: the guarantee is not claimed there, G2 is reported as descriptive, and the report says the stated e was wrong for that source",
+   "predictions": {
+    "bea_state_income": "pass; 0 or 1 of 51 disputed (same issuer's series)",
+    "wdi_population": "pass; at most a handful of 217 (economies where WDI uses national or Eurostat figures)",
+    "imf_weo": "pass but close; about 5-15 of 197 (territorial definitions listed in source_error_basis; Sudan almost surely among them)"
+   }
+  },
+  "G2_validity": {
+   "rule": "on every G1-passing panel, robust-rule clean false fail <= 0.05 in EVERY arm (none, paneldx, adversarial, aligned), budget (10, 20, 30) and path (direct, shipped): 24 cells per panel. A cell violates G2 only if its Wilson 95% lower bound exceeds 0.05.",
+   "consequence": "any violation is a defect in the shipped default fail test and is reported as such; the 0.6.0 claim 'a correct key fails at most alpha of the time if the source is no worse than stated' is withdrawn for that setting",
+   "prediction": "pass in all cells of all G1-passing panels; most clean cells at 0.000 (upper bound 0.002), as in 3.32.2",
+   "independent_rule_reported_not_gated": "predicted to violate 0.05 in the aligned arm, direct and shipped, at budget 10 on any panel whose source disputes at least the independent threshold (3 on bea and wdi, 4 on imf) of IDs; within 0.05 everywhere else"
+  },
+  "G3_power": {
+   "status": "decides which power claims the 0.6.0 documentation may make; not a validity gate",
+   "G3a": {"rule": "shuffle and rekey robust fail >= 0.95 at budget 10, arm none, both paths, on G1-passing panels", "prediction": "pass on bea and wdi; on imf, shuffle pass, rekey uncertain (a population-sorted rekey leaves the most stable ranks in place, and e = 0.10 raises the uniform threshold)"},
+   "G3b": {"rule": "partial_first_20 and late_window_20 robust fail >= 0.5 at budget 30, shipped path, arms none and paneldx", "prediction": "pass on bea and wdi; FAIL on imf (at e = 0.10 a 30-lookup uniform sample of 197 IDs needs about 7-8 'no' answers)"},
+   "G3c": {"rule": "where draw_anchor drew every lookup uniformly (shipped paneldx arm, all designs uniform), shipped robust detection >= direct robust detection - 0.05 in every corrupted cell and budget", "prediction": "pass; in most such cells shipped exceeds direct, as 3.32.2's results imply"}
+  },
+  "C1_correlated_errors": {
+   "status": "reported diagnostic, not a gate; registered because the fail test assumes IDs err independently of one another (85fc3ae docstrings)",
+   "rule": "on the documented key, for every disputed ID, the clause that fired and (for R3) the periods in which its value is beyond tolerance; a period holding value disputes from at least 3 IDs and at least half of all disputed IDs flags a common cause (a vintage or definition change) rather than independent errors",
+   "consequence": "if flagged, G2 for that panel is reported with the caveat that this source's errors are not independent across IDs, so the simulation (which holds the source's answers fixed) cannot speak for other vintages of the same source",
+   "prediction": "not flagged on wdi and imf (territorial/definitional disputes in different economies and years); bea: not flagged unless a vintage mismatch exists, in which case it would show as many states disputed in the same years and G1 would likely fail too"
+  },
+  "G4_stage1_gate_a": {
+   "rule": "Gate A green = all eight criteria pass as gate_a.py computes them on held_out_2 alone",
+   "prediction": "NOT green. Criterion 2 (no false rejection of the three documented keys) and 4c pass; criterion 6 fails (as on v0.6.0-final and the first held-out split); 3, 4a, 4b, 4d and 5 uncertain. These are three balanced or near-balanced annual panels with smooth population series; like the first held-out split they favour persistence evidence, and a partly wrong key may read pass/supported.",
+   "consequence": "published as found beside the development and first held-out Gate A tables, never pooled"
+  }
+ },
+
+ "runtime_and_shards": {
+  "measured_on": "SYNTHETIC random-walk panels of the same shapes (51 x 76 with 3 value columns; 217 x 33 with 2; 197 x up to 45, unbalanced, with 2), this machine (macOS x86_64, Python 3.12, numpy 2.5, pandas 3.0), one process per measurement, 7 measurements concurrently on 8 logical cores. Never on the held_out_2 panels.",
+  "stage1_seconds_per_case": {"bea_like": 5.5, "wdi_like": 9.5, "imf_like": 10.2},
+  "stage1_cpu_seconds": 9772,
+  "stage2_seconds_per_unit": {"clean or rekey (2,000 designs x 4 arms x 3 budgets x direct + 2 shipped rules)": {"bea_like": 423, "wdi_like": 548, "imf_like": 550}, "corrupted panel (200 designs)": {"bea_like": 20, "wdi_like": 26, "imf_like": 26}},
+  "stage2_cpu_seconds": 9522,
+  "total_cpu_seconds": 19294,
+  "total_cpu_hours": 5.4,
+  "on_4_cores_one_job": "about 1.4 h if 4 workers ran at this machine's per-core speed; a Kaggle CPU session's 4 vCPUs are likely 2 physical cores with hyperthreading and slower, so allow 2.5x effective parallelism and a 1.5x slowdown: about 3.2 h, up to about 6 h, for one job",
+  "shards": 4,
+  "shard_assignment": "unit index modulo 4 (round robin over the plan order: Stage 1 cases of the three panels, then Stage 2 units), 360 units per shard, each shard about 4,800 CPU seconds; the longest single unit (a clean or rekey Stage 2 unit) is about 9 minutes",
+  "per_shard_estimate_on_kaggle_4_cpu": "about 50 minutes (range 25 minutes to 2 hours), well inside the 12 h session limit; 4 shards run as 4 concurrent private kernels (within the 5-session limit)",
+  "why_4": "one job would also fit in 12 h but with less margin; 4 shards keep every job under about 2 h even at the pessimistic estimate and leave one concurrent session free to re-run a shard that fails for infrastructure reasons",
+  "memory": "under 2 GB per worker (three panels of under 10,000 rows, two small official extracts)"
+ },
+
+ "commands": {
+  "bundle (done before this plan)": "python -m scripts.build_heldout2_bundle --raw-panels tests/validation/data/heldout_candidates --raw-sources tests/validation/data/heldout2_sources --out tests/validation/data/heldout2_bundle",
+  "plan check (reads no data)": "python -m validation.harness.locked_final --plan-only --shards 4",
+  "local, all at once": "PYTHONPATH=. python -m validation.harness.locked_final --open-held-out-2 --data-dir tests/validation/data/heldout2_bundle --out validation/results/held_out_2/v0.6.0 --workers 4",
+  "kaggle kernels": "git archive --format=zip -o paneldx-code.zip <plan commit>; upload as private dataset <user>/paneldx-code-<commit>; upload tests/validation/data/heldout2_bundle as private dataset <user>/paneldx-heldout2-bundle; python -m scripts.make_heldout2_kernels --user <user> --code-dataset <user>/paneldx-code-<commit> --data-dataset <user>/paneldx-heldout2-bundle --shards 4 --out kaggle_kernels; kaggle kernels push -p kaggle_kernels/shard-K-of-4 for K = 1..4",
+  "per shard (what each kernel runs)": "python -m validation.harness.locked_final --open-held-out-2 --shard K/4 --data-dir /kaggle/input/paneldx-heldout2-bundle --out /kaggle/working/heldout2 --workers 4",
+  "merge (local)": "PYTHONPATH=. python -m validation.harness.locked_final --open-held-out-2 --merge --shards-dir <dir with the downloaded shard-*.json.gz> --out validation/results/held_out_2/v0.6.0"
+ },
+
+ "reporting": {
+  "rule": "The run happens once, in the shard count above, at the plan commit. The merged stage1/, stage2/results.json and gates.json are committed and published as computed, gates failed or passed, with a report written afterwards that quotes them. Development, the first held-out split and held_out_2 are reported in separate tables and never pooled.",
+  "if_gates_fail": "Published as found. No re-run, no new panel, no change of tolerance, crosswalk, stated error, cell, arm, seed, budget or threshold. A failed G1 is reported as a wrong statement about that source; a failed G2 as a defect in the shipped fail test; failed G3 cells as limits on the power claims; a non-green Gate A as the held_out_2 result of Stage 1.",
+  "infrastructure_failures": "A shard that crashes or times out on Kaggle is re-run with the same code, bundle and shard index (its units are deterministic); the crash is recorded. A shard may not be re-run because of its results.",
+  "harness_bugs": "If a harness bug is found after the run, it is fixed and the run repeated only if the bug changed which computation was performed (not merely its outcome); the bug, its fix and the first run's numbers are all published. A defect found in paneldx/ itself spends this split as protocol section 3 states for the first one: its results become development results.",
+  "post_hoc": "Any analysis not listed here is labelled exploratory wherever it appears."
+ },
+
+ "seen_before_plan": [
+  "1. Panel files: SHA-256, byte size, row count, column names, dtypes, entity and period counts, period ranges, balance, ID lists (sorted codes / state names), rows per ID (IMF minimum 11, 50 IDs with fewer than 45 rows), count of missing values per column (BEA none; IMF population 139, gdp 77; WDI gdp 350). For the candidates JSON (before this work): Guns, Fatalities, WDI and SAINC SHA-256 and shapes.",
+  "2. Code lists and documentation: World Bank country classification (217 economies, 79 aggregates); IMF DataMapper countries list and its LP/NGDPD code lists (229 codes incl. 32 groups); IMF indicator metadata (WEO October 2026, units); SAINC1 footnotes (Census midyear population; last updated September 30, 2026; Alaska and Hawaii from 1950); Census file layouts and directory listings; WPP schema, variants, location types and the notes of a few locations (TZA, SDN, CYP, MDA, UKR, GGY, JEY, XKX, SRB); categorical codes of the Census files (SEX, ORIGIN, RACE, AGE, SUMLEV, STATE).",
+  "3. BY ACCIDENT, IMF panel values: the first ~400 bytes of the IMF LP JSON were printed while probing the API: Sudan (SDN) 1980-2031 (including a drop from 40.1 in 2010 to 32.7 million in 2011), Afghanistan 2002-2025, Albania 1980-2013. No second-source value for these economies was looked at, and nothing was compared.",
+  "4. BY ACCIDENT, BEA values: printing the tail of the SAINC1 CSV to read its notes showed the rows of three BEA regions (96000 Southwest, 97000 Rocky Mountain, 98000 Far West: income, population and per-capita income, about 1929-1970). Regions are not panel entities. A grep meant to show footnotes also wrote data rows to a saved tool-output file, which was not read beyond its header preview (column names). No state row of the panel was read.",
+  "5. Census decade tables (st7080ts, st8090ts) were read with every digit masked to learn their layout; their values were never displayed.",
+  "6. Second sources: downloaded and hashed; schemas, code lists and categorical values inspected; the official extracts were built and their row counts checked (Census 51 states x 54 years; WPP 237 ISO3 codes). No second-source value was displayed and no panel value was compared with any second-source value.",
+  "7. Runtime estimates: measured on SYNTHETIC panels of the same shapes (random walks), never on the held_out_2 panels.",
+  "8. From earlier work, disclosed in 3.32.1: WDI population for Algeria 1961-62 (not in this panel's years). The first held-out split's results (3.30.4), the development results and 3.32.1/3.32.2's real-source results are known and informed the predictions above.",
+  "9. Not run on any held_out_2 panel: paneldx (validate_key, audit, anchor), the benchmark harness, the real-source harness and locked_final (beyond --plan-only, which reads no data). The full unit-test suite was run; it uses synthetic frames and never reads the bundle."
+ ],
+
+ "maintainer_actions_with_the_amendment": [
+  "protocol.json: add \"held_out_2\": [\"wdi_population\", \"imf_weo\", \"bea_state_income\"] to splits (check_validation_setup then requires every held_out_2 panel to be listed; until then it exempts that role only), and optionally \"held_out_2_status\" for the setup check's summary line",
+  "protocol.md section 3: a held_out_2 subsection (text in amendment_3.33.0_draft.md); stamp 3.33.0 in protocol.md, protocol.json, datasets.json and experiments-0.6.0.json"
+ ],
+
+ "limitations": [
+  "One realisation of each source. Stage 2 holds each source's answers fixed and randomises only the designs, so G2 measures the fail test against THIS source's fixed disputes (which the robust rule is built for). Independence of errors across IDs, the remaining assumption, cannot be tested from one realisation; C1 reports the clearest way it fails (shared-period disputes).",
+  "The miss rate is not bounded by the stated e here: the verified claim assumes the source misses at most e of this panel's mislinked IDs. The lookup's miss rate on damaged IDs is measured per cell and reported; where it exceeds e, verified rates in that cell are reported with that caveat.",
+  "Synthetic damage on real panels: the corruptions are the benchmark's, not damage found in the wild.",
+  "Two of three panels are country population checked against the same UN file; results are reported per panel, never pooled, and a shared failure is read as one finding about country-population lookups, not two.",
+  "The paneldx suspicion arm uses the worst-transition score of 3.32.1, not the contamination-fit scores the CLI passes to draw_anchor; the shipped path tests draw_anchor's sampling and fallback rule with that score.",
+  "Stage 1 uses the development profile (3 shuffles), not 3.28.0's publication profile (200), to read like for like with v0.6.0-final."
+ ],
+
+ "deviations_policy": "Tolerances, crosswalks, stated errors, cells, arms, paths, seeds, budgets, design counts, gates, predictions, shard count and the code do not change after the run starts. A deviation forced by infrastructure is recorded with its reason in the report."
+}
