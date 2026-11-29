@@ -6,7 +6,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-## [0.6.0] - TBD (set on release day)
+## [0.6.0] - 2026-11-30
 
 The publication release. The method was frozen under validation protocol
 3.27.0; every later change is a recorded defect correction (3.30.x, 3.32.x),
