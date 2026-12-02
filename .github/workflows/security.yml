@@ -45,7 +45,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Scan history for verified secrets
-        uses: trufflesecurity/trufflehog@bc2cd3e45e3aa4a6c627bd0c424580f86dde1855  # v3.90.10
+        uses: trufflesecurity/trufflehog@4ef51f69ca6347aaa76a5e64a87eac9c0c909f71  # v3.100.1
         with:
           extra_args: --results=verified,unknown
 
