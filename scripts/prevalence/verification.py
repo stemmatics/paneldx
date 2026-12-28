@@ -97,7 +97,7 @@ def contributors(candidate: dict, record: dict, data: Path) -> list[str]:
     features = run_half.features_for(
         frame, run_half.as_list(candidate["entity_column"]), candidate["time_column"], leakage
     )
-    corr = frame[features].corrwith(frame[leakage["target"]]).abs().dropna()
+    corr = frame.loc[:, features].corrwith(frame[leakage["target"]]).abs().dropna()
     return list(corr.sort_values(ascending=False).index[:5])
 
 
@@ -322,12 +322,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--data", type=Path)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args(argv)
+    if a.stage != "agree" and a.run is None:
+        p.error(f"{a.stage} needs --run")
     if a.stage == "agree":
         result = agree(a.out)
-    elif a.run is None:
-        p.error(f"{a.stage} needs --run")
+    elif a.stage == "draw":
+        result = build_queue(a.run, a.data, a.out)
     else:
-        result = build_queue(a.run, a.data, a.out) if a.stage == "draw" else estimate(a.run, a.out)
+        result = estimate(a.run, a.out)
     print(json.dumps(result, indent=1))
     return 0
 
