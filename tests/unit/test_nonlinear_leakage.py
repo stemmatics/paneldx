@@ -264,9 +264,7 @@ def test_held_out_targets_beyond_the_training_range_are_inconclusive_not_a_pass(
 
 
 def test_a_non_finite_r2_is_inconclusive(monkeypatch):
-    import paneldx.nonlinear as module
-
-    monkeypatch.setattr(module, "_r2", lambda y, predicted: float("-inf"))
+    monkeypatch.setattr("paneldx.nonlinear._r2", lambda y, predicted: float("-inf"))
     df = panel(n_entities=1000, n_periods=6)
     df["margin"] = (df.revenue - df.cost) / df.revenue
     report = nonlinear_leakage(df, "margin", FEATURES, key="id")
