@@ -59,11 +59,11 @@ def test_an_invariant_column_lifts_the_same_panel_to_pass():
     assert report.invariant_cols == ["region"]
 
 
-def test_the_same_panel_renumbered_is_contradicted():
+def test_the_same_panel_renumbered_is_flagged():
     report = validate_key(renumbered(panel_without_invariants()), "row_id", "period")
 
-    assert report.status == "fail"
-    assert report.reason == "positional_key_detected"
+    assert report.status == "warn"
+    assert report.reason == "positional_key_suspected"
     assert report.fingerprint.column == "measure_0"
 
 
@@ -85,7 +85,7 @@ def test_the_verdict_does_not_depend_on_the_seed(seed):
     rekeyed = validate_key(renumbered(panel_without_invariants(seed=seed)), "row_id", "period")
 
     assert correct.status == "warn"
-    assert rekeyed.status == "fail"
+    assert (rekeyed.status, rekeyed.reason) == ("warn", "positional_key_suspected")
 
 
 def test_row_order_does_not_change_the_verdict():
@@ -98,6 +98,6 @@ def test_row_order_does_not_change_the_verdict():
 def test_the_audit_names_the_sort_column():
     result = audit(renumbered(panel_without_invariants()), "period", key="row_id")
 
-    finding = next(f for f in result.findings if f.code == "key_positional")
+    finding = next(f for f in result.findings if f.code == "key_positional_suspected")
     assert "measure_0" in finding.detail
-    assert result.worst == "fail"
+    assert result.worst == "warn"

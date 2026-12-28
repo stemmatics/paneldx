@@ -710,19 +710,19 @@ def _summary_with_flags(pairs: list[tuple[str, str]]) -> dict:
     """The status counts, with the reason-aware rates written beside them.
 
     `unsafe_acceptance_rate` here counts a `warn` on evidence against the key
-    as a safe stop, which the bare status counts cannot express. The old
-    status-only figure is kept as `unsafe_acceptance_rate_status_only` so a
-    comparison with v0.5.0, which had no reasons, reads like for like.
+    as a safe stop, which the bare status counts cannot express. The
+    status-only figure is `pass_or_warn_rate` (through 0.7.0 written as
+    `unsafe_acceptance_rate_status_only`), so a comparison with v0.5.0, which
+    had no reasons, reads like for like.
     """
     summary = metrics.summarise(status for status, _ in pairs)
     runs = summary["runs"]
     if not runs:
-        return {**summary, "flag_rate": None, "unsafe_acceptance_rate_status_only": None}
+        return {**summary, "unsafe_acceptance_rate": None, "flag_rate": None}
     unsafe = sum(metrics.is_unsafe(status, reason) for status, reason in pairs)
     flagged = sum(metrics.is_flagged(status, reason) for status, reason in pairs)
     return {
         **summary,
-        "unsafe_acceptance_rate_status_only": summary["unsafe_acceptance_rate"],
         "unsafe_acceptance_rate": unsafe / runs,
         "flag_rate": flagged / runs,
     }

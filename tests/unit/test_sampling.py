@@ -103,14 +103,19 @@ def test_every_shape_finishes_and_is_judged_correctly(label, entities, periods, 
     """
     df = panel(entities, periods, columns=2)
 
+    # The budget is per check. Through 0.7.0 a renumbered key stopped at the
+    # label-order fingerprint; from 0.7.1 it is measured like any other key,
+    # so the pair costs about twice one check (0.7.1 follow-up review).
     started = time.perf_counter()
     correct = validate_key(df, "uid", "period")
+    middle = time.perf_counter()
     rekeyed = validate_key(renumbered(df), "row_id", "period")
-    elapsed = time.perf_counter() - started
+    ended = time.perf_counter()
 
-    assert elapsed < BUDGET_SECONDS, f"{label}: {elapsed:.1f}s"
+    for which, seconds in (("correct", middle - started), ("renumbered", ended - middle)):
+        assert seconds < BUDGET_SECONDS, f"{label}, {which} key: {seconds:.1f}s"
     assert correct.status != "fail", f"{label}: a correct key was rejected"
-    assert rekeyed.reason == "positional_key_detected", f"{label}: rekey missed"
+    assert rekeyed.reason == "positional_key_suspected", f"{label}: rekey missed"
 
     sample = correct.sample
     assert sample.entities_sampled == (cut in ("entities", "both"))

@@ -405,3 +405,18 @@ result of this study changes. `registry_sha256` is updated from
 `dff7bf072fa973c2…` (the registry the run used) to `4a0cc1150b5fe390…` (the registry at the
 0.7.0 freeze), as amendment 6 did for the shape rule's entries. The merged
 results describe the registry as run.
+
+## Amendment 10 (2026-12-12, registry hash only, paneldx 0.7.1)
+
+The 0.7.1 fixes add one entry to the registry's `not_thresholds`:
+`paneldx.periods.DATE_SHARE`, the share of a text time column's values that
+must read as dates before its alphabetical and time order are compared. It
+decides whether the column is refused with an error, never a verdict, and the
+benchmark's time columns are numeric or typed, so no case, grid, scope entry or
+result of this study changes (`build_plan` differs from the committed plan in
+`registry_sha256` alone). `registry_sha256` is updated from `4a0cc1150b5fe390…`
+(the registry at the 0.7.0 freeze) to `5e76abcc082a7af5…`. The 0.7.1 change
+that makes the label-order fingerprint a warning is not a threshold; it can
+move baseline verdicts of this study's positional-rekey cases from `fail` to
+`warn`, as docs/limitations.md already says of the rank-lock change for the
+same cases. This study's results describe 747add6 and are not re-run.

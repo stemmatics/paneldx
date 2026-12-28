@@ -55,4 +55,4 @@ __all__ = [
     "to_json",
     "validate_key",
 ]
-__version__ = "0.7.0"
+__version__ = "0.7.1"

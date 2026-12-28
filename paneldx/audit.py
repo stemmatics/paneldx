@@ -13,6 +13,7 @@ from .describe import Finding, build_findings
 from .keys import KeyReport, _rank, _too_small_to_search, apply_packs, discover_keys, validate_key
 from .nonlinear import NonlinearLeakageReport, nonlinear_leakage
 from .packs import PackSpec, Suggestion, suggest_packs
+from .periods import require_orderable_time
 from .policy import DEFAULT_KEY_POLICY, DEFAULT_TRAP_POLICY, KeyValidationPolicy, TrapPolicy
 from .review import Review
 from .status import PASS, WARN, Status, worst
@@ -140,6 +141,7 @@ def audit(
         raise KeyError(f"time column {time_col!r} not in frame")
     if anchor is not None and key is None:
         raise ValueError("an anchor was drawn for one key; pass that key with it")
+    require_orderable_time(df, time_col)
 
     result = AuditResult(
         n_rows=len(df),

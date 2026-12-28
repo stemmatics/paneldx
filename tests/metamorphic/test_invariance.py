@@ -340,7 +340,7 @@ def stopped(v: Verdict) -> tuple[str, str]:
 
 @pytest.mark.parametrize("kind", ["int", "str"])
 def test_relabelling_a_positional_key_keeps_it_flagged(kind):
-    assert stopped(baseline("positional")) == ("fail", "contradicted")
+    assert stopped(baseline("positional")) == ("warn", "damage_suspected")  # 0.7.1
     assert stopped(check(relabel(panel("positional"), seed=0, kind=kind))) in FLAGGED
 
 

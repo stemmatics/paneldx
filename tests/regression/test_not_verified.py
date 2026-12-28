@@ -19,6 +19,7 @@ import pandas as pd
 from paneldx import audit, to_html, to_json, validate_key
 from paneldx.review import Label, Review
 from paneldx.status import CHECKED_AGAINST, CONTRADICTED, NOT_VERIFIED
+from paneldx.verify import DAMAGE_SUSPECTED
 
 FORBIDDEN = ("fine", "valid", "correct", "verified by", "is verified")
 
@@ -127,9 +128,11 @@ def test_a_row_numbering_is_still_caught_by_the_fingerprint():
 
     report = validate_key(ranked.drop(columns=["uid"]), "row_id", "period")
 
-    assert report.status == "fail"
-    assert report.reason == "positional_key_detected"
-    assert report.verification.outcome == CONTRADICTED
+    # Flagged as damage, never as verified; a contradiction needs more than the
+    # label order from 0.7.1 (a correct key numbered once looks the same).
+    assert report.status == "warn"
+    assert report.reason == "positional_key_suspected"
+    assert report.verification.outcome == DAMAGE_SUSPECTED
 
 
 # 4. later-arising damage is still detected

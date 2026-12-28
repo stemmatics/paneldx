@@ -232,9 +232,7 @@ def score(measurements: list[Measurement], thresholds: dict, grid: dict) -> dict
 
     return {
         "thresholds": dict(thresholds),
-        "unsafe_acceptance": _family_mean(
-            broken, families, lambda s: s in metrics.UNSAFE_ACCEPTANCE
-        ),
+        "pass_or_warn": _family_mean(broken, families, lambda s: s in metrics.PASS_OR_WARN),
         "false_rejection": _family_mean(correct, families, lambda s: s == FAIL),
         "inconclusive": _family_mean(statuses, families, lambda s: s == INCONCLUSIVE),
         "documented_keys_supported": sum(1 for _, s in documented if s in (PASS, WARN)),
@@ -261,7 +259,7 @@ def rank(scores: list[dict]) -> list[dict]:
     return sorted(
         scores,
         key=lambda s: (
-            s["unsafe_acceptance"],
+            s["pass_or_warn"],
             s["false_rejection"],
             s["inconclusive"],
             s["thresholds_changed_from_baseline"],
@@ -331,7 +329,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"\n{len(points)} grid points over {result['families']} families")
         print(f"selected: {chosen['thresholds']}")
         print(
-            f"  unsafe acceptance {chosen['unsafe_acceptance']:.4f}"
+            f"  pass or warn on a broken key {chosen['pass_or_warn']:.4f}"
             f"  false rejection {chosen['false_rejection']:.4f}"
             f"  inconclusive {chosen['inconclusive']:.4f}"
         )

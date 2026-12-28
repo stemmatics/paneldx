@@ -222,9 +222,9 @@ def test_validate_key_flags_a_relabelled_numbering_by_its_ranks():
 def test_validate_key_still_names_the_label_order_first():
     report = validate_key(numbered(genuine()), "row_id", "period")
 
-    assert report.reason == "positional_key_detected"
+    assert report.reason == "positional_key_suspected"
     assert report.fingerprint.evidence == LABEL_ORDER
-    assert "reproduces the order of 'size'" in report.verdict
+    assert "labels reproduce the order of 'size'" in report.verdict
 
 
 def test_validate_key_does_not_fire_on_a_correct_key():
@@ -277,18 +277,19 @@ def numbered_by_assets(df, permute=False, seed=0):
     return df.assign(firm=df["firm"].map(dict(zip(first, ids, strict=True))))
 
 
-def test_a_correct_key_numbered_once_by_a_stable_column_is_failed():
-    """Known false rejection, kept as a paired control (0.7.0 publication review).
+def test_a_correct_key_numbered_once_by_a_stable_column_is_not_failed():
+    """Paired control from the 0.7.0 publication review, fixed in 0.7.1.
 
-    Nothing is relinked: the panel is `stable_order`, a correct key. Numbered in
-    the order of a column its entities never cross, the label-order fingerprint
-    fails it; the same IDs permuted read only `warn`. Documented in
-    docs/limitations.md (the rank lock) and in Paper 1, section 3.3.
+    Nothing is relinked: the panel is `stable_order`, a correct key. Through
+    0.7.0, numbered in the order of a column its entities never cross, the
+    label-order fingerprint failed it while the same IDs permuted read `warn`.
+    Label order is not proof of changed identity: both now warn, each naming
+    its own fingerprint.
     """
     ordered = validate_key(numbered_by_assets(stable_order()), "firm", "year")
     permuted = validate_key(numbered_by_assets(stable_order(), permute=True), "firm", "year")
 
-    assert (ordered.status, ordered.reason) == ("fail", "positional_key_detected")
+    assert (ordered.status, ordered.reason) == ("warn", "positional_key_suspected")
     assert ordered.fingerprint.evidence == LABEL_ORDER
     assert (permuted.status, permuted.reason) == ("warn", "positional_key_suspected")
     assert permuted.fingerprint.evidence == RANK_LOCK

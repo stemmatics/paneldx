@@ -643,8 +643,12 @@ def _accepted(cases: list[dict], panels: set[str]) -> tuple[int, int]:
 
 
 def gate_h2(cases: dict[str, list[dict]], packs: dict) -> dict:
-    """Packs help: unsafe acceptance (pass on a broken key), named vs none, pooled over
-    the panels where the named arm applied at least one key rule."""
+    """Packs help: pass-only acceptance of a broken key, named vs none, pooled over
+    the panels where the named arm applied at least one key rule.
+
+    Registered on `pass` alone, and kept so; it is not the reason-aware unsafe
+    acceptance the other summaries report (metrics.PASS_OR_WARN names all three).
+    """
     applied = {p for p, rec in packs.items() if rec["arms"]["named"]["key_rules_applied"]}
     out: dict = {"panels_with_a_rule": sorted(applied)}
     for arm in ARMS1:
@@ -746,7 +750,16 @@ def write_stage1(out: Path, results: list[dict], protocol, manifest, shards, uni
         cases = [benchmark.Case(**c) for c in _cases(results, arm)]
         summaries = benchmark.dataset_summaries(cases)
         summary = benchmark.overall(summaries, cases)
-        env = {**benchmark.environment("development", STAGE1_PROFILE), "roles": [ROLE], "arm": arm}
+        # The numbers were computed on the shards' runtime; this machine only
+        # added them up, and is recorded apart as the aggregation runtime.
+        env = {
+            **benchmark.environment("development", STAGE1_PROFILE),
+            **runtime_of(shards),
+            "platform": shards[0]["environment"].get("platform"),
+            "roles": [ROLE],
+            "arm": arm,
+            "aggregated_on": lf.environment(),
+        }
         failures = benchmark.collect_failures(cases, summaries)
         run = {
             "profile": "development settings (locked_070.STAGE1_PROFILE), role held_out_3",
@@ -768,12 +781,47 @@ def write_stage1(out: Path, results: list[dict], protocol, manifest, shards, uni
     return green
 
 
-def checked_results(shards: list[dict], units: list[list]) -> list[dict]:
-    """Every unit exactly once, from one plan and one code, in plan order."""
-    if len({s["code_sha256"] for s in shards}) > 1:
-        raise SystemExit("refusing to merge: shards were run on different code")
-    if any(s["plan_sha256"] != plan_sha(units) for s in shards):
-        raise SystemExit("refusing to merge: a shard was run on another plan")
+# What makes two shards' numbers comparable. The platform string is left out:
+# hosted runners report different kernel builds of one image.
+RUNTIME = ("paneldx_version", "python", "numpy", "pandas")
+
+
+def runtime_of(shards: list[dict]) -> dict:
+    """The one runtime the shards ran on; refused when they disagree."""
+    seen = {tuple(s["environment"].get(k) for k in RUNTIME) for s in shards}
+    if len(seen) != 1:
+        raise SystemExit(f"refusing to merge: shards ran on {len(seen)} runtimes {sorted(seen)}")
+    return dict(zip(RUNTIME, seen.pop(), strict=True))
+
+
+def against_freeze(shards: list[dict], units: list[list], freeze: dict) -> list[str]:
+    """How the shards differ from the code, plan and bundle the freeze fixed."""
+    problems = []
+    frozen = str(freeze.get("code_sha256"))
+    if plan_sha(units) != freeze.get("plan_sha256"):
+        problems.append("the plan rebuilt here is not the one the freeze fixed")
+    for s in shards:
+        name = "shard {}/{}".format(*s["shard"])
+        if s["code_sha256"] != frozen:
+            problems.append(
+                f"{name} ran code {s['code_sha256'][:12]}, the freeze fixed {frozen[:12]}"
+            )
+        if s["plan_sha256"] != freeze.get("plan_sha256"):
+            problems.append(f"{name} ran another plan")
+        if s["bundle_files"] != freeze.get("bundle_files"):
+            problems.append(f"{name} read another bundle")
+    return problems
+
+
+def checked_results(
+    shards: list[dict], units: list[list], freeze: dict | None = None
+) -> list[dict]:
+    """Every unit exactly once, from the frozen code, plan and bundle on one runtime."""
+    freeze = json.loads(FREEZE.read_text()) if freeze is None else freeze
+    problems = against_freeze(shards, units, freeze)
+    if problems:
+        raise SystemExit("refusing to merge:\n  " + "\n  ".join(problems))
+    runtime_of(shards)
     results = sorted((r for s in shards for r in s["results"]), key=lambda r: r["index"])
     covered = [r["index"] for r in results] == list(range(len(units)))
     if not covered or any(r["unit"] != units[r["index"]] for r in results):

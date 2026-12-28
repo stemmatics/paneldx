@@ -935,6 +935,10 @@
  ],
  "not_thresholds": [
   {
+   "name": "paneldx.periods.DATE_SHARE",
+   "reason": "Decides whether a text time column is refused with an error before any check runs (0.7.1), never a verdict on a key: the share (0.95) of distinct values that must read as dates before alphabetical and time order are compared."
+  },
+  {
    "name": "paneldx.anchor.FORMAT_VERSION",
    "reason": "File format version of the design file."
   },

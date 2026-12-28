@@ -33,25 +33,25 @@ def test_rates_are_returned_beside_the_counts_that_produced_them():
 
     assert summary["pass"] == summary["warn"] == summary["inconclusive"] == summary["fail"] == 1
     assert summary["runs"] == 4
-    assert summary["unsafe_acceptance_rate"] == 0.5
+    assert summary["pass_or_warn_rate"] == 0.5
     assert summary["safe_stop_rate"] == 0.5
 
 
 def test_the_two_rates_partition_the_statuses():
     summary = metrics.summarise(["pass", "pass", "inconclusive", "fail", "warn"])
 
-    assert summary["unsafe_acceptance_rate"] + summary["safe_stop_rate"] == 1.0
+    assert summary["pass_or_warn_rate"] + summary["safe_stop_rate"] == 1.0
 
 
 def test_an_empty_run_reports_no_rate_rather_than_zero():
     summary = metrics.summarise([])
 
     assert summary["runs"] == 0
-    assert summary["unsafe_acceptance_rate"] is None
+    assert summary["pass_or_warn_rate"] is None
 
 
 def test_inconclusive_counts_as_a_safe_stop_not_an_acceptance():
-    assert metrics.summarise(["inconclusive"] * 4)["unsafe_acceptance_rate"] == 0.0
+    assert metrics.summarise(["inconclusive"] * 4)["pass_or_warn_rate"] == 0.0
 
 
 def test_datasets_collapse_to_one_value_per_family():
@@ -245,7 +245,7 @@ def test_calibration_does_not_score_excluded_cases():
         grid,
     )
 
-    assert without["unsafe_acceptance"] == with_excluded["unsafe_acceptance"] == 0.0
+    assert without["pass_or_warn"] == with_excluded["pass_or_warn"] == 0.0
 
 
 def test_the_headline_rate_does_not_move_when_one_procedure_gains_levels():
@@ -263,8 +263,8 @@ def test_case_weighting_would_move_under_the_same_change():
     balanced = ["fail", "pass", "fail", "fail"]
     a_has_more_levels = ["fail", "pass"] * 5 + ["fail", "fail"]
 
-    assert metrics.summarise(balanced)["unsafe_acceptance_rate"] == 0.25
-    assert metrics.summarise(a_has_more_levels)["unsafe_acceptance_rate"] != 0.25
+    assert metrics.summarise(balanced)["pass_or_warn_rate"] == 0.25
+    assert metrics.summarise(a_has_more_levels)["pass_or_warn_rate"] != 0.25
 
 
 def test_the_inconclusive_rate_uses_the_same_weighting():

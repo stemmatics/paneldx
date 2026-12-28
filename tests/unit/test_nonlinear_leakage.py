@@ -247,3 +247,26 @@ def test_held_out_targets_do_not_enter_what_the_model_is_trained_on(monkeypatch)
         < between
         < normal_scores_from(raw, ordered[[11]])[0]
     )
+
+
+def test_held_out_targets_beyond_the_training_range_are_inconclusive_not_a_pass():
+    """Publication review, P2 6: on the training rank scale every held-out target is one value."""
+    from paneldx.nonlinear import _split
+
+    df = panel(n_entities=1000, n_periods=6)
+    df["square"] = df.revenue**2
+    held = _split(len(df), df["id"].to_numpy(), seed=0)
+    df.loc[held, "square"] += df["square"].max() + 1.0  # every held-out target above the rest
+    report = nonlinear_leakage(df, "square", FEATURES, key="id")
+    assert report.status == "inconclusive"
+    assert "one value on the training rows' rank scale" in report.verdict
+    assert report.top_contributors == []
+
+
+def test_a_non_finite_r2_is_inconclusive(monkeypatch):
+    monkeypatch.setattr("paneldx.nonlinear._r2", lambda y, predicted: float("-inf"))
+    df = panel(n_entities=1000, n_periods=6)
+    df["margin"] = (df.revenue - df.cost) / df.revenue
+    report = nonlinear_leakage(df, "margin", FEATURES, key="id")
+    assert report.status == "inconclusive"
+    assert "not finite" in report.verdict

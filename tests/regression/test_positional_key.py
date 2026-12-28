@@ -14,19 +14,18 @@ def positionally_linked(df):
     return out.drop(columns=["uid"])
 
 
-def test_positional_key_is_never_accepted():
-    """A positional key is never returned as usable.
+def test_positional_key_is_never_passed():
+    """A positional key is never passed, and the sort column is named.
 
-    Through 0.5.x this was `inconclusive`: with no declared domain knowledge
-    the data showed an absence of evidence rather than a contradiction. From
-    0.6.0 the fingerprint recognises how the key was built, which is a positive
-    finding, so the same panel is contradicted and the sort column is named.
+    Through 0.5.x this was `inconclusive`. 0.6.0 and 0.7.0 failed it, because
+    the labels reproduce the sort order; but a correct key numbered once in
+    that order does the same, so from 0.7.1 it is a warning naming the
+    numbering. Declared domain knowledge still makes it a contradiction (below).
     """
     rep = validate_key(positionally_linked(make_panel()), "positional_id", "period")
 
-    assert rep.status not in ("pass", "warn")
-    assert rep.status == "fail"
-    assert rep.reason == "positional_key_detected"
+    assert rep.status == "warn"
+    assert rep.reason == "positional_key_suspected"
     assert rep.fingerprint is not None
     assert rep.fingerprint.column == "total_spend"
 
@@ -78,8 +77,8 @@ def test_the_correct_key_survives_the_same_declarations():
 def test_audit_reports_the_key_as_manufactured():
     res = audit(positionally_linked(make_panel()), "period", key="positional_id")
 
-    assert res.worst == "fail"
-    finding = next(f for f in res.findings if f.code == "key_positional")
+    assert res.worst == "warn"
+    finding = next(f for f in res.findings if f.code == "key_positional_suspected")
     assert "total_spend" in finding.detail
 
 
@@ -109,19 +108,18 @@ def test_broken_key_deflates_the_baseline_so_the_audit_skips_it():
     assert bad.counters is None
 
 
-def test_cli_refuses_a_positional_key(tmp_path, capsys):
-    """Exit 1, not 0: a pipeline gated on this command refuses to train.
-
-    0.5.x exited 2 here, for an unjudgeable key. The fingerprint makes it a
-    contradiction, which is exit 1.
-    """
+def test_cli_names_a_positional_key_and_refuses_it_given_an_invariant(tmp_path, capsys):
+    """The label order alone is a warning from 0.7.1 (exit 0, the numbering
+    named); one declared invariant makes it a contradiction, which is exit 1.
+    0.6.0 and 0.7.0 exited 1 on the label order alone, and failed a correct key
+    numbered once in a stable order with it."""
     path = tmp_path / "panel.csv"
     positionally_linked(make_panel()).to_csv(path, index=False)
+    args = ["audit", str(path), "--time", "period", "--key", "positional_id"]
 
-    code = main(["audit", str(path), "--time", "period", "--key", "positional_id"])
-
-    assert code == 1
+    assert main(args) == 0
     assert "row numbering" in capsys.readouterr().out
+    assert main([*args, "--invariant", "birth_year"]) == 1
 
 
 def test_cli_exits_1_when_a_declared_invariant_is_broken(tmp_path, capsys):

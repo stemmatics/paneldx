@@ -176,20 +176,25 @@ development data, which no shipped rule has yet.
 
 A positional key *is* a rank. For every numeric column, paneldx computes the
 absolute rank correlation between the key and the column inside each period. If
-the **weakest** period reaches 0.98, across at least three periods, the key is a
-row numbering and the column is the one it was sorted on.
+the **weakest** period reaches 0.98, across at least three periods, the key
+*may* be a row numbering and the column is the one it was sorted on.
 
 The weakest period decides rather than the average. Identifiers are often handed
 out in order of size when a panel is created, so a genuine key really does track
 size early on; what separates it is drift, and an average would hide that.
 
-This runs before the entity-count minimum, because a row numbering is a
-structural fact rather than a rate that needs entities to estimate. It yields to
-declared knowledge: if you declared an invariant and the key breaks it, you are
-told about the rule you stated. Both are `fail`.
+It yields to declared knowledge: if you declared an invariant and the key
+breaks it, you are told about the rule you stated, and that is `fail`.
 
-The check reports `positional_key_detected` and names the column, so the user
-learns what happened rather than that something is wrong.
+From 0.7.1 the label order is a warning, `positional_key_suspected`, named with
+the column, as the rank lock below is. A correct key numbered once in the order
+of a column its entities never cross (IDs given by size, sizes under a common
+trend) reproduces that order in every period too, so the labels alone cannot
+prove a changed identity. The key is measured without the column, and a
+contradiction from that measurement, a declared invariant or counter, or anchor
+lookups still fails it. Through 0.7.0 the label order failed the key
+(`positional_key_detected`), a false rejection the 0.7.0 publication review
+reproduced on that correct panel.
 
 **Without the labels.** That test reads the key's label values, so a row
 numbering mapped through a lookup table or a hash slips past it. When it finds
@@ -369,8 +374,10 @@ either direction: a false alarm (a correct ID answered `different`) or a miss
 
 A register that is wrong on particular IDs every time is inside this model, and
 so is an AI that knows which IDs those are. A source whose errors move together
-is not: a definitional difference that makes the same entities disagree year
-after year, or an outage that answers every lookup wrongly at once. If every
+is not: an outage that answers every lookup wrongly at once, or a source file
+replaced by another vintage. A definitional difference that makes the same
+entities disagree every year is a fixed error on those IDs, which is allowed,
+as long as e counts it. If every
 lookup said `different` together with probability e, a correct key would fail
 with probability e, whatever alpha says.
 
@@ -386,8 +393,8 @@ the AI chose (Hoeffding 1956, Theorem 4):
 - all `different` answers: they cannot outnumber the false alarms the source
   would raise over all N IDs, compared with Binomial(N, e).
 
-The two p-values are Bonferroni-combined; with no targeted lookup the uniform
-count is used alone. At p ≤ alpha the key fails with reason `anchor_mislinked`.
+The two p-values are Bonferroni-combined; when the design aims no lookup the
+uniform count is used alone. Which of the two applies is fixed before the draw. At p ≤ alpha the key fails with reason `anchor_mislinked`.
 **A correct key fails this way at most alpha of the time if the source errs at
 most e**, under the three assumptions above. The anchor fail overrides `pass`,
 `warn` and `inconclusive`; an existing `fail` keeps its own reason.
@@ -474,15 +481,25 @@ So before relying on lookups:
    bound for the rest of a finite population, and the shortfall grows as the
    sample nears half the IDs; with 60 IDs out of 326 or more it was small
    (`validation/results/experiments/e1_posthoc_finite_population/`, post hoc).
-   Keep the sample a small share of the IDs you will anchor.
+   Keep the sample a small share of the IDs you will anchor, or use the
+   finite-population bound of step 4. Set the sampled IDs aside: anchor the others.
 2. **Look each one up with the rule you will use** for the anchor: the same
    source, the same fields, the same tolerance, written down before you start.
 3. **Count the disagreements**, k out of n.
 4. **Use an upper confidence bound as `--source-error`**, not k / n. The
    one-sided 95% Clopper-Pearson bound is `scipy.stats.beta.ppf(0.95, k + 1, n - k)`;
    with k = 0 it is 1 − 0.05^(1/n). Without scipy,
-   `paneldx.active_anchor.chernoff_upper(k, n, 0.05)` is valid and a little
-   larger.
+   `paneldx.sources.clopper_pearson_upper(k, n, 0.05)` gives the same number.
+   When each ID's disagreement is fixed and the sample is more than a small
+   share of the panel's N IDs, use
+   `paneldx.sources.finite_population_upper(k, n, N, 0.05)`, which bounds the
+   share among the IDs you did not measure.
+
+   This measures false alarms only, which is what `fail` needs. A `verified`
+   verdict also rests on the miss rate. Used for both, one number *assumes* that
+   the source misses no more often than it raises false alarms. To support
+   `verified`, look up mislinkages you know are wrong, count the ones answered
+   `same`, and pass that bound apart (`miss=` in `draw_anchor`).
 
 | Trusted sample | Disagreements | 95% upper bound (Clopper-Pearson) |
 |---|---|---|
@@ -495,9 +512,11 @@ So before relying on lookups:
 | 217 | 17 (the WDI case) | 0.115 |
 
 5. **Look at where the disagreements fall.** If they recur for the same
-   entities across years, or crowd into one period, the source's errors are
-   not independent and the error bound does not cover them (WDI's disputes
-   recurred for the same economies). Fix the lookup rule, or choose another
+   entities, each is a fixed error: a random sample measures how many there
+   are, but only while the source stays the same (WDI's disputes recurred for
+   the same economies). If they crowd into one period or one vintage, a change
+   there moves them all at once and the bound does not cover it. Use the same
+   copy of the source for both steps, fix the lookup rule, or choose another
    source. A rule that forgives a stable level difference is not that fix:
    E1 tested one (the shape rule), found that it let through renumbered keys
    the default rule caught, and it was removed before release.

@@ -251,9 +251,21 @@ def _fit(
     y = np.empty(len(raw), dtype="float64")
     y[~held] = normal_scores(raw[~held])
     y[held] = normal_scores_from(raw[~held], raw[held])
+    if np.ptp(y[held]) == 0:
+        report.verdict = (
+            "the held-out targets all take one value on the training rows' rank scale "
+            "(they lie between the same two training targets, or beyond the training "
+            "range); a reconstruction test needs variance in the scored target"
+        )
+        return report
     model = HistGradientBoostingRegressor(max_iter=300, early_stopping=False, random_state=seed)
     model.fit(X[~held], y[~held])
     report.r2 = _r2(y[held], model.predict(X[held]))
+    if not np.isfinite(report.r2):
+        report.verdict = (
+            "R2 on the held-out rows is not finite; the screen cannot judge this target"
+        )
+        return report
     # On the raw target, which is what the linear screen sees.
     report.linear_r2 = linear_r2(raw, X, held)
     report.top_contributors = _contributors(model, X[held], y[held], features, seed, report.r2)

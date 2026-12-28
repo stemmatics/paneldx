@@ -556,7 +556,7 @@ def test_every_unsafe_acceptance_figure_is_reason_aware():
 
     assert summary["broken_key_unsafe_acceptance"] == pytest.approx(0.5)
     assert summary["broken_key"]["unsafe_acceptance_rate"] == pytest.approx(0.5)
-    assert summary["broken_key"]["unsafe_acceptance_rate_status_only"] == pytest.approx(0.75)
+    assert summary["broken_key"]["pass_or_warn_rate"] == pytest.approx(0.75)
     assert overall["broken_key_unsafe_acceptance_case_weighted"]["rate"] == pytest.approx(0.5)
 
 
@@ -571,3 +571,46 @@ def test_the_abstention_rate_beside_unsafe_acceptance_covers_the_same_cases():
     assert overall["broken_key_inconclusive_rate"]["point"] == pytest.approx(0.25)
     row = next(csv.DictReader(io.StringIO(runner._summary_csv([summary]))))
     assert float(row["broken_key_inconclusive_rate"]) == pytest.approx(0.25)
+
+
+# --- three acceptances named apart (0.7.1, publication review item 10) --------
+
+
+def _row(identity, status, reason, expectation="broken_key"):
+    return {
+        "dataset_id": identity,
+        "corruption": "entity_merge",
+        "level": "0.1",
+        "seed": "0",
+        "expectation": expectation,
+        "status": status,
+        "reason": reason,
+        "runtime_seconds": "0.1",
+    }
+
+
+def test_comparison_names_the_three_acceptances_apart():
+    from validation.harness import comparison
+
+    rows = [
+        _row("a", "pass", "supported"),
+        _row("b", "warn", "weak_support"),
+        _row("c", "warn", "partial_discontinuity"),  # names damage: a flag
+        _row("d", "fail", "entity_discontinuity"),
+    ]
+    measured = comparison.measure({r["dataset_id"]: r for r in rows})
+    assert measured["corrupted_pass_or_warn"] == 3
+    assert measured["corrupted_unsafe"] == 2
+    assert measured["corrupted_passed"] == 1
+    assert "corrupted_accepted" not in measured
+
+
+def test_a_reason_change_within_warn_is_a_changed_verdict():
+    from validation.harness import comparison
+
+    before = {"x": _row("x", "warn", "weak_support")}
+    after = {"x": _row("x", "warn", "pack_rule_violated")}
+    (change,) = comparison.changed_verdicts(before, after)
+    assert (change["from"], change["to"]) == ("warn", "warn")
+    assert (change["from_reason"], change["reason"]) == ("weak_support", "pack_rule_violated")
+    assert comparison.changed_verdicts(before, dict(before)) == []

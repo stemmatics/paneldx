@@ -23,6 +23,7 @@ from collections import Counter
 from pathlib import Path
 
 from validation.harness.cases import CASES_FILE
+from validation.harness.metrics import is_unsafe
 from validation.manifest import ROOT
 
 RESULTS = ROOT / "validation" / "results" / "development"
@@ -58,7 +59,11 @@ def measure(cases: dict[tuple, dict]) -> dict:
         "documented_keys": len(documented),
         "correct_keys_failed": counts(correct, lambda r: r["status"] == "fail"),
         "correct_keys": len(correct),
-        "corrupted_accepted": counts(broken, lambda r: r["status"] in ("pass", "warn")),
+        # Three acceptances, named apart (metrics.PASS_OR_WARN): what an exit
+        # code lets through, the reason-aware headline, and `pass` alone.
+        "corrupted_pass_or_warn": counts(broken, lambda r: r["status"] in ("pass", "warn")),
+        "corrupted_unsafe": counts(broken, lambda r: is_unsafe(r["status"], r.get("reason"))),
+        "corrupted_passed": counts(broken, lambda r: r["status"] == "pass"),
         "corrupted_stopped": counts(broken, lambda r: r["status"] in ("fail", "inconclusive")),
         "corrupted": len(broken),
         "contradictions_detected": counts(structural, lambda r: r["status"] == "fail"),
@@ -72,7 +77,11 @@ def changed_verdicts(before: dict, after: dict) -> list[dict]:
     out = []
     for identity, old in before.items():
         new = after.get(identity)
-        if new is None or old["status"] == new["status"]:
+        same = new is not None and (old["status"], old.get("reason")) == (
+            new["status"],
+            new.get("reason"),
+        )
+        if new is None or same:
             continue
         out.append(
             {
@@ -83,6 +92,7 @@ def changed_verdicts(before: dict, after: dict) -> list[dict]:
                 "expectation": old["expectation"],
                 "from": old["status"],
                 "to": new["status"],
+                "from_reason": old.get("reason"),
                 "reason": new["reason"],
             }
         )
@@ -97,7 +107,17 @@ def table(before: dict, after: dict, labels: tuple[str, str]) -> str:
         ("Correct keys failed", "correct_keys_failed", "correct_keys"),
         ("Documented keys failed", "documented_keys_failed", "documented_keys"),
         ("Documented keys inconclusive", "documented_keys_inconclusive", "documented_keys"),
-        ("Corrupted keys accepted (pass/warn)", "corrupted_accepted", "corrupted"),
+        (
+            "Corrupted keys let through by exit code (pass/warn)",
+            "corrupted_pass_or_warn",
+            "corrupted",
+        ),
+        (
+            "Corrupted keys unsafely accepted (pass, or warn naming no damage)",
+            "corrupted_unsafe",
+            "corrupted",
+        ),
+        ("Corrupted keys passed (pass only)", "corrupted_passed", "corrupted"),
         ("Corrupted keys stopped (fail/inconclusive)", "corrupted_stopped", "corrupted"),
         ("Contradictions detected", "contradictions_detected", "contradictions"),
     ]

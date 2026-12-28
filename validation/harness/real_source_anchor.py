@@ -590,7 +590,7 @@ def fast_estimate(d: AnchorDesign, y: np.ndarray, source_error: float) -> Scored
     u_no = int((d.uniform & said_no).sum())
     e = source_error
     fail_p = {
-        "robust": _fail_p_robust(n_no, u_no, len(d.ids), _uniform_q(d), e, bool(d.targeted.any())),
+        "robust": _fail_p_robust(n_no, u_no, len(d.ids), _uniform_q(d), e, d.uniform_share < 1.0),
         "independent": _fail_p_independent(n_no, n_asked, e),
     }
     z = np.where(asked, (y.astype(float) - e) / (1.0 - 2.0 * e), 0.0)

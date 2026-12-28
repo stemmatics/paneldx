@@ -21,7 +21,6 @@ from .status import (
     PARTIAL_DISCONTINUITY,
     PASS,
     PERSISTENCE_ONLY,
-    POSITIONAL_KEY_DETECTED,
     POSITIONAL_KEY_SUSPECTED,
     PRIORITY,
     REVIEWED_HISTORY_MISMATCH,
@@ -66,13 +65,6 @@ def _blocked_verdict(report, policy) -> str:
             f"contradicted - {column!r} was declared monotone but falls in "
             f"{rate:.1%} of within-entity steps ({steps:,} of {report.n_transitions:,})"
         )
-
-    # A row numbering blocks the measurement, so its sentence belongs here; it
-    # used to sit with the measured verdicts, where no report could reach it,
-    # and every positional key was worded "unknown".
-    if report.blocked_by == "positional_key_detected" and report.fingerprint is not None:
-        evidence = _fingerprint_evidence(report.fingerprint)
-        return f"contradicted - this key is a row numbering: {evidence}"
 
     if report.blocked_by == "too_few_periods":
         return (
@@ -281,18 +273,13 @@ def key_verdict(report, policy):
 
 
 def _fingerprint_evidence(mark) -> str:
-    """What gave a row numbering away, in the words the verdict uses."""
+    """What made the key look like a row numbering."""
     if mark.evidence == RANK_LOCK:
         return (
             f"each of its {mark.n_entities} IDs holds the same rank of {mark.column!r} in "
-            f"every one of {mark.n_periods} periods, which a row numbering does by "
-            f"construction and a real entity does not, so it links a different "
-            f"entity every period"
+            f"every one of {mark.n_periods} periods"
         )
-    return (
-        f"in all {mark.n_periods} periods it reproduces the order of {mark.column!r}, "
-        f"so it links a different entity every period"
-    )
+    return f"in all {mark.n_periods} periods its labels reproduce the order of {mark.column!r}"
 
 
 def _data_verdict(report, policy):
@@ -343,15 +330,14 @@ def break_verdict(report) -> str:
 
 
 def rank_lock_verdict(report) -> str:
-    """The verdict when every ID kept its rank on a column and nothing worse stood."""
+    """The verdict when the key looks like a row numbering and nothing worse stood."""
     mark = report.fingerprint
     return (
-        f"weak - each of its {mark.n_entities} IDs holds the same rank of {mark.column!r} in "
-        f"every one of {mark.n_periods} periods. A row numbering made through a lookup table "
-        f"or a hash does this by construction; so does a correct key whose entities never "
-        f"cross on {mark.column!r} (sizes under a common trend). This is a warning, not a "
-        f"rejection: check how the IDs were assigned. Measured without {mark.column!r}, "
-        f"the key read {report.rank_lock_before}"
+        f"weak - {_fingerprint_evidence(mark)}. A row numbering does this by construction; "
+        f"so does a correct key whose entities never cross on {mark.column!r} (sizes under "
+        f"a common trend), whether or not it was numbered in that order. This is a warning, "
+        f"not a rejection: check how the IDs were assigned. Measured without "
+        f"{mark.column!r}, the key read {report.rank_lock_before}"
     )
 
 
@@ -470,26 +456,6 @@ def _sentence(verdict: str) -> str:
     return text if text.endswith(".") else text + "."
 
 
-def _positional_finding(key, name):
-    """A key recognised as a within-period row numbering.
-
-    Named separately from the other contradictions because the useful part is
-    the column it was sorted on: that tells the user what happened rather than
-    that something is wrong.
-    """
-    return Finding(
-        code="key_positional",
-        status=FAIL,
-        headline=f"Entity key is a row numbering ({name})",
-        detail=(
-            f"Each period was sorted on {key.fingerprint.column!r} and the rows "
-            f"numbered, so {name} links a different entity every period. Anything "
-            f"built from within-entity change under this key is measuring the sort "
-            f"order rather than the entity."
-        ),
-    )
-
-
 def _passed_finding(key, name: str) -> Finding:
     """A key nothing contradicted, worded by what it was checked against.
 
@@ -557,8 +523,6 @@ def _key_finding(key, discovery_blocked):
             detail=f"{_sentence(key.verdict)} Treat within-entity quantities as "
             "unverified rather than as wrong.",
         )
-    if key.fingerprint is not None and key.reason == POSITIONAL_KEY_DETECTED:
-        return _positional_finding(key, name)
     if key.status == FAIL and key.reason == ANCHOR_MISLINKED:
         return Finding(
             code="key_contradicted",
@@ -591,8 +555,8 @@ def _warn_finding(key, name: str) -> Finding:
             status=WARN,
             headline=f"Entity key may be a row numbering ({name})",
             detail=f"{_sentence(key.verdict)} If the IDs were assigned by sorting on "
-            f"{key.fingerprint.column!r}, lags and differences under this key measure the "
-            "sort order rather than the entity.",
+            f"{key.fingerprint.column!r} in each period, lags and differences under this "
+            "key measure the sort order rather than the entity.",
         )
     if key.reason == ENTITY_BREAK_SUSPECTED:
         return Finding(

@@ -35,9 +35,9 @@ from .evidence import (
     reference_shape_refusal,
     within_file_reference,
 )
-from .fingerprints import RANK_LOCK, Fingerprint, rekey_fingerprint
+from .fingerprints import Fingerprint, rekey_fingerprint
 from .packs import PackReport, PackSpec, resolve_packs, run_packs
-from .periods import period_positions
+from .periods import period_positions, require_orderable_time
 from .policy import DEFAULT_KEY_POLICY, KeyValidationPolicy
 from .rank_lock import label_free_fingerprint
 from .review import Review, load_review
@@ -58,7 +58,6 @@ from .status import (
     PACK_RULE_VIOLATED,
     PARTIAL_DISCONTINUITY,
     PASS,
-    POSITIONAL_KEY_DETECTED,
     POSITIONAL_KEY_SUSPECTED,
     PRIORITY,
     REVIEWED_HISTORY_MISMATCH,
@@ -739,6 +738,7 @@ def validate_key(
         raise KeyError(f"columns not in frame: {missing}")
     if n_shuffles < 1:
         raise ValueError("n_shuffles must be at least 1")
+    require_orderable_time(df, time_col)
 
     declared_invariant, declared_monotone = _declarations(
         df, key, time_col, invariant_cols, monotone_cols
@@ -911,7 +911,7 @@ def _rank_lock_verdict(report: KeyReport, policy) -> KeyReport:
     paneldx.status.POSITIONAL_KEY_SUSPECTED.
     """
     mark = report.fingerprint
-    if mark is None or mark.evidence != RANK_LOCK or report.status == FAIL:
+    if mark is None or report.status == FAIL:
         return report
     if report.status == WARN and report.reason in DAMAGE_REASONS:
         return report
@@ -977,11 +977,7 @@ def _sampled_checks(
     )
     report.sampled_entities = report.sample.entities
 
-    measured = _fingerprints(report, work, time, cols)
-    if measured is None:
-        report.status, report.reason = FAIL, POSITIONAL_KEY_DETECTED
-        return _skip(report, "positional_key_detected", policy)
-    cols = measured
+    cols = _fingerprints(report, work, time, cols)
 
     blocked = _insufficient(report, policy, n_periods)
     if blocked is not None:
@@ -1004,21 +1000,23 @@ def _sampled_checks(
     return report
 
 
-def _fingerprints(report: KeyReport, work, time, cols: list[str]) -> list[str] | None:
-    """Set `report.fingerprint`; the columns left to measure, or None if the key fails.
+def _fingerprints(report: KeyReport, work, time, cols: list[str]) -> list[str]:
+    """Set `report.fingerprint`; the columns left to measure.
 
-    The label order first: the labels themselves reproduce a column's order, a
-    structural fact, so the key fails. The rank lock reads no labels, and a
-    correct key whose entities never cross on a column keeps every rank too, so
-    it is suspicion: the key is measured on the other columns and the lock is
-    applied afterwards as a warning (`_rank_lock_verdict`). The locked column is
-    left out because under a hashed numbering it persists perfectly and would
-    corroborate the key it is suspected of manufacturing.
+    Two fingerprints of a row numbering: the labels reproduce a column's order
+    in every period, or (reading no labels) every ID keeps one rank on it. A
+    correct key whose entities never cross on that column shows both, numbered
+    in that order or not, so neither is a contradiction (0.7.1; through 0.7.0
+    the label order failed the key, a false rejection the publication review
+    reproduced). The key is measured on the other columns and the fingerprint
+    is applied afterwards as a warning (`_rank_lock_verdict`): a renumbered key
+    still fails when the measurement contradicts it. The column is left out
+    because under a numbering it persists perfectly and would corroborate the
+    key it is suspected of manufacturing.
     """
     report.fingerprint = rekey_fingerprint(work, report.key, time, cols)
-    if report.fingerprint is not None:
-        return None
-    report.fingerprint = label_free_fingerprint(work, report.key, time, cols)
+    if report.fingerprint is None:
+        report.fingerprint = label_free_fingerprint(work, report.key, time, cols)
     if report.fingerprint is None:
         return cols
     return [c for c in cols if c != report.fingerprint.column]
@@ -1333,6 +1331,7 @@ def discover_keys(
         raise ValueError("max_columns must be at least 1")
     if top_k < 1:
         raise ValueError("top_k must be at least 1")
+    require_orderable_time(df, time_col)
     n_periods = df[time_col].nunique()
     if n_periods < 2:
         raise ValueError(f"{time_col!r} has {n_periods} period(s); need at least 2")

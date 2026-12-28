@@ -17,7 +17,11 @@ import numpy as np
 from paneldx.verify import DAMAGE_REASONS
 
 STATUSES = ("pass", "warn", "inconclusive", "fail")
-UNSAFE_ACCEPTANCE = ("pass", "warn")
+# Three acceptances, named apart (0.7.1, publication review item 10):
+# - pass or warn: what an exit code lets through (`PASS_OR_WARN`, status only);
+# - unsafe acceptance: `pass`, or `warn` naming no damage (`is_unsafe`);
+# - pass only: what gate H2 of held_out_3 was registered on (locked_070).
+PASS_OR_WARN = ("pass", "warn")
 SAFE_STOP = ("fail", "inconclusive")
 
 # A `warn` is not one thing. One kind says the evidence *for* the key is thin
@@ -63,12 +67,12 @@ def rates(counts: dict[str, int]) -> dict[str, float | int | None]:
     """
     runs = sum(counts[status] for status in STATUSES)
     if not runs:
-        return {**counts, "runs": 0, "unsafe_acceptance_rate": None, "safe_stop_rate": None}
-    unsafe = sum(counts[status] for status in UNSAFE_ACCEPTANCE)
+        return {**counts, "runs": 0, "pass_or_warn_rate": None, "safe_stop_rate": None}
+    accepted = sum(counts[status] for status in PASS_OR_WARN)
     return {
         **counts,
         "runs": runs,
-        "unsafe_acceptance_rate": unsafe / runs,
+        "pass_or_warn_rate": accepted / runs,
         "safe_stop_rate": sum(counts[status] for status in SAFE_STOP) / runs,
     }
 

@@ -177,9 +177,11 @@ inside the model (worst false fail 0.86α, worst false verified 0.29α).
 
 - **Correlated errors.** If every lookup said `different` together with
   probability e, a correct key would fail with probability e, whatever alpha
-  says. Definitional differences behave like this: the World Bank's population
+  says. A source file replaced by another vintage behaves like this too. A
+  definitional difference that recurs for the same IDs does not: it is a fixed
+  error, inside the model as long as e counts it. The World Bank's population
   series disagreed with the UN's for the same economies year after year (the
-  locked final test flagged it, C1).
+  locked final test flagged it, C1); there the stated e was too low.
 - **A source worse than assumed.** In the locked final test (3.33.1) e was
   set in the preregistration, from documentation: 5% (paneldx's default) and
   10% (an allowance for documented definitional differences). They are the
@@ -337,6 +339,9 @@ in Stage 1 and a source card measured on 60 random IDs in Stage 2.
   beyond it on FDIC or NCES, including where the source disagreed on 16.5% of
   IDs. On FAOSTAT the source disagreed on 54% and the card was reported
   unusable.
+- The cards measured false alarms only. The miss rate was set equal to the
+  card's bound, an assumption: `fail` results do not use it, `verified` results
+  do.
 - At the card's bound, 30 lookups caught 20% partial and late-window damage in
   under half the designs on every panel (G2 not met; FDIC 53% and 39%, NCES
   28% and 28%). Shuffled and renumbered keys were caught in 99-100%. A card
@@ -439,6 +444,12 @@ the blind spot of the first section, and anchor lookups are its remedy.
 fully shuffled key read `warn / no_linkage_information`. Since 3.30.9 that is
 `inconclusive`: not a damage claim, but still exit code 2, so a pipeline stops
 on it.
+
+That column is not the preregistered result. The first run
+(`validation/results/baselines/v0.6.0/comparison.md`) gave paneldx 0% on the
+within-period shuffle and 92% on entity merges. Its rules were then changed on
+these same development panels and the column was replaced. The other paneldx
+rows, and every figure for the other tools, are the same in both runs.
 
 ## What the development benchmark shows, and what it is not
 
@@ -898,7 +909,8 @@ Since 0.7.0 a second, label-free check runs when the first finds nothing
 the sort column *is* its row number, so it never changes; under a real key the
 ranks of a measurement move as entities cross, enter and leave. If every judged
 ID — at least 20, each with at least three periods untied on the column —
-keeps one rank throughout, the key is `fail / positional_key_detected`, and the
+keeps one rank throughout, the key is `warn / positional_key_suspected` (it
+was briefly `fail / positional_key_detected` during 0.7.0 development), and the
 report's fingerprint says `evidence="rank_lock"`.
 
 Measured once, on the seven development panels, under a plan committed before
@@ -919,9 +931,12 @@ unbalanced panel. Since the pre-release review of 0.7.0 a rank lock alone is a
 warning (`positional_key_suspected`), never a rejection: it caught a row
 numbering on the development panels, but it also failed a correct key whose
 entities never cross on one column. A hashed row numbering is therefore flagged,
-not rejected. The label-order fingerprint still fails a key, so a correct key
-whose labels were assigned in the order of such a column (IDs numbered by size
-once, entities that never cross since) is still rejected. What the lock can get
+not rejected. In 0.7.0 the label-order fingerprint still failed a key, so a
+correct key whose labels were assigned in the order of such a column (IDs
+numbered by size once, entities that never cross since) was rejected; from
+0.7.1 that is a warning too (tests/unit/test_rank_lock.py, the paired control).
+The cost: a real row numbering, with no declared invariant, counter or anchor
+to contradict it, now exits 0 with a damage-naming warning instead of 1. What the lock can get
 wrong, now as a warning: a correct key with a column whose
 ranks genuinely never change — 20 or more entities that never cross over a
 short record, or a column built as an entity constant moved by a common period
