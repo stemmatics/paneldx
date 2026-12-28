@@ -3,7 +3,7 @@
 [![CI](https://github.com/stemmatics/paneldx/actions/workflows/ci.yml/badge.svg)](https://github.com/stemmatics/paneldx/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![PyPI](https://img.shields.io/pypi/v/paneldx)](https://pypi.org/project/paneldx/)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)](https://github.com/stemmatics/paneldx/blob/v0.7.0/LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)](https://github.com/stemmatics/paneldx/blob/v0.7.1/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22339487.svg)](https://doi.org/10.5281/zenodo.22339487)
 
 **Check that your longitudinal dataset is what it claims to be, before you model it.**
@@ -67,7 +67,7 @@ it: a target reconstructible from its own features at R² 0.923, and a
 carry-forward baseline that beat the model by 2.9x once the key was fixed.
 
 The audit, the numbers and the reasoning are in
-[case_studies/popnet_reanalysis](https://github.com/stemmatics/paneldx/blob/v0.7.0/case_studies/popnet_reanalysis/README.md).
+[case_studies/popnet_reanalysis](https://github.com/stemmatics/paneldx/blob/v0.7.1/case_studies/popnet_reanalysis/README.md).
 The checks were carried out after the PopNet paper was published in 2025. They
 were not included in the paper and are not corrected PopNet results.
 
@@ -221,7 +221,7 @@ paneldx audit data.csv --time quarter --key patient_id \
 ```
 
 Every report also carries a `reason` (such as `supported`, `persistence_only`,
-`positional_key_detected` or `anchor_mislinked`) and a `verification` saying
+`positional_key_suspected` or `anchor_mislinked`) and a `verification` saying
 what the verdict was checked against. A pass with nothing independent behind it
 is **`not verified`**.
 
@@ -246,7 +246,7 @@ the IDs the source happens to dispute. The "if" is yours to establish: use the
 source's documentation. In this project's final test two of three official
 sources disagreed with a correct key more often than documented (7.8% against
 a stated 5%, 21% against 10%), and on those two the bound did not hold. See
-[how it works](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/how-it-works.md).
+[how it works](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/how-it-works.md).
 
 ### When the data cannot decide, a person can
 
@@ -259,14 +259,20 @@ covers those two rows only.
 ### Keys made from row order
 
 A key built by sorting each period and numbering the rows — the defect this
-package was built from — is caught without being declared anything. paneldx
-reports `positional_key_detected` and **names the column it was sorted on**:
+package was built from — is flagged without being declared anything. paneldx
+warns `positional_key_suspected` and **names the column it was sorted on**:
 
 ```
-Entity key is a row numbering (physician_id)
-  Each period was sorted on 'total_spend' and the rows numbered, so
-  physician_id links a different entity every period.
+Entity key may be a row numbering (physician_id)
+  Weak - in all 4 periods its labels reproduce the order of 'total_spend'.
+  A row numbering does this by construction; so does a correct key whose
+  entities never cross on 'total_spend' ... check how the IDs were assigned.
 ```
+
+It is a warning, not a rejection (from 0.7.1; 0.6.0 and 0.7.0 failed it): a
+correct key numbered once in the order of a column its entities never cross
+looks exactly the same. Declare one column that cannot change for an entity
+(`--invariant birth_date`) and a renumbered key is contradicted outright.
 
 Persistence alone cannot catch this: sorting on a slowly drifting column keeps
 ranks nearly stable, so the manufactured key inherits real persistence and can
@@ -308,9 +314,11 @@ period, ordering the rows by that column reproduces the key exactly.
   reported apart.
 - **Anchor lookups are only as good as the stated source error.** The error
   bound assumes the source errs at most e, and that IDs err independently
-  of one another. A source whose errors move together (a definitional
-  difference that recurs for the same entities) is outside it. Measure e; do
-  not take it from documentation.
+  of one another. A source that is wrong about the same IDs every time is
+  allowed. One whose errors strike many IDs at once (an outage, a file replaced
+  by another vintage) is not. Measure e on a random sample of your own IDs; do
+  not take it from documentation. A `verified` verdict also rests on how often
+  the source *misses* a wrong key, which must be measured separately.
 - **`inconclusive` still happens.** Four of the thirteen development panels
   abstain on their documented key, all because they hold fewer than the twenty
   entities any rate needs, and a fully shuffled key reads `inconclusive`
@@ -340,9 +348,9 @@ period, ordering the rows by that column reproduces the key exactly.
   damage on no clean file. Eleven of the thirteen development panels are
   balanced academic data; the one customer-shaped panel is where every method
   fails.
-  See [limitations](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/limitations.md) for what has and has not
-  been measured, [REPRODUCE.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/REPRODUCE.md) to rebuild it, and the
-  [validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.0/validation/protocol/protocol.md) for every
+  See [limitations](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/limitations.md) for what has and has not
+  been measured, [REPRODUCE.md](https://github.com/stemmatics/paneldx/blob/v0.7.1/REPRODUCE.md) to rebuild it, and the
+  [validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.1/validation/protocol/protocol.md) for every
   experiment, recorded before it ran. The full validation package (protocol,
   harnesses and recorded results) is in the GitHub repository and its Zenodo
   archive, not in the PyPI source distribution.
@@ -356,7 +364,7 @@ period, ordering the rows by that column reproduces the key exactly.
   made and no person checked, and if the 61 of 173 rows the reviewer could not
   decide are like the decided ones (4% if none is broken, 41% if all are).
   Details and every miss are in the
-  [changelog](https://github.com/stemmatics/paneldx/blob/v0.7.0/CHANGELOG.md).
+  [changelog](https://github.com/stemmatics/paneldx/blob/v0.7.1/CHANGELOG.md).
 - **Scale is tested and sampled.** 41 million rows validate in 147 seconds at
   7.9 GB, but the statistical checks see a fixed 200,000-cell sample of any file
   that large; only the structural checks see every row.
@@ -366,36 +374,37 @@ period, ordering the rows by that column reproduces the key exactly.
 
 ## Roadmap
 
-0.7.0 (this release, no language models) adds curated domain packs that
+0.7.1 (this release) corrects faults found after 0.7.0, whose code the
+studies ran and whose results do not change. 0.7.0 (no language models) added curated domain packs that
 declare invariants and counters, source cards that record a source's measured
 error, a study of real documented ID breaks, a study of how often keys are
 broken in public panels, and a locked test on nine untouched panels, each
 published with its failures. 0.6.0 was the publication release of the frozen
 method. 0.8.0 studies language models as dispute judges and rule proposers. See the
-[development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.0/ROADMAP.md).
+[development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.1/ROADMAP.md).
 
 ---
 
 ## Documentation
 
-- [Getting started](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/getting-started.md)
-- [How it works](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/how-it-works.md)
-- [Interpreting results](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/interpreting-results.md)
-- [API reference](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/api.md)
-- [Limitations](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/limitations.md)
-- [Validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.0/validation/protocol/protocol.md)
-- [Development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.0/ROADMAP.md)
+- [Getting started](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/getting-started.md)
+- [How it works](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/how-it-works.md)
+- [Interpreting results](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/interpreting-results.md)
+- [API reference](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/api.md)
+- [Limitations](https://github.com/stemmatics/paneldx/blob/v0.7.1/docs/limitations.md)
+- [Validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.1/validation/protocol/protocol.md)
+- [Development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.1/ROADMAP.md)
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/CONTRIBUTING.md). False positives are bugs: if `paneldx`
+See [CONTRIBUTING.md](https://github.com/stemmatics/paneldx/blob/v0.7.1/CONTRIBUTING.md). False positives are bugs: if `paneldx`
 rejects a key you know is correct, that is worth an issue.
 
-Release notes are in [CHANGELOG.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/CHANGELOG.md).
+Release notes are in [CHANGELOG.md](https://github.com/stemmatics/paneldx/blob/v0.7.1/CHANGELOG.md).
 
 ## Citation
 
-If you use `paneldx` in your research, please see [CITATION.cff](https://github.com/stemmatics/paneldx/blob/v0.7.0/CITATION.cff).
+If you use `paneldx` in your research, please see [CITATION.cff](https://github.com/stemmatics/paneldx/blob/v0.7.1/CITATION.cff).
 
 Releases are archived on Zenodo. The badge above is the **concept DOI**,
 [10.5281/zenodo.22339487](https://doi.org/10.5281/zenodo.22339487), which always
@@ -404,4 +413,4 @@ version DOI; cite that one when the exact version matters.
 
 ## License
 
-Apache License 2.0. See [LICENSE](https://github.com/stemmatics/paneldx/blob/v0.7.0/LICENSE) and [NOTICE](https://github.com/stemmatics/paneldx/blob/v0.7.0/NOTICE).
+Apache License 2.0. See [LICENSE](https://github.com/stemmatics/paneldx/blob/v0.7.1/LICENSE) and [NOTICE](https://github.com/stemmatics/paneldx/blob/v0.7.1/NOTICE).

@@ -110,8 +110,10 @@ def test_a_correct_key_passes_where_the_renumbered_one_fails():
     assert validate_key(df, "uid", "period").status in ("pass", "warn")
 
     rekeyed = validate_key(renumbered(df), "row_id", "period")
-    assert rekeyed.status == "fail"
-    assert rekeyed.reason == "positional_key_detected"
+    # A warning naming the numbering, not a rejection, from 0.7.1: a correct
+    # key numbered once in the same order looks identical (test_rank_lock).
+    assert rekeyed.status == "warn"
+    assert rekeyed.reason == "positional_key_suspected"
     assert rekeyed.fingerprint.column == "total_spend"
 
 

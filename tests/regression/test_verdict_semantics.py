@@ -145,7 +145,7 @@ def test_discovery_ranks_a_supported_key_above_a_rejected_one():
     """
     df = with_a_positional_rival(make_panel())
     assert validate_key(df, "uid", "period").status == "pass"
-    assert validate_key(df, "pos_id", "period").status == "fail"
+    assert validate_key(df, "pos_id", "period").status == "warn"  # a row numbering, flagged
 
     ranked = discover_keys(df, "period", top_k=5)
 

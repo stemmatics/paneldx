@@ -73,8 +73,8 @@ def test_a_real_row_numbering_is_still_caught():
     """The filter must not cost the detection it exists to protect."""
     report = validate_key(renumbered(panel_with_identifier_columns()), "row_id", "period")
 
-    assert report.status == "fail"
-    assert report.reason == "positional_key_detected"
+    assert report.status == "warn"
+    assert report.reason == "positional_key_suspected"
     assert report.fingerprint.column == "spend"
 
 
@@ -86,5 +86,5 @@ def test_a_row_numbering_is_caught_even_beside_identifier_columns():
     out["row_id"] = out.groupby("period").cumcount()
     report = validate_key(out.drop(columns=["uid", "rownames"]), "row_id", "period")
 
-    assert report.reason == "positional_key_detected"
+    assert report.reason == "positional_key_suspected"
     assert report.fingerprint.column == "spend"

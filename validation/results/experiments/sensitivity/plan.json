@@ -1,6 +1,6 @@
 {
  "study": "threshold-sensitivity-1",
- "registry_sha256": "4a0cc1150b5fe39028f21a9b7446a7d71c5f529e175b2b650a6ba0a7f42ebead",
+ "registry_sha256": "5e76abcc082a7af5a1135e29223a1fd33e711cdd404d1a8c87298aa758d9800d",
  "traced_excluded": [
   "KeyValidationPolicy.fail_discontinuous_share",
   "KeyValidationPolicy.warn_discontinuous_share",

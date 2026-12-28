@@ -269,7 +269,9 @@ an answer for an ID that was not drawn, when the answers are applied.
 
 The statistics are in `paneldx.active_anchor`: `design`, `estimate`,
 `fail_p_value`, `fail_threshold`, `robust_fail_threshold`, `chernoff_upper` and
-`plan_budget`.
+`plan_budget`. Bounds on a source's measured error are in
+`paneldx.sources`: `clopper_pearson_upper(k, n, delta)`, and
+`finite_population_upper(k, n, population, delta)` for the IDs not measured.
 
 ---
 

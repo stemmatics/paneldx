@@ -3,9 +3,13 @@
 The anchor (`paneldx.active_anchor`) is exact *given* the source error e: the
 ``fail`` test needs a bound on how often a lookup raises a false alarm on a
 correct ID, the ``verified`` bound a bound on how often it misses a mislinked
-one. Protocol 3.33.1 showed what happens when e is taken from documentation:
-UN WPP disputed 7.8% of World Bank economies and 21% of IMF economies whose
-keys were correct, against stated rates of 5% and 10%.
+one. Protocol 3.33.1 showed what happens when e is assumed rather than
+measured: under one lookup rule and tolerance, UN WPP disputed 7.8% of World
+Bank economies and 21% of IMF economies whose keys were correct, against the
+5% and 10% limits the study's preregistration chose (the software default, and
+an allowance for definitional differences). Those limits are the study's, not
+error rates the agencies state, and a dispute does not say which source is
+wrong.
 
 A **source card** records, for one instrument - a panel family, a second
 source, the compared variable and a lookup rule (`paneldx.lookup`, identified by
@@ -17,11 +21,32 @@ its ``rule_hash``) - the two rates as measured:
   many it answered "one entity", per kind of damage.
 
 Each is turned into a one-sided Clopper-Pearson upper bound at confidence
-1 - ``delta``. Taking e as that bound, a correct key fails with probability at
-most alpha + delta on IDs the card was not measured on (a union bound); on
-exactly the IDs it was measured on, the count is known and the bound is
-conservative. The miss bound is the largest over the kinds of damage planted,
-because a user does not know which kind their key suffered.
+1 - ``delta``. On exactly the IDs the card was measured on, the count is known
+and the bound is conservative. The miss bound is the largest over the kinds of
+damage planted, because a user does not know which kind their key suffered.
+
+What the bound covers elsewhere depends on how the source errs:
+
+- If each new lookup errs independently at one fixed rate, the bound covers
+  that rate with probability 1 - ``delta``, and taking e as the bound, a
+  correct key fails with probability at most alpha + delta (a union bound).
+- If the disputes are a fixed property of particular IDs (a definitional
+  difference that recurs every time the ID is asked), the quantity that
+  matters for the IDs not measured is the dispute share among them, a
+  finite-population quantity. A binomial bound on the measured IDs is not a
+  confidence bound for it: with K disputes among N IDs, fewer disputes in the
+  measured half lower the bound and raise the share in the rest. In E1's
+  random-ID halvings the Clopper-Pearson bound was exceeded in 1.5-13.5% of
+  splits, and the exact hypergeometric probabilities given K (3.4-12.4%)
+  reproduce those rates (a post hoc analysis; the preregistered gates are
+  unchanged). Regional splits are a different design. The alpha + delta
+  argument needs a bound calibrated for the IDs left over: with a simple random
+  sample, `finite_population_upper` is one. A card does not use it by default.
+
+`CardUse` and `check_applies` check that a card is used where it was measured
+(the declared population name and the lookup rule hash). They cannot check
+that the card's bound covers the IDs it is applied to; that is the sampling
+question above, and it is the user's to answer.
 
 What a card cannot do: make a bad source good. A card whose false-alarm bound
 is 0.5 or more says that this instrument cannot decide anything, and the
@@ -99,6 +124,44 @@ def clopper_pearson_upper(k: int, n: int, delta: float = DEFAULT_DELTA) -> float
         if hi - lo < 1e-15:
             break
     return hi
+
+
+def _hypergeometric_cdf(k: int, population: int, disputes: int, drawn: int) -> float:
+    """P(X <= k), X the disputes among ``drawn`` of ``population`` IDs, exact."""
+    total = math.comb(population, drawn)
+    ways = sum(
+        math.comb(disputes, x) * math.comb(population - disputes, drawn - x)
+        for x in range(min(k, disputes, drawn) + 1)
+    )
+    return ways / total
+
+
+def finite_population_upper(k: int, n: int, population: int, delta: float = DEFAULT_DELTA) -> float:
+    """One-sided (1 - delta) upper bound on the dispute share among the IDs *not* measured.
+
+    ``k`` of ``n`` IDs drawn by simple random sampling, without replacement, from
+    ``population`` IDs were disputed, and each ID's dispute is fixed: the source
+    answers the same whenever it is asked. The largest total K with
+    P(X <= k | K) >= delta (X hypergeometric) bounds the disputes in the panel, and
+    (K - k) / (population - n) bounds the share left among the other IDs. Unlike
+    `clopper_pearson_upper`, it stays valid when the sample is a large part of the
+    panel. It does not hold for IDs sampled by region or by convenience, or for a
+    source that changes after the measurement.
+    """
+    if not 0 < delta < 1:
+        raise ValueError("delta must be in (0, 1)")
+    if not 0 <= k <= n or not 0 < n < population:
+        raise ValueError(
+            f"need 0 <= k <= n and 0 < n < population, got k={k}, n={n}, population={population}"
+        )
+    low, high = k, k + population - n
+    while low < high:
+        mid = (low + high + 1) // 2
+        if _hypergeometric_cdf(k, population, mid, n) >= delta:
+            low = mid
+        else:
+            high = mid - 1
+    return (low - k) / (population - n)
 
 
 def cluster_bootstrap_upper(
@@ -360,8 +423,11 @@ def check_applies(card: SourceCard, use: CardUse | None) -> None:
 
     A card's bounds are counts on one population under one rule. They do not
     transfer: protocol 3.33.1 measured sources disputing correct keys at 7.8%
-    and 21% where 5% and 10% were stated. Used elsewhere, the card is refused and
-    the caller states a source error of their own (pre-release review of 0.7.0).
+    and 21% where the preregistration had set limits of 5% and 10%. A match on
+    population and rule is necessary, not sufficient: it does not show that
+    the bound covers the IDs the card is used on (see the module docstring).
+    Used elsewhere, the card is refused and the caller states a source error of
+    their own (pre-release review of 0.7.0).
     """
     where = f"population {card.panel!r} with lookup rule {card.rule_hash}"
     if use is None:

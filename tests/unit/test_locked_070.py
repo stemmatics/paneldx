@@ -199,3 +199,57 @@ def test_units_are_logged_as_they_finish_and_a_deadline_ends_the_shard(tmp_path,
     assert len(log.read_text().splitlines()) == 3
     with pytest.raises(SystemExit, match="deadline reached: 0 of 3"):
         l7.run_tasks(tasks, tmp_path, 1, tmp_path / "late.jsonl", deadline=0.0)
+
+
+# --- merge against the freeze (0.7.1, review item 8) ---------------------------
+
+
+def _merge_case():
+    units = [["stage1", "a", 0], ["stage1", "b", 1]]
+    freeze = {
+        "code_sha256": "c" * 64,
+        "plan_sha256": l7.plan_sha(units),
+        "bundle_files": {"a.csv": {"sha256": "1" * 64, "role": "panel"}},
+    }
+    env = {"paneldx_version": "0.7.0", "python": "3.13.1", "numpy": "2.1.3", "pandas": "2.3.3"}
+
+    def shard(k, index):
+        return {
+            "shard": [k, 2],
+            "code_sha256": freeze["code_sha256"],
+            "plan_sha256": freeze["plan_sha256"],
+            "bundle_files": dict(freeze["bundle_files"]),
+            "environment": {**env, "platform": f"Linux-{k}"},
+            "results": [{"index": index, "unit": units[index]}],
+        }
+
+    return units, freeze, [shard(1, 0), shard(2, 1)]
+
+
+def test_merge_accepts_shards_that_match_the_freeze():
+    units, freeze, shards = _merge_case()
+    assert [r["index"] for r in l7.checked_results(shards, units, freeze)] == [0, 1]
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("code_sha256", "f" * 64, "ran code ffffffffffff"),
+        ("bundle_files", {}, "read another bundle"),
+        ("plan_sha256", "0" * 64, "ran another plan"),
+    ],
+)
+def test_merge_refuses_a_shard_that_left_the_freeze(field, value, message):
+    # Both shards agree with each other; agreeing is not enough.
+    units, freeze, shards = _merge_case()
+    for s in shards:
+        s[field] = value
+    with pytest.raises(SystemExit, match=message):
+        l7.checked_results(shards, units, freeze)
+
+
+def test_merge_refuses_shards_from_two_runtimes():
+    units, freeze, shards = _merge_case()
+    shards[1]["environment"]["pandas"] = "3.0.0"
+    with pytest.raises(SystemExit, match="2 runtimes"):
+        l7.checked_results(shards, units, freeze)

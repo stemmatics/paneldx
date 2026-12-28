@@ -75,7 +75,7 @@ noise looks like under a perfectly good key, which is why the verdict abstains
 rather than rejects. It still exits 2, so a pipeline stops. Declare an
 invariant column to tell the two apart: if one exists and the key breaks it,
 the verdict becomes `fail`. A key built from row position or rank is a
-different case; it is caught by the fingerprint (`positional_key_detected`).
+different case; the fingerprint flags it (`positional_key_suspected`).
 
 ### `INCONCLUSIVE - no column holds its shape` (`no_within_entity_continuity`)
 
@@ -118,14 +118,14 @@ the cause without matching on wording:
 | `partial_discontinuity` | `warn` | The mislinked share rose at least 0.10 above a reference and the flagged entities behave like strangers; evidence *against* the key |
 | `reviewed_pair_mismatch` | `warn` | You marked a reviewed pair of rows as different entities; your judgement, not a contradiction the tool established |
 | `entity_break_suspected` | `warn` | The single-ID break scan (when on) found IDs whose history looks like a different entity from one date on; the report names each ID, the date and the columns that moved. Never `fail`: a real entity can change abruptly. See [how-it-works](how-it-works.md#single-id-breaks-one-code-two-entities) |
-| `positional_key_suspected` | `warn` | Every ID keeps one within-period rank on a column, as a row numbering made through a lookup table or a hash does. Never `fail`: a correct key whose entities never cross on that column does the same. The verdict names the column and what the key read when measured without it. See [how-it-works](how-it-works.md#the-rekey-fingerprint) |
+| `positional_key_suspected` | `warn` | The key's labels reproduce a column's within-period order in every period, or every ID keeps one within-period rank on it, as a row numbering does. Never `fail`: a correct key whose entities never cross on that column does the same. The verdict names the column and what the key read when measured without it. See [how-it-works](how-it-works.md#the-rekey-fingerprint) |
 | `insufficient_evidence` | `inconclusive` | Too few usable columns, or too little support, to judge |
 | `no_within_entity_continuity` | `inconclusive` | No column holds its shape within an entity |
 | `no_linkage_information` | `inconclusive` | The key does no better than chance and nothing corroborates it |
 | `duplicate_entity_period` | `fail` | Duplicate entity-period cells above 1%, or two merge-shaped entities |
 | `declared_invariant_broken` | `fail` | A column you declared invariant changes |
 | `declared_monotone_broken` | `fail` | A column you declared monotone falls |
-| `positional_key_detected` | `fail` | The key reproduces a column's within-period order in every period |
+| `positional_key_detected` | `fail` | Through 0.7.0 only: the key reproduced a column's within-period order in every period. From 0.7.1 that is `positional_key_suspected` |
 | `entity_discontinuity` | `fail` | The *lower bound* of the rise above a reference clears 0.10 and the flagged entities behave like strangers |
 | `reviewed_history_mismatch` | `fail` | A trusted external source says an entity's history is not one entity |
 | `anchor_mislinked` | `fail` | More anchor lookups said "not one entity" than a correct key gives at the stated source error, by an exact test at alpha |

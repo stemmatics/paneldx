@@ -537,7 +537,7 @@ def fast_estimate_split(d: AnchorDesign, y: np.ndarray, false_alarm: float, miss
     said_no = asked & y
     n_asked, n_no = int(asked.sum()), int(said_no.sum())
     u_no = int((d.uniform & said_no).sum())
-    targeted = bool(d.targeted.any())
+    targeted = d.uniform_share < 1.0
     fail_p = {
         "robust": rsa._fail_p_robust(n_no, u_no, len(d.ids), _uniform_q(d), false_alarm, targeted),
         "independent": rsa._fail_p_independent(n_no, n_asked, false_alarm),

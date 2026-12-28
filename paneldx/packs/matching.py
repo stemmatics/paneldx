@@ -70,16 +70,38 @@ def _sample(series: pd.Series) -> pd.Series:
     return present.sample(SAMPLE, random_state=0) if len(present) > SAMPLE else present
 
 
-def parse_dates(values: pd.Series) -> pd.Series:
-    """Datetimes from strings or datetimes, NaT where a value is not a date."""
-    if pd.api.types.is_datetime64_any_dtype(values):
-        return pd.to_datetime(values)
-    if pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
-        return pd.Series(pd.NaT, index=values.index, dtype="datetime64[ns]")
+def wall_clock(stamps: pd.Series) -> pd.Series:
+    """Datetimes without a time zone, so every date rule compares like with like.
+
+    Registry events are calendar dates with no zone. A column in one zone keeps
+    its own wall-clock time (the date as recorded); a column whose values carry
+    different offsets has no single wall clock and is read in UTC.
+    """
+    if isinstance(stamps.dtype, pd.DatetimeTZDtype):
+        naive: pd.Series = stamps.dt.tz_localize(None)
+        return naive
+    return stamps
+
+
+def _text_dates(text: pd.Series) -> pd.Series:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        parsed = pd.to_datetime(values.astype("string"), errors="coerce")
-    return parsed
+        try:
+            parsed = pd.to_datetime(text, errors="coerce")
+        except ValueError:  # pandas 3 refuses mixed offsets outright
+            parsed = None
+        if parsed is None or parsed.dtype == object:  # older pandas: mixed offsets
+            parsed = pd.to_datetime(text, errors="coerce", utc=True)
+    return wall_clock(parsed)
+
+
+def parse_dates(values: pd.Series) -> pd.Series:
+    """Naive datetimes from strings or datetimes, NaT where a value is not a date."""
+    if pd.api.types.is_datetime64_any_dtype(values):
+        return wall_clock(pd.to_datetime(values))
+    if pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
+        return pd.Series(pd.NaT, index=values.index, dtype="datetime64[ns]")
+    return _text_dates(values.astype("string"))
 
 
 def _is_year(sample: pd.Series) -> bool:

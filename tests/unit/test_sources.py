@@ -16,6 +16,7 @@ from paneldx.sources import (
     check_stated,
     clopper_pearson_upper,
     cluster_bootstrap_upper,
+    finite_population_upper,
     load_card,
     make_card,
     rates_from_card,
@@ -196,3 +197,29 @@ def test_miss_counts_cover_every_planted_cell():
         }
         assert c.n_damaged == sum(v["n"] for v in c.miss_by_cell.values())
         assert np.isfinite(c.miss_ucb)
+
+
+@pytest.mark.parametrize(("population", "n"), [(46, 23), (217, 108), (326, 60)])
+def test_the_finite_population_bound_covers_the_ids_not_measured(population, n):
+    """Exact: over every random sample, the rest exceeds the bound at most delta of the time."""
+    delta = 0.05
+    total = math.comb(population, n)
+    bounds = [finite_population_upper(k, n, population, delta) for k in range(n + 1)]
+    for disputes in range(0, population + 1, 3):
+        miss = sum(
+            math.comb(disputes, x) * math.comb(population - disputes, n - x)
+            for x in range(min(n, disputes) + 1)
+            if (disputes - x) / (population - n) > bounds[x] + 1e-12
+        )
+        assert miss / total <= delta
+
+
+def test_the_finite_population_bound_matches_the_paper_and_refuses_bad_counts():
+    # cigar in E1: the binomial bound was exceeded when all 3 disputes fell in the other half.
+    assert clopper_pearson_upper(0, 23, 0.05) < 3 / 23 <= finite_population_upper(0, 23, 46, 0.05)
+    assert finite_population_upper(0, 60, 10**6, 0.01) == pytest.approx(
+        clopper_pearson_upper(0, 60, 0.01), abs=1e-4
+    )
+    for bad in ((3, 2, 10), (0, 10, 10), (0, 0, 10)):
+        with pytest.raises(ValueError):
+            finite_population_upper(*bad)

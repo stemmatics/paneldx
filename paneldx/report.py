@@ -92,7 +92,6 @@ _CHECK = {
     "key_pack_violation": "Entity key",
     "pack_data_quality": "Domain packs",
     "pack_code_change": "Domain packs",
-    "key_positional": "Entity key",
     "key_missing": "Entity key",
     "discovery_inconclusive": "Entity key",
     "leakage": "Target reconstruction",

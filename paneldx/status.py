@@ -48,13 +48,18 @@ INSUFFICIENT_EVIDENCE: Reason = "insufficient_evidence"
 DUPLICATE_ENTITY_PERIOD: Reason = "duplicate_entity_period"
 DECLARED_INVARIANT_BROKEN: Reason = "declared_invariant_broken"
 DECLARED_MONOTONE_BROKEN: Reason = "declared_monotone_broken"
+# Not produced from 0.7.1. Through 0.7.0 a key whose labels reproduced a
+# column's order in every period failed with this reason; a correct key
+# numbered once in the order of a column its entities never cross does that
+# too, so it is now `positional_key_suspected`. Kept so reports written by
+# earlier versions still read.
 POSITIONAL_KEY_DETECTED: Reason = "positional_key_detected"
-# paneldx/rank_lock.py. Every judged ID keeps one within-period rank on a
-# column, as a row numbering made through a lookup table or a hash does.
-# `warn`, never `fail`: a correct key whose entities never cross on that column
-# (sizes under a common trend) keeps every rank too, and the lock alone cannot
-# tell the two apart. `positional_key_detected` (the labels themselves
-# reproduce the order) still fails.
+# paneldx/fingerprints.py and paneldx/rank_lock.py. The labels reproduce a
+# column's order in every period, or every judged ID keeps one within-period
+# rank on it, as a row numbering does. `warn`, never `fail`: a correct key
+# whose entities never cross on that column (sizes under a common trend) does
+# both, and neither fingerprint can tell the two apart. A renumbered key still
+# fails when the measurement on the other columns contradicts it.
 POSITIONAL_KEY_SUSPECTED: Reason = "positional_key_suspected"
 PERSISTENCE_ONLY: Reason = "persistence_only"
 ENTITY_DISCONTINUITY: Reason = "entity_discontinuity"

@@ -6,6 +6,113 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-29
+
+Fixes from the pre-release review of 2026-12-10 and the submission review of
+2026-12-28. They change `paneldx/` and `validation/harness/`, so they are kept off 0.7.0: that release
+stays byte-identical to the code the three preregistered runs measured. No
+frozen output is re-run or rewritten; the runs' results describe 0.7.0.
+
+### Changed
+
+- **Label order alone no longer fails a key** (review item 2). A key whose
+  labels reproduce a column's within-period order in every period was
+  `fail / positional_key_detected`; a correct key numbered once in the order of
+  a column its entities never cross does the same, and the review reproduced
+  that false rejection. Both fingerprints (label order and the rank lock) are
+  now `warn / positional_key_suspected`: the key is measured without the
+  column, and a contradiction from that measurement, a declared invariant or
+  counter, or anchor lookups still fails it. The cost: a real row numbering
+  with nothing declared now exits 0 with a damage-naming warning, not 1; the
+  reason-aware unsafe-acceptance measure counts it as flagged either way. The
+  audit finding is `key_positional_suspected`; `key_positional` is gone.
+- **Three acceptance measures are named apart in the harness** (review item
+  10). `metrics.summarise` writes `pass_or_warn_rate` (what an exit code lets
+  through) where it wrote a status-only `unsafe_acceptance_rate`;
+  `unsafe_acceptance_rate` is only the reason-aware measure (`pass`, or `warn`
+  naming no damage); gate H2 stays on `pass` alone and is described so. The
+  paired comparison table shows all three, and `changed_verdicts` now lists a
+  change of reason within one status. Files written by earlier runs are not
+  rewritten; Gate A reads either name from a baseline.
+
+### Added
+
+- **`paneldx.sources.finite_population_upper(k, n, population, delta)`**: an
+  upper bound on the dispute share among the IDs *not* measured, for disputes
+  fixed per ID and a simple random sample. The binomial (Clopper-Pearson) bound
+  stays the source card's default and does not claim that. Pass the result as
+  `false_alarm` (or `--source-error`).
+
+### Fixed
+
+- **Text time columns sorted out of time order are refused** (`validate_key`,
+  `audit`, `discover_keys`). Periods are ordered by sorting, so a text column
+  such as `03/01/2019` or `Mar 2019` was stepped through in alphabetical order,
+  and every check that compares one period with the next read the wrong
+  sequence. A text column that reads as dates and whose alphabetical order
+  differs from its order in time now raises `ValueError` saying how to convert
+  it; ISO dates, quarters such as `2001Q1`, year spans and labels are accepted
+  as before. In prevalence half A this affected 7 verdicts (amendment A2).
+  On pandas before 2.0, which has no `format="mixed"`, the dates are parsed
+  value by value; the first version of this check relied on an exception that
+  pandas 1.5 does not raise under `errors="coerce"`, so it accepted every text
+  column there (found by the follow-up review of 2026-12-12; the tests now
+  pass on pandas 1.5.3 and 3.1.2). Month-year text such as `Jul-17` is now
+  read with an explicit format first: pandas 1.5 had read it as no date at
+  all, so the column passed as labels and was never checked, and pandas
+  3.1.2 read it as 17 July of year 1. Both versions now read it as a
+  month and refuse a column that sorts out of order (second follow-up review
+  of 2026-12-12).
+- **The fail test's level is fixed when the lookups are designed.** When lookups
+  were to be aimed at suspicious IDs but none happened to be drawn, the test
+  dropped its Bonferroni factor. That choice was made after the draw. If a
+  suspicion score could foresee a source's random errors, the chance of failing
+  a correct key could then exceed alpha, by at most the chance of an empty aimed
+  draw (below 1e-6 at the default budget of 30, 0.007 at 10). The factor now
+  depends on the design alone (`uniform_share < 1`), so the bound is alpha
+  whatever the score knows. Only designs with an empty aimed draw change, and
+  only towards a larger p-value. No 0.7.0 result rests on the gap: where answers
+  are fixed per ID, as in every study there, the old rule was valid.
+- **Fixed disputes are described the same way everywhere.** The README and two
+  guides said that a definitional difference recurring for the same IDs breaks
+  the error model. It does not: a mistake fixed per ID is allowed. What breaks
+  it is an error that strikes many IDs together at random, or a source that
+  changes between the measurement and the test.
+- **Source-card documentation states what the bound covers.** The module
+  documentation said a card's bound gave alpha + delta on IDs it was not
+  measured on. That holds for a source that errs independently on each
+  lookup. When disputes are fixed per ID, the dispute share among unmeasured
+  IDs is a finite-population quantity that a binomial bound does not cover;
+  a post hoc hypergeometric calculation reproduces E1's random-ID
+  exceedances. `CardUse` checks the population name and lookup rule, not
+  coverage, and now says so. The 5% and 10% limits of protocol 3.33.1 are
+  described as the preregistration's choices, not the agencies' stated
+  error. Documentation only; no behaviour changes.
+- **The tool-comparison table says which run it shows.** `docs/limitations.md`
+  introduced the comparison as preregistered but printed paneldx's column from
+  a later development run, made after its rules were changed on the same
+  panels. It now gives the first run's figures too: 0% on the within-period
+  shuffle (69% later) and 92% on entity merges (100% later). Documentation
+  only.
+- **Domain packs accept time-zone-aware dates.** The geography code-change
+  rules compared aware panel dates with naive registry dates and raised
+  `TypeError` (the one error in prevalence half A). Every pack date is now
+  compared as a naive wall-clock time: a column in one zone keeps the date as
+  recorded, a column mixing offsets is read in UTC (pandas 3 refused it).
+- **The nonlinear screen no longer passes a target it cannot test.** After the
+  rank transform, held-out targets beyond the training range (or between the
+  same two training values) all take one value, and the screen reported a
+  pass on a constant; it now reports that it cannot judge, as it does for a
+  non-finite R2.
+- **The held_out_3 merge enforces the freeze.** `checked_results` compared
+  shards only with each other, so shards that agreed on foreign code were
+  accepted. It now checks each shard's code, plan and bundle against
+  `validation/held_out_3/freeze.json` and that all shards ran on one runtime
+  (paneldx, Python, NumPy, pandas). Stage-1 `environment.json` from a new merge
+  records the shards' runtime, with the merging machine under `aggregated_on`;
+  the committed 0.7.0 file still describes the merge machine, as its findings
+  say. The committed 20 shards pass the new check unchanged.
+
 ## [0.7.0] - 2026-12-28
 
 Paper 1's release, without language models. The method is frozen at this
@@ -921,7 +1028,8 @@ scientific results were regenerated.
 - Clarified that the PopNet findings were produced after the 2025 paper.
 - Added documentation about thresholds, limitations and known false results.
 
-[Unreleased]: https://github.com/stemmatics/paneldx/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/stemmatics/paneldx/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/stemmatics/paneldx/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/stemmatics/paneldx/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/stemmatics/paneldx/compare/v0.5.2...v0.6.0
 [0.5.2]: https://github.com/stemmatics/paneldx/compare/v0.5.1...v0.5.2

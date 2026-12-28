@@ -662,3 +662,60 @@ def _result(key_report, rule_id):
 def test_pass_status_constant_is_importable():
     # Guards the import list above against a rename of the status constants.
     assert PASS == "pass"
+
+
+# --- time zones (0.7.1) -------------------------------------------------------
+
+
+def _cs_dates(stamps: list[str], tz: str | None) -> pd.DataFrame:
+    when = pd.Series([pd.Timestamp(s) for s in stamps])  # any pandas from 1.5
+    if tz is not None:
+        when = when.dt.tz_localize(tz)
+    return pd.DataFrame({"iso2": "CS", "date": when, "x": range(len(stamps))})
+
+
+_CS_REUSE = ["1991-06-01", "1992-06-01", "2004-06-01", "2005-06-01"]
+
+
+@pytest.mark.parametrize("tz", [None, "UTC", "Asia/Karachi", "America/New_York"])
+def test_code_change_reads_aware_dates_like_naive_ones(tz):
+    report = run_packs(
+        _cs_dates(_CS_REUSE, tz), ["iso2"], "date", [PACKS["geography"]], policy=DEFAULT_KEY_POLICY
+    )
+    rule = _in(report, "geography.iso2_changes")
+    assert rule.outcome == FLAGGED
+    assert any("CS is reused on 2003-02-04" in e for e in rule.examples)
+
+
+def test_the_key_check_with_packs_accepts_a_utc_panel():
+    df = _cs_dates(_CS_REUSE, "UTC")
+    plain = validate_key(df, "iso2", "date")
+    with_packs = validate_key(df, "iso2", "date", packs="geography")
+    assert (with_packs.status, with_packs.reason) == (plain.status, plain.reason)
+
+
+@pytest.mark.parametrize(
+    ("last", "reused"),
+    [("2003-02-03 23:30", False), ("2003-02-04 00:30", True)],
+)
+@pytest.mark.parametrize("tz", [None, "Asia/Karachi", "America/New_York"])
+def test_an_event_date_is_compared_with_the_recorded_calendar_date(last, reused, tz):
+    # The date as recorded decides, whatever the zone: 00:30 on 4 February in
+    # Karachi is still 4 February, though it is 3 February in UTC.
+    report = run_packs(
+        _cs_dates(["1991-06-01", "1992-06-01", last], tz),
+        ["iso2"],
+        "date",
+        [PACKS["geography"]],
+        policy=DEFAULT_KEY_POLICY,
+    )
+    rule = _in(report, "geography.iso2_changes")
+    assert any("CS is reused on 2003-02-04" in e for e in rule.examples) is reused
+
+
+def test_text_dates_with_mixed_offsets_are_read_in_utc_not_a_crash():
+    stamps = ["1991-06-01T00:00:00+05:00", "1992-06-01T00:00:00-04:00"]
+    stamps += ["2004-06-01T00:00:00+05:00", "2005-06-01T00:00:00-04:00"]
+    df = pd.DataFrame({"iso2": "CS", "date": stamps, "x": range(4)})
+    report = run_packs(df, ["iso2"], "date", [PACKS["geography"]], policy=DEFAULT_KEY_POLICY)
+    assert _in(report, "geography.iso2_changes").outcome == FLAGGED

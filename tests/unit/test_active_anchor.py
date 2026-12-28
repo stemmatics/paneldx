@@ -286,6 +286,22 @@ def test_a_design_without_a_seed_draws_a_fresh_one_and_records_it():
     assert np.array_equal(again.uniform, a.uniform)
 
 
+def test_the_level_is_fixed_by_the_design_not_by_an_empty_aimed_draw():
+    # Aimed lookups were designed but none came up: the factor must stay, or a
+    # score that foresees the answers would choose the test's level.
+    scores = np.full(N, 0.1)
+    empty = next(
+        d
+        for d in (design(range(N), scores, budget=4, seed=s) for s in range(500))
+        if not d.targeted.any() and d.uniform.sum() >= 2
+    )
+    different = dict.fromkeys(empty.ask, True)
+    k = len(different)
+    got = estimate(empty, different, source_error=0.01).fail_p_value
+    assert got == fail_p_value(k, k, N, empty.q, 0.01, targeted=True)
+    assert got > fail_p_value(k, k, N, empty.q, 0.01, targeted=False)
+
+
 def test_no_bonferroni_factor_when_no_lookup_was_targeted():
     # The same counts: with targeted lookups the p-value is doubled, without it is not.
     with_ai = fail_p_value(3, 3, 400, 0.05, 0.05, targeted=True)

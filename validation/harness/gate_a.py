@@ -417,12 +417,19 @@ def criterion_4a(rows: list[dict], baseline: dict, shared: set[str]) -> tuple[bo
     return ok, lines
 
 
+def _baseline_rate(entry: dict) -> float | None:
+    """The baseline's per-procedure rate. v0.5.0 had no reasons, so its file's
+    `unsafe_acceptance_rate` is pass-or-warn; files from 0.7.1 name it so."""
+    rate = entry.get("unsafe_acceptance_rate", entry.get("pass_or_warn_rate"))
+    return None if rate is None else float(rate)
+
+
 def _compare_procedure(rows, old: dict, name: str, levels) -> tuple[bool, str]:
     """One procedure's rate against v0.5.0's, on the panels both runs saw."""
     asked = [r for r in rows if r["corruption"] == name and (levels is None or _level(r) in levels)]
     kept = [r for r in asked if r["expectation"] == "broken_key"]
     now = _unsafe_rate(kept)
-    was = old.get(name, {}).get("unsafe_acceptance_rate")
+    was = _baseline_rate(old.get(name, {}))
     which = "all levels" if levels is None else ", ".join(str(v) for v in levels)
     if now is None or was is None:
         return True, f"| `{name}` ({which}) | - | - | no comparable cases | - |"

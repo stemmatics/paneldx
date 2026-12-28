@@ -224,7 +224,7 @@ def _year_bounds(years: pd.Series) -> tuple[pd.Series, pd.Series]:
 def _period_bounds(time: pd.Series) -> tuple[pd.Series | None, pd.Series | None, str]:
     """Each row's period as a start and an end date, or why it cannot be."""
     if pd.api.types.is_datetime64_any_dtype(time):
-        stamps = pd.to_datetime(time)
+        stamps = parse_dates(time)
         return stamps, stamps, ""
     numeric = pd.to_numeric(time, errors="coerce")
     whole = numeric.notna().all() and (numeric == numeric.round()).all()

@@ -64,7 +64,7 @@ the miss rate, so each claim rests on its own measured bound
   independently of everything) against Binomial(N, q e), and all "no" answers,
   which cannot outnumber the source's false alarms over all N IDs, against
   Binomial(N, e) (Hoeffding 1956, Theorem 4). Bonferroni-combined, or the
-  uniform count alone when no lookup was targeted. A correct key fails at most
+  uniform count alone when the design aims no lookup. A correct key fails at most
   ``alpha`` of the time if the source errs at most e. With
   ``independent_errors=True`` the caller asserts that errors do not depend on
   which IDs were asked, and the "no" count among the asked IDs is compared with
@@ -329,10 +329,11 @@ def fail_p_value(
         return binomial_tail(no_all, asked, source_error) if asked else 1.0
     p_uniform = independent_trials_tail(no_uniform, n_ids, q * source_error)
     if not targeted:
-        # No lookup was targeted: every "no" is in the uniform part, its test is
+        # The design aims no lookup: every "no" is in the uniform part, its test is
         # never weaker than the all-lookups one, and no Bonferroni factor is due.
-        # The targeted draw is independent of the uniform part and the answers,
-        # so conditioning on its being empty leaves the uniform count's law alone.
+        # `targeted` must be a property of the design, not of the draw: dropping
+        # the factor because the aimed draw came out empty would let a score that
+        # foresees the answers choose the test's level.
         return p_uniform
     p_all = independent_trials_tail(no_all, n_ids, source_error)
     return min(1.0, 2.0 * min(p_uniform, p_all))
@@ -539,7 +540,7 @@ def _fail_p(
         source_error,
         asked=n_asked,
         independent_errors=independent,
-        targeted=bool(d.targeted.any()),
+        targeted=d.uniform_share < 1.0,
     )
 
 
