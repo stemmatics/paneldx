@@ -1,0 +1,84 @@
+{
+ "study": "held_out_3 (protocol 3.35.0, run under 3.35.1)",
+ "frozen_on": "2026-12-08",
+ "refrozen_on": "2026-12-09",
+ "release_commit": "8a92e01 (paneldx 0.7.0 freeze; paneldx/ unchanged since)",
+ "method_commit": "e7e4ac4aa0658ac48f6ce93bb259aedcd2176031",
+ "code_sha256": "ef58ef0dd19b9d86df1ac2bfa286aee61b3aed56897e16db076bbe51ff9c43ca",
+ "code_scopes": [
+  "paneldx",
+  "validation/harness",
+  "validation/manifest.py"
+ ],
+ "plan_sha256": "f9b32b1e8c847027b68b0d1af119206a6070bcc1d1a8c8f6cedd7708980217e6",
+ "plan_json_sha256": "8a882424bb624741472486e4defa629d3c33dba02b58436795111a823b89667e",
+ "units": 10764,
+ "shards": 20,
+ "deadline_hours": 11,
+ "bundle_files": {
+  "cms_nursing_homes.csv": {
+   "sha256": "f6623b2311a521ff8972091522c31386c9d91e07387c47f065fa68f77c448ae7",
+   "role": "panel"
+  },
+  "eicu_demo_labs.csv": {
+   "sha256": "0f2920e8c2ec64a9f40227feea85f82a442b64b06c930c66f9392e39453056f3",
+   "role": "panel"
+  },
+  "faostat_crops.csv": {
+   "sha256": "f736702ff7e5d6fe146cde1f2192898b4730917209c0144345dbb13da4cca6bc",
+   "role": "panel"
+  },
+  "fdic_banks.csv": {
+   "sha256": "146353ec1223d572940c3f4f35e908d9e52b56d9d1169d0aabcb52c98aade70f",
+   "role": "panel"
+  },
+  "gss_panel_2010.csv": {
+   "sha256": "d02e7cf5ee0d671353dcfa5ad1a1f79dc5c3590d7a4236e81963589a5d825365",
+   "role": "panel"
+  },
+  "ipeds_institutions.csv": {
+   "sha256": "748b1837b322a30266ab752751d42b8bd4c5eb69ea900f0586640227fd54a744",
+   "role": "panel"
+  },
+  "irs_soi_county.csv": {
+   "sha256": "db1d6b27df143e75c1700fc0890a9c6bf3f7be1867e4d5ad223257e7492c9e29",
+   "role": "panel"
+  },
+  "nces_ccd_wa.csv": {
+   "sha256": "27e7b1c7f4902d6f9ad2fb5b57f2d48c8dcc8b45e5d1c8d47df918a61c13c5fe",
+   "role": "panel"
+  },
+  "ncua_credit_unions.csv": {
+   "sha256": "53f88a4a0f06cdc5e0e2d3fceac332a9c42c992fd46c4bb4bb1d5637b48806a6",
+   "role": "panel"
+  },
+  "official_ffiec_total_assets.csv": {
+   "sha256": "d2a2a0de0d42e50764918b77b953b1e7a649163c2083be939ffe8b45ccf96783",
+   "role": "second_source_extract"
+  },
+  "official_ospi_enrollment.csv": {
+   "sha256": "a7464c7efdba1a83087f2169c012e8ebda13b8b247dadab04c6528ed1444dfee",
+   "role": "second_source_extract"
+  },
+  "crosswalk_nces_leaid_ospi.csv": {
+   "sha256": "3cb5010227f4a0349bc6128fd44c9fd693d968fb23d1a7108c36208c25c1cb48",
+   "role": "second_source_extract"
+  },
+  "official_psd_production.csv": {
+   "sha256": "db53c32185f156f67c73bbb7413cbcd47556baed6b360c9b8ca8d7291c1e3d98",
+   "role": "second_source_extract"
+  },
+  "crosswalk_fao_area_psd.csv": {
+   "sha256": "2959259938723feab0e2aeef7db9143d202025f49b7372bc308da8a7f53920cf",
+   "role": "second_source_extract"
+  }
+ },
+ "attempt_1": {
+  "protocol": "3.35.0",
+  "method_commit": "737a52ad2c600d47dfcb19f9952da78c371752c3",
+  "code_sha256": "393f871ff379fdcde2df702ca0118cb2e330d941e8c762749617213498ed9479",
+  "shards": 4,
+  "started": "2026-12-08, about 15:20 UTC",
+  "outcome": "no result: shards 1, 2 and 4 stopped at Kaggle's 12-hour limit before writing; shard 3 stopped after 11.5 hours on an unusable card bound (protocol 3.35.1)"
+ }
+}

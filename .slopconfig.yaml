@@ -7,6 +7,16 @@ advanced:
   # clean CI runner and a developer machine always analyze the source itself.
   analysis_cache_enabled: false
 
+# Imports that exist, but not in the environment CI scans in (`.[dev]`), so the
+# detector calls them phantom. sklearn is the declared `ml` extra and scipy
+# arrives with it (both imported only on that path, inside the function that
+# needs them); kaggle_secrets exists only on Kaggle's runtime and is imported
+# only by the Kaggle job script. Added at the 0.7.0 publication review.
+phantom_import_allowlist:
+  - sklearn
+  - scipy
+  - kaggle_secrets
+
 patterns:
   god_function:
     # Scientific checks can be moderately involved, but functions beyond these
@@ -20,9 +30,47 @@ patterns:
   # changed in exactly one controlled way. New violations are not suppressed.
   god_function_suppressions:
     - paneldx/report.py::to_html
-    - paneldx/traps.py::target_leakage
     - paneldx/traps.py::persistence_baseline
     - paneldx/audit.py::audit
     - paneldx/keys.py::discover_keys
     - paneldx/keys.py::_measure
     - paneldx/keys.py::validate_key
+
+# The detector's default ignore list, repeated because a custom list replaces it,
+# plus one reviewed exception.
+#
+# paneldx/packs/rules.py is frozen: its bytes are part of the code hashes the
+# 0.7.0 runs recorded (held_out_3 and prevalence half A). At the pre-release
+# review it scored 40.1 on six findings, all the shape of an abstract base
+# class: Rule.roles raises NotImplementedError, four subclasses each return
+# (self.role,), and key_dependent returns a constant True or False by design.
+# None is a placeholder or copy-paste. Remove this entry in 0.8.0, when the
+# base class can become an ABC (the detector's abc_interface exception).
+ignore:
+  - "**/__init__.py"
+  - "tests/**"
+  - "**/*_test.py"
+  - "**/test_*.py"
+  - "**/*.pyi"
+  - "**/.venv/**"
+  - ".venv/**"
+  - "**/venv/**"
+  - "venv/**"
+  - "**/site-packages/**"
+  - "site-packages/**"
+  - "**/node_modules/**"
+  - "node_modules/**"
+  - "**/__pycache__/**"
+  - "**/build/**"
+  - "build/**"
+  - "**/dist/**"
+  - "dist/**"
+  - "**/.tox/**"
+  - ".tox/**"
+  - "**/.next/**"
+  - ".next/**"
+  - "**/htmlcov/**"
+  - "htmlcov/**"
+  - "**/.claude/**"
+  - ".claude/**"
+  - "paneldx/packs/rules.py"

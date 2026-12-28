@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__sukhmandeepsinghbrar__car-price-prediction-dataset",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

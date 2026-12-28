@@ -1,0 +1,57 @@
+{
+ "id": "kaggle__adrienmorel97__velib-data",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 1503,
+  "periods": 4227,
+  "median_periods_per_entity": 4227.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 1503,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 12,
+  "evidence_frac": 0.6666666666666666,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly linearly reconstructible from the supplied features.",
+  "r2": 0.9870286515962887,
+  "n_features": 8,
+  "top_contributors": [
+   "mechanical",
+   "ebike",
+   "capacity",
+   "temp_C",
+   "wind_mps"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "24 entities; holding out half needs at least 100 so each half is more than a handful",
+  "r2": null,
+  "n_features": 8,
+  "top_contributors": []
+ },
+ "persistence": {
+  "status": "inconclusive",
+  "verdict": "period column 'ts_utc' is datetime; declare its cadence with period_step (for example 'QS' for quarter starts, 'MS' for month starts, '7D') so adjacency is not guessed from the data",
+  "target_autocorrelation": null
+ },
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 104.8
+}

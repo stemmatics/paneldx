@@ -1,0 +1,125 @@
+{
+  "experiment": "domain_packs",
+  "title": "Domain packs: natural rates, detection on planted damage, and pack-suggestion mis-matches on the local development and calibration panels",
+  "written": "2026-12-01",
+  "status": "final; committed before validation/harness/packs_eval.py exists and before any pack has been run on any panel",
+  "supersedes": "validation/results/experiments/domain_packs/plan_draft.md",
+  "document": "validation/results/experiments/domain_packs/plan.md",
+  "frozen": {
+    "base_commit": "d59c53a3c12975bf042f106461292c17cef8d848",
+    "packs_sha256": "70ea4c6a7879e0df49f7ce67fbcc9f210f13f64622821c683c17e90e5d39a1b5",
+    "packs_sha256_method": "sha256 over paneldx/packs/*.py in name order: name, NUL, bytes",
+    "pack_versions": {"hospital": "1", "lab": "1", "finance": "1", "geography": "1", "education_hr": "1"},
+    "corruptions_sha256": "86bdbb2ae01f4d4c9cb891cc8c9539f7bcde137ed350789f7ed8e2daffdd9471",
+    "policy": "paneldx.policy.DEFAULT_KEY_POLICY",
+    "n_shuffles": 3,
+    "upper_bound": "paneldx.sources.clopper_pearson_upper(k, n, delta=0.05): one-sided 95% Clopper-Pearson"
+  },
+  "data": {
+    "manifest": "validation/manifests/datasets.json",
+    "roles": ["development", "calibration"],
+    "panels": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load", "cigar", "crime", "laborsupply", "parity", "snmesp", "sumhes"],
+    "loader": "validation.harness.cases.load_panel",
+    "not_opened": ["held_out", "held_out_2", "held_out_3 (incl. eicu_demo_labs)", "locked tests", "external (mimic_iv_demo_omr)", "case_study", "prevalence registry panels", "natural-experiment cases", "e1_bundle", "heldout2_bundle", "heldout_candidates", "real_source"],
+    "looked_at_before_plan": "manifest; header line and first data row of each file; name-only role inventory (named_like on header names, no values)"
+  },
+  "applicability": {
+    "hospital": {
+      "evaluable_rules": ["hospital.age_advances_with_time"],
+      "panels": {"laborsupply": {"key": ["id"], "time": "year", "pack_map": {"age": "age"}, "family": "psid", "documentation": "plm LaborSupply: age = age (household head, years)"}},
+      "not_evaluable": ["hospital.birth_date_invariant", "hospital.sex_invariant", "hospital.death_date_invariant", "hospital.no_admission_after_death", "hospital.no_event_after_death", "hospital.no_period_after_death", "hospital.no_admission_before_birth", "hospital.no_overlapping_stays", "hospital.admission_before_discharge", "hospital.visit_number_monotone"]
+    },
+    "lab": {"evaluable_rules": [], "reason": "no local panel holds a laboratory analyte; snmesp k (log real capital stock) is named like potassium and is a suggestion test case only"},
+    "finance": {"evaluable_rules": [], "reason": "no CIK, PERMNO, PERMCO, GVKEY, listing date or ticker in any local panel"},
+    "geography": {"evaluable_rules": [], "reason": "registries carry no natural rate and never move a verdict; not measured, as in the draft"},
+    "education_hr": {"evaluable_rules": [], "reason": "no birth year, hire date, enrolment date, tenure or grade column", "rejected_derivation": "birth_year = year - age on laborsupply: age at interview moves by 0 or 2 across annual interviews, so the derived column breaks the invariant by construction"},
+    "derived_columns": []
+  },
+  "natural_rate": {
+    "call": "run_packs(df, key, time, [pack], pack_map=..., policy=DEFAULT_KEY_POLICY) on the uncorrupted panel",
+    "recorded": ["checked (n)", "violations (k)", "k/n", "one-sided 95% Clopper-Pearson upper bound", "v1 outcome and lines", "first ten violating entities", "tabulated deviation of every violating step (descriptive)"],
+    "candidate": "NaturalRate(rate of the panel with the largest upper, largest upper U across panels, total n, panel ids, method)"
+  },
+  "promotion_rule": {
+    "all_of": {
+      "P1_coverage": "outcome neither too_few nor not_run on >= 2 panels from >= 2 families, >= 1000 units in total",
+      "P2_usable_rate": "U <= 0.25",
+      "P3_no_false_contradiction": "with the candidate installed, contradiction on 0 correct-key cases on every measured panel",
+      "P4_detection": "with the candidate installed, contradiction on every within_period_shuffle case that achieved its effect, on every measured panel"
+    },
+    "if_met": "write NaturalRate into the rule; the pack version becomes 2",
+    "if_not_met": "natural stays None (warn-only); numbers published in results and docs only",
+    "prediction": "P1 fails for every rule (one evaluable rule, one panel, one family): no rule is promoted, no pack version changes"
+  },
+  "detection": {
+    "panels": ["laborsupply"],
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "deterministic_once": ["positional_rekey"],
+    "rng": "validation.harness.corruptions.rng_for(panel, corruption, level, seed)",
+    "scoring": "validation.harness.cases.case_expectation and outcome_of; not achieved -> no_effect, not counted",
+    "corruptions": {
+      "correct": [null],
+      "positional_rekey": [1.0],
+      "within_period_shuffle": [1.0],
+      "partial_corruption": [0.01, 0.02, 0.05, 0.1, 0.2, 0.5],
+      "late_window_damage": [0.1, 0.2, 0.5, 1.0],
+      "entity_merge": [0.01, 0.05, 0.1],
+      "entity_split": [0.01, 0.05, 0.1],
+      "panel_attrition": [0.05, 0.1, 0.2],
+      "period_gaps": [0.05, 0.1, 0.2],
+      "missing_entity_keys": [0.005, 0.01, 0.02, 0.05, 0.1],
+      "missing_time_values": [0.005, 0.01, 0.02, 0.05, 0.1]
+    },
+    "per_case": ["v1 rule outcome, n, k, rate", "candidate-rate rule outcome (descriptive)", "validate_key(n_shuffles=3) status and reason without the pack, and after keys.apply_packs(hospital v1, pack_map) on a deep copy, scored by outcome_of"],
+    "reported": ["detection share per corruption (v1 warning, candidate contradiction)", "pack false alarms on correct-key cases", "inconclusive, unsafe acceptance and false rejection with and without the pack"],
+    "gates": {
+      "G1": "false rejection 0 with the pack",
+      "G2": "pack false alarms <= 5% of counted correct-key cases",
+      "G3": "inconclusive rate falls on >= half the panels whose pack matched >= 2 roles: not applicable (one role matched)"
+    },
+    "gates_change_rules": false,
+    "predictions": {
+      "within_period_shuffle": "warning",
+      "positional_rekey": "warning",
+      "entity_split": "held on every case",
+      "small partial_corruption and entity_merge levels": "held (too few broken steps for a 2% line)"
+    }
+  },
+  "suggestion": {
+    "panels": "all 13",
+    "calls": ["suggest_packs(df, key, time)", "suggest_packs(df, [], time)", "match_pack(df, pack, key, time) for every pack"],
+    "constants_recorded": {
+      "TYPE_SHARE": "share of the 500-value sample with the role's type, for every column named like a role",
+      "MAX_CATEGORIES": "distinct values of category-named columns",
+      "YEAR_RANGE": "share of whole years in 1800-2100 for year-named columns",
+      "min_signature": "matched signature roles per pack and panel"
+    },
+    "recall_check": "parity country mapped explicitly to geography.iso3: whether it fits, and whether any suggestion found it unmapped",
+    "ground_truth": {
+      "applicable_packs": {"parity": ["geography, if its codes are ISO 3166-1 alpha-3"], "others": []},
+      "role_match_correct_when": "the plm / UCI documentation of the column describes the role's quantity",
+      "predicted_matches": {"laborsupply.age -> hospital.age": "correct (age in years)", "snmesp.k -> lab.potassium": "wrong (log of real capital stock)"}
+    },
+    "metrics": ["confident mis-match rate = panels with a confident suggestion of a non-applicable pack / 13, per key setting", "any-suggestion mis-match rate", "role-level mis-match rate = wrong role matches / all role matches"],
+    "frequent_when": "a confident mis-match on any panel, or more than one third of role matches wrong",
+    "if_frequent": "recommend a change in the summary and docs/domain-packs.md; do not apply it",
+    "constants_selected": false,
+    "thresholds_json": "notes record what the run showed; basis stays unjustified"
+  },
+  "status_rules": {
+    "pack_suggestion": {
+      "capabilities": ["api:paneldx.packs.suggest_packs", "api:paneldx.packs.Suggestion", "api:paneldx.packs.Match", "api:paneldx.packs.PACKS"],
+      "status": "development (split from domain_packs)",
+      "S1_default_on_criterion": "no confident mis-match on any of the 13 panels under either key setting",
+      "if_S1": "retire the four known-finding entries (KNOWN_ON_BY_DEFAULT and register finding text)",
+      "if_not_S1": "keep them as strict-xfail findings with the run's result as reason"
+    },
+    "domain_packs": "development only if hospital, lab, finance and education_hr each have >= 1 rule measured under this plan; otherwise experimental with this plan and its results added to the evidence (predicted: stays experimental)"
+  },
+  "outputs": [
+    "validation/harness/packs_eval.py",
+    "validation/results/experiments/domain_packs/results.csv",
+    "validation/results/experiments/domain_packs/summary.md",
+    "validation/results/experiments/domain_packs/run.json"
+  ]
+}

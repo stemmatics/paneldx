@@ -1,0 +1,35 @@
+{
+ "id": "eurostat__nrg-d-traq",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 43285,
+  "periods": 5,
+  "median_periods_per_entity": 3.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.020053136190366177
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - only 2 column(s) could be tested, too few to decide; this is not evidence against the key",
+  "measurement": "complete",
+  "n_entities": 39965,
+  "coverage": 0.9766346918524045,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 2,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 1.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 96.9
+}

@@ -1,0 +1,35 @@
+{
+ "id": "dataverse__10.7910-dvn-vedymm",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 81,
+  "periods": 19,
+  "median_periods_per_entity": 19.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.06172839506172839
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 69.6% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 76,
+  "coverage": 0.9989656599089781,
+  "duplicate_rate": 0.6962774957698815,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

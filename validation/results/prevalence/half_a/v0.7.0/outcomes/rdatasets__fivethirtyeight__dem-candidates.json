@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__fivethirtyeight__dem-candidates",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

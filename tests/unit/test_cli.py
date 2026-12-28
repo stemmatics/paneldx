@@ -72,3 +72,28 @@ def test_bad_input_has_no_traceback(tmp_path):
         main(["audit", str(path), "--time", "nope"])
     assert "paneldx:" in str(exc.value)
     assert "Traceback" not in str(exc.value)
+
+
+def _audit_json(tmp_path, *extra):
+    import json
+
+    path = tmp_path / "panel.csv"
+    make_panel().to_csv(path, index=False)
+    out = tmp_path / "audit.json"
+    args = ["audit", str(path), "--time", "period", "--key", "uid", "--quiet"]
+    code = main([*args, "--json", str(out), *extra])
+    return code, json.loads(out.read_text(encoding="utf-8"))
+
+
+def test_cli_has_no_counter_finding_by_default(tmp_path, capsys):
+    code, report = _audit_json(tmp_path)
+    assert code == 0
+    assert not [f for f in report["findings"] if f["code"].startswith("counters")]
+    assert "cumulative counter" not in capsys.readouterr().out
+
+
+def test_cli_counters_option_restores_the_finding(tmp_path, capsys):
+    code, report = _audit_json(tmp_path, "--counters")
+    assert code == 0
+    assert [f["status"] for f in report["findings"] if f["code"] == "counters"] == ["warn"]
+    assert "cumulative counter" in capsys.readouterr().out

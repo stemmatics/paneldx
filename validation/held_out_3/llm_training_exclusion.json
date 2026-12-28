@@ -1,0 +1,1186 @@
+{
+ "schema": "paneldx-llm-training-exclusion/1",
+ "split": "held_out_3",
+ "protocol": "3.34.0 (proposed)",
+ "created": "2026-11-29",
+ "statement": "Never used to train, fine-tune, prompt-tune, few-shot or evaluate-during-development any model, LLM or otherwise, for paneldx 0.7.0 or 0.8.0; never used by the prevalence study or the natural-experiments study. Row hashes follow the rule in validation/llm_training_guard.py (identical to scripts/check_training_leakage.py on exp/prevalence-registry); raw inputs and second sources are listed by SHA-256.",
+ "family_ids": [
+  "cms_nursing_home_compare",
+  "faostat",
+  "fdic_call_reports",
+  "ffiec_cdr_call_reports",
+  "gss_panel",
+  "ipeds",
+  "irs_soi_county_income",
+  "nces_ccd",
+  "ncua_call_reports",
+  "physionet_eicu_crd_demo",
+  "usda_psd",
+  "wa_ospi_enrollment"
+ ],
+ "datasets": [
+  {
+   "id": "faostat_crops",
+   "family_id": "faostat",
+   "domain": "geography",
+   "refs": [
+    "https://www.fao.org/faostat/en/#data/QCL",
+    "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+    "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+   ],
+   "files": [
+    {
+     "name": "faostat_crops.csv",
+     "sha256": "f736702ff7e5d6fe146cde1f2192898b4730917209c0144345dbb13da4cca6bc",
+     "column_set_sha256": "e7cdde26138f67d6fc58dd8eb91a53d15f5b3c62bfc73e3cc22c379b83061994",
+     "row_hashes": [
+      "000aceed1ded8242",
+      "000f028e33824506",
+      "00175926c3fea9f8",
+      "001d62cae9471ec2",
+      "0028b822624f1260",
+      "003c76e31a6f584f",
+      "003e117d700b25ff",
+      "004da4b719d73416",
+      "004ff3f3eb65b2f1",
+      "0054313cd80e3092",
+      "00601c6226cd5c1e",
+      "0066591713d306d5",
+      "006bddff7c7676bc",
+      "006e02e098ed828a",
+      "0073ed6d35210ef3",
+      "007cc47aa58826b9",
+      "007de00f39bfd7ba",
+      "007fecb1ae18dca7",
+      "00877d96fa564915",
+      "0088adcbabb6aadc",
+      "008e18a784489446",
+      "00a144041aa0e3cb",
+      "00a576ff2c19e2c0",
+      "00a623a7ea03892f",
+      "00a80c0bba1fb24b",
+      "00ae68a656498ac7",
+      "00b402325a45a2ed",
+      "00b70a5b01e0c70a",
+      "00b9df9fa4d0705d",
+      "00bbe6d3a5e42d7e",
+      "00c91441ab560ed0",
+      "00cd4dcd8283e397",
+      "00d1579815b89688",
+      "00dbb06e9791f493",
+      "00de9e6c07747cb9",
+      "00eb4ddc0da67c1e",
+      "00ee76eacc242c13",
+      "00f06579fb28e11f",
+      "00f1b68058434625",
+      "00f23b16d364b8c9",
+      "00f2e65db06d81d2",
+      "00f78defbef596f5",
+      "00f9313e28a2e783",
+      "00fd1d639726511b",
+      "00fd440fc97efa07",
+      "0103f119d4fc889e",
+      "0105223bb9d336d3",
+      "01091d4ecbb67b57",
+      "010ef248a69b05b7",
+      "011451f2f5eb79da",
+      "0117d044b47e3e0a",
+      "01223a5062b7a5ea",
+      "012c15deb4bc1c3f",
+      "0131dbd89b47bd23",
+      "013e4fe0c34703c7",
+      "013f08f59f328319",
+      "014b7dc1760034e1",
+      "01517445660b6638",
+      "016c1eced1af322b",
+      "016de99f4ab815f4",
+      "0177b520b7212b39",
+      "017f6a89e6f58bd5",
+      "0188b3da3fa109fc",
+      "0188dc4657969246"
+     ]
+    },
+    {
+     "name": "faostat/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+     "sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853"
+    },
+    {
+     "name": "usda_psd/psd_alldata_csv.zip",
+     "sha256": "a293f2b05b1b7b185d7fdb7e1a562c43e6a0f190c6bf0e03fbe3df876286bd32"
+    }
+   ]
+  },
+  {
+   "id": "faostat_crops__second_source",
+   "family_id": "usda_psd",
+   "refs": [
+    "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip"
+   ],
+   "files": [
+    {
+     "name": "usda_psd/psd_alldata_csv.zip",
+     "sha256": "a293f2b05b1b7b185d7fdb7e1a562c43e6a0f190c6bf0e03fbe3df876286bd32"
+    }
+   ]
+  },
+  {
+   "id": "nces_ccd_wa",
+   "family_id": "nces_ccd",
+   "domain": "education",
+   "refs": [
+    "https://nces.ed.gov/ccd/files.asp",
+    "https://nces.ed.gov/ccd/data/zip/ccd_lea_052_1617_l_2a_11212017.zip",
+    "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_1718_l_1a_083118.zip",
+    "https://nces.ed.gov/ccd/data/zip/ccd_lea_052_1819_l_1a_091019.zip",
+    "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_1920_l_1a_082120.zip",
+    "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2021_l_1a_080621.zip",
+    "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2122_l_1a_071722.zip",
+    "https://data.wa.gov/resource/rxjk-6ieq.csv?$where=organizationlevel=%27District%27%20AND%20gradelevel=%27All%20Grades%27&$order=schoolyear,districtcode&$limit=50000"
+   ],
+   "files": [
+    {
+     "name": "nces_ccd_wa.csv",
+     "sha256": "27e7b1c7f4902d6f9ad2fb5b57f2d48c8dcc8b45e5d1c8d47df918a61c13c5fe",
+     "column_set_sha256": "16dabcbd875b5cd766a04f889d912fe6f3bd706e0a7f4f66dfad4206fcc32694",
+     "row_hashes": [
+      "000b6e6b54ddd977",
+      "001ad5c26fa5af03",
+      "007e68cf147a9941",
+      "00b269c4f0fc240c",
+      "00b32322f858f860",
+      "00fcbdf44cfaf9d8",
+      "0113300298ca0ba5",
+      "012686561962b7f8",
+      "0149836950f97389",
+      "0162b6470bbfa8f8",
+      "019a6a6d761c12ba",
+      "01a793b42a104c51",
+      "01ac9efc6be11859",
+      "01b7d5187e297709",
+      "01ef6ac6133d5575",
+      "0206d90e2e608bc5",
+      "022b9fa1ba74b75b",
+      "025348a422b7b5d2",
+      "027938ebad23272c",
+      "02c43675a5390fcf",
+      "02c52eb5a957a49d",
+      "030e4e3cd6f82a1c",
+      "031ac12283cb9777",
+      "03237b2d4d72c7e2",
+      "0347e6ac6474fa48",
+      "03855913b61a8618",
+      "03a989eb49730b9e",
+      "03c9bf97680fcb69",
+      "03f35e781e0d5b73",
+      "040823364dd34d5b",
+      "044f02585f5dcf9a",
+      "0458e72340af6b20",
+      "04599a00e37835a2",
+      "04623bcc17d26b4c",
+      "046514fbbda34b17",
+      "047f29127a67f871",
+      "0485f4aa25bc8195",
+      "0552dc88fe97dcb3",
+      "05573ccf08a3a200",
+      "05688718d8abec89",
+      "05a1bc1e5fdb5660",
+      "05b512d074a54369",
+      "05ceaf35af97b739",
+      "05e98559d6b7523b",
+      "060a565efad37251",
+      "0611cdbbe02fb76c",
+      "067b872d885f4bf2",
+      "0683282ad5e0f844",
+      "06957d84ab390de6",
+      "06c28411f4b67eb3",
+      "06d2b8c8c2bc494c",
+      "06d8ee0f35c70f53",
+      "07a4d9c5b34a3c2a",
+      "07af83d414747d9d",
+      "07d94e2a55b10b9e",
+      "07ef220929117019",
+      "07f994ce4cab5468",
+      "081eb6056441f1ec",
+      "082b871142f2fb83",
+      "087a028e8d5af914",
+      "089a4013e803a2ad",
+      "08a80b2e6a83e3d7",
+      "08afa8a5bfe1505b",
+      "08b27ee7d3f149d6"
+     ]
+    },
+    {
+     "name": "ccd/ccd_lea_052_1617_l_2a_11212017.zip",
+     "sha256": "dde3e22bd826d3eb2b00616bb15c373812b1744cd1a6eef48ca3afec4cd9c2ba"
+    },
+    {
+     "name": "ccd/ccd_lea_052_1718_l_1a_083118.zip",
+     "sha256": "decacb54b9cab0e1d22cbd274d9c0f9733ad40b8b01d225e83cec36ea0e99403"
+    },
+    {
+     "name": "ccd/ccd_lea_052_1819_l_1a_091019.zip",
+     "sha256": "c59b706fa0657245c7fc57de9d382bd9f20f99b51c488cafa76f63e95abb4542"
+    },
+    {
+     "name": "ccd/ccd_lea_052_1920_l_1a_082120.zip",
+     "sha256": "9a772147249035d1bcfe736895740cde3279af63143628af5155703bd365786f"
+    },
+    {
+     "name": "ccd/ccd_lea_052_2021_l_1a_080621.zip",
+     "sha256": "cdd82ae183f691923345399bdea700194596b69c7c5b0dbfaab1e28d87c48a99"
+    },
+    {
+     "name": "ccd/ccd_lea_052_2122_l_1a_071722.zip",
+     "sha256": "f408939ad4b56538adbc3d732c89ff304ffacac5b2def73cf4f3ccff953ade85"
+    },
+    {
+     "name": "ospi/ospi_report_card_enrollment_district_all_grades.csv",
+     "sha256": "ff335317cc2db980daeff2425a145fca81335f81239c95fd4b72e9af7a89fe13"
+    }
+   ]
+  },
+  {
+   "id": "nces_ccd_wa__second_source",
+   "family_id": "wa_ospi_enrollment",
+   "refs": [
+    "https://data.wa.gov/resource/rxjk-6ieq.csv?$where=organizationlevel=%27District%27%20AND%20gradelevel=%27All%20Grades%27&$order=schoolyear,districtcode&$limit=50000"
+   ],
+   "files": [
+    {
+     "name": "ospi/ospi_report_card_enrollment_district_all_grades.csv",
+     "sha256": "ff335317cc2db980daeff2425a145fca81335f81239c95fd4b72e9af7a89fe13"
+    }
+   ]
+  },
+  {
+   "id": "fdic_banks",
+   "family_id": "fdic_call_reports",
+   "domain": "finance",
+   "refs": [
+    "https://banks.data.fdic.gov/docs/",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20151231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20161231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20171231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20181231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20191231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20201231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20211231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20221231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20231231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://api.fdic.gov/banks/financials?filters=REPDTE:20241231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2015, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2016, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2017, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2018, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2019, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2020, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2021, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2022, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2023, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2024, tab delimited)"
+   ],
+   "files": [
+    {
+     "name": "fdic_banks.csv",
+     "sha256": "146353ec1223d572940c3f4f35e908d9e52b56d9d1169d0aabcb52c98aade70f",
+     "column_set_sha256": "3471a5c7cc34ef601b0821793aaf9cf5a4c4d5adbab2b09ad674cab819a5a985",
+     "row_hashes": [
+      "00004b86b7d9225c",
+      "000107a24bcd34ad",
+      "000198a305a530fb",
+      "0001e801a5a6a35f",
+      "0003d397cbc05c19",
+      "00045761aa829546",
+      "000662e41d8b99b8",
+      "000778d8c06f0dbf",
+      "0007b05446fd8851",
+      "0009792ad3e0fcc6",
+      "000c721e24d1a844",
+      "000db2bd725a0440",
+      "000fd18f835ba195",
+      "00103a81e9b5e9af",
+      "0012582b5a5d1887",
+      "0012d4d1b73c02fd",
+      "001315d03c7a3f2e",
+      "0013f17969e7f518",
+      "001652523eed16e1",
+      "0018a3e189bec97b",
+      "001941f214594041",
+      "001ab31c5d2cb691",
+      "001be0972e3491cb",
+      "001cb1ce430a961a",
+      "001d6f15608a759e",
+      "0020b18abdc9e6fd",
+      "00210b1b6a34221c",
+      "0021c611573247a8",
+      "0023c55f130a729c",
+      "0023cbc9da4ea292",
+      "002427b985f39fb0",
+      "0027d86ee4756b77",
+      "002987bdab889d64",
+      "002a030b4db05732",
+      "002a19dca0c272eb",
+      "002a9189f91d22ec",
+      "002b46f77263a3cf",
+      "002bcf2dcac2a664",
+      "002bf015a5852457",
+      "002eae62aea8d4a6",
+      "0030e32bd7fbc1e7",
+      "0032483c4f0c6c33",
+      "003427b1bf8bef52",
+      "003611492e5e04c9",
+      "003a12cdbea4cef8",
+      "003bd1f54abbbcbf",
+      "003db7b4c3d7f194",
+      "003dcf4360fb59bc",
+      "003e7abc7cead335",
+      "004189f5a25d0faf",
+      "00436fc55f5f5342",
+      "00437e303a50b557",
+      "0044aeb9d17c8b00",
+      "0047971bdcd79ee9",
+      "0047b787c67d1e7a",
+      "00483f8769ed9aaa",
+      "0048f19b6e82e643",
+      "0049ae81277784ed",
+      "004a2feb9635cadb",
+      "004d47914ef5541a",
+      "004d518708f26179",
+      "004d5b5047843c89",
+      "004dea9178bd0f89",
+      "004edaf86a7a2238"
+     ]
+    },
+    {
+     "name": "fdic/fdic_financials_20151231.csv",
+     "sha256": "6e3418a88035f924bf67b33978a0ab616a77097e7cd03372ed8b097316edb11d"
+    },
+    {
+     "name": "fdic/fdic_financials_20161231.csv",
+     "sha256": "abcc284ac979da747a62a8d20969ace4100f96ad4d39225dc4220f93a48fed64"
+    },
+    {
+     "name": "fdic/fdic_financials_20171231.csv",
+     "sha256": "256dd49109dbe3e8d60c12bddeb1e630953f27224e0b2b5c0da6332f55dd4894"
+    },
+    {
+     "name": "fdic/fdic_financials_20181231.csv",
+     "sha256": "337ebb1e6d08d617f26b947499f3d1c1b93af603958d8a469bf8f5b0e8de4027"
+    },
+    {
+     "name": "fdic/fdic_financials_20191231.csv",
+     "sha256": "72dedadf5ff2f04e4d4598be1759990299408102913a28976726f872f0d37ddd"
+    },
+    {
+     "name": "fdic/fdic_financials_20201231.csv",
+     "sha256": "3b18a215066b140f5708442f2c95913b663265bc73dd34feb1a515677f1039ca"
+    },
+    {
+     "name": "fdic/fdic_financials_20211231.csv",
+     "sha256": "219dceb04f50447b0580e5866fe1b18374036ac9a7b16eeb23463e905aff43ab"
+    },
+    {
+     "name": "fdic/fdic_financials_20221231.csv",
+     "sha256": "0646a6f3c0a67efd1f523bc578fda05e5181484e14d2e2f6c2cf79d905e59b00"
+    },
+    {
+     "name": "fdic/fdic_financials_20231231.csv",
+     "sha256": "e5ad6003a420d7bafd169da67b7a23fe3a0032cfbac3f00894e41335e39ae345"
+    },
+    {
+     "name": "fdic/fdic_financials_20241231.csv",
+     "sha256": "5668dad517b88ee3fd23e6ddbbcebdb488f9fe1007d69d6a8650fa564d451bdf"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312015.zip",
+     "sha256": "fe189d41651d518dcb1494475a0ae36abbe08b83161adfdf76dda49735b20475"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312016.zip",
+     "sha256": "b807fd03a5fe431fb0a544cf52ad8d7fe40ff6c855c94c921cb220583a599fcf"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312017.zip",
+     "sha256": "e2c8d45d363450501f2088d10addfc317228c3571a35a6d0b5ba154190509b4b"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312018.zip",
+     "sha256": "9af3e38c41cbf383699b3eb449a58611cd78ec35cfb04a44dc5d968323fb2ab3"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312019.zip",
+     "sha256": "76759cc9ecd6570e9cdc11abaa1982af1a982b215e4674256a920cf426bef433"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312020.zip",
+     "sha256": "4b4228ca49d1a6e92210cbbc2d6eab43ff447a7201726c1a905967072096e061"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312021.zip",
+     "sha256": "70b9137a40ad4d4c70185d46e71c42312c639a4ea28daf58e71a65cef6104d95"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312022.zip",
+     "sha256": "08e151307917e7baaa656d6eb17d6fe167688a7473ad577723c9a7d983b52247"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312023.zip",
+     "sha256": "7ad001696b8ed550b1888942e0dea3e361c7f582ab10fd0596a7e5bf14ad56a3"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312024.zip",
+     "sha256": "1ddc2b306560dd9d7f83c7c9411fad3abffaf621012e9873ead0803b3f78b9d5"
+    }
+   ]
+  },
+  {
+   "id": "fdic_banks__second_source",
+   "family_id": "ffiec_cdr_call_reports",
+   "refs": [
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2015, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2016, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2017, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2018, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2019, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2020, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2021, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2022, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2023, tab delimited)",
+    "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2024, tab delimited)"
+   ],
+   "files": [
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312015.zip",
+     "sha256": "fe189d41651d518dcb1494475a0ae36abbe08b83161adfdf76dda49735b20475"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312016.zip",
+     "sha256": "b807fd03a5fe431fb0a544cf52ad8d7fe40ff6c855c94c921cb220583a599fcf"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312017.zip",
+     "sha256": "e2c8d45d363450501f2088d10addfc317228c3571a35a6d0b5ba154190509b4b"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312018.zip",
+     "sha256": "9af3e38c41cbf383699b3eb449a58611cd78ec35cfb04a44dc5d968323fb2ab3"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312019.zip",
+     "sha256": "76759cc9ecd6570e9cdc11abaa1982af1a982b215e4674256a920cf426bef433"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312020.zip",
+     "sha256": "4b4228ca49d1a6e92210cbbc2d6eab43ff447a7201726c1a905967072096e061"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312021.zip",
+     "sha256": "70b9137a40ad4d4c70185d46e71c42312c639a4ea28daf58e71a65cef6104d95"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312022.zip",
+     "sha256": "08e151307917e7baaa656d6eb17d6fe167688a7473ad577723c9a7d983b52247"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312023.zip",
+     "sha256": "7ad001696b8ed550b1888942e0dea3e361c7f582ab10fd0596a7e5bf14ad56a3"
+    },
+    {
+     "name": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312024.zip",
+     "sha256": "1ddc2b306560dd9d7f83c7c9411fad3abffaf621012e9873ead0803b3f78b9d5"
+    }
+   ]
+  },
+  {
+   "id": "cms_nursing_homes",
+   "family_id": "cms_nursing_home_compare",
+   "domain": "clinical",
+   "refs": [
+    "https://data.cms.gov/provider-data/topics/nursing-homes",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2019-12-17.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2020-12-21.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2021-12-27.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2022-12-02.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2023-12-21.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2024-12-20.zip",
+    "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2025-12-15.zip"
+   ],
+   "files": [
+    {
+     "name": "cms_nursing_homes.csv",
+     "sha256": "f6623b2311a521ff8972091522c31386c9d91e07387c47f065fa68f77c448ae7",
+     "column_set_sha256": "4305fc5981ad6d51471b89c982fe3329820ae2d1a9f6da653ba69f0adafe940a",
+     "row_hashes": [
+      "00004509016bebec",
+      "0000d5bcba14ca00",
+      "000197bd967fbc00",
+      "00029071a37bbee4",
+      "0003cbe067e8b8cb",
+      "00042c83ecbb3c47",
+      "000492dc55031116",
+      "00052a85f9dfbeb9",
+      "00067c6d36ec260b",
+      "0007c79296f77e40",
+      "0008095a036f9041",
+      "0008e932e14974d5",
+      "0009039f4f8714cc",
+      "00096f5dfb7ef297",
+      "0009c26fc173b59c",
+      "0009c470a124b8a5",
+      "000b1768068934ee",
+      "000cc58b01ac1fd6",
+      "000d089e024b8536",
+      "000eb0d3cdf8c7f0",
+      "000f48e72c736e1e",
+      "0011f7f04afced21",
+      "0012f0eca5720285",
+      "0012f99d727ea3a2",
+      "0013326cf0e8c430",
+      "0013a4dc1b3370bd",
+      "0013bd42551510da",
+      "00141a85a5880d1c",
+      "0014bfdde54578c0",
+      "0015c60e859e1569",
+      "00168c0131ec3037",
+      "00169e7b8a99078f",
+      "0016d7ac38daf954",
+      "00172f8f1e69bae6",
+      "0017df8aa67e2ba6",
+      "00181fef4a25b26d",
+      "00184237264a334b",
+      "0018b91448a426b2",
+      "0019046b5b5fbd14",
+      "0019a4fb8c7c51b4",
+      "001a9d15290b76fb",
+      "001b10d40d77a49b",
+      "001dee5a0d5ec5d3",
+      "001dfbe65e64758c",
+      "001f88a7184dcd77",
+      "001fb69f666a8beb",
+      "001fe4c74d64af3a",
+      "001fe9618bc01407",
+      "0021e2a3b27382be",
+      "00222c2c1d4c8352",
+      "002457772a30f520",
+      "00246627f267af1e",
+      "0024bda8f30eacb9",
+      "0024e5150e695cec",
+      "00250164874347cb",
+      "002579bdca8fdf83",
+      "0026fd1b45c9f25e",
+      "00276b09781fe41b",
+      "0027f04daf011673",
+      "00282fa8ef5b5bbe",
+      "00284190c7812309",
+      "002a6cf0632f909f",
+      "002b5fa4d19d2a04",
+      "002bb7318de32832"
+     ]
+    },
+    {
+     "name": "cms/nursing-homes_2019-12-17.zip",
+     "sha256": "62fff12f43932a3784d4aa9a3f5722968554ea46a965cbaf4de42bd883291d85"
+    },
+    {
+     "name": "cms/nursing-homes_2020-12-21.zip",
+     "sha256": "fb32bcd5fdeb01cbfa5e54521761023b0a4e04be4baafdc02aa50aec7d861544"
+    },
+    {
+     "name": "cms/nursing-homes_2021-12-27.zip",
+     "sha256": "389f3ab59baa0222b245284ff3a33bb046e4b4f3d4a7120e459be9507b36c3ac"
+    },
+    {
+     "name": "cms/nursing-homes_2022-12-02.zip",
+     "sha256": "ad56edf9d98054e492a0461320b0a4fe54e7181371c570965f6c2db0078620b8"
+    },
+    {
+     "name": "cms/nursing-homes_2023-12-21.zip",
+     "sha256": "87b9693d31402ac17837102bc8792a9241961d490099ffcbf9ec65b47f586791"
+    },
+    {
+     "name": "cms/nursing-homes_2024-12-20.zip",
+     "sha256": "c889838bbb6a2b35ad44611498461b792c5cc75a830b8aa22969e466c787a0c9"
+    },
+    {
+     "name": "cms/nursing-homes_2025-12-15.zip",
+     "sha256": "cb7c491fc7009564ab668fa1768cffbfa6d319e3c44f674bc8344dfcfd1dcf28"
+    }
+   ]
+  },
+  {
+   "id": "eicu_demo_labs",
+   "family_id": "physionet_eicu_crd_demo",
+   "domain": "clinical",
+   "refs": [
+    "https://physionet.org/content/eicu-crd-demo/2.0.1/",
+    "https://physionet.org/content/eicu-crd-demo/get-zip/2.0.1/"
+   ],
+   "files": [
+    {
+     "name": "eicu_demo_labs.csv",
+     "sha256": "0f2920e8c2ec64a9f40227feea85f82a442b64b06c930c66f9392e39453056f3",
+     "column_set_sha256": "7b3ad0d895ac35cfd1ed2de0a37627af445b965283a90b78e37bd56c4a300f37",
+     "row_hashes": [
+      "0003746015962032",
+      "0004f77943e970f3",
+      "000f57ae417c589a",
+      "001250a25d9cbd39",
+      "00184957448af5b7",
+      "00194f95f15643b4",
+      "001adc33788543d4",
+      "001b64fb8eacb023",
+      "001c2e8cbc6a6502",
+      "001cfad6957e61d6",
+      "00230b4b31f3b92d",
+      "002ace92054d43a5",
+      "002ad5b1ec5595df",
+      "002d161c9630b08a",
+      "002f07c4bf61ab57",
+      "002f324308da9db8",
+      "003859a29cde02d8",
+      "003a4167888148e4",
+      "003b0028ad4f8423",
+      "004357092f26b52a",
+      "00448fa612b7d225",
+      "004a8e193396ab23",
+      "00577bef32059036",
+      "005ac1598cf5a26b",
+      "005c7aca9e234580",
+      "005c9288d1e83094",
+      "005e171abe6e6769",
+      "0065f0c448c59293",
+      "00691f83847521ac",
+      "006a7d73bc6b9e9c",
+      "006cd550198e4661",
+      "006f2cbe22019ad2",
+      "00703e16689c8af5",
+      "0072d8d94ad92d67",
+      "00795ecbccb52bcc",
+      "007cf9a991fa8db8",
+      "007d38285c02c61b",
+      "007e9c33089f7fc2",
+      "007f1e1a4683dcb5",
+      "00802a703eb13288",
+      "00825bb67fb22920",
+      "00842b3b3c10b65a",
+      "0084a7af9c094381",
+      "0085f2e34cf5c141",
+      "0088744aedb794ec",
+      "00891b3697d9d27a",
+      "0089be0a9bdf871d",
+      "008e433c7eb0b880",
+      "0091184810c245a2",
+      "0095fc597f23ff0d",
+      "00988c89adea5ef2",
+      "009a44a0d12f2eb2",
+      "009bdea0dadd2aa0",
+      "009c0d6fbba98407",
+      "009db02bbe96fb13",
+      "00a3a638f9c11526",
+      "00a41e225c8cf18b",
+      "00b3bd937976cc97",
+      "00b47ff352d38608",
+      "00bdfbb6b3dd020f",
+      "00c5164cb67f14c2",
+      "00c64bc703f3a495",
+      "00c84b0445b14bd6",
+      "00cab5b663c77e68"
+     ]
+    },
+    {
+     "name": "eicu/eicu-collaborative-research-database-demo-2.0.1.zip",
+     "sha256": "8e33a1094945d6ba07cf613b15b2fe4d98f6b3324601d026e80d445bd5b8b865"
+    }
+   ]
+  },
+  {
+   "id": "ncua_credit_unions",
+   "family_id": "ncua_call_reports",
+   "domain": "finance",
+   "refs": [
+    "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2019-12.zip",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2020-12.zip",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2021-12.zip",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2022-12.zip",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2023-12.zip",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2024-12.zip"
+   ],
+   "files": [
+    {
+     "name": "ncua_credit_unions.csv",
+     "sha256": "53f88a4a0f06cdc5e0e2d3fceac332a9c42c992fd46c4bb4bb1d5637b48806a6",
+     "column_set_sha256": "8e6de85562517cef26a359b75a57bdcf1a4db5fb16a0e62a6eb5b8114b2427ea",
+     "row_hashes": [
+      "000186f542210057",
+      "000310656f064fbe",
+      "00034a2fc7eb322c",
+      "0003c15245e37f2f",
+      "0006cb7658f3ace5",
+      "000a6cd0822ccbf5",
+      "000ba52a97d3ffab",
+      "000c7eb9ff0e230d",
+      "000fa6b3d669beda",
+      "000feb72eb8e629a",
+      "001031289b992355",
+      "00118ea5a748641a",
+      "0015501f7c2a3d85",
+      "001bcff5e7297ea7",
+      "001defa075207514",
+      "0020187dec17583b",
+      "0024a0bfcdd15bc1",
+      "0025290e95e0b39a",
+      "00286758648f0299",
+      "002ee8faecb40b4e",
+      "002feeeefe4ffabd",
+      "003170da985a845f",
+      "003212d61181800d",
+      "00324a8f8a72c76a",
+      "003711ee1382d807",
+      "00387b9c91718ff4",
+      "003a336f5afb0c14",
+      "0040f13ef07bf666",
+      "004187c72863a077",
+      "0042ebc5ecc9bb9a",
+      "0042ff08faad6df5",
+      "004327a3fcfdbf01",
+      "004358329a902fa5",
+      "0043b9dba295fe85",
+      "004422dab00f9b17",
+      "00445953e9fbb437",
+      "0044ef308fcceef3",
+      "0046e2eb85101924",
+      "004809dda064ff81",
+      "0049a16c449fbfee",
+      "004a162f941943a9",
+      "00514723237e81d2",
+      "0051e8dad3e2a9f6",
+      "00523f21a452efd9",
+      "00535e8bf8b3f346",
+      "0059a8d3810ef5ef",
+      "005a1f18c61a0eeb",
+      "005afa6f0dea5730",
+      "005b817838b42cf1",
+      "0062522441f8d1a5",
+      "00644aa414e6d0d3",
+      "006511f90c0e83dc",
+      "00659b973bd352f4",
+      "006ba666518ac57a",
+      "007393786b3970c5",
+      "00749a1501c6a700",
+      "00802a494b960a9d",
+      "008426535a1b6742",
+      "008dd037223569bd",
+      "00925413b5de8bf4",
+      "0092ccf9432dd6be",
+      "00942b758f756b64",
+      "00959aa4bb7a6f28",
+      "0095cf5ad47e5b91"
+     ]
+    },
+    {
+     "name": "ncua/call-report-data-2019-12.zip",
+     "sha256": "6097cef0a558cac1a6217f6284925350bb3e8621a12a3fd4ce9dc7c4eca39d52"
+    },
+    {
+     "name": "ncua/call-report-data-2020-12.zip",
+     "sha256": "3c7099701cba1b0df981b84becbace8df8213a1b9dc26b2ed154ea6ff71eff91"
+    },
+    {
+     "name": "ncua/call-report-data-2021-12.zip",
+     "sha256": "ace6819fe24e2b06a3b67e0162bf73fb75d34b734f995f6753d0bef2ca805cb6"
+    },
+    {
+     "name": "ncua/call-report-data-2022-12.zip",
+     "sha256": "1082fcc15fee27b78d4132f482289f9dd1df096b9ea25bc4d1e67620804ff5c1"
+    },
+    {
+     "name": "ncua/call-report-data-2023-12.zip",
+     "sha256": "cdd62b03f4401caeefc0c91b5863570191d30655da29166413a4460b2d704a81"
+    },
+    {
+     "name": "ncua/call-report-data-2024-12.zip",
+     "sha256": "37bcb55acf47061d005c77fa91b2ddaf816258407d6ff7226284fc79edfc88b9"
+    }
+   ]
+  },
+  {
+   "id": "irs_soi_county",
+   "family_id": "irs_soi_county_income",
+   "domain": "geography",
+   "refs": [
+    "https://www.irs.gov/statistics/soi-tax-stats-county-data",
+    "https://www.irs.gov/pub/irs-soi/15incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/16incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/17incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/18incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/19incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/20incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/21incyallnoagi.csv",
+    "https://www.irs.gov/pub/irs-soi/22incyallnoagi.csv"
+   ],
+   "files": [
+    {
+     "name": "irs_soi_county.csv",
+     "sha256": "db1d6b27df143e75c1700fc0890a9c6bf3f7be1867e4d5ad223257e7492c9e29",
+     "column_set_sha256": "a629aaadd16f785e45b015c275d5ab1e3da7bd8aab8e00e8cc6eb182808fb477",
+     "row_hashes": [
+      "00021c818576dc3a",
+      "00055483bdf8bd49",
+      "000a0f0db6b5dc87",
+      "000ebe339784f9ad",
+      "0010c9891c8838f6",
+      "001118f24b88297b",
+      "00133a8fd957288f",
+      "00139f76a3e79ffc",
+      "001867ec99c2c9f3",
+      "001d29db018f4fa8",
+      "0020d3b8794e578e",
+      "0020dd7ce3eceb5d",
+      "00240ec837316ea4",
+      "0024d2700a85548d",
+      "0029d78141ed41d3",
+      "002c3e913eaf3a39",
+      "002d0e35969af916",
+      "002e24b30283fc39",
+      "002e6ac95a5334c4",
+      "0032189f2ab22105",
+      "00327ef75c94e743",
+      "00344f9441df3d43",
+      "00365951c6117101",
+      "003c163f1440096b",
+      "003c64155a838ed3",
+      "003d111f80218c55",
+      "00465f255e8e4280",
+      "004cc0c43f9c1e46",
+      "004f7f03237205d2",
+      "00554a3cc7c19ad2",
+      "00556000f4f5f4b8",
+      "005938e0cd2285f4",
+      "0061559ccd7f48a6",
+      "006a61d4253cc6d7",
+      "006f64c442853fca",
+      "00782b6f615e2c29",
+      "008276cb58cfa170",
+      "008b40b87b1b5138",
+      "008c8c726cb6d3b5",
+      "00985fac4d05f197",
+      "009acea25e70dc71",
+      "009b3b054b869d87",
+      "009d0da379249238",
+      "009e5f21c4d4b839",
+      "00a0cc7ba5b5e217",
+      "00a51bc88ccaaa59",
+      "00a5623f68fd8353",
+      "00a779d9a1ee11a9",
+      "00a782131ded712d",
+      "00ab9bf21ee3fd82",
+      "00ade2d0dd68878b",
+      "00af5195dbba4c2a",
+      "00b20dc3c018611d",
+      "00b52d412369151f",
+      "00bb16d9aa731009",
+      "00bd888f3b169381",
+      "00bdf5eb84191c5a",
+      "00be8aee50188405",
+      "00c1126a4206dd18",
+      "00c7a1729959e283",
+      "00cc35e7f522665d",
+      "00cf7fae757be284",
+      "00d291bae4223150",
+      "00d5dc1ef41828bc"
+     ]
+    },
+    {
+     "name": "irs_soi/15incyallnoagi.csv",
+     "sha256": "77be924164c8a535f01336c2f2eef553d4df1cc5213ec5bc4c8b1bda87d2155d"
+    },
+    {
+     "name": "irs_soi/16incyallnoagi.csv",
+     "sha256": "2b32fe4f47fbfadbf255e5e2a4ff5e04e43d79fdc544c0d9d8c3dc7199c06a86"
+    },
+    {
+     "name": "irs_soi/17incyallnoagi.csv",
+     "sha256": "1cf1ce8e6d521865dc1bca2975981f5534fbbd2c3a19b68c9aa43630a0d27e74"
+    },
+    {
+     "name": "irs_soi/18incyallnoagi.csv",
+     "sha256": "39ca61bcb7aa16da57cfa2dbeae304f800d0b6bbd192e3031512a7f8007ca1cf"
+    },
+    {
+     "name": "irs_soi/19incyallnoagi.csv",
+     "sha256": "8cdb3c99e9b731ad4f8e23e06b1ec18cb509298b66749732649e35139a311da2"
+    },
+    {
+     "name": "irs_soi/20incyallnoagi.csv",
+     "sha256": "12c35f4ec86557124a409ec1f4d204bd88e05e9842ec63ff1e03c21dc1fb63f3"
+    },
+    {
+     "name": "irs_soi/21incyallnoagi.csv",
+     "sha256": "2dd7a604653ecec5e032a4a20244eaf14329e88071a8c9c8c6d0d2e6bbfee956"
+    },
+    {
+     "name": "irs_soi/22incyallnoagi.csv",
+     "sha256": "2c04ff235bcbacb990b316bf79c7c628089a9a4c1dd9593ac51f74a109b13343"
+    }
+   ]
+  },
+  {
+   "id": "ipeds_institutions",
+   "family_id": "ipeds",
+   "domain": "education",
+   "refs": [
+    "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2015.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2015.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2016.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2016.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2017.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2017.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2018.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2018.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2019.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2019.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2020.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2020.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2021.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2021.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2022.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2022.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/HD2023.zip",
+    "https://nces.ed.gov/ipeds/datacenter/data/EFFY2023.zip"
+   ],
+   "files": [
+    {
+     "name": "ipeds_institutions.csv",
+     "sha256": "748b1837b322a30266ab752751d42b8bd4c5eb69ea900f0586640227fd54a744",
+     "column_set_sha256": "e44edba585640d7c9326f805f81298f9af7f0ba77f96d4b3b2e4111af030549e",
+     "row_hashes": [
+      "000035d40f4e846b",
+      "000060858f4e18c6",
+      "0000ad0398a2807f",
+      "0000d0cf5491b33f",
+      "00012ef4341f4b1f",
+      "0002650d01f15a97",
+      "0003ac15c2624fac",
+      "00041f1e2f2b4485",
+      "000442088dc73a7f",
+      "000476efdcc769d5",
+      "00057c1b602c1021",
+      "0005c4ab2d860574",
+      "000684478c55733e",
+      "00075dcfdd5cd87c",
+      "000837cded904eeb",
+      "000adac56b443af5",
+      "000b1a78f06a76c6",
+      "000b83b21b5ec801",
+      "000e10252e782407",
+      "000e16f1ee1c183f",
+      "000e3fbba2e0434f",
+      "00104b3de30788de",
+      "00144b199f6474a3",
+      "0014a0de0da9e2e1",
+      "0014e856eb996a58",
+      "0016009f50f518cb",
+      "001628cd07d36b9f",
+      "001883cbdbeb925d",
+      "00192ccc7d39557a",
+      "00195503c62f7a94",
+      "001a87fdfd790e2a",
+      "001af7d7ded2f05b",
+      "001baeb5eaf81685",
+      "001bc1cb12feb164",
+      "001c11f5a20f6086",
+      "001e43b0d0655925",
+      "0022a4cd09c4b632",
+      "0023cd3f9db8e7bc",
+      "00240f582eaf5940",
+      "00242f6fbe19901d",
+      "00251d2f5e0921c9",
+      "00262217e540fef6",
+      "0026dd8bb5cafe25",
+      "00288b8073fc800b",
+      "0029314dd6ad7adb",
+      "0029bb9ba45a2066",
+      "002c36bd863fca0d",
+      "002c6cd5693a9bc0",
+      "002d31f883dd718a",
+      "002dbf0e64b9e2be",
+      "003318bb105cd2d8",
+      "00334650ada43bf9",
+      "003404ef3fdfe0b0",
+      "003561808ecfa515",
+      "00359a1264fc9736",
+      "0036e4ea8f3b472a",
+      "0038ca5689bde6f5",
+      "0038dc9bc8d8cbb2",
+      "003bb3aec3488f77",
+      "003bb6fb08bc37f7",
+      "003bc3c9c127b14d",
+      "003dd5e34c2b164c",
+      "003f28f861ae4b92",
+      "0040d32de894e469"
+     ]
+    },
+    {
+     "name": "ipeds/HD2015.zip",
+     "sha256": "17db8753dd1dc404899d8a40fbc4c1eb3d96dd07d06b4b21e6ad994c778351df"
+    },
+    {
+     "name": "ipeds/EFFY2015.zip",
+     "sha256": "4add4994c50b59ddd1e28a56468205851d179781f19da4b21fffd73c4948395d"
+    },
+    {
+     "name": "ipeds/HD2016.zip",
+     "sha256": "a09e91d3e3b7ef63fb30b5372402f3805c5da1c74959925486036745f2fb664e"
+    },
+    {
+     "name": "ipeds/EFFY2016.zip",
+     "sha256": "a4f192ed3314e213c75783de699e1da671be1322f595540640c4d989d2cc4aa3"
+    },
+    {
+     "name": "ipeds/HD2017.zip",
+     "sha256": "4dbb7905c0436ed97920d4d876e4c598f5f18c2c742dab9972b804b6ee133e57"
+    },
+    {
+     "name": "ipeds/EFFY2017.zip",
+     "sha256": "43f2dade0710ffbbebfd5c8211ad0d398210e4f4ba51558b8e1dec002f0df46a"
+    },
+    {
+     "name": "ipeds/HD2018.zip",
+     "sha256": "4e632bc76441c12e8e42b4e66dd6af99aa332342c4879920c09d7d8317cf9b29"
+    },
+    {
+     "name": "ipeds/EFFY2018.zip",
+     "sha256": "b23a85650ca03d1c2ab402233cd1f84fff02288d802d095c7abc8c608b6a7d95"
+    },
+    {
+     "name": "ipeds/HD2019.zip",
+     "sha256": "727cb3484666e5fea8669ce0fb2ad4606ed19531b47cf428d6748072d7e7ab26"
+    },
+    {
+     "name": "ipeds/EFFY2019.zip",
+     "sha256": "807420825043c3a629ac09a61f3f183879be56fe6f5a0130b2af8185fef942bc"
+    },
+    {
+     "name": "ipeds/HD2020.zip",
+     "sha256": "cfbdf04201f4be4ae6f98b3800424b6fffd498ec2932f34d287b3d9f17aa3475"
+    },
+    {
+     "name": "ipeds/EFFY2020.zip",
+     "sha256": "e5f27c1c5d6aefd44f4731d9713e7c6b5761516d206c2230e2bd33dbd21b33e5"
+    },
+    {
+     "name": "ipeds/HD2021.zip",
+     "sha256": "6ea1a974e2994cfcf066b4910bcdad7b0df6f927e6871f3d55532af94b965389"
+    },
+    {
+     "name": "ipeds/EFFY2021.zip",
+     "sha256": "ee366cd3f7ae2c461253527d2cca939516deb8235091886605c8362a258d9113"
+    },
+    {
+     "name": "ipeds/HD2022.zip",
+     "sha256": "e36389b793741bf6886b8d85fa9b42614644162b0d0b1d024a663a9c1865c782"
+    },
+    {
+     "name": "ipeds/EFFY2022.zip",
+     "sha256": "4b785a0be2830fd9d48580886505a484c34a97a1262c7009c31af2ce60bed30f"
+    },
+    {
+     "name": "ipeds/HD2023.zip",
+     "sha256": "e11d35af6f50fbe2f51d8ddd5a9d4f49860abbab7d73beae1f8524f13ad8945b"
+    },
+    {
+     "name": "ipeds/EFFY2023.zip",
+     "sha256": "bfc36572b930551f784ebb9c1e428b8f985fa70a80dab2e7c7121bd2c6feb433"
+    }
+   ]
+  },
+  {
+   "id": "gss_panel_2010",
+   "family_id": "gss_panel",
+   "domain": "education_hr",
+   "refs": [
+    "https://gss.norc.org/us/en/gss/get-the-data.html",
+    "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/GSS_2010_Panel_stata.zip"
+   ],
+   "files": [
+    {
+     "name": "gss_panel_2010.csv",
+     "sha256": "d02e7cf5ee0d671353dcfa5ad1a1f79dc5c3590d7a4236e81963589a5d825365",
+     "column_set_sha256": "b4f6240cf95577f830bb729f668ba924fee1cd8792320cc3a7a11baf8177c62a",
+     "row_hashes": [
+      "0018a13c78b1ab7c",
+      "001fab92ff03ba55",
+      "0020c2dc8f0ad09d",
+      "00382970474fb5ff",
+      "004363fa182cdcf4",
+      "004e3ce8898bdf21",
+      "006e5ccb01820d25",
+      "00789d1138c068c0",
+      "007f935427aea457",
+      "009800725bf71a43",
+      "009a51de2703f0e2",
+      "00ab58dd022722f5",
+      "00b252d72a8c1e69",
+      "00bb743f7044d7ba",
+      "00c5c65a254bbca9",
+      "00d0276dba20b971",
+      "00d6916deb261a78",
+      "00db787baf91e041",
+      "0106398eb84aa148",
+      "010fbc6f993e7936",
+      "0132510ca0482a94",
+      "013be9eb34b33fd3",
+      "014d5a02c41ea9d3",
+      "0151ba6de0dd8e80",
+      "0152eb0a0b1819f8",
+      "0158b86b3745d42c",
+      "017a74a64b141ea4",
+      "01847ea1c9aad254",
+      "01aaae42d106e7df",
+      "01aac0b316a78f19",
+      "01c6205c37588930",
+      "01ea5d5dd21244fb",
+      "01eb2c203bc66e48",
+      "01f37a2f8304ba2d",
+      "01f4ff5b84a12136",
+      "01fbc1ad2f2d5f13",
+      "0215e1faf7208061",
+      "021c83b75b40fb2d",
+      "021cdbdcf9a736d2",
+      "0227f0cb9883ea94",
+      "0228096f4d12230d",
+      "0229b8365f42effa",
+      "022eb07e65edd355",
+      "024afddc5199cbe0",
+      "024bb8700885970b",
+      "0251d07cec111e03",
+      "0255c457afaa168f",
+      "025edaae867bc67d",
+      "0276b158dd5f148f",
+      "027d388b2ebcad7f",
+      "028166e7a773ae9e",
+      "0296a7e8e5e1c0e3",
+      "0296cd25fa3177dd",
+      "02b37c56636c82a9",
+      "02b6769630e5c4f5",
+      "02fc3b7c151a412d",
+      "03069fc8ac9fed34",
+      "0309e5ef1567171e",
+      "032f706d4015a1ba",
+      "033908cf515a64cc",
+      "0344b6dc88b27378",
+      "0345678c38a3fa1a",
+      "0353a168f7b197fe",
+      "03540c45bff92119"
+     ]
+    },
+    {
+     "name": "gss/GSS_2010_Panel_stata.zip",
+     "sha256": "ffe09fa4edaae23a169b0737a982df28fb6acc0ec19e15762a0019f5de3abbd7"
+    }
+   ]
+  }
+ ]
+}

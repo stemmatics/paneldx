@@ -1,0 +1,48 @@
+{
+ "id": "zenodo__17302235",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 71,
+  "periods": 4,
+  "median_periods_per_entity": 4.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 71,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 12,
+  "evidence_frac": 0.9166666666666666,
+  "discontinuous_share": 0.07042253521126761,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [
+  "Environmental_Score",
+  "Total_ESG_Score",
+  "EnvScoreXPost2020",
+  "ESGXPost2021"
+ ],
+ "pack_suggestions": [
+  {
+   "pack": "finance",
+   "matched": {
+    "ticker": "Ticker"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 1.8
+}

@@ -209,6 +209,19 @@ def leakage_status(r2, policy):
     return PASS
 
 
+def nonlinear_leakage_status(r2, policy, *, grouped):
+    """Fail, warn or pass on held-out R² of the tree reconstruction.
+
+    Without whole entities held out, a flexible model can score by
+    recognising entities, so a row split can warn but not fail.
+    """
+    if r2 >= policy.nonlinear_deterministic_r2:
+        return FAIL if grouped else WARN
+    if r2 >= policy.nonlinear_reconstructible_r2:
+        return WARN
+    return PASS
+
+
 def baseline_status(r2, policy):
     if r2 >= policy.moderate_persistence_r2:
         return WARN

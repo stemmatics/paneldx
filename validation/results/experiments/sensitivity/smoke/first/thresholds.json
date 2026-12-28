@@ -1,0 +1,59 @@
+[
+ {
+  "name": "KeyValidationPolicy.minimum_entities",
+  "group": "comparison",
+  "basis": "experiment",
+  "arm": "key",
+  "default": 20,
+  "grid": [
+   10,
+   40
+  ],
+  "class": "sensitive",
+  "inner": false,
+  "max_changed_share": 0.243243,
+  "max_clean_changed_share": 0.35,
+  "max_damaged_changed_share": 0.117647,
+  "false_fails_up": false,
+  "detection_down": false,
+  "note": "One-at-a-time sensitivity study (plan 211e1e74252b): verdicts change at the outer steps only; at 10 (x0.5) 7 of 20 clean and 2 of 17 damaged cases changed status."
+ },
+ {
+  "name": "paneldx.evidence.MIN_SCALE",
+  "group": "unjustified",
+  "basis": "unjustified",
+  "arm": "key",
+  "default": 0.02,
+  "grid": [
+   0.01,
+   0.04
+  ],
+  "class": "sensitive",
+  "inner": false,
+  "max_changed_share": 0.027027,
+  "max_clean_changed_share": 0.0,
+  "max_damaged_changed_share": 0.058824,
+  "false_fails_up": false,
+  "detection_down": true,
+  "note": "One-at-a-time sensitivity study (plan 211e1e74252b): verdicts change at the outer steps only; at 0.01 (x0.5) 0 of 20 clean and 1 of 17 damaged cases changed status."
+ },
+ {
+  "name": "TrapPolicy.minimum_steps",
+  "group": "unjustified",
+  "basis": "unjustified",
+  "arm": "counters",
+  "default": 20,
+  "grid": [
+   10,
+   40
+  ],
+  "class": "insensitive",
+  "inner": false,
+  "max_changed_share": 0.0,
+  "max_clean_changed_share": 0.0,
+  "max_damaged_changed_share": 0.0,
+  "false_fails_up": false,
+  "detection_down": false,
+  "note": "One-at-a-time sensitivity study (plan 211e1e74252b): no verdict changed on 37 development cases at 10, 40."
+ }
+]

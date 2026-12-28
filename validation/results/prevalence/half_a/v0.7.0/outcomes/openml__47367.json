@@ -1,0 +1,49 @@
+{
+ "id": "openml__47367",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 1132,
+  "periods": 178,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.5830388692579506
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 17.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 672,
+  "coverage": 0.9404944989944398,
+  "duplicate_rate": 0.17106898694841516,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.17039243779217073,
+  "n_features": 1,
+  "top_contributors": [
+   "experience_years"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "1,795 complete rows; a tree model needs at least 5,000 before its held-out score separates a reconstruction from a strong relationship",
+  "r2": null,
+  "n_features": 1,
+  "top_contributors": []
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.6
+}

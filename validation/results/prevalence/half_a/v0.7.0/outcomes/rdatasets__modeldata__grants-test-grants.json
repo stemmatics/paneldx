@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__modeldata__grants-test-grants",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

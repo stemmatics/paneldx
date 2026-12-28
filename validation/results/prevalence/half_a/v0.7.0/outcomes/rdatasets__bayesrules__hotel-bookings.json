@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__bayesrules__hotel-bookings",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 52,
+  "periods": 298,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.5769230769230769
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 20.5% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 31,
+  "coverage": 0.977,
+  "duplicate_rate": 0.20495185694635487,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

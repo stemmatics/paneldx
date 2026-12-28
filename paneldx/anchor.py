@@ -22,6 +22,12 @@ claim - are written into the design when it is drawn, before any answer is
 seen. They can be made stricter afterwards, never looser: choosing a smaller
 source error after reading the answers would make a `fail` easier to reach
 than the test's stated error rate allows.
+
+The source error can be given as two rates, a false-alarm rate (for the fail
+test) and a miss rate (for the verified bound), or taken from a source card
+(`paneldx.sources`) that measured both; a stated rate below a card's bound is
+refused. A design that uses neither is written exactly as before (format 1);
+one that does is format 2, which records both rates and the card.
 """
 
 from __future__ import annotations
@@ -46,13 +52,17 @@ from .active_anchor import (
     estimate,
     fail_threshold,
     robust_fail_threshold,
+    split_rates,
 )
 from .review import sha256_of
+from .sources import CardUse, SourceCard, card_reference, rates_from_card
 
 SUFFIX = ".paneldx-anchor.json"
 SHEET_SUFFIX = ".paneldx-anchor.csv"
 FORMAT = "paneldx-anchor"
-FORMAT_VERSION = 1
+# 1: one source error. 2: adds the false-alarm and miss rates and the source card.
+# A design with neither is still written as format 1, byte for byte as before.
+FORMAT_VERSION = 2
 
 DEFAULT_BUDGET = 30
 DEFAULT_SOURCE_ERROR = 0.05
@@ -98,6 +108,26 @@ class Anchor:
     # slips, independent of which IDs were asked. Enables the more powerful fail
     # test; an AI aligned with a source's fixed disputes can break it.
     independent_errors: bool = False
+    # The two rates apart (None: both are source_error), and the source card
+    # they came from (`paneldx.sources.card_reference`), if any.
+    false_alarm: float | None = None
+    miss: float | None = None
+    source_card: Mapping | None = None
+
+    @property
+    def false_alarm_rate(self) -> float:
+        """The rate the fail test assumes for a false alarm on a correct ID."""
+        return self.source_error if self.false_alarm is None else self.false_alarm
+
+    @property
+    def miss_rate(self) -> float:
+        """The rate the verified bound assumes for a miss on a mislinked ID."""
+        return self.source_error if self.miss is None else self.miss
+
+    @property
+    def split(self) -> bool:
+        """Whether the design carries the two rates (or a card): format 2."""
+        return self.false_alarm is not None or self.miss is not None or bool(self.source_card)
 
     def score(self) -> AnchorResult:
         """The exact tests and the estimate, on the answers held."""
@@ -108,6 +138,8 @@ class Anchor:
             alpha=self.alpha,
             verify_share=self.verify_share,
             independent_errors=self.independent_errors,
+            false_alarm=self.false_alarm_rate,
+            miss=self.miss_rate,
         )
 
     def with_answers(self, answers: Mapping) -> Anchor:
@@ -136,23 +168,35 @@ def population(df: pd.DataFrame, key: Sequence[str], time_col: str) -> list[str]
 
 
 def suspicion_from(report, ids: Sequence[str]) -> tuple[list[float] | None, str]:
-    """Per-ID suspicion from paneldx's own contamination fit, or None and why not.
+    """Per-ID suspicion from paneldx's own fits, or None and why not.
 
-    The fit gives each scored entity a posterior probability of belonging to
-    the stranger component; it is the same number the fit flags at 0.5. IDs it
-    did not score (seen too few times, or outside a sample) get the fitted
-    share, which is what the fit says about an entity it has no data on.
+    Two sources, each used only when it named suspects. The contamination fit
+    gives each scored entity a posterior probability of belonging to the
+    stranger component (the number it flags at 0.5); IDs it did not score carry
+    the fitted share. The single-ID break scan (paneldx/breaks.py) gives each
+    scanned ID 1 - q, so an ID it flagged scores at least 1 - alpha; IDs it did
+    not scan carry 0. An ID's suspicion is the larger of the two.
 
-    None - a uniform design - when the fit did not run, could not separate the
-    two components, or flagged nobody: in each case it has no suspects to
-    target, and spending half the budget on its noise would only shrink the
-    uniform part the `verified` claim rests on.
+    None - a uniform design - when neither named anybody: with no suspect there
+    is nothing to target, and spending half the budget on noise would only
+    shrink the uniform part the `verified` claim rests on.
     """
+    contamination, note_c = _contamination_scores(report, ids)
+    breaks, note_b = _break_scores(report, ids)
+    if contamination is None and breaks is None:
+        return None, f"uniform: {note_c}; {note_b}"
+    parts = [part for part in (contamination, breaks) if part is not None]
+    scores = [max(values) for values in zip(*parts, strict=True)]
+    notes = [n for n, part in ((note_c, contamination), (note_b, breaks)) if part is not None]
+    return scores, "; ".join(notes) + (" (the larger of the two per ID)" if len(parts) > 1 else "")
+
+
+def _contamination_scores(report, ids) -> tuple[list[float] | None, str]:
     estimate_ = report.contamination
     if not estimate_.measured:
-        return None, "uniform: paneldx's contamination fit did not run or could not separate"
+        return None, "paneldx's contamination fit did not run or could not separate"
     if not estimate_.flagged_count:
-        return None, "uniform: paneldx's contamination fit flagged no entity"
+        return None, "paneldx's contamination fit flagged no entity"
     prior = float(estimate_.fraction)
     probabilities = estimate_.stranger_probability
     scores = []
@@ -167,6 +211,22 @@ def suspicion_from(report, ids: Sequence[str]) -> tuple[list[float] | None, str]
     if scored < len(ids):
         note += f"; the other IDs were not scored and carry the fitted share {prior:.1%}"
     return scores, note
+
+
+def _break_scores(report, ids) -> tuple[list[float] | None, str]:
+    scan = getattr(report, "breaks", None)
+    if scan is None:
+        return None, "the break scan did not run"
+    if not scan.suspected:
+        return None, "the break scan flagged no ID"
+    suspicion = scan.suspicion()
+    named = ", ".join(f.entity for f in scan.flagged[:5])
+    more = ", ..." if len(scan.flagged) > 5 else ""
+    note = (
+        f"paneldx's break scan: 1 - q for {len(suspicion):,} scanned IDs, "
+        f"{len(scan.flagged)} flagged ({named}{more})"
+    )
+    return [suspicion.get(i, 0.0) for i in ids], note
 
 
 def read_scores(path: Path, ids: Sequence[str]) -> tuple[list[float], str]:
@@ -207,38 +267,36 @@ def draw_anchor(
     seed: int | None = None,
     uniform_share: float = DEFAULT_UNIFORM_SHARE,
     aim: str = "detect",
-    source_error: float = DEFAULT_SOURCE_ERROR,
+    source_error: float | None = None,
     alpha: float = DEFAULT_ALPHA,
     verify_share: float = DEFAULT_VERIFY_SHARE,
     data_sha256: str = "",
     independent_errors: bool = False,
+    false_alarm: float | None = None,
+    miss: float | None = None,
+    source_card: SourceCard | None = None,
+    source_card_path: str | Path | None = None,
+    source_card_use: CardUse | None = None,
 ) -> Anchor:
     """Draw which IDs to look up. Keep the result: the answers are scored against it.
 
-    `scores` is a suspicion per ID in [0, 1], as a sequence in `population`
-    order or a mapping from ID to score (missing IDs get 0). Without scores the
-    whole budget is a uniform random sample. `budget` is the expected number of
-    lookups and is capped at the number of IDs.
-    """
+    `scores`: suspicion per ID in [0, 1]; none is a uniform sample. `source_error`
+    (default 0.05) bounds false alarms and misses, `false_alarm` and `miss` set
+    either apart. A `source_card` sets each to its bound (a lower stated rate
+    raises `SourceCardError`) where `source_card_use` says it was measured."""
     key = (key,) if isinstance(key, str) else tuple(key)
+    source_error, false_alarm, miss, card_ref = _resolve_rates(
+        source_error, false_alarm, miss, source_card, source_card_path, source_card_use
+    )
     _check_settings(source_error, alpha, verify_share)
     ids, per_id = _ids_and_scores(df, key, time_col, scores)
     size = min(float(budget), len(ids))
-    needed = robust_fail_threshold(len(ids), source_error, alpha)
-    if per_id is not None and not independent_errors and size <= needed:
-        # Under the default test the AI's lookups fail a key only by finding more
-        # mislinked IDs than the source may dispute; when that takes every lookup
-        # in the budget or more, they would only take lookups from the uniform part.
-        uniform_share = 1.0
-        score_note = (
-            f"uniform: with {len(ids)} IDs and a source that may err {source_error:.0%} of "
-            f"the time, a key fails on targeted lookups only after {needed} 'different' "
-            f"answers, as many as the budget of {size:g} or more; every lookup is drawn uniformly"
-        )
-        per_id, score_source = None, NO_SCORES
+    fa = source_error if false_alarm is None else false_alarm
+    note = "" if per_id is None or independent_errors else _all_uniform_note(ids, size, fa, alpha)
+    uniform_share, per_id, score_source, score_note = _uniform_if(
+        note, uniform_share, per_id, score_source, score_note
+    )
     drawn = design(ids, per_id, budget=size, uniform_share=uniform_share, seed=seed, aim=aim)
-    if per_id is None:
-        score_source, score_note = NO_SCORES, score_note or "uniform: no suspicion scores"
     return Anchor(
         design=drawn,
         data_sha256=data_sha256,
@@ -253,7 +311,60 @@ def draw_anchor(
         score_note=score_note,
         created=datetime.now(UTC).isoformat(timespec="seconds"),
         independent_errors=independent_errors,
+        false_alarm=false_alarm,
+        miss=miss,
+        source_card=card_ref,
     )
+
+
+def _uniform_if(note: str, share: float, per_id, source, text: str):
+    """The draw's (uniform share, scores, score source, note): all uniform when
+    `note` says targeting cannot help, or when there are no scores at all."""
+    if note:
+        share, per_id, source, text = 1.0, None, NO_SCORES, note
+    if per_id is None:
+        source, text = NO_SCORES, text or "uniform: no suspicion scores"
+    return share, per_id, source, text
+
+
+def _all_uniform_note(ids: Sequence, size: float, false_alarm: float, alpha: float) -> str:
+    """Why every lookup is drawn uniformly, or "" when targeting can help.
+
+    Under the default test the AI's lookups fail a key only by finding more
+    mislinked IDs than the source may dispute; when that takes every lookup in
+    the budget or more, they would only take lookups from the uniform part.
+    """
+    needed = robust_fail_threshold(len(ids), false_alarm, alpha)
+    if size > needed:
+        return ""
+    return (
+        f"uniform: with {len(ids)} IDs and a source that may err {false_alarm:.0%} of "
+        f"the time, a key fails on targeted lookups only after {needed} 'different' "
+        f"answers, as many as the budget of {size:g} or more; every lookup is drawn uniformly"
+    )
+
+
+def _resolve_rates(
+    source_error: float | None,
+    false_alarm: float | None,
+    miss: float | None,
+    card: SourceCard | None,
+    card_path: str | Path | None,
+    card_use: CardUse | None = None,
+) -> tuple[float, float | None, float | None, dict | None]:
+    """(source_error, false_alarm, miss, card reference) for a new design.
+
+    With no card and no rate given apart: (source_error or the default, None,
+    None, None), a format-1 design scored exactly as before.
+    """
+    if card is not None:
+        fa, m = rates_from_card(card, source_error, false_alarm, miss, use=card_use)
+        return max(fa, m), fa, m, card_reference(card, card_path, card_use)
+    stated = DEFAULT_SOURCE_ERROR if source_error is None else source_error
+    if false_alarm is None and miss is None:
+        return stated, None, None, None
+    fa, m = split_rates(stated, false_alarm, miss)
+    return max(fa, m), fa, m, None
 
 
 def _ids_and_scores(df, key, time_col, scores) -> tuple[list[str], list[float] | None]:
@@ -275,9 +386,11 @@ def verifiable_with(anchor: Anchor) -> int:
     """Fewest uniformly drawn lookups, all answered `same`, that reach `verified`."""
     # With no "no" answer the bound is (1 - alpha ** (1 / n)) / (1 - e); start
     # just below the closed form and step up past rounding in the bisection.
-    claim = anchor.verify_share * (1.0 - anchor.source_error)
+    # e is the miss rate: the verified bound allows for misses only.
+    e = anchor.miss_rate
+    claim = anchor.verify_share * (1.0 - e)
     n = max(1, int(math.log(anchor.alpha) / math.log1p(-claim)) - 1)
-    while chernoff_upper(0, n, anchor.alpha) / (1.0 - anchor.source_error) >= anchor.verify_share:
+    while chernoff_upper(0, n, anchor.alpha) / (1.0 - e) >= anchor.verify_share:
         n += 1
     return n
 
@@ -288,9 +401,10 @@ def fails_with(anchor: Anchor) -> int:
     Under the default test this is the all-lookups count, which needs no help
     from the uniform part; a few uniform "no" answers can fail it sooner.
     """
+    e = anchor.false_alarm_rate  # the fail test allows for false alarms only
     if anchor.independent_errors:
-        return fail_threshold(int(anchor.design.asked.sum()), anchor.source_error, anchor.alpha)
-    return robust_fail_threshold(len(anchor.design.ids), anchor.source_error, anchor.alpha)
+        return fail_threshold(int(anchor.design.asked.sum()), e, anchor.alpha)
+    return robust_fail_threshold(len(anchor.design.ids), e, anchor.alpha)
 
 
 def anchor_path_for(data_path: Path) -> Path:
@@ -309,7 +423,7 @@ def save_anchor(anchor: Anchor, path: Path, sheet: Path | None = None) -> None:
     d = anchor.design
     payload = {
         "format": FORMAT,
-        "version": FORMAT_VERSION,
+        "version": FORMAT_VERSION if anchor.split else 1,
         "data_sha256": anchor.data_sha256,
         "key": list(anchor.key),
         "time_col": anchor.time_col,
@@ -332,6 +446,10 @@ def save_anchor(anchor: Anchor, path: Path, sheet: Path | None = None) -> None:
         "uniform": [bool(v) for v in d.uniform],
         "targeted": [bool(v) for v in d.targeted],
     }
+    if anchor.split:
+        payload["false_alarm"] = anchor.false_alarm_rate
+        payload["miss"] = anchor.miss_rate
+        payload["source_card"] = dict(anchor.source_card) if anchor.source_card else None
     Path(path).write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
 
 
@@ -379,25 +497,26 @@ def load_anchor(
     source_error: float | None = None,
     alpha: float | None = None,
     verify_share: float | None = None,
+    false_alarm: float | None = None,
+    miss: float | None = None,
 ) -> Anchor:
     """Read a design and its answers, refusing one made from a different file.
 
     `answers` is a filled sheet or a mapping from ID to `True` (not one entity)
     / `False` (one entity). Without it the sheet named in the design is read
     from beside the design file, if it is there. The scoring settings default to
-    those recorded at the draw and may only be made stricter.
+    those recorded at the draw and may only be made stricter; `source_error`
+    then applies to both the false-alarm and the miss rate.
     """
     path = Path(path)
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    if payload.get("format") != FORMAT:
-        raise ValueError(f"{path.name} is not a paneldx anchor design")
+    payload = _read_design(path)
     if data_path is not None:
         _check_hash(path, payload["data_sha256"], Path(data_path))
-    recorded = (payload["source_error"], payload["alpha"], payload["verify_share"])
+    se, fa, m = _recorded_rates(payload, source_error, false_alarm, miss)
     settings = (
-        _stricter("source_error", recorded[0], source_error, larger_is_stricter=True),
-        _stricter("alpha", recorded[1], alpha, larger_is_stricter=False),
-        _stricter("verify_share", recorded[2], verify_share, larger_is_stricter=False),
+        se,
+        _stricter("alpha", payload["alpha"], alpha, larger_is_stricter=False),
+        _stricter("verify_share", payload["verify_share"], verify_share, larger_is_stricter=False),
     )
     _check_settings(*settings)
     anchor = Anchor(
@@ -415,6 +534,9 @@ def load_anchor(
         sheet=payload.get("sheet"),
         created=payload.get("created", ""),
         independent_errors=bool(payload.get("independent_errors", False)),
+        false_alarm=fa,
+        miss=m,
+        source_card=payload.get("source_card"),
     )
     if answers is None and anchor.sheet:
         beside = path.with_name(anchor.sheet)
@@ -423,6 +545,50 @@ def load_anchor(
         return anchor
     given = answers if isinstance(answers, Mapping) else read_answers(Path(answers))
     return anchor.with_answers(given)
+
+
+def _read_design(path: Path) -> dict:
+    """The design file's payload, refused if it is not one this paneldx can read."""
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if payload.get("format") != FORMAT:
+        raise ValueError(f"{path.name} is not a paneldx anchor design")
+    if int(payload.get("version", 1)) > FORMAT_VERSION:
+        raise ValueError(
+            f"{path.name} is anchor format {payload['version']}; this paneldx reads up to "
+            f"{FORMAT_VERSION}"
+        )
+    return dict(payload)
+
+
+def _recorded_rates(
+    payload: dict,
+    source_error: float | None,
+    false_alarm: float | None,
+    miss: float | None,
+) -> tuple[float, float | None, float | None]:
+    """(source_error, false_alarm, miss) for a loaded design, each only made stricter.
+
+    A design without the two rates, given none apart, keeps its single source
+    error exactly as before.
+    """
+    recorded_fa, recorded_miss = payload.get("false_alarm"), payload.get("miss")
+    base = payload["source_error"]
+    if recorded_fa is None and recorded_miss is None and false_alarm is None and miss is None:
+        return _stricter("source_error", base, source_error, larger_is_stricter=True), None, None
+    fa = _stricter(
+        "false_alarm",
+        base if recorded_fa is None else recorded_fa,
+        source_error if false_alarm is None else false_alarm,
+        larger_is_stricter=True,
+    )
+    m = _stricter(
+        "miss",
+        base if recorded_miss is None else recorded_miss,
+        source_error if miss is None else miss,
+        larger_is_stricter=True,
+    )
+    split_rates(fa, fa, m)  # each in [0, 0.5)
+    return max(fa, m), fa, m
 
 
 def _check_hash(path: Path, recorded: str, data_path: Path) -> None:

@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__alone__loadouts",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

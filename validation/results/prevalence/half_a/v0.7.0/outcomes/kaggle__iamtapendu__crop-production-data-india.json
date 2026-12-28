@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__iamtapendu__crop-production-data-india",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 34,
+  "periods": 8,
+  "median_periods_per_entity": 3.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9705882352941176
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 99.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 33,
+  "coverage": 0.999995936462528,
+  "duplicate_rate": 0.9924812030075187,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 3.0
+}

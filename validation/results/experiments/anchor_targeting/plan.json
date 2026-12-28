@@ -1,0 +1,90 @@
+{
+ "experiment": "anchor_targeting",
+ "title": "Anchor targeting: does the 0.7.0 break-scan suspicion change the power of `paneldx anchor`?",
+ "written": "2026-12-01",
+ "status": "development experiment, written and committed before the harness exists and before any anchor design is drawn on any case below",
+ "base": "release/0.7.0 at 4620fdf; paneldx/breaks.py as frozen in validation/results/experiments/break_detector/freeze.json (unchanged)",
+ "question": "`paneldx anchor` without --scores takes its suspicion from paneldx.anchor.suspicion_from, which in 0.7.0 is the larger of the contamination fit's score and the break scan's 1 - q. Compared with the 0.6.0 suspicion (contamination fit only) and with no targeting at all, how often does the default fail test fail a damaged key at 10-60 lookups, does it still fail a correct key at most alpha of the time, and how often does it verify a correct key?",
+ "validity_argument_checked_before_running": "The default fail test (independent_errors=False) bounds two counts whatever the targeting chose: the uniform part's 'different' answers (each ID enters with one probability q, drawn independently of the scores' use and of the answers) against Binomial(N, q e), and all 'different' answers, which cannot exceed the source's false alarms over all N IDs, against Binomial(N, e) (Hoeffding 1956, Th. 4); Bonferroni-combined, or the uniform count alone when no lookup was targeted. The scores enter only through which IDs the targeted part asks and through q (via uniform_share and the uniform fallback), both fixed by the data before any answer, so the bound holds for any score function computed from the data, the break scan included. It needs the source's answers not to depend on which IDs were drawn and its per-ID false-alarm chances to average at most e over the panel's N IDs. The experiment checks this empirically (validity metric below) including a stress case in which the source's false alarms sit exactly on the IDs the 0.7.0 suspicion ranks highest.",
+ "arms": {
+  "uniform": "scores=None: the whole budget is a uniform sample (what `paneldx anchor` does when no fit names a suspect).",
+  "v060": "suspicion_from(report, ids) with report = validate_key(df, key, time, policy=replace(DEFAULT_KEY_POLICY, break_scan=False)): report.breaks is None, so only the contamination fit can supply scores. This is the 'paneldx' arm of the 3.32.x/3.33.x anchor evaluations.",
+  "v070": "suspicion_from(report, ids) with report = validate_key(df, key, time, policy=replace(DEFAULT_KEY_POLICY, break_scan=True)), exactly what paneldx/cli.py::_draw does today."
+ },
+ "design_and_scoring": {
+  "draw": "paneldx.anchor.draw_anchor's logic: population = IDs with >= 2 complete rows; size = min(budget, N); the uniform fallback (_all_uniform_note) applied when scores exist; then paneldx.active_anchor.design(ids, scores, budget=size, uniform_share=0.5, aim='detect'). The harness calls design() directly for speed and checks on the first case of every panel that draw_anchor(...).design is identical for the same seed.",
+  "score": "paneldx.active_anchor.estimate(design, answers, source_error=0.05, alpha=0.05, verify_share=0.10), default rule (independent_errors=False).",
+  "answers": "Synthetic source with stated and true error e = 0.05, symmetric: a damaged ID is answered 'different' with probability 0.95, a correct ID with probability 0.05, independently per ID. Common random numbers: within a case and replicate, the design seed and every ID's answer coin are shared by the three arms, so arms differ only through their scores.",
+  "aligned_stress": "On the clean case only: a correct key whose source disputes fixed IDs every time and nothing else, the round(0.05 N) IDs ranked highest by the v070 suspicion (ties by ID order; if v070 has no scores, by v060; if neither, the first IDs in population order). Every arm is scored against the same disputed set.",
+  "budgets": [10, 20, 30, 60],
+  "alpha": 0.05,
+  "stated_source_error": 0.05,
+  "design_replicates_per_case": 100,
+  "secondary_rule": "Every design is also drawn and scored with independent_errors=True (no uniform fallback, Binomial over the asked IDs), exploratory only and not used for any decision."
+ },
+ "panels": {
+  "rule": "Manifest role 'development' only, and only panels with at least 20 IDs, plus two synthetic panels. Nothing with role calibration, held_out, held_out_2, held_out_3, external or case_study is read; no prevalence registry, natural-experiment case or real-source file is opened.",
+  "real": {
+   "produc": "48 states; sub-panel per case",
+   "emplUK": "140 firms; sub-panel per case",
+   "electricity_load": "370 clients x months; sub-panel per case",
+   "online_retail_ii": "~4,100 customers x months; sub-panel per case. At e = 0.05 the default rule needs 190+ 'different' answers over ~3,280 IDs, so every budget here is drawn uniformly by the fallback and the three arms are one design by construction under the default rule; kept for the runtime and the secondary rule, with fewer seeds."
+  },
+  "excluded": "grunfeld (10 IDs), gasoline (18), beijing_air_quality (12): under 20 IDs neither the contamination fit nor the break scan runs, so suspicion_from returns None and the three arms are the same uniform design by construction.",
+  "base_case": "validation/harness/break_experiment.py::sub_panel: a random 80% of the IDs (at least 8) and, with 12 or more periods, a contiguous 80% window of the periods, drawn from corruptions.rng_for(panel, cell, 0, seed).",
+  "synthetic": {
+   "synth_50": "50 entities x 16 periods",
+   "synth_200": "200 entities x 16 periods",
+   "generator": "Fixed here: per entity an integer `region` in 0..4 (invariant) and four measures m1..m4 = exp(mu_ik + 0.02 t + c_kt + eps_ikt), mu_ik ~ N(4, 1) independent per entity and measure, c_kt ~ N(0, 0.05) shared by all entities, eps AR(1) with rho 0.5 and innovation sd 0.1. Drawn from corruptions.rng_for(panel, 'synthetic', 0, seed); no sub-panel. A panel whose entities keep strong, distinct levels: the case most favourable to the break scan."
+  }
+ },
+ "cells": {
+  "null": {
+   "clean": "the base case, key as documented (real) or as generated (synthetic)",
+   "aligned_clean": "the clean case scored against the aligned source of design_and_scoring.aligned_stress"
+  },
+  "break_type": {
+   "switch_random_3": "corruptions.single_id_break(kind='switch', donor='random', level=3): three recycled codes taken over by random other entities",
+   "switch_random_10": "single_id_break(kind='switch', donor='random', level=0.10)",
+   "switch_near_10": "single_id_break(kind='switch', donor='near', level=0.10): codes recycled to the most similar entity",
+   "merge_break_10": "single_id_break(kind='merge', donor='random', level=0.10): an entity absorbed into the code from a date (extensive columns summed: the procedure's default, strictly positive measure columns)",
+   "when": "early, middle, late by seed mod 3",
+   "note": "Dated breaks: the shape the break scan targets. The benefit criterion is computed over these four."
+  },
+  "merger_whole_history": {
+   "entity_merge_10": "corruptions.entity_merge(level=0.10): pairs of entities collapsed onto one label for their whole history. A merger without a date; listed with the break-type damage in the request but not expected to move the break scan."
+  },
+  "non_break": {
+   "partial_10": "corruptions.partial_corruption(level=0.10)",
+   "partial_20": "partial_corruption(level=0.20)",
+   "late_window_10": "corruptions.late_window_damage(level=0.10)",
+   "late_window_20": "late_window_damage(level=0.20)",
+   "shuffle": "corruptions.within_period_shuffle (every ID)"
+  },
+  "truth": "A hidden column carries each row's true entity and is dropped before validate_key. An ID is damaged unless its rows are exactly all rows of one true entity of the base case, or it is the recipient of a planted break (a merge-from-a-date keeps one origin label per row, so the event list is used too).",
+  "seeds": {"default": 10, "online_retail_ii": 3}
+ },
+ "metrics": {
+  "power": "share of designs whose verdict is fail, per panel x cell x budget x arm, over seeds x design replicates (damaged cells)",
+  "false_fail": "share of designs whose verdict is fail on clean and aligned_clean (validity)",
+  "verified": "share of designs whose verdict is verified on clean",
+  "targeting": "share of cases in which each arm had scores (v060: contamination flagged; v070: contamination or break scan flagged), share of designs that asked any targeted ID, break-scan flags per case and how many were damaged IDs",
+  "time": "seconds of validate_key per case with and without the break scan (both are run on every case; the difference is what the break scan adds to `paneldx anchor`)",
+  "pooling": "Pooled rate = unweighted mean of per-panel rates over the six panels (four real, two synthetic). Also reported: pooled over real panels only, pooled over synthetic only, and per panel. Paired differences v070 - v060 use common random numbers; their 95% intervals come from a bootstrap over seeds within panel (2,000 resamples, seed 20261201)."
+ },
+ "decision": {
+  "V_validity": "For every arm, panel and budget, false fail on clean and on aligned_clean is at most alpha up to Monte Carlo noise: a violation is a rate above 0.05 with exact one-sided binomial P(X >= k | n, 0.05) < 0.001 over the n designs of that cell. A violation is a defect in the code or the argument, reported as such; it is not a reason to change targeting.",
+  "H_no_harm_power": "For every damaged cell (break_type, merger_whole_history, non_break) and every budget, pooled power(v070) >= pooled power(v060) - 0.03; and no single panel x cell x budget with power(v070) < power(v060) - 0.10.",
+  "H_no_harm_verified": "On clean, for every budget, pooled verified(v070) >= pooled verified(v060) - 0.03.",
+  "B_benefit": "Over the four break_type cells and four budgets (16 pooled differences), the mean of pooled power(v070) - power(v060) is at least 0.01 and its bootstrap 95% interval excludes 0.",
+  "default_on_kept_if": "V, H_no_harm_power, H_no_harm_verified and B_benefit all hold. Then anchor_break_targeting is registered as development with default on, and the strict xfails recording it as an experimental-on-by-default finding are removed (it is no longer experimental).",
+  "opt_in_recommended_if": "Any of H_no_harm_power, H_no_harm_verified or B_benefit fails: break targeting costs power or verified rate somewhere, or buys no measurable power on break-type damage. The recommendation is then to make it opt-in in a later change; this experiment does not change anchor behaviour or defaults. The register records the measurement and keeps the finding.",
+  "not_decided_here": "The secondary independent_errors rule, the runtime and the per-panel tables are reported, not gated."
+ },
+ "what_is_not_claimed": [
+  "Planted breaks on development panels are not documented real breaks; the break scan's recall on real recycled codes or mergers is not measured here.",
+  "Answers are a synthetic source with exactly 5% symmetric error; a real source's errors (fixed disputes, asymmetric rates) are covered only by the aligned stress case.",
+  "Sub-panels of one file are not independent; seeds are replicates of one panel, not new panels."
+ ],
+ "outputs": "validation/results/experiments/anchor_targeting/{results.csv,summary.md,run.json}"
+}

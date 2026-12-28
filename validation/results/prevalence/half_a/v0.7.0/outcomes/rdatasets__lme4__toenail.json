@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__lme4__toenail",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 294,
+  "periods": 270,
+  "median_periods_per_entity": 7.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9829931972789115
+ },
+ "key": {
+  "status": "warn",
+  "reason": "weak_support",
+  "verdict": "weak - inspect manually",
+  "measurement": "complete",
+  "n_entities": 289,
+  "coverage": 0.9973794549266247,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 3,
+  "evidence_frac": 0.3333333333333333,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.4
+}

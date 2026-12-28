@@ -26,6 +26,7 @@ Reason = Literal[
     "declared_invariant_broken",
     "declared_monotone_broken",
     "positional_key_detected",
+    "positional_key_suspected",
     "persistence_only",
     "entity_discontinuity",
     "partial_discontinuity",
@@ -36,6 +37,9 @@ Reason = Literal[
     "no_linkage_information",
     "anchor_mislinked",
     "anchor_verified",
+    "pack_rule_broken",
+    "pack_rule_violated",
+    "entity_break_suspected",
 ]
 
 SUPPORTED: Reason = "supported"
@@ -45,6 +49,13 @@ DUPLICATE_ENTITY_PERIOD: Reason = "duplicate_entity_period"
 DECLARED_INVARIANT_BROKEN: Reason = "declared_invariant_broken"
 DECLARED_MONOTONE_BROKEN: Reason = "declared_monotone_broken"
 POSITIONAL_KEY_DETECTED: Reason = "positional_key_detected"
+# paneldx/rank_lock.py. Every judged ID keeps one within-period rank on a
+# column, as a row numbering made through a lookup table or a hash does.
+# `warn`, never `fail`: a correct key whose entities never cross on that column
+# (sizes under a common trend) keeps every rank too, and the lock alone cannot
+# tell the two apart. `positional_key_detected` (the labels themselves
+# reproduce the order) still fails.
+POSITIONAL_KEY_SUSPECTED: Reason = "positional_key_suspected"
 PERSISTENCE_ONLY: Reason = "persistence_only"
 ENTITY_DISCONTINUITY: Reason = "entity_discontinuity"
 PARTIAL_DISCONTINUITY: Reason = "partial_discontinuity"
@@ -59,9 +70,12 @@ REVIEWED_PAIR_MISMATCH: Reason = "reviewed_pair_mismatch"
 # leaver-arriver pairs would. `warn`, never `fail`: a customer leaving and a
 # different one joining looks the same, so this names the pairs and asks.
 ENTITY_SPLIT_SUSPECTED: Reason = "entity_split_suspected"
-# Reserved for the experimental linkage diagnostic. A non-significant result
-# does not establish damage and must not drive a damage verdict.
+# Protocol 3.30.1. The panel holds no information about linkage: a correctly
+# keyed panel of noise looks the same as a fully shuffled key. `inconclusive`,
+# never a damage verdict.
 NO_LINKAGE_INFORMATION: Reason = "no_linkage_information"
+# A reviewer, checking against the source, found that a whole sequence under
+# one ID is not one entity: a contradiction, so `fail`.
 REVIEWED_HISTORY_MISMATCH: Reason = "reviewed_history_mismatch"
 NO_WITHIN_ENTITY_CONTINUITY: Reason = "no_within_entity_continuity"
 # Stage 2 anchor (paneldx/anchor.py). The user looked IDs up in the system that
@@ -72,6 +86,21 @@ NO_WITHIN_ENTITY_CONTINUITY: Reason = "no_within_entity_continuity"
 # measurement on its own could not decide; the lookups decide instead.
 ANCHOR_MISLINKED: Reason = "anchor_mislinked"
 ANCHOR_VERIFIED: Reason = "anchor_verified"
+# Domain packs (paneldx/packs, docs/domain-packs.md), only when one was asked
+# for. `pack_rule_broken`: a curated rule whose natural violation rate was
+# measured on development data broke at more than twice that rate's upper
+# bound, by a binomial test - a contradiction, so the key fails.
+# `pack_rule_violated`: a rule broke above its warning line but either has no
+# measured natural rate yet or did not clear the contradiction line - evidence
+# suggesting damage, never `fail`.
+PACK_RULE_BROKEN: Reason = "pack_rule_broken"
+PACK_RULE_VIOLATED: Reason = "pack_rule_violated"
+# paneldx/breaks.py. One or more IDs look like a different entity from one date
+# on: a recycled code, a merger or split that kept its code. `warn`, never
+# `fail`: a real entity can change abruptly, and no natural false-alarm rate on
+# panels with documented breaks has been measured (the rule for when it could
+# fail is in validation/results/experiments/break_detector/plan.json).
+ENTITY_BREAK_SUSPECTED: Reason = "entity_break_suspected"
 
 REASONS: tuple[Reason, ...] = (
     SUPPORTED,
@@ -81,12 +110,20 @@ REASONS: tuple[Reason, ...] = (
     DECLARED_INVARIANT_BROKEN,
     DECLARED_MONOTONE_BROKEN,
     POSITIONAL_KEY_DETECTED,
+    POSITIONAL_KEY_SUSPECTED,
     PERSISTENCE_ONLY,
     ENTITY_DISCONTINUITY,
     PARTIAL_DISCONTINUITY,
     NO_WITHIN_ENTITY_CONTINUITY,
     ANCHOR_MISLINKED,
     ANCHOR_VERIFIED,
+    PACK_RULE_BROKEN,
+    PACK_RULE_VIOLATED,
+    ENTITY_BREAK_SUSPECTED,
+    REVIEWED_PAIR_MISMATCH,
+    REVIEWED_HISTORY_MISMATCH,
+    ENTITY_SPLIT_SUSPECTED,
+    NO_LINKAGE_INFORMATION,
 )
 
 # Whether the shuffled-reference measurement ran, and if not, why not. A key
@@ -108,6 +145,8 @@ CONTRADICTION_REASONS = frozenset(
         POSITIONAL_KEY_DETECTED,
         ENTITY_DISCONTINUITY,
         ANCHOR_MISLINKED,
+        PACK_RULE_BROKEN,
+        REVIEWED_HISTORY_MISMATCH,
     }
 )
 

@@ -1,0 +1,99 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "produc:bls-ces+laus:emp+unemp:r3-aa73134a",
+ "panel": "produc",
+ "panel_issuer": "Munnell (1990) US state production panel, plm::Produc (48 states, 1970-86)",
+ "source": "BLS CES employment as above, plus the LAUS annual unemployment rate (FRED LAUST{fips}0000000000003A, 1976 on)",
+ "variable": "emp, unemp",
+ "rule": {
+  "name": "r3-3.32.1-secondary",
+  "window": "panel",
+  "checks": [
+   {
+    "panel": "emp",
+    "official": "emp",
+    "tolerance": 0.05,
+    "kind": "relative"
+   },
+   {
+    "panel": "unemp",
+    "official": "unemp",
+    "tolerance": 1.0,
+    "kind": "absolute"
+   }
+  ]
+ },
+ "rule_hash": "aa73134a3f57be4193defb8d1e4de2e4a8ea0c932b4f27f3620fbbc091fb935a",
+ "split": "development",
+ "n_ids": 48,
+ "false_alarms": 2,
+ "n_damaged": 1191,
+ "misses": 0,
+ "false_alarm_ucb": 0.16383864938891313,
+ "miss_ucb": 0.20567176527571895,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "DELAWARE",
+  "WEST_VIRGINIA"
+ ],
+ "miss_by_cell": {
+  "late_window_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 100,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 20,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 50,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 100,
+   "misses": 0
+  },
+  "rekey": {
+   "n": 41,
+   "misses": 0
+  },
+  "shuffle": {
+   "n": 480,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 200,
+   "misses": 0
+  }
+ },
+ "data": {
+  "panel_file": "Produc.csv",
+  "panel_sha256": "c32f302e697f36e9c2c750a6e210366396ba60f24301448d11ade569a3ec483c",
+  "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id={ST}NAN and https://fred.stlouisfed.org/graph/fredgraph.csv?id=LAUST{FIPS}0000000000003A",
+  "source_combined_sha256": "ac676ce8b0bdc6f38c83c4e3b0c5545e1bf1dd3b9e507743fbf1ceace08bd21e",
+  "source_combined_sha256_kind": "sha256 of sorted 'path:sha256\\n' lines"
+ },
+ "measured_from": {
+  "false_alarms": "validation/results/experiments/real_source_anchor_final_rule/results.json",
+  "false_alarms_sha256": "a13b064de1cab2da4fa88394ddae89dac156bdbedd36ef6ddb526728ad2e3c3e",
+  "false_alarms_commit": "3390d97",
+  "misses": "validation/results/lookup_regression/answers_0.6.0.json",
+  "misses_sha256": "dd0bbf1bd79be7affe9ec86e303fee073285c9a0d12cd3e70dc40c6bba0fa2ed",
+  "misses_in_committed_run": false
+ },
+ "notes": "Secondary rule of 3.32.1: the two clean-key disputes are LAUS unemployment (Delaware, West Virginia). Misses computed for this card from the 3.32.1 cells and seeds; no committed run scored this rule on corrupted panels."
+}

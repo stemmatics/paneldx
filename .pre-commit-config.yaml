@@ -16,7 +16,7 @@ repos:
       # accident.
       - id: check-added-large-files
         args: [--maxkb=200]
-        exclude: ^validation/results/
+        exclude: ^validation/(results|prevalence)/
       # Recorded benchmark results are the exception, and they are excepted
       # rather than allowed to erode the limit above. A run's cases.csv.gz
       # holds one row per case, so it grows with the benchmark: 172 KB at
@@ -29,6 +29,14 @@ repos:
         name: check for added large files (validation results)
         args: [--maxkb=2048]
         files: ^validation/results/
+      # The prevalence registry is the other exception. candidates.json,
+      # excluded.json.gz (one record for each of ~6,600 datasets considered) and the
+      # training-exclusion list are a preregistration: they must be committed
+      # whole, in one commit, before anything is run. Still JSON text, never data.
+      - id: check-added-large-files
+        name: check for added large files (prevalence registry)
+        args: [--maxkb=4096]
+        files: ^validation/prevalence/
       # Cheap, offline, no baseline file to drift. The authoritative secret
       # gate is GitHub push protection plus the scan in security.yml; this
       # catches the one case that is unrecoverable once pushed.

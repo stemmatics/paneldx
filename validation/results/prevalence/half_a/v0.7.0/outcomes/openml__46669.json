@@ -1,0 +1,59 @@
+{
+ "id": "openml__46669",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 898,
+  "periods": 160,
+  "median_periods_per_entity": 7.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.8541202672605791
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 33.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 783,
+  "coverage": 0.9751258201364917,
+  "duplicate_rate": 0.33199959987996397,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.7221152703178981,
+  "n_features": 17,
+  "top_contributors": [
+   "Annual_tax_amount",
+   "Listed_Price",
+   "Total_interior_livable_area",
+   "Last_Sold_Price",
+   "Total_spaces"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly reconstructible by a non-linear model (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target); a straight line reaches only R2 0.72 on the same split, so the linear screen does not see it. Check how the leading contributors were made.",
+  "r2": 0.9224992908794172,
+  "n_features": 17,
+  "top_contributors": [
+   "Listed_Price",
+   "Tax_assessed_value",
+   "Last_Sold_Price",
+   "Annual_tax_amount",
+   "Zip"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 5.1
+}

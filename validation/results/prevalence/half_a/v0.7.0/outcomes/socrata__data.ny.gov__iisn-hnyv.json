@@ -1,0 +1,35 @@
+{
+ "id": "socrata__data.ny.gov__iisn-hnyv",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 62,
+  "periods": 1964,
+  "median_periods_per_entity": 58.5,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 13.9% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 62,
+  "coverage": 0.9841463414634146,
+  "duplicate_rate": 0.13937904846995755,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.0
+}

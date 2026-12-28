@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__finintelligence__nasdaq-financial-fundamentals",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 2152,
+  "periods": 12,
+  "median_periods_per_entity": 12.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.03485130111524164
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 99.6% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 2152,
+  "coverage": 1.0,
+  "duplicate_rate": 0.9959238033739608,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.3
+}

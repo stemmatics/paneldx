@@ -1,0 +1,35 @@
+{
+ "id": "datagouv__consommation-annuelle-delectricite-et-gaz-par-commune-et-par-code-naf-2",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 40,
+  "periods": 11,
+  "median_periods_per_entity": 7.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 97.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 40,
+  "coverage": 1.0,
+  "duplicate_rate": 0.9705882352941176,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.5
+}

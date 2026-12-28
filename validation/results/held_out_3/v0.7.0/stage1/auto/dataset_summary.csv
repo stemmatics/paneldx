@@ -1,0 +1,10 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,broken_key_inconclusive_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+cms_nursing_homes,cms_nursing_home_compare,held_out_3,pass,False,50,55,10,56,0.39166666666666666,0.16666666666666666,0.11904761904761904,0,0,False,182.3751,388
+eicu_demo_labs,physionet_eicu_crd_demo,held_out_3,inconclusive,False,0,0,169,0,0.0,1.0,0.9014285714285715,0,0,False,1.4194,388
+faostat_crops,faostat,held_out_3,warn,False,0,105,10,56,0.3958333333333333,0.16666666666666666,0.1282051282051282,0,0,False,9.4983,388
+fdic_banks,fdic_call_reports,held_out_3,warn,False,0,119,10,42,0.45416666666666666,0.16666666666666666,0.1282051282051282,0,0,False,42.1786,388
+gss_panel_2010,gss_panel,held_out_3,pass,False,60,30,10,31,0.4,0.2,0.1282051282051282,0,0,False,3.8453,388
+ipeds_institutions,ipeds,held_out_3,pass,False,80,17,10,64,0.3638888888888889,0.16666666666666666,0.11904761904761904,0,0,False,91.9424,388
+irs_soi_county,irs_soi_county_income,held_out_3,pass,False,50,69,10,42,0.45416666666666666,0.16666666666666666,0.11904761904761904,0,0,False,50.6294,388
+nces_ccd_wa,nces_ccd,held_out_3,warn,False,0,127,9,35,0.4847222222222223,0.15,0.12051282051282051,0,0,False,3.2384,388
+ncua_credit_unions,ncua_call_reports,held_out_3,pass,False,50,56,10,55,0.39999999999999997,0.16666666666666666,0.11904761904761904,0,0,False,60.2164,388

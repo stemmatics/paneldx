@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__fivethirtyeight__august-senate-polls",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 49,
+  "periods": 265,
+  "median_periods_per_entity": 11.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9591836734693877
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 8.9% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 47,
+  "coverage": 0.9966329966329966,
+  "duplicate_rate": 0.08888888888888889,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

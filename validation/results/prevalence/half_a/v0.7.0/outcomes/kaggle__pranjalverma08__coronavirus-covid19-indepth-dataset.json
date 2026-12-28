@@ -1,0 +1,38 @@
+{
+ "id": "kaggle__pranjalverma08__coronavirus-covid19-indepth-dataset",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 192,
+  "periods": 476,
+  "median_periods_per_entity": 476.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 192,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 3,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [
+  "Confirmed",
+  "Recovered"
+ ],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 8.1
+}

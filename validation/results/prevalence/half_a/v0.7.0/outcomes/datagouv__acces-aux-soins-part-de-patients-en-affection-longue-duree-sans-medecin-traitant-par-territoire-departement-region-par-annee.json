@@ -1,0 +1,6 @@
+{
+ "id": "datagouv__acces-aux-soins-part-de-patients-en-affection-longue-duree-sans-medecin-traitant-par-territoire-departement-region-par-annee",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "columns_missing"
+}

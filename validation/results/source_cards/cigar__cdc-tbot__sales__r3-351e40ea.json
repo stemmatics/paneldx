@@ -1,0 +1,94 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "cigar:cdc-tbot:sales:r3-351e40ea",
+ "panel": "cigar",
+ "panel_issuer": "Baltagi and Levin cigarette panel, plm::Cigar (46 states, 1963-92)",
+ "source": "Orzechowski and Walker, The Tax Burden on Tobacco, via CDC (data.cdc.gov 7nwe-3aj9): cigarette consumption, pack sales per capita, 1970 on",
+ "variable": "sales",
+ "rule": {
+  "name": "r3-3.32.1-primary",
+  "window": "panel",
+  "checks": [
+   {
+    "panel": "sales",
+    "official": "sales",
+    "tolerance": 0.05,
+    "kind": "relative"
+   }
+  ]
+ },
+ "rule_hash": "351e40ea71ae5f0eda8ecac7d6171066cab85244df129f939ba448ddc4c6bbb4",
+ "split": "calibration",
+ "n_ids": 46,
+ "false_alarms": 3,
+ "n_damaged": 1125,
+ "misses": 0,
+ "false_alarm_ucb": 0.20224011653297674,
+ "miss_ucb": 0.20567176527571895,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "39",
+  "41",
+  "43"
+ ],
+ "miss_by_cell": {
+  "late_window_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 90,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 20,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 40,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 90,
+   "misses": 0
+  },
+  "rekey": {
+   "n": 45,
+   "misses": 0
+  },
+  "shuffle": {
+   "n": 460,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 180,
+   "misses": 0
+  }
+ },
+ "data": {
+  "panel_file": "Cigar.csv",
+  "panel_sha256": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b",
+  "source_url": "https://data.cdc.gov/api/views/7nwe-3aj9/rows.csv?accessType=DOWNLOAD",
+  "source_combined_sha256": "97c7925ef555bf1e4c413e6fa11f1ab1d78f98c0b1f29d50a3de4e5d5900e0da",
+  "source_combined_sha256_kind": "sha256 of sorted 'path:sha256\\n' lines"
+ },
+ "measured_from": {
+  "false_alarms": "validation/results/experiments/real_source_anchor_final_rule/results.json",
+  "false_alarms_sha256": "a13b064de1cab2da4fa88394ddae89dac156bdbedd36ef6ddb526728ad2e3c3e",
+  "false_alarms_commit": "3390d97",
+  "misses": "validation/results/lookup_regression/answers_0.6.0.json",
+  "misses_sha256": "dd0bbf1bd79be7affe9ec86e303fee073285c9a0d12cd3e70dc40c6bba0fa2ed",
+  "misses_in_committed_run": true
+ },
+ "notes": "Registered primary rule of 3.32.1; the measured 3/46 is above the 0.05 that was stated."
+}

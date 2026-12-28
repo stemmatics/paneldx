@@ -47,15 +47,23 @@ from validation.harness.corruptions import (
     rng_for,
     same_entity_partition,
 )
-from validation.manifest import ROOT, is_large, load_manifest, sha256_file
+from validation.manifest import (
+    HELD_OUT_2_ROLES,
+    HELD_OUT_3_ROLES,
+    ROOT,
+    held_out_3_digests,
+    is_large,
+    load_manifest,
+    sha256_file,
+)
 
 PROTOCOL = ROOT / "validation" / "protocol" / "protocol.json"
 RESULTS = ROOT / "validation" / "results" / "development" / "current"
 
 FORBIDDEN_ROLES = frozenset({"held_out"})
-# The locked final test's split (protocol 3.33.0). Not selectable by any
-# profile here and refused by `main` outright; locked_final.py runs it.
-LOCKED_ROLES = frozenset({"held_out_2"})
+# The locked splits (held_out_2, protocol 3.33.0; held_out_3, protocol 3.34.0)
+# come from validation.manifest.LOCKED_ROLES. Not selectable by any profile here
+# and refused by `main` outright; each is opened only by its own locked runner.
 
 CASES_FILE = "cases.csv.gz"
 
@@ -243,17 +251,68 @@ def levels_for(spec: dict, ends_only: bool) -> list[float | int]:
     return levels
 
 
+def refuse_held_out_3(datasets: list[dict]) -> None:
+    """No case of the benchmark is ever planned or loaded on a held_out_3 panel.
+
+    `main` refuses the role through `refuse_gated`; this lock sits where every
+    other caller (locked_final's Stage 1, the tests, a notebook) plans and loads.
+    """
+    locked = [d["id"] for d in datasets if d.get("role") in HELD_OUT_3_ROLES]
+    if locked:
+        raise SystemExit(
+            f"refusing to plan or load held_out_3 panels: {', '.join(locked)}. "
+            "Only the 0.7.0 locked runner opens them (protocol 3.34.0)."
+        )
+
+
+def refuse_held_out_3_bytes(digest: str, name: str) -> None:
+    """The same lock on the file's bytes, whatever its manifest entry says."""
+    if digest in held_out_3_digests():
+        raise SystemExit(
+            f"refusing to load {name}: its bytes are a registered held_out_3 panel "
+            "(protocol 3.34.0)."
+        )
+
+
 def load_panel(dataset: dict, data_dir: Path) -> tuple[pd.DataFrame, str]:
+    refuse_held_out_3([dataset])
     path = data_dir / dataset["file"]
     if not path.exists():
         raise SystemExit(
             f"{dataset['file']} has not been fetched. Run scripts/fetch_validation_data.py first."
         )
     digest = sha256_file(path)
+    refuse_held_out_3_bytes(digest, dataset["file"])
     if digest != dataset["sha256"]:
         raise SystemExit(f"{dataset['file']} does not match its recorded sha256; refusing to run.")
     df = pd.read_csv(path, low_memory=False).drop(columns=dataset.get("drop_columns", []))
     return df, digest
+
+
+def case_expectation(
+    corrupted: Corrupted,
+    name: str,
+    level: float | int,
+    duplicate_rate: float,
+    limit: float,
+    original: pd.DataFrame,
+) -> tuple[str, str]:
+    """What a corrupted case is allowed to report, and whether it regrouped rows.
+
+    Returns (expectation, linkage_effect). Kept in one place so every harness
+    that reruns the benchmark (the sensitivity study among them) scores a case
+    exactly as this runner does.
+    """
+    expectation = expectation_for(name, duplicate_rate, limit)
+    if not achieved_what_was_asked(corrupted, level):
+        expectation = NO_EFFECT
+    linkage_effect = ""
+    if name in {"partial_corruption", "within_period_shuffle"}:
+        preserved = same_entity_partition(original, corrupted.df, corrupted.key)
+        linkage_effect = "grouping_preserved" if preserved else "grouping_changed"
+        if preserved and corrupted.rows_affected:
+            expectation = KEY_CORRECT
+    return expectation, linkage_effect
 
 
 def run_case(df, key, time_column, policy, n_shuffles) -> tuple[Any, float]:
@@ -417,15 +476,9 @@ def _corrupted_case(corrupted, name, level, seed, common, policy, n_shuffles, or
     report, seconds = run_case(
         corrupted.df, corrupted.key, corrupted.time_column, policy, n_shuffles
     )
-    expectation = expectation_for(name, report.duplicate_rate, policy.duplicate_cell_rate)
-    if not achieved_what_was_asked(corrupted, level):
-        expectation = NO_EFFECT
-    linkage_effect = ""
-    if name in {"partial_corruption", "within_period_shuffle"}:
-        preserved = same_entity_partition(original, corrupted.df, corrupted.key)
-        linkage_effect = "grouping_preserved" if preserved else "grouping_changed"
-        if preserved and corrupted.rows_affected:
-            expectation = KEY_CORRECT
+    expectation, linkage_effect = case_expectation(
+        corrupted, name, level, report.duplicate_rate, policy.duplicate_cell_rate, original
+    )
     return Case(
         **common,
         corruption=name,
@@ -512,6 +565,7 @@ def work_plan(datasets: list[dict], specs: dict, profile: dict) -> list[tuple]:
     The position carried by each item is what the results are sorted back into,
     so the output does not depend on which worker finished first.
     """
+    refuse_held_out_3(datasets)
     plan = []
     for dataset_index, dataset in enumerate(datasets):
         plan.append(((dataset_index, 0), dataset, None, None, None))
@@ -737,7 +791,12 @@ def _dataset_summary(dataset_id: str, rows: list[Case]) -> dict:
         "broken_key_unsafe_acceptance": metrics.unsafe_acceptance(by_corruption),
         "broken_key_flag_rate": metrics.flag_rate(by_corruption),
         "inconclusive_rate": metrics.inconclusive_rate(_procedure_groups(scored)),
-        "broken_key": metrics.summarise(c.status for c in broken),
+        # The abstention rate over the same cases, with the same weighting, as
+        # broken_key_unsafe_acceptance: the two only mean something together.
+        "broken_key_inconclusive_rate": metrics.inconclusive_rate(by_corruption),
+        # Reason-aware like every other unsafe-acceptance figure: a warn naming
+        # damage is a flag, not an acceptance (pre-release review of 0.7.0).
+        "broken_key": _summary_with_flags([(c.status, c.reason) for c in broken]),
         "broken_key_by_corruption": per_corruption,
         "broken_key_by_level": per_level,
         "correct_key_degraded": metrics.summarise(c.status for c in correct),
@@ -801,10 +860,25 @@ def _status_mixes(cases: list[Case]) -> dict:
     }
 
 
+def _family_rate(summaries: list[dict], field: str, seed: int, note: str) -> dict:
+    """A per-dataset rate collapsed to families, with its bootstrap interval."""
+    families = {s["dataset_id"]: s["family_id"] for s in summaries}
+    per_dataset = {s["dataset_id"]: s[field] for s in summaries}
+    return {
+        **metrics.bootstrap_interval(
+            list(metrics.by_family(per_dataset, families).values()), seed=seed
+        ),
+        "weighting": "corruption procedure, then dataset, then family",
+        "note": note,
+    }
+
+
 def overall(summaries: list[dict], cases: list[Case], seed: int = 0) -> dict:
     families = {s["dataset_id"]: s["family_id"] for s in summaries}
     per_dataset = {s["dataset_id"]: s["broken_key_unsafe_acceptance"] for s in summaries}
-    case_weighted = metrics.summarise(c.status for c in cases if c.expectation == BROKEN_KEY)
+    case_weighted = _summary_with_flags(
+        [(c.status, c.reason) for c in cases if c.expectation == BROKEN_KEY]
+    )
 
     return {
         "datasets": len(summaries),
@@ -828,21 +902,20 @@ def overall(summaries: list[dict], cases: list[Case], seed: int = 0) -> dict:
                 "does not depend on how many levels a procedure declares."
             ),
         },
-        "inconclusive_rate": {
-            **metrics.bootstrap_interval(
-                list(
-                    metrics.by_family(
-                        {s["dataset_id"]: s["inconclusive_rate"] for s in summaries}, families
-                    ).values()
-                ),
-                seed=seed,
-            ),
-            "weighting": "corruption procedure, then dataset, then family",
-            "note": (
-                "Reported whenever an error rate is: both rates fall when the tool declines to "
-                "judge, and only one of them looks like an improvement."
-            ),
-        },
+        "inconclusive_rate": _family_rate(
+            summaries,
+            "inconclusive_rate",
+            seed,
+            "Reported whenever an error rate is: both rates fall when the tool declines to "
+            "judge, and only one of them looks like an improvement.",
+        ),
+        "broken_key_inconclusive_rate": _family_rate(
+            summaries,
+            "broken_key_inconclusive_rate",
+            seed,
+            "Over the broken-key cases only, the population of "
+            "broken_key_unsafe_acceptance; inconclusive_rate covers every scored case.",
+        ),
         "broken_key_unsafe_acceptance_case_weighted": {
             "rate": case_weighted["unsafe_acceptance_rate"],
             "note": (
@@ -909,6 +982,7 @@ def _summary_csv(summaries: list[dict]) -> str:
         "broken_key_inconclusive",
         "broken_key_fail",
         "broken_key_unsafe_acceptance_rate",
+        "broken_key_inconclusive_rate",
         "inconclusive_rate",
         "correct_key_false_rejections",
         "missed_contradictions",
@@ -933,6 +1007,7 @@ def _summary_csv(summaries: list[dict]) -> str:
                     broken["inconclusive"],
                     broken["fail"],
                     s["broken_key_unsafe_acceptance"],
+                    s.get("broken_key_inconclusive_rate", ""),
                     s["inconclusive_rate"],
                     s["false_rejections_when_key_correct"],
                     s["missed_contradictions"],
@@ -1044,11 +1119,17 @@ def refuse_gated(datasets: list[dict], open_held_out: bool) -> None:
 
     No profile selects the locked split (protocol 3.33.0); this is the second lock.
     """
-    locked = [d["id"] for d in datasets if d["role"] in LOCKED_ROLES]
+    locked = [d["id"] for d in datasets if d["role"] in HELD_OUT_2_ROLES]
     if locked:
         raise SystemExit(
             f"refusing to run the locked final test's panels here: {', '.join(locked)}. "
             "They run once, through validation/harness/locked_final.py --open-held-out-2."
+        )
+    locked = [d["id"] for d in datasets if d["role"] in HELD_OUT_3_ROLES]
+    if locked:
+        raise SystemExit(
+            f"refusing to run the 0.7.0 locked test's panels (held_out_3) here: "
+            f"{', '.join(locked)}. Only the 0.7.0 locked runner opens them (protocol 3.34.0)."
         )
     opened = [d["id"] for d in datasets if d["role"] in FORBIDDEN_ROLES]
     if opened and not open_held_out:

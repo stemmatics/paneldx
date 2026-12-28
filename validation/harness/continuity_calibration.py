@@ -31,7 +31,7 @@ from paneldx.classify import key_status
 from validation.harness import metrics
 from validation.harness.cases import BROKEN_KEY, EXPECTATION, KEY_CORRECT, NO_EFFECT, levels_for
 from validation.harness.corruptions import CORRUPTIONS, DETERMINISTIC, rng_for
-from validation.manifest import ROOT, load_manifest
+from validation.manifest import GATED_ROLES, ROOT, load_manifest
 
 GRID = ROOT / "validation" / "protocol" / "calibration_grid_0.6.0b.json"
 PROTOCOL = ROOT / "validation" / "protocol" / "protocol.json"
@@ -292,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     if {d["id"] for d in datasets} != set(grid["datasets"]):
         print("the frozen calibration datasets are not all registered", file=sys.stderr)
         return 1
-    opened = [d["id"] for d in datasets if d["role"] in ("held_out", "external")]
+    opened = [d["id"] for d in datasets if d["role"] in GATED_ROLES | {"external"}]
     if opened:  # pragma: no cover - the grid names calibration datasets only
         print(f"refusing to open {opened}", file=sys.stderr)
         return 1

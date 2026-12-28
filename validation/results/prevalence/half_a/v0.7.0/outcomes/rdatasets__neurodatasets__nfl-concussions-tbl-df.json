@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__neurodatasets__nfl-concussions-tbl-df",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

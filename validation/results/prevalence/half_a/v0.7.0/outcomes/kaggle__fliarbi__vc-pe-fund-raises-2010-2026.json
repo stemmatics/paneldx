@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__fliarbi__vc-pe-fund-raises-2010-2026",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 106,
+  "periods": 17,
+  "median_periods_per_entity": 5.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.5943396226415094
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 57.3% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 74,
+  "coverage": 0.77177606868181,
+  "duplicate_rate": 0.573373676248109,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.1
+}

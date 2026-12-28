@@ -1,0 +1,37 @@
+{
+ "id": "kaggle__apoorvaappz__global-super-store-dataset",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 3636,
+  "periods": 1430,
+  "median_periods_per_entity": 3.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.743949394939494
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 51.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 3148,
+  "coverage": 0.9904854747514136,
+  "duplicate_rate": 0.5095549008679034,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "Row ID"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.4
+}

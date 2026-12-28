@@ -1,0 +1,4988 @@
+{
+  "clean": {
+    "panel_level": {
+      "per_panel": {
+        "gasoline": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "cigar": {
+          "k": 7,
+          "n": 60,
+          "rate": 0.1167,
+          "wilson95": [
+            0.0577,
+            0.2218
+          ]
+        },
+        "snmesp": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "laborsupply": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "parity": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "online_retail_ii": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        }
+      },
+      "pooled": {
+        "rate": 0.0194,
+        "panels": 6
+      }
+    },
+    "id_level": {
+      "per_panel": {
+        "gasoline": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": [
+            null,
+            null
+          ]
+        },
+        "cigar": {
+          "k": 8,
+          "n": 2220,
+          "rate": 0.0036,
+          "wilson95": [
+            0.0018,
+            0.0071
+          ]
+        },
+        "snmesp": {
+          "k": 0,
+          "n": 35400,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0001
+          ]
+        },
+        "laborsupply": {
+          "k": 0,
+          "n": 25560,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0002
+          ]
+        },
+        "parity": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": [
+            null,
+            null
+          ]
+        },
+        "online_retail_ii": {
+          "k": 0,
+          "n": 54333,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0001
+          ]
+        }
+      },
+      "pooled": {
+        "rate": 0.0009,
+        "panels": 4
+      }
+    }
+  },
+  "controls": {
+    "gap_2": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      }
+    },
+    "gap_4": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.02,
+          "panels": 5
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 5,
+            "n": 20,
+            "rate": 0.25,
+            "wilson95": [
+              0.1119,
+              0.4687
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.05,
+          "panels": 5
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "wilson95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0067,
+          "panels": 5
+        }
+      }
+    },
+    "macro_all": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 280,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0135
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 740,
+            "rate": 0.0027,
+            "wilson95": [
+              0.0007,
+              0.0098
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 11800,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0003
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 8520,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0005
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 280,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0135
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 84984,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0005,
+          "panels": 6
+        }
+      }
+    },
+    "macro_half": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "snmesp": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "wilson95": [
+              0.0807,
+              0.416
+            ]
+          },
+          "snmesp": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.05,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0267
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 360,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0106
+            ]
+          },
+          "snmesp": {
+            "k": 1,
+            "n": 5900,
+            "rate": 0.0002,
+            "wilson95": [
+              0.0,
+              0.001
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 4260,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0009
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 140,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0267
+            ]
+          },
+          "online_retail_ii": {
+            "k": 1,
+            "n": 42930,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0001
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      }
+    },
+    "rescale_split": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.025,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "wilson95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0056,
+          "panels": 6
+        }
+      }
+    },
+    "rescale_units": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "snmesp": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0333,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "wilson95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0056,
+          "panels": 6
+        }
+      }
+    },
+    "transient_1": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "wilson95": [
+              0.0807,
+              0.416
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0333,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      }
+    },
+    "transient_2": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.025,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      }
+    },
+    "trend_10": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "snmesp": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0333,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 6
+        }
+      }
+    },
+    "trend_5": {
+      "attributable": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0167,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "cigar": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "wilson95": [
+              0.0807,
+              0.416
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0333,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "gasoline": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "cigar": {
+            "k": 3,
+            "n": 60,
+            "rate": 0.05,
+            "wilson95": [
+              0.0171,
+              0.137
+            ]
+          },
+          "snmesp": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "laborsupply": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "parity": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "online_retail_ii": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0083,
+          "panels": 6
+        }
+      }
+    }
+  },
+  "recall": {
+    "kind": {
+      "merge": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.025,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 117,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0318
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0375,
+            "panels": 4
+          }
+        }
+      },
+      "split_25": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0708,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 119,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0313
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0708,
+            "panels": 2
+          }
+        }
+      },
+      "split_50": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 26,
+              "n": 120,
+              "rate": 0.2167,
+              "wilson95": [
+                0.1524,
+                0.2985
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1084,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 26,
+              "n": 120,
+              "rate": 0.2167,
+              "wilson95": [
+                0.1524,
+                0.2985
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 117,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0318
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1084,
+            "panels": 2
+          }
+        }
+      },
+      "switch_near": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 16,
+              "n": 120,
+              "rate": 0.1333,
+              "wilson95": [
+                0.0838,
+                0.2056
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0222,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 16,
+              "n": 120,
+              "rate": 0.1333,
+              "wilson95": [
+                0.0838,
+                0.2056
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 116,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0321
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0333,
+            "panels": 4
+          }
+        }
+      },
+      "switch_random": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 20,
+              "n": 120,
+              "rate": 0.1667,
+              "wilson95": [
+                0.1106,
+                0.2435
+              ]
+            },
+            "snmesp": {
+              "k": 4,
+              "n": 120,
+              "rate": 0.0333,
+              "wilson95": [
+                0.013,
+                0.0826
+              ]
+            },
+            "laborsupply": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0361,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 20,
+              "n": 120,
+              "rate": 0.1667,
+              "wilson95": [
+                0.1106,
+                0.2435
+              ]
+            },
+            "snmesp": {
+              "k": 4,
+              "n": 120,
+              "rate": 0.0333,
+              "wilson95": [
+                0.013,
+                0.0826
+              ]
+            },
+            "laborsupply": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 116,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0321
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0542,
+            "panels": 4
+          }
+        }
+      }
+    },
+    "when": {
+      "early": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 47,
+              "n": 200,
+              "rate": 0.235,
+              "wilson95": [
+                0.1816,
+                0.2984
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0419,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 47,
+              "n": 200,
+              "rate": 0.235,
+              "wilson95": [
+                0.1816,
+                0.2984
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 193,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0195
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0629,
+            "panels": 4
+          }
+        }
+      },
+      "late": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 36,
+              "n": 200,
+              "rate": 0.18,
+              "wilson95": [
+                0.1329,
+                0.2391
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0342,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 36,
+              "n": 200,
+              "rate": 0.18,
+              "wilson95": [
+                0.1329,
+                0.2391
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 120,
+              "rate": 0.0167,
+              "wilson95": [
+                0.0046,
+                0.0587
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 197,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0191
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0512,
+            "panels": 4
+          }
+        }
+      },
+      "middle": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "cigar": {
+              "k": 13,
+              "n": 200,
+              "rate": 0.065,
+              "wilson95": [
+                0.0384,
+                0.108
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0136,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 13,
+              "n": 200,
+              "rate": 0.065,
+              "wilson95": [
+                0.0384,
+                0.108
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 120,
+              "rate": 0.0083,
+              "wilson95": [
+                0.0015,
+                0.0457
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 195,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0193
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0204,
+            "panels": 4
+          }
+        }
+      }
+    },
+    "ids_broken": {
+      "1": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 90,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0409
+              ]
+            },
+            "cigar": {
+              "k": 79,
+              "n": 150,
+              "rate": 0.5267,
+              "wilson95": [
+                0.4471,
+                0.6049
+              ]
+            },
+            "snmesp": {
+              "k": 3,
+              "n": 90,
+              "rate": 0.0333,
+              "wilson95": [
+                0.0114,
+                0.0935
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 90,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0409
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 90,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0409
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 150,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.025
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0933,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 79,
+              "n": 150,
+              "rate": 0.5267,
+              "wilson95": [
+                0.4471,
+                0.6049
+              ]
+            },
+            "snmesp": {
+              "k": 3,
+              "n": 90,
+              "rate": 0.0333,
+              "wilson95": [
+                0.0114,
+                0.0935
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 90,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0409
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 147,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0255
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.14,
+            "panels": 4
+          }
+        }
+      },
+      "3": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 270,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.014
+              ]
+            },
+            "cigar": {
+              "k": 17,
+              "n": 450,
+              "rate": 0.0378,
+              "wilson95": [
+                0.0237,
+                0.0597
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 270,
+              "rate": 0.0074,
+              "wilson95": [
+                0.002,
+                0.0266
+              ]
+            },
+            "laborsupply": {
+              "k": 2,
+              "n": 270,
+              "rate": 0.0074,
+              "wilson95": [
+                0.002,
+                0.0266
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 270,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.014
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 450,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0085
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0088,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 17,
+              "n": 450,
+              "rate": 0.0378,
+              "wilson95": [
+                0.0237,
+                0.0597
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 270,
+              "rate": 0.0074,
+              "wilson95": [
+                0.002,
+                0.0266
+              ]
+            },
+            "laborsupply": {
+              "k": 2,
+              "n": 270,
+              "rate": 0.0074,
+              "wilson95": [
+                0.002,
+                0.0266
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 438,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0087
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0132,
+            "panels": 4
+          }
+        }
+      }
+    },
+    "kind_when": {
+      "merge|early": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0333,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 38,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0918
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.05,
+            "panels": 4
+          }
+        }
+      },
+      "merge|late": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0292,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0437,
+            "panels": 4
+          }
+        }
+      },
+      "merge|middle": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0125,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0187,
+            "panels": 4
+          }
+        }
+      },
+      "split_25|early": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 9,
+              "n": 40,
+              "rate": 0.225,
+              "wilson95": [
+                0.1232,
+                0.375
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1125,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 9,
+              "n": 40,
+              "rate": 0.225,
+              "wilson95": [
+                0.1232,
+                0.375
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1125,
+            "panels": 2
+          }
+        }
+      },
+      "split_25|late": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0875,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 7,
+              "n": 40,
+              "rate": 0.175,
+              "wilson95": [
+                0.0875,
+                0.3195
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0875,
+            "panels": 2
+          }
+        }
+      },
+      "split_25|middle": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0125,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0125,
+            "panels": 2
+          }
+        }
+      },
+      "split_50|early": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 14,
+              "n": 40,
+              "rate": 0.35,
+              "wilson95": [
+                0.2213,
+                0.5049
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.175,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 14,
+              "n": 40,
+              "rate": 0.35,
+              "wilson95": [
+                0.2213,
+                0.5049
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.175,
+            "panels": 2
+          }
+        }
+      },
+      "split_50|late": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1,
+            "panels": 2
+          }
+        }
+      },
+      "split_50|middle": {
+        "all": {
+          "per_panel": {
+            "cigar": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.05,
+            "panels": 2
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "cigar": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.05,
+            "panels": 2
+          }
+        }
+      },
+      "switch_near|early": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0333,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 37,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0941
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.05,
+            "panels": 4
+          }
+        }
+      },
+      "switch_near|late": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 6,
+              "n": 40,
+              "rate": 0.15,
+              "wilson95": [
+                0.0706,
+                0.2907
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.025,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 6,
+              "n": 40,
+              "rate": 0.15,
+              "wilson95": [
+                0.0706,
+                0.2907
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0375,
+            "panels": 4
+          }
+        }
+      },
+      "switch_near|middle": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0083,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "snmesp": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0125,
+            "panels": 4
+          }
+        }
+      },
+      "switch_random|early": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 9,
+              "n": 40,
+              "rate": 0.225,
+              "wilson95": [
+                0.1232,
+                0.375
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0417,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 9,
+              "n": 40,
+              "rate": 0.225,
+              "wilson95": [
+                0.1232,
+                0.375
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0625,
+            "panels": 4
+          }
+        }
+      },
+      "switch_random|late": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0458,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "snmesp": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 38,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0918
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0688,
+            "panels": 4
+          }
+        }
+      },
+      "switch_random|middle": {
+        "all": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "cigar": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0208,
+            "panels": 6
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "gasoline": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "cigar": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "snmesp": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "laborsupply": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "parity": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "online_retail_ii": {
+              "k": 0,
+              "n": 39,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0897
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0312,
+            "panels": 4
+          }
+        }
+      }
+    }
+  },
+  "date_accuracy": {
+    "gasoline": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    },
+    "cigar": {
+      "flagged": 96,
+      "exact": {
+        "k": 48,
+        "n": 96,
+        "rate": 0.5,
+        "wilson95": [
+          0.4019,
+          0.5981
+        ]
+      },
+      "within_1": {
+        "k": 60,
+        "n": 96,
+        "rate": 0.625,
+        "wilson95": [
+          0.5251,
+          0.7153
+        ]
+      },
+      "within_2": {
+        "k": 72,
+        "n": 96,
+        "rate": 0.75,
+        "wilson95": [
+          0.6549,
+          0.8259
+        ]
+      }
+    },
+    "snmesp": {
+      "flagged": 5,
+      "exact": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "wilson95": [
+          0.3755,
+          0.9638
+        ]
+      },
+      "within_1": {
+        "k": 4,
+        "n": 5,
+        "rate": 0.8,
+        "wilson95": [
+          0.3755,
+          0.9638
+        ]
+      },
+      "within_2": {
+        "k": 5,
+        "n": 5,
+        "rate": 1.0,
+        "wilson95": [
+          0.5655,
+          1.0
+        ]
+      }
+    },
+    "laborsupply": {
+      "flagged": 2,
+      "exact": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "within_1": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ]
+      },
+      "within_2": {
+        "k": 2,
+        "n": 2,
+        "rate": 1.0,
+        "wilson95": [
+          0.3424,
+          1.0
+        ]
+      }
+    },
+    "parity": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    },
+    "online_retail_ii": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "collateral": {
+    "per_panel": {
+      "gasoline": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "cigar": {
+        "k": 5,
+        "n": 10140,
+        "rate": 0.0005,
+        "wilson95": [
+          0.0002,
+          0.0012
+        ]
+      },
+      "snmesp": {
+        "k": 0,
+        "n": 105480,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0
+        ]
+      },
+      "laborsupply": {
+        "k": 0,
+        "n": 75960,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0001
+        ]
+      },
+      "parity": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "online_retail_ii": {
+        "k": 1,
+        "n": 270220,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pooled": {
+      "rate": 0.0001,
+      "panels": 4
+    }
+  },
+  "recall_at_1pct_id_false_alarm": {
+    "per_panel": {
+      "cigar": {
+        "threshold_p": 0.0045128921520437935,
+        "k": 26,
+        "n": 120,
+        "rate": 0.2167,
+        "wilson95": [
+          0.1524,
+          0.2985
+        ]
+      },
+      "snmesp": {
+        "threshold_p": 0.010552848132527423,
+        "k": 95,
+        "n": 120,
+        "rate": 0.7917,
+        "wilson95": [
+          0.7105,
+          0.8547
+        ]
+      },
+      "laborsupply": {
+        "threshold_p": 0.012552780610054722,
+        "k": 45,
+        "n": 120,
+        "rate": 0.375,
+        "wilson95": [
+          0.2935,
+          0.4642
+        ]
+      },
+      "online_retail_ii": {
+        "threshold_p": 0.009416669791868263,
+        "k": 2,
+        "n": 120,
+        "rate": 0.0167,
+        "wilson95": [
+          0.0046,
+          0.0587
+        ]
+      }
+    },
+    "pooled": {
+      "rate": 0.35,
+      "panels": 4
+    }
+  },
+  "runtime": {
+    "gasoline": {
+      "median_s": 0.0293,
+      "max_s": 0.2482
+    },
+    "cigar": {
+      "median_s": 0.0914,
+      "max_s": 0.3535
+    },
+    "snmesp": {
+      "median_s": 0.1725,
+      "max_s": 0.4731
+    },
+    "laborsupply": {
+      "median_s": 0.1658,
+      "max_s": 0.5026
+    },
+    "parity": {
+      "median_s": 0.057,
+      "max_s": 0.3084
+    },
+    "online_retail_ii": {
+      "median_s": 0.4152,
+      "max_s": 4.1193
+    }
+  },
+  "unmeasured_cases": {
+    "gasoline": 440,
+    "cigar": 0,
+    "snmesp": 0,
+    "laborsupply": 0,
+    "parity": 440,
+    "online_retail_ii": 0
+  },
+  "gates": {
+    "G1_clean": {
+      "value": 0.0194,
+      "line": 0.05,
+      "passed": true
+    },
+    "G2_controls": {
+      "gap_2": {
+        "value": 0.0,
+        "line": 0.05,
+        "passed": true
+      },
+      "gap_4": {
+        "value": 0.02,
+        "line": 0.05,
+        "passed": true
+      },
+      "macro_all": {
+        "value": 0.0167,
+        "line": 0.05,
+        "passed": true
+      },
+      "macro_half": {
+        "value": 0.0167,
+        "line": 0.05,
+        "passed": true
+      },
+      "rescale_split": {
+        "value": 0.0167,
+        "line": 0.05,
+        "passed": true
+      },
+      "rescale_units": {
+        "value": 0.0167,
+        "line": 0.05,
+        "passed": true
+      },
+      "transient_1": {
+        "value": 0.0,
+        "line": 0.05,
+        "passed": true
+      },
+      "transient_2": {
+        "value": 0.0,
+        "line": 0.05,
+        "passed": true
+      },
+      "trend_10": {
+        "value": 0.0,
+        "line": 0.05,
+        "passed": true
+      },
+      "trend_5": {
+        "value": 0.0167,
+        "line": 0.05,
+        "passed": true
+      }
+    },
+    "switch_random_recall": 0.0361,
+    "G3_below_half": [
+      "merge",
+      "split_25",
+      "split_50",
+      "switch_near",
+      "switch_random"
+    ]
+  },
+  "meta": {
+    "half": "evaluation",
+    "settings": {
+      "alpha": 0.01,
+      "minimum_side": 3,
+      "window": 6,
+      "trend": true,
+      "drop_top": 1,
+      "max_gap": 6,
+      "score_cap": 10.0,
+      "minimum_reference": 30,
+      "macro_minimum_ids": 8,
+      "positions": "robust",
+      "null": "pareto",
+      "null_quantile": 0.9,
+      "leave_one_out": 100,
+      "studentize": true,
+      "studentize_prior": 5.0,
+      "id_calibration": true,
+      "minimum_ids": 20,
+      "cells": 2000000,
+      "entities": 200000,
+      "minimum_periods": 30
+    },
+    "breaks_py_sha256": "85e4b51ddfc9f5fc892bca2683d030a27f90b92505f608b97aa1567256f8ed73",
+    "cases": 2880,
+    "wall_seconds": 483.2
+  }
+}

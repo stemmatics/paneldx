@@ -1,0 +1,93 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "cigar:f2-c184619e",
+ "panel": "cigar",
+ "panel_issuer": "as in the R3 card of validation/results/source_cards/",
+ "source": "as in the R3 card of validation/results/source_cards/",
+ "variable": "sales",
+ "rule": {
+  "name": "shape-1",
+  "window": "panel",
+  "checks": [
+   {
+    "panel": "sales",
+    "official": "sales",
+    "tolerance": 0.05,
+    "kind": "relative"
+   }
+  ],
+  "shape": {
+   "level": 0.6931471805599453,
+   "tau": 0.02,
+   "kappa": 4.0,
+   "jump_min": 0.03,
+   "max_step": 0.13976194237515863,
+   "max_steps": 1,
+   "max_blips": 1,
+   "min_periods": 6,
+   "comove_periods": 8,
+   "comove_cv": 0.5,
+   "rho_min": 0.3
+  }
+ },
+ "rule_hash": "c184619ed8fa8f53c38276576dfcef266405368a7f6094d1bef46b8e7dbc5eb8",
+ "split": "development",
+ "n_ids": 46,
+ "false_alarms": 0,
+ "n_damaged": 1125,
+ "misses": 3,
+ "false_alarm_ucb": 0.09526427576507057,
+ "miss_ucb": 0.20638121138232246,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [],
+ "miss_by_cell": {
+  "rekey": {
+   "n": 45,
+   "misses": 3
+  },
+  "shuffle": {
+   "n": 460,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 20,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 40,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 180,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 90,
+   "misses": 0
+  },
+  "late_window_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 90,
+   "misses": 0
+  }
+ },
+ "data": {},
+ "measured_from": {
+  "experiment": "E1",
+  "plan": "validation/results/experiments/e1"
+ },
+ "notes": ""
+}

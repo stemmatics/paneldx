@@ -1,0 +1,114 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "imf_weo:f2-6fc77342",
+ "panel": "imf_weo",
+ "panel_issuer": "as in the R3 card of validation/results/source_cards/",
+ "source": "as in the R3 card of validation/results/source_cards/",
+ "variable": "population",
+ "rule": {
+  "name": "shape-1",
+  "window": "from_first",
+  "checks": [
+   {
+    "panel": "population",
+    "official": "population",
+    "tolerance": 0.1,
+    "kind": "relative"
+   }
+  ],
+  "shape": {
+   "level": 0.6931471805599453,
+   "tau": 0.02,
+   "kappa": 4.0,
+   "jump_min": 0.03,
+   "max_step": 0.13976194237515863,
+   "max_steps": 1,
+   "max_blips": 1,
+   "min_periods": 6,
+   "comove_periods": 8,
+   "comove_cv": 0.5,
+   "rho_min": 0.3
+  }
+ },
+ "rule_hash": "6fc773427ea4bdc948fe94efc54512188d4bbdf2bc004a82da29eeba03abdd6b",
+ "split": "held_out_2 (spent at 3.33.1)",
+ "n_ids": 197,
+ "false_alarms": 20,
+ "n_damaged": 4779,
+ "misses": 13,
+ "false_alarm_ucb": 0.16243381268025742,
+ "miss_ucb": 0.04500741397856434,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "BRB",
+  "CIV",
+  "ERI",
+  "FSM",
+  "GRD",
+  "KWT",
+  "LBR",
+  "LBY",
+  "MNE",
+  "NRU",
+  "OMN",
+  "QAT",
+  "RWA",
+  "SDN",
+  "SMR",
+  "SVK",
+  "SYR",
+  "TUV",
+  "UVK",
+  "YEM"
+ ],
+ "miss_by_cell": {
+  "rekey": {
+   "n": 159,
+   "misses": 0
+  },
+  "shuffle": {
+   "n": 1970,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 190,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 400,
+   "misses": 4
+  },
+  "split_20": {
+   "n": 780,
+   "misses": 8
+  },
+  "partial_first_10": {
+   "n": 200,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 390,
+   "misses": 0
+  },
+  "late_window_10": {
+   "n": 200,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 390,
+   "misses": 1
+  }
+ },
+ "data": {},
+ "measured_from": {
+  "experiment": "E1",
+  "plan": "validation/results/experiments/e1"
+ },
+ "notes": ""
+}

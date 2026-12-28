@@ -1,0 +1,137 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "imf_weo:unwpp2024:population:r3-638edb75",
+ "panel": "imf_weo",
+ "panel_issuer": "IMF World Economic Outlook October 2026 via DataMapper, LP, 197 economies, 1980-2024",
+ "source": "UN World Population Prospects 2024, total population at 1 July, estimates 1950-2023",
+ "variable": "population",
+ "rule": {
+  "name": "r3-3.33.0",
+  "window": "from_first",
+  "checks": [
+   {
+    "panel": "population",
+    "official": "population",
+    "tolerance": 0.1,
+    "kind": "relative"
+   }
+  ]
+ },
+ "rule_hash": "638edb757aef9f55513a002afc535c0ff46b6f09e6ba26732f498e4c9ee9ed45",
+ "split": "held_out_2: opened and spent at 3.33.1 (the locked final test)",
+ "n_ids": 197,
+ "false_alarms": 42,
+ "n_damaged": 4779,
+ "misses": 10,
+ "false_alarm_ucb": 0.2891201611008334,
+ "miss_ucb": 0.04500741397856434,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "ABW",
+  "ALB",
+  "AND",
+  "ARE",
+  "BIH",
+  "CAF",
+  "CPV",
+  "CYP",
+  "DJI",
+  "DMA",
+  "EGY",
+  "ERI",
+  "ETH",
+  "FSM",
+  "GAB",
+  "GNB",
+  "GNQ",
+  "GUY",
+  "JOR",
+  "KHM",
+  "KWT",
+  "LBR",
+  "MDA",
+  "MDV",
+  "MRT",
+  "OMN",
+  "PAK",
+  "PNG",
+  "QAT",
+  "RWA",
+  "SAU",
+  "SDN",
+  "SOM",
+  "SYR",
+  "TGO",
+  "TKM",
+  "TLS",
+  "TUV",
+  "UGA",
+  "UKR",
+  "UVK",
+  "YEM"
+ ],
+ "miss_by_cell": {
+  "late_window_10": {
+   "n": 200,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 390,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 190,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 200,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 390,
+   "misses": 0
+  },
+  "rekey": {
+   "n": 159,
+   "misses": 0
+  },
+  "shuffle": {
+   "n": 1970,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 400,
+   "misses": 4
+  },
+  "split_20": {
+   "n": 780,
+   "misses": 6
+  }
+ },
+ "data": {
+  "panel_file": "imf_weo.csv",
+  "panel_sha256": "f38ed4539daafed4a9e0653b3d6aa9ddd9a7dc3165f18c9267ebaaadc2b25ac5",
+  "source_extract": "official_unwpp_population.csv",
+  "source_extract_sha256": "600f62bbdc0f9d6abaa0f0a62a080e8a41f85068f2ca5916a8558ad42360085b",
+  "source_raw_sha256": {
+   "WPP2024_TotalPopulationBySex.csv.gz": "66b84489fd7875b62de9b40d960b803b8c8439367c98deab89c2f770970925b9"
+  },
+  "source_vintage": "WPP 2024 (July 2024)",
+  "source_downloaded": "2026-11-29"
+ },
+ "measured_from": {
+  "false_alarms": "validation/results/held_out_2/v0.6.0/stage2/results.json",
+  "false_alarms_sha256": "aa71362e11ef013f7ecffeb87de30122fe5b70e6a3890a3229dfe48757d4b509",
+  "false_alarms_commit": "ec1ed8f",
+  "misses": "validation/results/lookup_regression/answers_0.6.0.json",
+  "misses_sha256": "dd0bbf1bd79be7affe9ec86e303fee073285c9a0d12cd3e70dc40c6bba0fa2ed",
+  "misses_in_committed_run": true
+ },
+ "notes": "Stated e was 0.10 (from documentation); measured 42/197 = 0.213 is exact on these 197 IDs (40 value, 2 missing_period)."
+}

@@ -11,7 +11,7 @@ and a `verification` saying what that status was checked against:
 |---|---|
 | `checked_against` | Something independent of the file agreed: entities you confirmed, a trusted stored level, or anchor lookups. `checked_against` names which. |
 | `not_verified` | No contradiction was found, **but nothing here can rule out damage that was present from the first period.** Never read this as fine, valid or correct. |
-| `damage_suspected` | A `warn` whose reason names damage (`partial_discontinuity`, `reviewed_pair_mismatch`). |
+| `damage_suspected` | A `warn` whose reason names damage (`partial_discontinuity`, `reviewed_pair_mismatch`, `entity_break_suspected`, `positional_key_suspected`). |
 | `contradicted` | A `fail`. |
 | `checks_did_not_run` | An `inconclusive`. |
 
@@ -117,6 +117,8 @@ the cause without matching on wording:
 | `persistence_only` | `warn` | Supported by persistence alone, which cannot see a partly corrupted key; `not_verified`, not a damage claim |
 | `partial_discontinuity` | `warn` | The mislinked share rose at least 0.10 above a reference and the flagged entities behave like strangers; evidence *against* the key |
 | `reviewed_pair_mismatch` | `warn` | You marked a reviewed pair of rows as different entities; your judgement, not a contradiction the tool established |
+| `entity_break_suspected` | `warn` | The single-ID break scan (when on) found IDs whose history looks like a different entity from one date on; the report names each ID, the date and the columns that moved. Never `fail`: a real entity can change abruptly. See [how-it-works](how-it-works.md#single-id-breaks-one-code-two-entities) |
+| `positional_key_suspected` | `warn` | Every ID keeps one within-period rank on a column, as a row numbering made through a lookup table or a hash does. Never `fail`: a correct key whose entities never cross on that column does the same. The verdict names the column and what the key read when measured without it. See [how-it-works](how-it-works.md#the-rekey-fingerprint) |
 | `insufficient_evidence` | `inconclusive` | Too few usable columns, or too little support, to judge |
 | `no_within_entity_continuity` | `inconclusive` | No column holds its shape within an entity |
 | `no_linkage_information` | `inconclusive` | The key does no better than chance and nothing corroborates it |
@@ -163,7 +165,12 @@ key being verified, but they can never fail one.
 
 ### Cumulative counters detected
 
-The listed columns are lifetime totals. Two consequences:
+Reported only when asked for (`audit(counters=True)`, `paneldx audit
+--counters`); off by default since 0.7.0, because on real panels it also flags
+row numbers, ages, populations and price indices
+([limitations](limitations.md#counters)). Check the list before acting on it.
+
+The listed columns look like lifetime totals. Two consequences:
 
 1. A target built from them is autocorrelated by construction, so a model will
    score well for restating its inputs.
@@ -219,6 +226,6 @@ not.
 1. **Key first.** If it fails, nothing below it is trustworthy. Fix and rerun.
 2. **Leakage next.** If the target is inside its features, no metric means
    anything until that is resolved.
-3. **Counters.** Difference them, then rerun and see whether the persistence
+3. **Counters** (with `--counters`). Difference the real ones, then rerun and see whether the persistence
    baseline changed.
 4. **Baseline last.** Whatever it scores is the number your model has to beat.

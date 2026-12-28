@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__bayesrules__book-banning",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 47,
+  "periods": 349,
+  "median_periods_per_entity": 8.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9574468085106383
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 18.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 45,
+  "coverage": 0.9860365198711063,
+  "duplicate_rate": 0.18110236220472442,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

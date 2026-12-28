@@ -1,0 +1,69 @@
+{
+ "id": "kaggle__serg4nt__methane-emissions-and-drivers",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 215,
+  "periods": 34,
+  "median_periods_per_entity": 34.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 215,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 17,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly linearly reconstructible from the supplied features.",
+  "r2": 0.9700083263352981,
+  "n_features": 15,
+  "top_contributors": [
+   "co2",
+   "primary_energy_consumption",
+   "total_ghg",
+   "population",
+   "gdp"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "4,862 complete rows; a tree model needs at least 5,000 before its held-out score separates a reconstruction from a strong relationship",
+  "r2": null,
+  "n_features": 15,
+  "top_contributors": []
+ },
+ "persistence": {
+  "status": "warn",
+  "verdict": "Carry-forward explains at least 95% of target variance.",
+  "target_autocorrelation": 0.9994849905326264
+ },
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "geography",
+   "matched": {
+    "iso3": "iso3"
+   },
+   "confident": true
+  }
+ ],
+ "pack_arm": {
+  "status": "pass",
+  "reason": "supported",
+  "pack_before": ""
+ },
+ "seconds": 6.0
+}

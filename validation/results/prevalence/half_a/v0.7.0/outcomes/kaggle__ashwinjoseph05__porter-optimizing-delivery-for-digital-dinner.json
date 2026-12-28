@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__ashwinjoseph05__porter-optimizing-delivery-for-digital-dinner",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 6743,
+  "periods": 178110,
+  "median_periods_per_entity": 11.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9160611004004152
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 0.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 6177,
+  "coverage": 0.9970976761148368,
+  "duplicate_rate": 0.0008111944838775097,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.006311914883141201,
+  "n_features": 9,
+  "top_contributors": [
+   "total_onshift_partners",
+   "num_distinct_items",
+   "total_busy_partners",
+   "subtotal",
+   "total_items"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.20195266048836158,
+  "n_features": 9,
+  "top_contributors": [
+   "total_busy_partners",
+   "total_onshift_partners",
+   "total_outstanding_orders",
+   "max_item_price",
+   "order_protocol"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 11.0
+}

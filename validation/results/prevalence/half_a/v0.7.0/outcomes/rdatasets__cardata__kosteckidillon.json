@@ -1,0 +1,47 @@
+{
+ "id": "rdatasets__cardata__kosteckidillon",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 133,
+  "periods": 129,
+  "median_periods_per_entity": 26.0,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 133,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0002409058058299205,
+  "n_usable_cols": 7,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [
+  "dos"
+ ],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "sex": "sex"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 2.2
+}

@@ -1,0 +1,53 @@
+{
+ "id": "kaggle__noopurbhatt__retail-store-sales-forecasting-dataset",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 50,
+  "periods": 156,
+  "median_periods_per_entity": 156.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 50,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.04911545592520761,
+  "n_features": 2,
+  "top_contributors": [
+   "weekly_sales",
+   "department"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.08584553563215036,
+  "n_features": 2,
+  "top_contributors": [
+   "weekly_sales",
+   "department"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 5.0
+}

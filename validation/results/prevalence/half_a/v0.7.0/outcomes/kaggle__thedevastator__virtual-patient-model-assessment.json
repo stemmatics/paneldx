@@ -1,0 +1,43 @@
+{
+ "id": "kaggle__thedevastator__virtual-patient-model-assessment",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 30,
+  "periods": 101,
+  "median_periods_per_entity": 4.0,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "positional_key_suspected",
+  "verdict": "weak - each of its 24 IDs holds the same rank of 'clinical_visit' in every one of 79 periods. A row numbering made through a lookup table or a hash does this by construction; so does a correct key whose entities never cross on 'clinical_visit' (sizes under a common trend). This is a warning, not a rejection: check how the IDs were assigned. Measured without 'clinical_visit', the key read inconclusive (insufficient_evidence)",
+  "measurement": "complete",
+  "n_entities": 30,
+  "coverage": 1.0,
+  "duplicate_rate": 0.008620689655172414,
+  "n_usable_cols": 55,
+  "evidence_frac": 0.01818181818181818,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "inconclusive (insufficient_evidence)",
+  "verification": "damage_suspected",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "sex": "gender"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 1.8
+}

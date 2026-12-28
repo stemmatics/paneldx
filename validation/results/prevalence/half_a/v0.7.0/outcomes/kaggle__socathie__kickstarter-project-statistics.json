@@ -1,0 +1,37 @@
+{
+ "id": "kaggle__socathie__kickstarter-project-statistics",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 68,
+  "periods": 3595,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.6323529411764706
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 4.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 43,
+  "coverage": 0.9935,
+  "duplicate_rate": 0.04199192462987887,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "Unnamed: 0"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.0
+}

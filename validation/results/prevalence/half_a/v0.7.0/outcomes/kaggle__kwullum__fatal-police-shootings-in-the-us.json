@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__kwullum__fatal-police-shootings-in-the-us",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

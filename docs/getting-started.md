@@ -53,11 +53,11 @@ data.csv: 24,000 rows x 31 columns, 4 periods of 'quarter'
           Too little is explained to support the key (7% of usable columns);
           this is not evidence against it. Treat within-entity quantities as
           unverified rather than as wrong.
-
-  [WARN]  4 cumulative counter(s) among the features
-          Lifetime totals barely move between periods. Difference them into
-          per-period flows before modelling.
 ```
+
+Cumulative-counter detection is not part of the default output; add
+`--counters` to ask for it (see [limitations](limitations.md#counters) for why
+it is off by default).
 
 | Severity       | Meaning |
 |----------------|---------|

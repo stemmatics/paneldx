@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from itertools import combinations
@@ -15,8 +16,10 @@ from .active_anchor import FAIL as ANCHOR_FAIL
 from .active_anchor import VERIFIED as ANCHOR_VERIFIED
 from .active_anchor import AnchorResult
 from .anchor import Anchor, check_anchor, load_anchor
+from .breaks import DEFAULT_SETTINGS as DEFAULT_BREAK_SETTINGS
+from .breaks import BreakScan, detect_breaks
 from .classify import key_status
-from .describe import anchored_verdict, key_verdict
+from .describe import anchored_verdict, key_verdict, pack_before
 from .evidence import (
     ColumnEvidence,
     Contamination,
@@ -32,9 +35,11 @@ from .evidence import (
     reference_shape_refusal,
     within_file_reference,
 )
-from .fingerprints import Fingerprint, rekey_fingerprint
+from .fingerprints import RANK_LOCK, Fingerprint, rekey_fingerprint
+from .packs import PackReport, PackSpec, resolve_packs, run_packs
 from .periods import period_positions
 from .policy import DEFAULT_KEY_POLICY, KeyValidationPolicy
+from .rank_lock import label_free_fingerprint
 from .review import Review, load_review
 from .sampling import Sample
 from .status import (
@@ -43,14 +48,18 @@ from .status import (
     DECLARED_INVARIANT_BROKEN,
     DECLARED_MONOTONE_BROKEN,
     DUPLICATE_ENTITY_PERIOD,
+    ENTITY_BREAK_SUSPECTED,
     FAIL,
     INCONCLUSIVE,
     INSUFFICIENT_EVIDENCE,
     MEASURED,
     NOT_MEASURED,
+    PACK_RULE_BROKEN,
+    PACK_RULE_VIOLATED,
     PARTIAL_DISCONTINUITY,
     PASS,
     POSITIONAL_KEY_DETECTED,
+    POSITIONAL_KEY_SUSPECTED,
     PRIORITY,
     REVIEWED_HISTORY_MISMATCH,
     REVIEWED_PAIR_MISMATCH,
@@ -61,7 +70,7 @@ from .status import (
     Status,
 )
 from .status import ANCHOR_VERIFIED as ANCHOR_VERIFIED_REASON
-from .verify import Verification, verification_of
+from .verify import DAMAGE_REASONS, Verification, verification_of
 
 # Blocking codes that mean the key was ruled out rather than unmeasurable.
 _CONTRADICTIONS = frozenset(
@@ -99,6 +108,10 @@ class KeyReport:
     # here so a user can see what each column actually did.
     evidence_detail: list[ColumnEvidence] = field(default_factory=list)
     supporting_cols: list[str] = field(default_factory=list)
+    # Row identifiers (a row index or record number, see `row_index_columns`)
+    # set aside before anything was measured. Not evidence: they follow the
+    # file's sort order, which agrees with whatever key it was sorted by.
+    row_index_columns: list[str] = field(default_factory=list)
     # What the measurement actually ran on, and what it set aside. The
     # structural checks above always see every row.
     sample: Sample = field(default_factory=Sample)
@@ -153,6 +166,17 @@ class KeyReport:
     # exact tests. None when no anchor was given. Applied after everything else,
     # including when the measurement abstained: lookups need no estimator.
     anchor: AnchorResult | None = None
+    # Domain packs (docs/domain-packs.md): what each asked-for pack matched and
+    # what each of its rules found. None when no pack was asked for.
+    packs: PackReport | None = None
+    # What the key read before a pack rule changed its verdict, in words.
+    pack_before: str = ""
+    # The single-ID break scan, when the policy runs it (paneldx/breaks.py), and
+    # what the key read before a suspected break turned it into a warning.
+    breaks: BreakScan | None = None
+    break_before: str = ""
+    # What the key read before a rank lock alone turned it into a warning.
+    rank_lock_before: str = ""
     status: Status = INCONCLUSIVE
     reason: Reason = INSUFFICIENT_EVIDENCE
     verdict: str = "unknown"
@@ -180,11 +204,39 @@ class KeyReport:
                 f"  ({self.evidence_frac:.0%})"
                 if self.was_measured
                 else f"  measurement         skipped ({self.blocked_by})",
+                *(
+                    [
+                        f"  set aside           {', '.join(map(str, self.row_index_columns))}"
+                        " (row identifiers, not evidence)"
+                    ]
+                    if self.row_index_columns
+                    else []
+                ),
                 f"  VERDICT             {self.verdict}",
                 f"  reason              {self.reason}",
                 *_anchor_lines(self.anchor),
+                *_pack_lines(self.packs),
+                *_break_lines(self.breaks),
             ]
         )
+
+
+def _break_lines(scan: BreakScan | None) -> list[str]:
+    """The break scan, for the text report. Nothing when it did not run."""
+    if scan is None:
+        return []
+    if not scan.measured:
+        return [f"  break scan          not run: {scan.reason}"]
+    head = (
+        f"  break scan          {len(scan.flagged)} of {scan.ids_scanned:,} IDs suspected "
+        f"(q <= {scan.alpha:g})"
+    )
+    return [head] + [
+        f"    {item.entity:<20} from {item.period}: "
+        + ", ".join(f"{c.column} {c.before:.4g} -> {c.after:.4g}" for c in item.columns[:3])
+        + f"  (q = {item.q_value:.2g})"
+        for item in scan.flagged[:10]
+    ]
 
 
 def _anchor_lines(result: AnchorResult | None) -> list[str]:
@@ -197,13 +249,38 @@ def _anchor_lines(result: AnchorResult | None) -> list[str]:
         f"  anchor lookups      {result.asked} asked, {result.answered} answered, "
         f"{result.no_answers} not one entity",
         f"  anchor fail test    p = {result.fail_p_value:.3g} "
-        f"(fails at {result.alpha:g} or less, source error {result.source_error:.0%})",
+        f"(fails at {result.alpha:g} or less, "
+        + (
+            f"false-alarm rate {result.false_alarm:.0%}, miss rate {result.miss:.0%})"
+            if result.rates_apart
+            else f"source error {result.source_error:.0%})"
+        ),
         f"  anchor upper bound  {result.verified_upper:.1%} mislinked at "
         f"{1 - result.alpha:.0%} ({result.uniform_no} of {result.uniform_asked} uniform "
         f"lookups not same or unanswered)",
         f"  anchor estimate     {result.theta_hat:.1%} mislinked "
         f"(approximate 95% interval {low:.1%}-{high:.1%}; not used for the verdict)",
     ]
+
+
+def _pack_lines(packs: PackReport | None) -> list[str]:  # pragma: no cover
+    """Each pack that ran, what it matched and what each rule that ran found."""
+    if packs is None:
+        return []
+    lines = []
+    for run in packs.runs:
+        matched = ", ".join(f"{m.column}->{r}" for r, m in run.matches.items() if m.matched)
+        lines.append(
+            f"  pack {run.pack} v{run.version} ({run.applied}): {matched or 'no column matched'}"
+        )
+        ran = [r for r in run.results if r.outcome != "not_run"]
+        for result in ran:
+            lines.append(f"    {result.rule}: {result.summary()}")
+        if len(ran) < len(run.results):
+            lines.append(
+                f"    {len(run.results) - len(ran)} rule(s) not run: their columns were not found"
+            )
+    return lines
 
 
 def entity_key(df: pd.DataFrame, key: Sequence[str]) -> pd.Series:
@@ -242,6 +319,71 @@ def near_flat(values: pd.Series, share: float = NEAR_FLAT_SHARE) -> bool:
     if present.empty:
         return True
     return bool(present.value_counts().iloc[0] / len(present) >= share)
+
+
+# A row identifier (R's `rownames`, an observation or record number) is not
+# evidence about which rows belong to one entity. A file is usually sorted by
+# its key and then by time, so the row number rises by one inside every entity
+# and sits next to the entity's previous row: it persists and only rises, and it
+# agrees with whatever key the file was sorted by, right or wrong. On the raw
+# Snmesp file it was one of seven supporting columns and turned
+# `warn / persistence_only` into `pass / supported`
+# (validation/results/experiments/row_index/).
+#
+# Recognised by a property of the whole column, never of the key or the row
+# order: values all distinct across the frame, on one arithmetic progression,
+# filling at least ROW_INDEX_FILL of it, and present on at least that share of
+# the rows. Not fingerprints.identifier_like, which also matches an age rising
+# by one each period, and an age is a measurement of the person.
+#
+# A half is wider than "a few deleted rows", deliberately. Filtering a raw file
+# to some years keeps a row index that still tracks the sort key. And inside a
+# panel only row-level columns can be all distinct: n independent values on a
+# progression of 2n points are all distinct with probability at most
+# exp(-(n - 1) / 4), 6e-5 at the 40 rows of the smallest panel measured. Every
+# row index on the local panels is complete, so they cannot tell 0.5 from 0.9.
+ROW_INDEX_FILL = 0.5
+# Distance from the progression, in steps, still read as on it. A numerical
+# guard: a rescaled index rounds to about 1e-11 of a step (tests/metamorphic,
+# relation 5), and a column off the progression misses by a sizeable fraction.
+ROW_INDEX_LATTICE_TOLERANCE = 1e-6
+
+
+def _is_row_identifier(values: pd.Series, n_rows: int) -> bool:
+    """Whether a column's values are a row index in any unit and any row order."""
+    if not pd.api.types.is_numeric_dtype(values) or pd.api.types.is_bool_dtype(values):
+        return False
+    present = np.sort(values.dropna().to_numpy(dtype="float64"))
+    present = present[np.isfinite(present)]
+    n = len(present)
+    if n < 3 or n < ROW_INDEX_FILL * n_rows:
+        return False
+    gaps = np.diff(present)
+    if not (gaps > 0).all():
+        return False
+    step = float(gaps.min())
+    positions = (present - present[0]) / step
+    # Fill first: a continuous column's smallest gap is tiny, so its span in
+    # steps is huge, and past 2**53 every position would look integral.
+    if n / (positions[-1] + 1) < ROW_INDEX_FILL:
+        return False
+    return bool((np.abs(positions - np.round(positions)) <= ROW_INDEX_LATTICE_TOLERANCE).all())
+
+
+def row_index_columns(frame: pd.DataFrame, skip: Sequence[str] = ()) -> list[str]:
+    """Columns that number rows rather than measure entities, in frame order.
+
+    Numeric, all distinct, on one arithmetic progression (consecutive integers
+    in any unit and step), filling at least `ROW_INDEX_FILL` of it and present on
+    at least that share of rows. Neither the row order nor any key is read, so a
+    shuffled file gives the same answer. Columns in `skip` are never returned.
+    """
+    skipped = set(skip)
+    return [
+        column
+        for column in frame.columns
+        if column not in skipped and _is_row_identifier(frame[column], len(frame))
+    ]
 
 
 def _usable_columns(df, key, time_col):
@@ -557,8 +699,18 @@ def validate_key(
     random_state: int = 0,
     review: str | Path | Review | None = None,
     anchor: str | Path | Anchor | None = None,
+    packs: PackSpec = None,
+    pack_map: dict[str, str] | None = None,
 ) -> KeyReport:
     """Evaluate whether a candidate key supports longitudinal linkage.
+
+    `packs` names domain packs to apply (`"hospital"`, `["lab", "hospital"]`, a
+    `paneldx.packs.Pack`, or `"auto"` for the confident suggestions); none run
+    unless asked. `pack_map` maps columns to roles where names do not
+    (`{"dob": "birth_date"}`). A pack rule broken above its warning line makes
+    the key `warn / pack_rule_violated`; only a rule with a natural rate
+    measured on development data, broken well above it, makes it
+    `fail / pack_rule_broken`. See docs/domain-packs.md and `_pack_verdict`.
 
     `anchor` is a design file written by `paneldx anchor` (its filled lookup
     sheet is read from beside it), or the `Anchor` that `paneldx.anchor`
@@ -593,8 +745,19 @@ def validate_key(
     )
     # Checked before the measurement, so a mismatched anchor costs nothing.
     lookups = _anchor_of(anchor, df, key, time_col) if anchor is not None else None
+    # The packs too: they read only the rows, and a bad --pack-map should fail
+    # before a measurement it cannot use has been paid for.
+    pack_report = (
+        _run_packs_for(df, key, time_col, packs, pack_map, policy) if packs is not None else None
+    )
+    # Row identifiers leave the frame before anything reads its columns, so a
+    # raw file is measured exactly as it would be without them. A declared
+    # column is the caller's knowledge and is never set aside.
+    row_index = row_index_columns(
+        df, skip=(*key, time_col, *declared_invariant, *declared_monotone)
+    )
     report = _validated(
-        df,
+        df.drop(columns=row_index) if row_index else df,
         key,
         time_col,
         declared_invariant,
@@ -604,9 +767,64 @@ def validate_key(
         random_state,
         review,
     )
+    report.row_index_columns = row_index
+    if pack_report is not None:
+        _pack_verdict(report, pack_report, policy)
     if lookups is not None:
         _anchor_verdict(report, lookups.score(), policy)
     return report
+
+
+def apply_packs(
+    report: KeyReport,
+    df: pd.DataFrame,
+    time_col: str,
+    packs: PackSpec,
+    *,
+    pack_map: dict[str, str] | None = None,
+    policy: KeyValidationPolicy = DEFAULT_KEY_POLICY,
+) -> KeyReport:
+    """Run the asked-for packs on a finished report and apply their verdict."""
+    result = _run_packs_for(df, report.key, time_col, packs, pack_map, policy)
+    _pack_verdict(report, result, policy)
+    return report
+
+
+def _run_packs_for(df, key, time_col, packs, pack_map, policy) -> PackReport:
+    chosen, applied = resolve_packs(packs, df, key, time_col)
+    return run_packs(df, key, time_col, chosen, pack_map=pack_map, policy=policy, applied=applied)
+
+
+def _pack_verdict(report: KeyReport, packs: PackReport, policy) -> None:
+    """What the pack rules do to the verdict.
+
+    - A key-dependent rule at `contradiction` fails the key, `pack_rule_broken`.
+    - Otherwise one at `warning` makes it `warn / pack_rule_violated`, from
+      `pass`, `inconclusive` or a `warn` that names no damage; a `warn` that
+      already names damage keeps its own reason.
+    - An existing `fail` stands: a duplicate cell, a declared column or a row
+      numbering is the more specific finding. The pack results are still on
+      the report beside it.
+
+    Rules that hold add nothing: a curated rule that is not broken is not
+    evidence the key is right, and the measurement already counts any column
+    that does not change within an entity.
+    """
+    report.packs = packs
+    if report.status == FAIL:
+        return
+    if packs.contradictions:
+        status, reason = FAIL, PACK_RULE_BROKEN
+    elif packs.warnings and not (report.status == WARN and report.reason in DAMAGE_REASONS):
+        status, reason = WARN, PACK_RULE_VIOLATED
+    else:
+        return
+    report.pack_before = pack_before(report)
+    report.status, report.reason = status, reason
+    report.verification = verification_of(
+        report.status, report.reference, report.review_refusal, report.reason
+    )
+    report.verdict = key_verdict(report, policy)
 
 
 def _validated(
@@ -660,13 +878,72 @@ def _validated(
     # rank of a column is still plain to see.
     cols = _usable_columns(work, key, time_col)
 
+    report.breaks = _scan_breaks(work, key, time_col, policy, random_state)
     # Positions on the period axis, taken before anything is cut away. What
     # follows asks whether two rows are one period apart, and after sampling
     # the raw dates either side of a window boundary say nothing about that.
     time = period_positions(time)
-    return _sampled_checks(
+    report = _sampled_checks(
         report, work, entity, time, cols, n_periods, policy, n_shuffles, random_state, review
     )
+    return _break_verdict(_rank_lock_verdict(report, policy), policy)
+
+
+def _scan_breaks(work, key, time_col, policy, random_state) -> BreakScan | None:
+    """The single-ID break scan at the policy's alpha, or None when the policy is off."""
+    if not policy.break_scan:
+        return None
+    settings = dataclasses.replace(
+        DEFAULT_BREAK_SETTINGS,
+        alpha=policy.break_alpha,
+        cells=policy.break_sample_cells,
+        entities=policy.break_sample_entities,
+    )
+    return detect_breaks(work, key, time_col, settings=settings, random_state=random_state)
+
+
+def _rank_lock_verdict(report: KeyReport, policy) -> KeyReport:
+    """Turn a rank lock into a warning, where nothing worse stands.
+
+    From `pass`, `inconclusive`, or a `warn` that names no damage. A `fail`
+    keeps its own reason, and so does a warn that already names damage: the
+    lock is still reported beside it. Never `fail`: see
+    paneldx.status.POSITIONAL_KEY_SUSPECTED.
+    """
+    mark = report.fingerprint
+    if mark is None or mark.evidence != RANK_LOCK or report.status == FAIL:
+        return report
+    if report.status == WARN and report.reason in DAMAGE_REASONS:
+        return report
+    report.rank_lock_before = f"{report.status} ({report.reason})"
+    report.status, report.reason = WARN, POSITIONAL_KEY_SUSPECTED
+    report.verification = verification_of(
+        report.status, report.reference, report.review_refusal, report.reason
+    )
+    report.verdict = key_verdict(report, policy)
+    return report
+
+
+def _break_verdict(report: KeyReport, policy) -> KeyReport:
+    """Turn a suspected single-ID break into a warning, where nothing worse stands.
+
+    From `pass`, `inconclusive`, or a `warn` that names no damage. A `fail`
+    keeps its own reason, and so does a warn that already names damage (a
+    measured rise, a reviewed mismatch): the scan is still reported beside it.
+    Never `fail`: see paneldx.status.ENTITY_BREAK_SUSPECTED.
+    """
+    scan = report.breaks
+    if scan is None or not scan.suspected or report.status == FAIL:
+        return report
+    if report.status == WARN and report.reason in DAMAGE_REASONS:
+        return report
+    report.break_before = f"{report.status} ({report.reason})"
+    report.status, report.reason = WARN, ENTITY_BREAK_SUSPECTED
+    report.verification = verification_of(
+        report.status, report.reference, report.review_refusal, report.reason
+    )
+    report.verdict = key_verdict(report, policy)
+    return report
 
 
 def _sampled_checks(
@@ -700,10 +977,11 @@ def _sampled_checks(
     )
     report.sampled_entities = report.sample.entities
 
-    report.fingerprint = rekey_fingerprint(work, report.key, time, cols)
-    if report.fingerprint is not None:
+    measured = _fingerprints(report, work, time, cols)
+    if measured is None:
         report.status, report.reason = FAIL, POSITIONAL_KEY_DETECTED
         return _skip(report, "positional_key_detected", policy)
+    cols = measured
 
     blocked = _insufficient(report, policy, n_periods)
     if blocked is not None:
@@ -724,6 +1002,26 @@ def _sampled_checks(
     )
     report.verdict = key_verdict(report, policy)
     return report
+
+
+def _fingerprints(report: KeyReport, work, time, cols: list[str]) -> list[str] | None:
+    """Set `report.fingerprint`; the columns left to measure, or None if the key fails.
+
+    The label order first: the labels themselves reproduce a column's order, a
+    structural fact, so the key fails. The rank lock reads no labels, and a
+    correct key whose entities never cross on a column keeps every rank too, so
+    it is suspicion: the key is measured on the other columns and the lock is
+    applied afterwards as a warning (`_rank_lock_verdict`). The locked column is
+    left out because under a hashed numbering it persists perfectly and would
+    corroborate the key it is suspected of manufacturing.
+    """
+    report.fingerprint = rekey_fingerprint(work, report.key, time, cols)
+    if report.fingerprint is not None:
+        return None
+    report.fingerprint = label_free_fingerprint(work, report.key, time, cols)
+    if report.fingerprint is None:
+        return cols
+    return [c for c in cols if c != report.fingerprint.column]
 
 
 def _anchor_of(anchor: str | Path | Anchor, df, key, time_col) -> Anchor:
@@ -895,24 +1193,108 @@ def _candidate_pool(df, time_col, candidate_columns) -> list[str]:
     return [c for c in pool if df[c].nunique(dropna=False) < len(df)]
 
 
+# The share of a panel's rows a discovered key must place (plan_v2, fix A1).
+# An entity key identifies the entity of every row. Rows it leaves in
+# one-period fragments, or cannot place because a key value is missing, are
+# rows it says nothing about, so a combination that places fewer than half the
+# rows describes a minority of the data and cannot be the panel's key. "At
+# least half" is the plain reading of "most"; it is a requirement, not a fitted
+# value. Without it a measurement combination that recurs on a few rows could
+# be ranked first: on electricity_load `peak_kw + min_kw` placed 6% of the rows
+# and outranked the documented key (validation/results/experiments/discovery/).
+MINIMUM_KEY_COVERAGE = 0.5
+
+
+def _screen(df, combo, time_col, policy) -> tuple[int, float] | None:
+    """Entities seen in enough periods, and the share of rows they hold.
+
+    None when the combination repeats within a period, which no key can do.
+    Rows are counted as periods, as `_prepare` counts them.
+    """
+    sub = df.dropna(subset=[*combo, time_col]).reset_index(drop=True)
+    if not len(sub):
+        return None
+    ent = entity_key(sub, combo)
+    per_period = sub.groupby([ent, sub[time_col]], sort=False).size()
+    if float((per_period > 1).mean()) > policy.duplicate_cell_rate:
+        return None
+    counts = ent.value_counts()
+    kept = counts[counts >= policy.minimum_periods_per_entity]
+    return len(kept), float(kept.sum() / len(df))
+
+
 def _qualifying_entities(df, combo, time_col, policy) -> int | None:
     """Entities this combination would yield, or None if it cannot be a key.
 
-    Cheap structural screening, so a combination that repeats within a period
-    or covers too few entities never reaches the measurement.
+    Cheap structural screening, so a combination that repeats within a period,
+    covers too few entities or places less than half the rows never reaches
+    the measurement.
     """
+    if df[[*combo, time_col]].notna().all(axis=1).sum() < (
+        policy.minimum_entities * policy.minimum_periods_per_entity
+    ):
+        return None
+    screened = _screen(df, combo, time_col, policy)
+    if screened is None:
+        return None
+    n, coverage = screened
+    if n < policy.minimum_entities or coverage < MINIMUM_KEY_COVERAGE:
+        return None
+    return n
+
+
+def _too_small_to_search(
+    df, time_col, *, max_columns, candidate_columns=None, policy=DEFAULT_KEY_POLICY
+) -> tuple[tuple[str, ...], int] | None:
+    """The combination that would be a key but for its entity count, if any.
+
+    When discovery finds no candidate this tells a panel too small to search
+    (a combination placing most rows without repeating in a period, on fewer
+    than `minimum_entities` entities) from one where nothing behaves like a key
+    at all. The one with most entities is returned, fewer columns first.
+    """
+    best: tuple[tuple[str, ...], int] | None = None
+    pool = _candidate_pool(df, time_col, candidate_columns)
+    for size in range(1, max_columns + 1):
+        for combo in combinations(pool, size):
+            screened = _screen(df, combo, time_col, policy)
+            if screened is None or screened[1] < MINIMUM_KEY_COVERAGE:
+                continue
+            n = screened[0]
+            if 0 < n < policy.minimum_entities and (best is None or n > best[1]):
+                best = (combo, n)
+    return best
+
+
+def _coarser_keys(df, time_col, policy) -> list[str]:
+    """Columns that pass the discovery screen as keys on their own."""
+    return [
+        c
+        for c in _candidate_pool(df, time_col, None)
+        if _qualifying_entities(df, (c,), time_col, policy) is not None
+    ]
+
+
+def _leaned_on(df, combo, time_col, single_keys, declared, policy) -> list[str]:
+    """Key columns a candidate would count as invariant support (plan_v2, fix A2).
+
+    A column that is a key by itself has at most one row per entity and
+    period, so a candidate whose entities sit inside its entities can only cut
+    its histories into pieces. That column is then constant within each piece
+    because of the cut, not because the candidate follows one entity over time,
+    and it is the better key. Seen on electricity_load, where `client` made
+    `peak_kw + min_kw` pass. Such columns are withheld from the candidate's
+    evidence; a column the caller declared is never withheld.
+    """
+    others = [c for c in single_keys if c not in combo and c not in declared]
+    if not others:
+        return []
     sub = df.dropna(subset=[*combo, time_col]).reset_index(drop=True)
-    if len(sub) < policy.minimum_entities * policy.minimum_periods_per_entity:
-        return None
-
     ent = entity_key(sub, combo)
-    per_period = sub.groupby([ent, sub[time_col]], sort=False).size()
-    if not len(per_period) or float((per_period > 1).mean()) > policy.duplicate_cell_rate:
-        return None
-
     counts = ent.value_counts()
-    n = int((counts >= policy.minimum_periods_per_entity).sum())
-    return n if n >= policy.minimum_entities else None
+    keep = ent.isin(counts[counts >= policy.minimum_periods_per_entity].index)
+    rates = _invariance_rates(sub[keep], ent[keep], others)
+    return [c for c, rate in rates.items() if rate <= policy.invariant_violation_rate]
 
 
 def _rank(reports: list[KeyReport]) -> None:
@@ -962,16 +1344,20 @@ def discover_keys(
     declared_monotone = _declared("monotone", monotone_cols, (), time_col, df)
     pool = _candidate_pool(df, time_col, candidate_columns)
 
+    single_keys = _coarser_keys(df, time_col, policy)
+    declared = {*declared_invariant, *declared_monotone}
+
     reports: list[KeyReport] = []
     for size in range(1, max_columns + 1):
         for combo in combinations(pool, size):
             n_entities = _qualifying_entities(df, combo, time_col, policy)
             if n_entities is None or _is_redundant_superset(combo, reports, n_entities):
                 continue
+            withheld = _leaned_on(df, combo, time_col, single_keys, declared, policy)
             try:
                 reports.append(
                     validate_key(
-                        df,
+                        df.drop(columns=withheld) if withheld else df,
                         combo,
                         time_col,
                         invariant_cols=[c for c in declared_invariant if c not in combo] or None,

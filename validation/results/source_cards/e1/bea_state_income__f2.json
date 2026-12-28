@@ -1,0 +1,93 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "bea_state_income:f2-eab9278b",
+ "panel": "bea_state_income",
+ "panel_issuer": "as in the R3 card of validation/results/source_cards/",
+ "source": "as in the R3 card of validation/results/source_cards/",
+ "variable": "population",
+ "rule": {
+  "name": "shape-1",
+  "window": "from_first",
+  "checks": [
+   {
+    "panel": "population",
+    "official": "population",
+    "tolerance": 0.03,
+    "kind": "relative"
+   }
+  ],
+  "shape": {
+   "level": 0.6931471805599453,
+   "tau": 0.02,
+   "kappa": 4.0,
+   "jump_min": 0.03,
+   "max_step": 0.13976194237515863,
+   "max_steps": 1,
+   "max_blips": 1,
+   "min_periods": 6,
+   "comove_periods": 8,
+   "comove_cv": 0.5,
+   "rho_min": 0.3
+  }
+ },
+ "rule_hash": "eab9278becfd133c0c6d5c31fd8306a1b77f3f395f1035a4bbe3c95e4c8cf14d",
+ "split": "held_out_2 (spent at 3.33.1)",
+ "n_ids": 51,
+ "false_alarms": 0,
+ "n_damaged": 1231,
+ "misses": 0,
+ "false_alarm_ucb": 0.08634062736082271,
+ "miss_ucb": 0.20567176527571895,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [],
+ "miss_by_cell": {
+  "rekey": {
+   "n": 51,
+   "misses": 0
+  },
+  "shuffle": {
+   "n": 510,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 20,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 50,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 100,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 200,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 100,
+   "misses": 0
+  },
+  "late_window_10": {
+   "n": 50,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 100,
+   "misses": 0
+  }
+ },
+ "data": {},
+ "measured_from": {
+  "experiment": "E1",
+  "plan": "validation/results/experiments/e1"
+ },
+ "notes": ""
+}

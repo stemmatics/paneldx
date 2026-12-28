@@ -2,6 +2,8 @@
 
     paneldx audit data.csv --time quarter
     paneldx audit panel.xlsx --time t --key patient_id --target risk --html out.html
+    paneldx audit visits.csv --time year --key patient_id --pack hospital --pack-map dob=birth_date
+    paneldx packs hospital
 
 Exits 1 when the audit finds a defect that invalidates within-entity analysis,
 and 2 when the evidence was insufficient to reach any verdict at all.
@@ -10,6 +12,7 @@ and 2 when the evidence was insufficient to reach any verdict at all.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import sys
 from collections.abc import Callable
 from pathlib import Path
@@ -18,8 +21,10 @@ import pandas as pd
 
 from .audit import audit
 from .keys import validate_key
-from .optional import install_hint
-from .report import to_html
+from .optional import MissingDependency, install_hint
+from .packs import AUTO, PACKS, get_pack, parse_pack_map
+from .policy import DEFAULT_KEY_POLICY, KeyValidationPolicy
+from .report import to_html, to_json
 from .status import FAIL, INCONCLUSIVE, PASS, WARN
 
 _LOADERS: dict[str, Callable[[Path], pd.DataFrame]] = {
@@ -128,8 +133,8 @@ def _add_audit_options(p: argparse.ArgumentParser) -> None:
     p.add_argument(
         "--allow-weak-key",
         action="store_true",
-        help="run counter and persistence checks under a weakly "
-        "supported key as well as a supported one",
+        help="run the persistence check (and counter detection, with --counters) "
+        "under a weakly supported key as well as a supported one",
     )
     p.add_argument(
         "--review",
@@ -162,7 +167,59 @@ def _add_audit_options(p: argparse.ArgumentParser) -> None:
         help="how often a lookup may answer wrongly, at most; can only be raised "
         "above the value recorded in the design",
     )
+    _add_pack_options(p)
+    p.add_argument("--json", type=Path, metavar="PATH", help="also write the audit as JSON here")
+    p.add_argument(
+        "--breaks",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="scan every ID for one date at which it becomes a different entity "
+        "(a recycled code, a merger or split that kept its code); a suspected break "
+        "is a warning, never a failure (default: the policy's break_scan)",
+    )
+    _add_opt_in_checks(p)
     p.add_argument("--quiet", action="store_true", help="print findings only")
+
+
+def _add_opt_in_checks(p: argparse.ArgumentParser) -> None:
+    """Checks that run only when asked for."""
+    p.add_argument(
+        "--nonlinear",
+        action="store_true",
+        help="also screen --target for non-linear reconstruction (products, "
+        "ratios, thresholds) with tree models; needs the ml extra",
+    )
+    p.add_argument(
+        "--counters",
+        action="store_true",
+        help="also look for cumulative counters (running totals) among the columns "
+        "and warn about any found; off by default because it also flags row "
+        "numbers and steadily rising columns such as age or population",
+    )
+
+
+def _add_pack_options(p: argparse.ArgumentParser) -> None:
+    """Domain packs: none unless asked for (docs/domain-packs.md)."""
+    p.add_argument(
+        "--pack",
+        nargs="+",
+        choices=sorted(PACKS),
+        metavar="NAME",
+        help=f"apply domain packs ({', '.join(PACKS)}); `paneldx packs` lists their rules",
+    )
+    p.add_argument(
+        "--auto-pack",
+        action="store_true",
+        help="apply the packs this file confidently looks like; without it a "
+        "suggestion is printed and nothing is applied",
+    )
+    p.add_argument(
+        "--pack-map",
+        nargs="+",
+        metavar="COL=ROLE",
+        help="say which column plays which pack role, e.g. dob=birth_date or "
+        "dob=hospital.birth_date, where the names do not match",
+    )
 
 
 def _read(args: argparse.Namespace) -> pd.DataFrame:
@@ -228,9 +285,23 @@ def _anchor_for(args: argparse.Namespace):
     return anchor
 
 
+def _packs_for(args: argparse.Namespace):
+    """The packs asked for, and the column-to-role map, checked for conflicts."""
+    if args.pack and args.auto_pack:
+        raise SystemExit("paneldx: --pack and --auto-pack choose packs two ways; use one")
+    packs = AUTO if args.auto_pack else args.pack
+    if args.pack_map and packs is None:
+        raise SystemExit("paneldx: --pack-map needs --pack or --auto-pack")
+    try:
+        return packs, parse_pack_map(args.pack_map)
+    except ValueError as exc:
+        raise SystemExit(f"paneldx: {exc}") from None
+
+
 def _audit(df: pd.DataFrame, args: argparse.Namespace):
     review = _review_for(args)
     anchor = _anchor_for(args)
+    packs, pack_map = _packs_for(args)
     try:
         return audit(
             df,
@@ -245,12 +316,26 @@ def _audit(df: pd.DataFrame, args: argparse.Namespace):
             allow_weak_key=args.allow_weak_key,
             review=review,
             anchor=anchor,
+            packs=packs,
+            pack_map=pack_map or None,
             source=args.data.name,
+            key_policy=_policy_for(args.breaks),
+            nonlinear=args.nonlinear,
+            counters=args.counters,
         )
+    except MissingDependency as exc:
+        raise SystemExit(f"paneldx: --nonlinear needs scikit-learn. {exc.install}") from exc
     except (KeyError, TypeError, ValueError) as exc:
         # Expected input errors become one clear CLI line, not a traceback.
         msg = exc.args[0] if exc.args else exc
         raise SystemExit(f"paneldx: {msg}") from exc
+
+
+def _policy_for(breaks: bool | None) -> KeyValidationPolicy:
+    """The default policy, with the break scan switched as asked."""
+    if breaks is None:
+        return DEFAULT_KEY_POLICY
+    return dataclasses.replace(DEFAULT_KEY_POLICY, break_scan=breaks)
 
 
 def _render(result, args: argparse.Namespace) -> None:
@@ -258,18 +343,43 @@ def _render(result, args: argparse.Namespace) -> None:
         f"\n{args.data.name}: {result.n_rows:,} rows x {result.n_columns} columns, "
         f"{result.n_periods} periods of '{result.time_col}'\n"
     )
+    _pack_note(result, args)
     for finding in result.findings:
         print(f"  [{finding.status.upper()}]  {finding.headline}")
         print(f"          {finding.detail}\n")
 
     if args.quiet:
         return
-    sections = [result.chosen, result.leakage, result.baseline]
+    sections = [result.chosen, result.leakage, result.nonlinear_leakage, result.baseline]
     if result.counters is not None and result.counters.counters:
         sections.insert(1, result.counters)
     for section in [s for s in sections if s is not None]:
         print("-" * 62)
         print(section)
+
+
+def _pack_note(result, args: argparse.Namespace) -> None:
+    """Say which packs fit, and that a suggestion was not applied."""
+    confident = [s for s in result.pack_suggestions if s.confident]
+    chosen = result.chosen.packs if result.chosen is not None else None
+    if args.auto_pack and chosen is not None and not chosen.runs:
+        print("  note: --auto-pack found no pack this file confidently fits; none applied\n")
+    if args.pack or args.auto_pack or not confident:
+        return
+    names = " ".join(s.pack for s in confident)
+    print(
+        "  note: this file looks like "
+        + "; ".join(s.sentence() for s in confident)
+        + f". Not applied. Run again with --pack {names}, or --auto-pack, to apply.\n"
+    )
+
+
+def _write_json(result, args: argparse.Namespace) -> None:
+    try:
+        args.json.write_text(to_json(result), encoding="utf-8")
+    except OSError as exc:
+        raise SystemExit(f"paneldx: could not write report: {exc}") from exc
+    print(f"\nJSON written to {args.json}")
 
 
 def _write_html(result, args: argparse.Namespace) -> None:
@@ -285,7 +395,30 @@ def _run_audit(args: argparse.Namespace) -> int:
     _render(result, args)
     if args.html:
         _write_html(result, args)
+    if args.json:
+        _write_json(result, args)
     return _EXIT[result.worst]
+
+
+def _run_packs(args: argparse.Namespace) -> int:
+    """List the packs, or one pack's roles and rules with their sources."""
+    if not args.name:
+        for pack in PACKS.values():
+            print(f"{pack.name:<14} v{pack.version}  {pack.title} ({len(pack.rules)} rules)")
+        return 0
+    try:
+        pack = get_pack(args.name)
+    except ValueError as exc:
+        raise SystemExit(f"paneldx: {exc}") from None
+    print(f"{pack.name} v{pack.version}: {pack.title}\n\nroles (column names it recognises):")
+    for role in pack.roles:
+        print(f"  {role.name:<16} {role.kind:<9} {', '.join(role.names[:6])}")
+    print("\nrules:")
+    for rule in pack.rules:
+        natural = rule.natural.describe() if rule.natural else "not measured yet (warns only)"
+        print(f"  {rule.id}\n      {rule.description}\n      natural rate: {natural}")
+        print(f"      source: {rule.source}")
+    return 0
 
 
 def _add_review_args(p: argparse.ArgumentParser) -> None:
@@ -404,7 +537,8 @@ def _add_anchor_args(p: argparse.ArgumentParser) -> None:
         default=None,
         metavar="CSV",
         help="suspicion per ID, columns id,score in [0, 1]; default: paneldx's own "
-        "contamination fit where it flagged anything, otherwise a uniform draw",
+        "contamination fit and single-ID break scan where either flagged anything "
+        "(the larger score per ID), otherwise a uniform draw",
     )
     p.add_argument(
         "--uniform-share",
@@ -414,22 +548,7 @@ def _add_anchor_args(p: argparse.ArgumentParser) -> None:
         help="share of the budget drawn uniformly; the verified claim rests on that "
         "part alone (default 0.5)",
     )
-    p.add_argument(
-        "--source-error",
-        type=float,
-        default=0.05,
-        metavar="E",
-        help="how often a lookup may answer wrongly, at most, fixed now before any "
-        "answer is seen (default 0.05)",
-    )
-    p.add_argument(
-        "--independent-errors",
-        action="store_true",
-        help="declare that the source's errors are random slips, independent of "
-        "which IDs are asked, rather than disputes fixed on particular IDs. A more "
-        "powerful fail test, which breaks if the AI (whatever supplied the suspicion "
-        "scores) singles out the disputed IDs",
-    )
+    _add_source_args(p)
     p.add_argument(
         "--out",
         type=Path,
@@ -440,11 +559,56 @@ def _add_anchor_args(p: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_source_args(p: argparse.ArgumentParser) -> None:
+    """How wrong a lookup may be: stated, or taken from a source card."""
+    p.add_argument(
+        "--source-error",
+        type=float,
+        default=None,
+        metavar="E",
+        help="how often a lookup may answer wrongly, at most, fixed now before any "
+        "answer is seen (default 0.05, or the bounds of --source-card); refused "
+        "when below a given card's measured bound",
+    )
+    p.add_argument(
+        "--source-card",
+        type=Path,
+        default=None,
+        metavar="CARD",
+        help="a source card (paneldx.sources) that measured this lookup's false-alarm "
+        "and miss rates; the fail test then assumes the card's false-alarm bound and the "
+        "verified bound its miss bound",
+    )
+    p.add_argument(
+        "--card-population",
+        default=None,
+        metavar="NAME",
+        help="with --source-card: the population (panel family) these IDs come from; "
+        "the card is refused unless it was measured on it",
+    )
+    p.add_argument(
+        "--card-rule-hash",
+        default=None,
+        metavar="HASH",
+        help="with --source-card: the lookup rule hash these lookups follow; the card is "
+        "refused unless it was measured under it",
+    )
+    p.add_argument(
+        "--independent-errors",
+        action="store_true",
+        help="declare that the source's errors are random slips, independent of "
+        "which IDs are asked, rather than disputes fixed on particular IDs. A more "
+        "powerful fail test, which breaks if the AI (whatever supplied the suspicion "
+        "scores) singles out the disputed IDs",
+    )
+
+
 def _draw(args: argparse.Namespace):
     """The anchor for `paneldx anchor`, with its population of IDs."""
     from .anchor import CONTAMINATION_FIT, draw_anchor, population, read_scores, suspicion_from
     from .review import sha256_of
 
+    card = _card_for(args)
     df = _read(args)
     key = tuple(args.key)
     try:
@@ -454,7 +618,13 @@ def _draw(args: argparse.Namespace):
         if args.scores is not None:
             scores, note = read_scores(args.scores, ids)
         else:
-            scores, note = suspicion_from(validate_key(df, key, args.time), ids)
+            # The break scan's flags are targeted only under --independent-errors.
+            # Under the default fail test they lowered power where the scan alone
+            # flagged (validation/results/experiments/anchor_targeting); under
+            # independent errors they raised it.
+            breaks = True if args.independent_errors else None
+            report = validate_key(df, key, args.time, policy=_policy_for(breaks))
+            scores, note = suspicion_from(report, ids)
             source = CONTAMINATION_FIT
         return draw_anchor(
             df,
@@ -469,12 +639,44 @@ def _draw(args: argparse.Namespace):
             source_error=args.source_error,
             data_sha256=sha256_of(args.data),
             independent_errors=args.independent_errors,
+            source_card=card,
+            source_card_path=args.source_card,
+            source_card_use=_card_use(args),
         )
     except FileNotFoundError as exc:
         raise SystemExit(f"paneldx: no such file: {exc.filename}") from None
     except (KeyError, TypeError, ValueError) as exc:
         msg = exc.args[0] if exc.args else exc
         raise SystemExit(f"paneldx: {msg}") from exc
+
+
+def _card_use(args: argparse.Namespace):
+    """Where --source-card is used, from --card-population and --card-rule-hash, or None."""
+    from .sources import CardUse
+
+    population = getattr(args, "card_population", None)
+    rule_hash = getattr(args, "card_rule_hash", None)
+    if population is None or rule_hash is None:
+        return None
+    return CardUse(population=population, rule_hash=rule_hash)
+
+
+def _card_for(args: argparse.Namespace):
+    """The source card, read and checked against --source-error before anything else runs."""
+    if args.source_card is None:
+        return None
+    from .sources import SourceCardError, load_card, rates_from_card
+
+    try:
+        card = load_card(args.source_card)
+        rates_from_card(card, args.source_error, use=_card_use(args))
+    except FileNotFoundError:
+        raise SystemExit(f"paneldx: no such source card: {args.source_card}") from None
+    except SourceCardError as exc:
+        raise SystemExit(f"paneldx: refusing the source error: {exc}") from None
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SystemExit(f"paneldx: could not read the source card: {exc}") from None
+    return card
 
 
 def _run_anchor(args: argparse.Namespace) -> int:
@@ -505,6 +707,15 @@ def _explain_anchor(anchor, args: argparse.Namespace, out: Path, sheet: Path) ->
         f"most suspicious first"
     )
     print(f"suspicion: {anchor.score_note}")
+    if anchor.source_card:
+        card = anchor.source_card
+        print(
+            f"source error from card {card['card_id']} ({card['summary']}): false alarms "
+            f"up to {anchor.false_alarm_rate:.3f}, misses up to {anchor.miss_rate:.3f}. "
+            f"These are {1 - card['delta']:.0%} upper bounds: on IDs the card was not "
+            f"measured on, a correct key fails with probability at most "
+            f"alpha + {card['delta']:g} = {anchor.alpha + card['delta']:g}"
+        )
     print(
         "\nLook each ID up in the system that issued it. In the answer column write "
         "'same' if all its rows here belong to one entity, 'different' if they do not, "
@@ -533,6 +744,8 @@ def main(argv: list[str] | None = None) -> int:
     _add_anchor_args(
         sub.add_parser("anchor", help="draw IDs to look up in the system that issued them")
     )
+    packs = sub.add_parser("packs", help="list the domain packs, or one pack's rules")
+    packs.add_argument("name", nargs="?", default=None, help="a pack to describe")
 
     args = parser.parse_args(argv)
     if args.command == "audit":
@@ -541,6 +754,8 @@ def main(argv: list[str] | None = None) -> int:
         return _run_review(args)
     if args.command == "anchor":
         return _run_anchor(args)
+    if args.command == "packs":
+        return _run_packs(args)
     parser.error(f"unknown command {args.command!r}")
     return 2
 

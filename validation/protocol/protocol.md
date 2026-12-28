@@ -1,6 +1,6 @@
 # Validation protocol
 
-**Protocol version 3.33.3 — frozen 2026-09-04. Baseline: paneldx 0.4.0.**
+**Protocol version 3.35.2 — frozen 2026-09-04. Baseline: paneldx 0.4.0.**
 
 Machine-readable form: [protocol.json](protocol.json). Dataset facts:
 [datasets.json](../manifests/datasets.json).
@@ -296,6 +296,14 @@ Defined formally in `protocol.json` under `primary_metrics`.
 **Key discovery (planned, 0.6.x):** `top_1_key_recovery`,
 `top_3_key_recovery`, `equivalent_partition_recovery`.
 
+*Note, 2026-12-01.* These three were measured on the development panels and
+on synthetic panels under a plan committed before the run, with refusal and
+false discovery on the same panels with the key removed:
+`validation/results/experiments/discovery/` (plan.md, summary.md). Development
+data only; not an amendment, and nothing above is changed by it.
+A second run after fixes (plan_v2.md, v2/summary.md) re-measured them on the
+development panels and, as a confirmation set, on the calibration panels.
+
 `false_acceptance_rate` is the `unsafe_acceptance_rate` of section 4, and
 `inconclusive_rate` is read off the same four counts. Neither is published
 without them.
@@ -537,6 +545,10 @@ it and a record differ, the record governs.
 | 3.33.1 | 2026-11-29 | | no | Result: Census source held every gate; two UN sources exceeded their stated error. |
 | 3.33.2 | 2026-11-29 | errata | yes | Ten recorded-figure corrections; simulation and real-source re-run under the frozen rule. |
 | 3.33.3 | 2026-11-30 | redaction | yes | Names of a person and a tool, a private file and a Kaggle account removed from public records; one results header corrected. No figure, rule or verdict changed. |
+| 3.34.0 | 2026-11-29 | minor | no | `held_out_3` registered for the 0.7.0 locked test: nine panels, three with official second sources; nothing run on them. Entered 2026-12-08. |
+| 3.35.0 | 2026-12-08 | minor | no | The 0.7.0 locked test on `held_out_3` frozen before the split is opened: three pack arms, a 60-ID source card per second-source panel, gates H1-H4, G1, G2, G4 with predictions. |
+| 3.35.1 | 2026-12-09 | execution | yes | The first `held_out_3` run produced no result (three jobs hit Kaggle's 12-hour limit, one stopped on an unusable source card). Runner fixed: an unusable card is recorded as the plan says, units are saved as they finish, 20 shards. Plan, gates and predictions unchanged. |
+| 3.35.2 | 2026-12-10 | redaction | yes | Pre-release review of 0.7.0: a Kaggle account, home-directory paths, a private file and a tool name removed from public records; a note that held_out_3's Stage 1 environment files describe the merge machine. No figure, rule or verdict changed. |
 
 ### Amendments
 
@@ -1475,7 +1487,7 @@ merge, 54% late window, 8% split, 0% partial.
 
 ## Amendment 3.30.9 — review corrections, 2026-09-20
 
-The user's instruction to perform the reviewed fixes reopens the method freeze
+The maintainer's instruction to perform the reviewed fixes reopens the method freeze
 above. No release gate or threshold is relaxed. Whole-history benchmark anchors
 now explicitly use history scope; previous pair-scoped runs cannot establish
 anchor efficacy. A nonsignificant linkage test now produces an inconclusive
@@ -1857,3 +1869,207 @@ result was recomputed.
 `validation/results/held_out_2/plan.json` (fingerprinted in the
 preregistration) and `validation/results/held_out_2/amendment_3.33.0_draft.md`
 are left as they are.
+
+## 3.34.0 — held_out_3 registered (2026-11-29)
+
+*Entered into the protocol on 2026-12-08, unchanged from the draft committed with the registration. The
+binding record is the `held_out_3` entries of `validation/manifests/datasets.json`
+(manifest 1.5.0) and `validation/held_out_3/registration.md`, committed before
+any 0.7 code ran on any data.*
+
+0.7.0 is LLM-free: it adds curated domain packs (declared invariants, counters
+and orderings for clinical, finance, geography and education/HR panels), source
+cards with a measured source error, and a shape-aware lookup rule. Its locked
+test needs panels nobody in this project has used, registered before any of that
+code exists. This amendment registers them. It sets no gate, threshold or
+prediction; those come in the 0.7.0 freeze amendment, which may not change the
+panel list.
+
+**The split.** A new role, `held_out_3`, holds nine panels:
+
+| Panel | Family | Domain | Shape | Second source |
+|---|---|---|---|---|
+| `faostat_crops` | `faostat` | geography | 994 country-crop pairs x 12 years (2012-2023) | USDA FAS PSD |
+| `nces_ccd_wa` | `nces_ccd` | education | 345 Washington LEAs x 6 school years (2016-2021) | WA OSPI enrollment |
+| `fdic_banks` | `fdic_call_reports` | finance | 6,339 institutions x 10 year-ends (2015-2024) | FFIEC CDR call reports |
+| `cms_nursing_homes` | `cms_nursing_home_compare` | clinical | 15,814 CCNs x 7 December snapshots (2019-2025) | none |
+| `eicu_demo_labs` | `physionet_eicu_crd_demo` | clinical | 2,408 ICU stays x lab offsets | none |
+| `ncua_credit_unions` | `ncua_call_reports` | finance | 5,431 credit unions x 6 December cycles (2019-2024) | none |
+| `irs_soi_county` | `irs_soi_county_income` | geography | 2,905 counties x 8 tax years (2015-2022), balanced | none |
+| `ipeds_institutions` | `ipeds` | education | 8,670 institutions x 9 years (2015-2023) | none |
+| `gss_panel_2010` | `gss_panel` | education/HR | 2,044 respondents x 3 waves (2010-2014) | none |
+
+Each entry records the prepared file's SHA-256 and shape, the SHA-256 of every
+raw input and second-source file, the licence, the family, the domain and the
+entity universe. The panels are built by `scripts/prepare_heldout3.py` from the
+recorded raw files (built twice; byte-identical). They are never fetched: the
+fetcher refuses the role whatever flags it is given, no benchmark profile selects
+it, `cases.py` refuses to plan or load it (by role and by file digest), and the
+0.6.0 locked runner and the real-source harness refuse it. Only the 0.7.0 locked
+runner, under a plan committed beforehand, will open it.
+
+**Families.** All twelve families (nine panels, three second sources) are new:
+none is used by any other split, by an excluded candidate, or as a second source
+of 3.32.1 or 3.33.0. No panel was chosen for a documented ID break: FAOSTAT
+starts after the last country split (2011), and the county panel leaves out the
+four states whose county codes changed in or next to its years. Those breaks
+belong to the natural-experiments study.
+
+**Exclusions.** The split is excluded from LLM training and development for
+0.7.0 and 0.8.0 (`validation/held_out_3/llm_training_exclusion.json`, enforced by
+`validation/llm_training_guard.py` and `scripts/check_training_leakage.py`), from
+the prevalence study, and from the natural-experiments study. Every entry says so
+in `excluded_from`.
+
+**Substitutions.** The RAND HRS file (registration required, no redistribution),
+California's enrollment files (the site refuses scripted downloads; Washington is
+used instead), Eurostat NUTS-2 (geography recodings), the Federal Reserve LBR
+(large banks only) and the SEC financial statement data (recycled security
+identifiers) were considered and not registered; all are in
+`excluded_candidates`. No ticker- or CUSIP-keyed panel is in the split. If a raw
+file no longer matches its digest at the locked run, the panel is dropped and
+the drop reported; nothing is added.
+
+**Seen before registration.** File structure, column names, code lists, row
+counts, prepared shapes and missing counts. By accident: one FDIC API row with
+its digits masked, and the identifier row of one bank in a second-source CDR file
+(no financial value). No panel value was compared with any second-source value,
+and nothing — paneldx, the harnesses or any model — was run on any of these
+panels. The full list is in `registration.md`.
+
+## 3.35.0 — the 0.7.0 locked test on held_out_3 (2026-12-08)
+
+*Committed before the split is opened. The binding record is
+`validation/held_out_3/plan.json`, run by `validation/harness/locked_070.py`
+with the second sources of `validation/harness/heldout3_sources.py`; the code
+digest is fixed in `validation/held_out_3/freeze.json`. The panel list is the
+one 3.34.0 registered, unchanged.*
+
+**Stage 1.** The benchmark of `cases.py` on all nine panels, development
+profile (seeds 0-9, 3 shuffles, every level), in three arms on identical cases:
+no pack (0.7.0's default), `packs="auto"`, and each panel's domain pack named.
+Each panel's documented key is also checked under every arm, with
+`suggest_packs`, and a numeric-only view (every name removed) is checked under
+`packs="auto"`.
+
+**Stage 2.** On `fdic_banks` (FFIEC call reports), `nces_ccd_wa` (OSPI
+enrollment) and `faostat_crops` (USDA PSD), the source error is measured the
+way the guide tells users to: a source card on 60 random in-scope IDs
+(one-sided Clopper-Pearson, delta 0.01). The anchor's fail test then runs on
+the remaining IDs at the card's bound, in the 3.33.0 cells, at budgets
+10/20/30, through `paneldx.anchor.draw_anchor` with no scores and with the
+CLI's default scores.
+
+**Gates and predictions** (from the freeze draft, section 3.3, written before
+the runner existed):
+
+- **H1:** packs raise no warn on a correct key (Wilson lower bound at most 0.05
+  per panel and arm), and never fail one. *Predicted met.*
+- **H2:** the named arm cuts pass-on-a-broken-key by at least 10 points on the
+  panels where it applies a rule. *Predicted met, on two panels only.*
+- **H3:** the inconclusive share per arm is reported, not gated. *Predicted to
+  fall by less than 5 points.*
+- **H4:** no confident wrong pack suggestion, and none on a numeric-only view.
+  *Predicted met.*
+- **G1:** the card's bound holds on the other IDs: the clean-key false fail has
+  a Wilson lower bound at most 0.05. *Predicted met on FDIC and NCES, at risk on
+  FAOSTAT.*
+- **G2:** 20% partial and late-window damage is caught at least half the time at
+  budget 30. *Predicted met on FDIC, not on FAOSTAT.*
+- **G4:** Gate A on arm none. *Predicted not green.*
+
+The run happens once and is published as found. No threshold, tolerance, arm,
+seed, gate or crosswalk changes after a result is seen. A `paneldx/` defect
+found in the run spends the split, and its results become development results.
+
+## 3.35.1 — how the held_out_3 run is executed (2026-12-09)
+
+*Written after the first attempt, which produced no result. Nothing the test
+measures, no gate, threshold, seed, arm, cell or prediction changes; the plan
+of units and its digest (`plan_sha256` f9b32b1e…) are the same.*
+
+**What happened.** The four Kaggle jobs of 3.35.0 started on 2026-12-08 at
+about 15:20 UTC, each with 2,691 units on four workers. A job writes its
+results only when every unit is done. Jobs 1, 2 and 4 reached Kaggle's 12-hour
+limit and were stopped; nothing was written. Job 3 stopped after 11.5 hours
+with `ValueError: source_error must be in [0, 0.5)`: the runner passed one
+Stage 2 panel's card bound, which was 0.5 or more, to `draw_anchor`.
+
+**What was seen.** Only the job logs: the command, the unit count, that error
+message and the run times. No unit result, card count, verdict or rate was
+seen. The error says that one of the three Stage 2 cards is unusable
+(`paneldx.sources.MAX_USABLE_RATE`); it does not say which.
+
+**Why it is the runner, not paneldx.** `draw_anchor` refusing a source error
+of one half or more is paneldx working as documented. `plan.json` already
+says what an unusable card means (G1 "violated if … or the card unusable");
+the runner did not implement that case. The rule that a `paneldx/` defect
+spends the split does not apply, and no `paneldx/` file changes.
+
+**Changes, all in `validation/harness/locked_070.py`:**
+
+1. A Stage 2 unit whose card is unusable is recorded as
+   `skipped: card_unusable` and runs no anchor. G1 is then not met for that
+   panel, as `plan.json` says, and G2 is reported as not evaluable.
+2. Each unit's result is appended to a file as it finishes, so a stopped job
+   keeps what it did.
+3. `--deadline-hours`: after it, no unit starts and the job ends without a
+   shard file. A shard file still needs every unit, and the merge still
+   needs every unit exactly once, from one code digest.
+4. The run uses 20 shards (unit index mod 20) with an 11-hour deadline. Shard
+   k of 20 holds the same units whatever else runs; if one stops, it is
+   re-run as shards k and k + 20 of 40.
+
+The run is again once and published as found. The new code digest and the
+unchanged plan and bundle digests are in `validation/held_out_3/freeze.json`.
+
+## 3.35.2 — 0.7.0 pre-release review: privacy redactions (2026-12-10)
+
+Before the 0.7.0 release the public record was checked again, as for 0.6.0
+(3.33.3), for names of people and tools, private files, personal accounts and
+home directories. Each item below was replaced in place. No figure, rule,
+threshold, seed or verdict changed, and no result was recomputed. `paneldx/`
+is byte-identical to the freeze (8a92e01). The held_out_3 digest (`paneldx/`,
+`validation/harness/`, `validation/manifest.py`; `ef58ef0d…`) and the
+prevalence half-A digest (`paneldx/` and `scripts/prevalence/run_half.py`;
+`c2d6f299…`) still match. The natural-experiments digest (`b1a1624d…`) covers
+all of `scripts/` as well, so it matches 8a92e01 only: it had already moved
+before this review, when the held_out_3 runner (51dc59b, 737a52a, e7e4ac4) and
+the prevalence audit stage (42ad678) were added, and the edits to `scripts/`
+below move it again. Its runner refuses any other checkout; a re-run starts
+from 8a92e01.
+
+1. **`scripts/prevalence/kaggle_s3/`** (`kernel-metadata.json`,
+   `paneldx-prevalence-s3.py`, `s3_driver.py`). The Kaggle account that owned
+   the S3 notebook and its private datasets became a placeholder,
+   `KAGGLE_USER`, held in one `OWNER` constant per script. The notebook ran
+   before this change and does not run again.
+2. **`validation/prevalence/criteria.md`, S3.7.** The same account was removed
+   from the notebook's name; the notebook is still described as private.
+3. **`validation/held_out_3/registration.md`, "What changed while
+   registering".** The path of an untracked planning file, which named a tool,
+   became "a private maintainer's note, not part of the repository"; "the
+   user" became "the maintainer".
+4. **`validation/protocol/protocol.md`, amendment 3.30.9.** "The user's
+   instruction" became "The maintainer's instruction".
+5. **`validation/results/experiments/counters/` (`plan.json`, `run.json`),
+   `rank_lock/` (`plan.json`, `plan.md`) and `row_index/plan.json`.** A
+   home-directory repository root was removed, leaving repository-relative
+   paths (`tests/validation/data`). The checksums the records hold are of the
+   data files and are unchanged.
+6. **`validation/results/held_out_3/v0.7.0/findings.md`.** A paragraph states
+   where the run happened. The three `stage1/*/environment.json` files were
+   written by the merge step and describe the merging machine (macOS, numpy
+   2.5.5, pandas 3.1.2); every unit ran on Kaggle (Linux, Python 3.13.18, numpy
+   2.1.3, pandas 2.3.3), as `stage2/results.json` `meta.environments` records
+   for all 20 shards. The environment files are left as written.
+7. **`protocol.json`, `held_out_3_status`.** "frozen; first attempt produced no
+   result; re-run under protocol 3.35.1" became the run's date, protocol, code
+   digest and results folder, and "spent", as `held_out_2_status` reads.
+8. **`validation/results/held_out_3/v0.7.0/shards/`.** The 20 shard files the
+   merge read are added, as `held_out_2/v0.6.0/shards/` was; re-merging them
+   gives identical cases and gates.
+
+The protocol version is stamped in `protocol.md`, `protocol.json`,
+`validation/manifests/datasets.json` (which still read 3.33.3, so
+`scripts/check_validation_setup.py` failed) and `experiments-0.6.0.json`.

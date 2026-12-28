@@ -1,0 +1,248 @@
+{
+  "experiment": "counters",
+  "title": "Cumulative-counter detection (detect_counters): development and calibration evaluation, written before the run",
+  "written": "2026-12-01",
+  "status": "written and committed before validation/harness/counters_eval.py exists and before detect_counters has been run on any panel for this experiment",
+  "code_under_test": {
+    "function": "paneldx.traps.detect_counters / _score_counter",
+    "rule": "a numeric column, not the key, the time column or the audit target, with no negative value, with at least TrapPolicy.minimum_steps (20) finite within-entity steps between distinct periods, is a counter when the share of those steps that move (step != 0) is at least 0.5 (the literal `moves < 0.5`) and the share that decrease (step < 0) is at most TrapPolicy.counter_decrease_rate (0.05)",
+    "where_it_runs": "every audit() whose chosen key is `pass` (or `warn` with allow_weak_key); a non-empty CounterReport.counters adds the `counters` finding at `warn`",
+    "exit_code_note": "paneldx/cli.py maps PASS and WARN both to exit 0 and status.PRIORITY ranks INCONCLUSIVE above WARN, so the `counters` finding can move AuditResult.worst from pass to warn but cannot change the CLI exit code. The plan therefore measures AuditResult.worst (the JSON and HTML report status) and records the exit code beside it.",
+    "behaviour_change": "none; this experiment does not modify paneldx"
+  },
+  "definition": {
+    "counter": "A column whose documented construction is a running total within the entity: the cumulative sum, over the entity's periods, of a non-negative per-period flow (events, units, amounts). By construction it can fall only through a reset or a correction.",
+    "not_counters": "Levels and stocks that also have outflows (capital stock net of depreciation, population: births, deaths and migration), prices and price indices, income and GDP, rates and shares, per-period flows, logs of any of these, categorical codes, deterministic functions of time (age), row indices.",
+    "primary_label": "binary: cumulative true or false, fixed below from documentation only",
+    "secondary_analysis": "descriptive only: the same metrics with columns of kind `stock` and `time_trend` removed from the negatives, because a reader might call an accumulated stock or an age 'cumulative'. The decision rule uses the primary labels."
+  },
+  "data": {
+    "roles": ["development", "calibration"],
+    "directory": "tests/validation/data",
+    "check": "sha256 of each file against validation/manifests/datasets.json before it is read; held_out_3 bytes refused as everywhere (validation.harness.cases.load_panel)",
+    "never_opened": ["held_out", "held_out_2", "held_out_3", "external", "case_study", "prevalence", "kaggle"],
+    "frames": {
+      "harness": "validation.harness.cases.load_panel (manifest drop_columns removed: `rownames` on the ten Rdatasets files)",
+      "raw": "pd.read_csv of the file exactly as downloaded, which is what `paneldx audit FILE` reads; differs from harness only by `rownames` on the ten Rdatasets files"
+    },
+    "panels": {
+      "development": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load"],
+      "calibration": ["cigar", "crime", "laborsupply", "parity", "snmesp", "sumhes"]
+    }
+  },
+  "labels": {
+    "sources": "Rdatasets documentation pages for plm (https://vincentarelbundock.github.io/Rdatasets/doc/plm/<Name>.html, Format sections, read 2026-12-01), the manifest's correct_key_evidence, and the docstrings of scripts/prepare_beijing_air_quality.py, scripts/prepare_online_retail_ii.py and scripts/prepare_electricity_load.py. Labels were fixed from these texts and the column names and dtypes alone, before any column's within-entity behaviour was computed.",
+    "documented_counters_found": 0,
+    "note": "No column of the thirteen panels is documented as a running total. Recall therefore cannot be measured on real data; it is measured on the synthetic panels. On real data every flagged column is a false warn, so real-panel precision is 0 whenever anything is flagged and undefined otherwise.",
+    "kinds": {
+      "flow": "a per-period quantity (investment, sales, output, a month's invoices)",
+      "stock": "an accumulated level with outflows (capital stock, population, stock of cars)",
+      "trending_level": "a price, price index, income, wage or product level that tends to grow",
+      "rate": "a rate, share, ratio, probability or per-capita intensity",
+      "measurement": "a physical reading (concentration, temperature, load)",
+      "log": "the logarithm of one of the above (kind of the underlying quantity in `of`)",
+      "code": "a categorical code stored as a number",
+      "time_trend": "a deterministic function of the period (age)",
+      "count_per_period": "a count of something within the period, not carried across periods",
+      "constant": "documented as fixed at one date",
+      "row_index": "the Rdatasets row number, present only in the raw file"
+    },
+    "columns": {
+      "grunfeld": {
+        "inv": {"cumulative": false, "kind": "flow", "doc": "gross Investment"},
+        "value": {"cumulative": false, "kind": "trending_level", "doc": "value of the firm"},
+        "capital": {"cumulative": false, "kind": "stock", "doc": "stock of plant and equipment"}
+      },
+      "emplUK": {
+        "sector": {"cumulative": false, "kind": "code", "doc": "the sector of activity"},
+        "emp": {"cumulative": false, "kind": "stock", "doc": "employment"},
+        "wage": {"cumulative": false, "kind": "trending_level", "doc": "wages"},
+        "capital": {"cumulative": false, "kind": "stock", "doc": "capital"},
+        "output": {"cumulative": false, "kind": "flow", "doc": "output"}
+      },
+      "produc": {
+        "region": {"cumulative": false, "kind": "code", "doc": "the region"},
+        "pcap": {"cumulative": false, "kind": "stock", "doc": "public capital stock"},
+        "hwy": {"cumulative": false, "kind": "stock", "doc": "highway and streets (component of public capital stock)"},
+        "water": {"cumulative": false, "kind": "stock", "doc": "water and sewer facilities (component of public capital stock)"},
+        "util": {"cumulative": false, "kind": "stock", "doc": "other public buildings and structures (component of public capital stock)"},
+        "pc": {"cumulative": false, "kind": "stock", "doc": "private capital stock"},
+        "gsp": {"cumulative": false, "kind": "trending_level", "doc": "gross state product"},
+        "emp": {"cumulative": false, "kind": "stock", "doc": "labor input measured by the employment in non-agricultural payrolls"},
+        "unemp": {"cumulative": false, "kind": "rate", "doc": "state unemployment rate"}
+      },
+      "gasoline": {
+        "lgaspcar": {"cumulative": false, "kind": "log", "of": "rate", "doc": "logarithm of motor gasoline consumption per car"},
+        "lincomep": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "logarithm of real per-capita income"},
+        "lrpmg": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "logarithm of real motor gasoline price"},
+        "lcarpcap": {"cumulative": false, "kind": "log", "of": "stock", "doc": "logarithm of the stock of cars per capita"}
+      },
+      "cigar": {
+        "price": {"cumulative": false, "kind": "trending_level", "doc": "price per pack of cigarettes"},
+        "pop": {"cumulative": false, "kind": "stock", "doc": "population"},
+        "pop16": {"cumulative": false, "kind": "stock", "doc": "population above the age of 16"},
+        "cpi": {"cumulative": false, "kind": "trending_level", "doc": "consumer price index (1983=100)"},
+        "ndi": {"cumulative": false, "kind": "trending_level", "doc": "per capita disposable income"},
+        "sales": {"cumulative": false, "kind": "flow", "doc": "cigarette sales in packs per capita"},
+        "pimin": {"cumulative": false, "kind": "trending_level", "doc": "minimum price in adjoining states per pack of cigarettes"}
+      },
+      "crime": {
+        "crmrte": {"cumulative": false, "kind": "rate", "doc": "crimes committed per person"},
+        "prbarr": {"cumulative": false, "kind": "rate", "doc": "'probability' of arrest"},
+        "prbconv": {"cumulative": false, "kind": "rate", "doc": "'probability' of conviction"},
+        "prbpris": {"cumulative": false, "kind": "rate", "doc": "'probability' of prison sentence"},
+        "avgsen": {"cumulative": false, "kind": "rate", "doc": "average sentence, days"},
+        "polpc": {"cumulative": false, "kind": "rate", "doc": "police per capita"},
+        "density": {"cumulative": false, "kind": "rate", "doc": "people per square mile"},
+        "taxpc": {"cumulative": false, "kind": "rate", "doc": "tax revenue per capita"},
+        "pctmin": {"cumulative": false, "kind": "constant", "doc": "percentage minority in 1980"},
+        "wcon": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in construction"},
+        "wtuc": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in transportation, utilities, communications"},
+        "wtrd": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in wholesale and retail trade"},
+        "wfir": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in finance, insurance and real estate"},
+        "wser": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in service industry"},
+        "wmfg": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in manufacturing"},
+        "wfed": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in federal government"},
+        "wsta": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in state government"},
+        "wloc": {"cumulative": false, "kind": "trending_level", "doc": "weekly wage in local government"},
+        "mix": {"cumulative": false, "kind": "rate", "doc": "offence mix: face-to-face/other"},
+        "pctymle": {"cumulative": false, "kind": "rate", "doc": "percentage of young males (between ages 15 to 24)"},
+        "lcrmrte": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of crimes committed per person"},
+        "lprbarr": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of 'probability' of arrest"},
+        "lprbconv": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of 'probability' of conviction"},
+        "lprbpris": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of 'probability' of prison sentence"},
+        "lavgsen": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of average sentence, days"},
+        "lpolpc": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of police per capita"},
+        "ldensity": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of people per square mile"},
+        "lwcon": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in construction"},
+        "lwtuc": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in transportation, utilities, communications"},
+        "lwtrd": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in wholesale and retail trade"},
+        "lwfir": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in finance, insurance and real estate"},
+        "lwser": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in service industry"},
+        "lwmfg": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in manufacturing"},
+        "lwfed": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in federal government"},
+        "lwsta": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in state government"},
+        "lwloc": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of weekly wage in local government"},
+        "lpctymle": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of percentage of young males (between ages 15 to 24)"},
+        "lpctmin": {"cumulative": false, "kind": "log", "of": "constant", "doc": "log of percentage minority in 1980"},
+        "ltaxpc": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of tax revenue per capita"},
+        "lmix": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log of offence mix: face-to-face/other"}
+      },
+      "laborsupply": {
+        "lnhr": {"cumulative": false, "kind": "log", "of": "flow", "doc": "log of annual hours worked"},
+        "lnwg": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of hourly wage"},
+        "kids": {"cumulative": false, "kind": "stock", "doc": "number of children"},
+        "age": {"cumulative": false, "kind": "time_trend", "doc": "age"},
+        "disab": {"cumulative": false, "kind": "code", "doc": "bad health"}
+      },
+      "parity": {
+        "ls": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log spot exchange rate vs. USD"},
+        "lp": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log price level"},
+        "is": {"cumulative": false, "kind": "rate", "doc": "short term interest rate"},
+        "il": {"cumulative": false, "kind": "rate", "doc": "long term interest rate"},
+        "ld": {"cumulative": false, "kind": "log", "of": "rate", "doc": "log price differential vs. USA"},
+        "uis": {"cumulative": false, "kind": "rate", "doc": "U.S. short term interest rate"},
+        "uil": {"cumulative": false, "kind": "rate", "doc": "U.S. long term interest rate"}
+      },
+      "snmesp": {
+        "n": {"cumulative": false, "kind": "log", "of": "stock", "doc": "log of employment"},
+        "w": {"cumulative": false, "kind": "log", "of": "trending_level", "doc": "log of wages"},
+        "y": {"cumulative": false, "kind": "log", "of": "flow", "doc": "log of real output"},
+        "i": {"cumulative": false, "kind": "log", "of": "flow", "doc": "log of intermediate inputs"},
+        "k": {"cumulative": false, "kind": "log", "of": "stock", "doc": "log of real capital stock"},
+        "f": {"cumulative": false, "kind": "flow", "doc": "real cash flow"}
+      },
+      "sumhes": {
+        "pop": {"cumulative": false, "kind": "stock", "doc": "country's population (in thousands)"},
+        "gdp": {"cumulative": false, "kind": "trending_level", "doc": "real GDP per capita (in 1985 US dollars)"},
+        "sr": {"cumulative": false, "kind": "rate", "doc": "saving rate (in percent)"}
+      },
+      "beijing_air_quality": {
+        "hours_observed": {"cumulative": false, "kind": "count_per_period", "doc": "the count of hours that contributed to the day (prepare script docstring)"},
+        "PM2.5": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "PM10": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "SO2": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "NO2": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "CO": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "O3": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "TEMP": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "PRES": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "DEWP": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"},
+        "RAIN": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly precipitation readings; not carried across days"},
+        "WSPM": {"cumulative": false, "kind": "measurement", "doc": "daily mean of hourly readings"}
+      },
+      "online_retail_ii": {
+        "invoices": {"cumulative": false, "kind": "count_per_period", "doc": "distinct invoices in the customer-month"},
+        "line_items": {"cumulative": false, "kind": "count_per_period", "doc": "invoice lines in the customer-month"},
+        "units": {"cumulative": false, "kind": "flow", "doc": "sum of Quantity in the customer-month"},
+        "revenue": {"cumulative": false, "kind": "flow", "doc": "sum of revenue in the customer-month"},
+        "distinct_products": {"cumulative": false, "kind": "count_per_period", "doc": "distinct StockCode in the customer-month"}
+      },
+      "electricity_load": {
+        "kwh": {"cumulative": false, "kind": "flow", "doc": "what it consumed in the month"},
+        "peak_kw": {"cumulative": false, "kind": "measurement", "doc": "its highest quarter-hour"},
+        "min_kw": {"cumulative": false, "kind": "measurement", "doc": "its lowest quarter-hour"},
+        "variability": {"cumulative": false, "kind": "rate", "doc": "spread of its readings about its own mean, relative to that mean"},
+        "night_share": {"cumulative": false, "kind": "rate", "doc": "fraction of consumption drawn between midnight and 06:00"},
+        "weekend_ratio": {"cumulative": false, "kind": "rate", "doc": "mean weekend rate over mean weekday rate"}
+      }
+    },
+    "raw_only": {
+      "rownames": {"cumulative": false, "kind": "row_index", "panels": ["grunfeld", "emplUK", "produc", "gasoline", "cigar", "crime", "laborsupply", "parity", "snmesp", "sumhes"], "doc": "row number added by the Rdatasets CSV export; the manifest drops it (drop_columns)"}
+    }
+  },
+  "synthetic": {
+    "generator": "validation/harness/counters_eval.py::synthetic_panel(config, seed), numpy.random.default_rng([config_index, seed]); integer key `id`, integer period `t` = 2000, 2001, ...; balanced; no missing values",
+    "configs": {
+      "long": {"entities": 50, "periods": 20},
+      "short": {"entities": 200, "periods": 6}
+    },
+    "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+    "entity_scale": "s_i = exp(U(0, 4.6)) per entity (about a hundredfold spread), shared by the columns that have a scale",
+    "start": "every planted counter starts at c0_i = (mean flow of entity i) x U(0, 50), so entities enter with prior history",
+    "planted_counters": {
+      "cum_poisson_10": {"in_scope": true, "flow": "Poisson(10)"},
+      "cum_poisson_1": {"in_scope": true, "flow": "Poisson(1): non-zero in 63% of steps"},
+      "cum_poisson_0.3": {"in_scope": false, "flow": "Poisson(0.3): non-zero in 26% of steps, below the 0.5 movement share by construction"},
+      "cum_lognormal_low": {"in_scope": true, "flow": "s_i x LogNormal(0, 0.25): low volatility"},
+      "cum_lognormal_high": {"in_scope": true, "flow": "s_i x LogNormal(0, 1.5): high volatility"},
+      "cum_zero_inflated_40": {"in_scope": true, "flow": "0 with probability 0.4, else s_i x LogNormal(0, 1)"},
+      "cum_zero_inflated_70": {"in_scope": false, "flow": "0 with probability 0.7, else s_i x LogNormal(0, 1): non-zero in 30% of steps"},
+      "cum_corrected_2": {"in_scope": true, "flow": "s_i x LogNormal(0, 1); in 2% of steps (Bernoulli) the running total is instead reduced by 10% (a correction)"},
+      "cum_corrected_10": {"in_scope": false, "flow": "as above with 10% of steps corrected: above the 5% decrease allowance by construction"}
+    },
+    "in_scope_definition": "a planted counter whose flow is non-zero in at least half of steps and which decreases in at most 5% of steps by construction; the detector's documented scope (docs/limitations.md#counters)",
+    "hard_negatives": {
+      "population": {"kind": "stock", "process": "P_t = P_{t-1} exp(g_i + e), P_0 = 1000 s_i, g_i ~ N(0.012, 0.006), e ~ N(0, 0.004)"},
+      "price_index": {"kind": "trending_level", "process": "P_t = P_{t-1} exp(pi_t + e), P_0 = 100, pi_t ~ N(0.035, 0.02) shared by all entities in a period, e ~ N(0, 0.005)"},
+      "nominal_gdp": {"kind": "trending_level", "process": "Y_t = Y_{t-1} exp(N(0.06, 0.03)), Y_0 = 1000 s_i"},
+      "real_gdp_pc": {"kind": "trending_level", "process": "Y_t = Y_{t-1} exp(N(0.02, 0.03)), Y_0 = 10000"},
+      "capital_stock": {"kind": "stock", "process": "K_t = 0.92 K_{t-1} + I_t, I_t = s_i LogNormal(0, 0.5), K_0 = 5 s_i (below its steady state of about 14 s_i, so it mostly grows)"},
+      "level_drift": {"kind": "trending_level", "process": "100 s_i + cumulative sum of N(1, 1) x s_i (a random walk with drift equal to its step sd), floored at 0"},
+      "age": {"kind": "time_trend", "process": "a_i + (t - 2000), a_i uniform integer 18..60"}
+    },
+    "easy_negatives": {
+      "stationary_level": {"kind": "rate", "process": "50 s_i + AR(1) phi 0.8, innovation sd 5 s_i, floored at 0"},
+      "flow_poisson": {"kind": "flow", "process": "Poisson(5) per period"}
+    }
+  },
+  "metrics": {
+    "M1_recall": "flagged / planted counters in scope, pooled over both synthetic configs and all seeds, at shipped settings; also per family and per config, and over all planted counters (in and out of scope)",
+    "M2_hard_negative_false_warn_rate": "flagged / hard-negative columns (synthetic), pooled, at shipped settings; per family reported",
+    "M2b_easy_negative_false_warn_rate": "the same on the easy negatives",
+    "precision_synthetic": "TP / (TP + FP) over all synthetic columns; depends on the mix of columns, reported but not gated",
+    "M3_real_false_warns": "the labelled non-counter columns flagged by detect_counters with the documented key, at shipped settings, on the harness frames of all thirteen panels plus `rownames` on the ten raw files; listed by name. M3_rate = M3 / (labelled non-counter columns the detector actually tested, CounterReport.n_columns_tested, over the same frames). Rates are also given per role.",
+    "M3_secondary": "M3 with kinds `stock` and `time_trend` removed from the negatives (descriptive)",
+    "real_precision": "flagged documented counters / flagged columns on real data (0 or undefined, since none is documented)",
+    "M5_plain_audit": "for each of the thirteen raw files, `paneldx audit FILE --key <documented key> --time <documented time> --json OUT` (cli.main in process, nothing else passed): exit code, AuditResult.worst read from the JSON, whether the `counters` finding is present, and whether it is the only finding at `warn` or worse, that is the audit would read `pass` without it (`warn because of counters alone`). The same audit() call on the harness frame is reported beside it.",
+    "sweep": "development panels (harness and raw frames) and the synthetic panels only; calibration panels are not swept. counter_decrease_rate in {0, 0.01, 0.02, 0.05, 0.10, 0.20} x movement share in {0.3, 0.5, 0.7, 0.9}; minimum_steps in {10, 20, 40} at the shipped other two. The movement share is a literal in the code, so the sweep uses a re-implementation of _score_counter in the harness, which must reproduce detect_counters' flags exactly at (0.05, 0.5, 20) on every frame or the run stops. For each grid point: M1, M2, M3 on the development panels."
+  },
+  "decision": {
+    "binding_settings": "the shipped settings (counter_decrease_rate 0.05, movement share 0.5, minimum_steps 20); the sweep is descriptive and cannot change the decision or select a value",
+    "keep_on_and_warn": "M3 == 0 (no false warn on any labelled real non-counter, harness or raw) AND M2 <= 0.05 AND M1 >= 0.90. If met: the strict xfails for the counter capabilities in tests/unit/test_feature_status.py are removed.",
+    "informational_note": "not keep_on_and_warn, AND M1 >= 0.90 AND M3_rate <= 0.10. Recommendation: keep running by default but make the finding informational so it does not set AuditResult.worst (the exit code is already unaffected, see code_under_test.exit_code_note).",
+    "opt_in": "otherwise (M1 < 0.90 or M3_rate > 0.10). Recommendation: off by default, run only when asked.",
+    "either_way": "The counter capabilities move from experimental to development with this experiment as evidence. If keep_on_and_warn is not met, the strict xfails stay with a reason naming this result, and paneldx's behaviour is not changed by this work. thresholds.json: counter_decrease_rate and minimum_steps keep basis `unjustified` (no value is selected by a pre-written rule here); their notes cite the sweep.",
+    "real_precision_caveat": "Because no real column is documented as a counter, the real panels can only show false warns; M1 comes from synthetic data alone."
+  }
+}

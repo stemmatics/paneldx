@@ -1,0 +1,67 @@
+# Non-linear leakage screen: development benchmark
+
+Development data only. Selection rule and experiments: `validation/harness/nonlinear_leakage_dev.py`.
+
+## Lines the rule selects
+
+- fail line by panel size: {500: None, 1000: None, 2000: None, 5000: 0.945, 20000: 0.99}
+- minimum rows: 5000; fail line: 0.945; warning line: 0.86
+- shipped policy: fail 0.945, warn 0.86, minimum rows 5000
+
+## 1. Planted leaks (share of seeds caught)
+
+| form | tree_fail | tree_flag | linear_flag | tree_r2_min | forest_r2_min |
+|---|---|---|---|---|---|
+| bucket | 1.000 | 1.000 | 0.000 | 0.995 | 0.997 |
+| exponential | 1.000 | 1.000 | 0.000 | 0.997 | 1.000 |
+| interaction3 | 1.000 | 1.000 | 0.000 | 0.954 | 0.945 |
+| linear_sum | 1.000 | 1.000 | 1.000 | 0.995 | 0.996 |
+| log_square | 1.000 | 1.000 | 0.000 | 0.994 | 0.996 |
+| margin | 1.000 | 1.000 | 0.000 | 0.996 | 0.996 |
+| maximum | 1.000 | 1.000 | 0.000 | 0.995 | 0.999 |
+| piecewise | 1.000 | 1.000 | 0.000 | 0.993 | 0.997 |
+| product | 1.000 | 1.000 | 0.000 | 0.948 | 0.975 |
+| ratio | 1.000 | 1.000 | 0.000 | 0.996 | 0.996 |
+| saturation | 1.000 | 1.000 | 0.000 | 0.997 | 1.000 |
+| threshold | 1.000 | 1.000 | 0.000 | 0.991 | 1.000 |
+
+Below 5,000 rows every case is `inconclusive`: 100% of 180.
+
+## 2. Legitimate relationships (share flagged)
+
+| signal_share | fail | warn_or_fail | tree_r2_median | n |
+|---|---|---|---|---|
+| 0.500 | 0.000 | 0.000 | 0.345 | 50 |
+| 0.800 | 0.000 | 0.000 | 0.594 | 50 |
+| 0.900 | 0.000 | 0.000 | 0.723 | 50 |
+| 0.950 | 0.000 | 0.360 | 0.816 | 50 |
+
+## 3. Target fixed within each entity
+
+Flagged: 0% of 10; largest held-out R2 -0.166.
+
+## 4. Leak planted in a correctly keyed panel (audit)
+
+| form | seed | key_status | key_reason | tree_status | shipped_linear_status |
+|---|---|---|---|---|---|
+| no_leak | 0.000 | pass | supported | pass | pass |
+| ratio_leak | 0.000 | pass | supported | fail | pass |
+| no_leak | 1.000 | pass | supported | pass | pass |
+| ratio_leak | 1.000 | pass | supported | fail | pass |
+| no_leak | 2.000 | pass | supported | pass | pass |
+| ratio_leak | 2.000 | pass | supported | fail | pass |
+| no_leak | 3.000 | pass | supported | pass | pass |
+| ratio_leak | 3.000 | pass | supported | fail | pass |
+| no_leak | 4.000 | pass | supported | pass | pass |
+| ratio_leak | 4.000 | pass | supported | fail | pass |
+
+## 5. Development panels: every numeric column as the target
+
+44 targets; 4 flagged; 33 inconclusive (too few rows).
+
+| form | tree_status | tree_r2 | shipped_linear_status | top_contributor |
+|---|---|---|---|---|
+| online_retail_ii:line_items | fail | 0.981 | warn | distinct_products (1.85), invoices (0.01), revenue (0.00) |
+| online_retail_ii:distinct_products | fail | 0.977 | pass | line_items (1.99), units (0.01), invoices (0.00) |
+| electricity_load:kwh | fail | 0.986 | warn | peak_kw (1.72), variability (0.09), night_share (0.01) |
+| electricity_load:peak_kw | fail | 0.985 | warn | kwh (2.04), variability (0.10), night_share (0.01) |

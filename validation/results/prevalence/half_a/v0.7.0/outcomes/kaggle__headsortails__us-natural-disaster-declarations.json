@@ -1,0 +1,43 @@
+{
+ "id": "kaggle__headsortails__us-natural-disaster-declarations",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 59,
+  "periods": 3571,
+  "median_periods_per_entity": 71.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9830508474576272
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 68.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 58,
+  "coverage": 0.9999853982623932,
+  "duplicate_rate": 0.6817702845100105,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "geography",
+   "matched": {
+    "county_fips": "fips"
+   },
+   "confident": true
+  }
+ ],
+ "error": "TypeError: Cannot compare tz-naive and tz-aware timestamps",
+ "seconds": 3.9
+}

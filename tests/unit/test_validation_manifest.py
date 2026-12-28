@@ -151,6 +151,37 @@ def test_rejects_duplicate_dataset_ids():
     assert "duplicate dataset id: example" in check_manifest(manifest_of(first, second))
 
 
+@pytest.mark.parametrize(
+    "overrides",
+    [{"id": "prevalence_candidate"}, {"family_id": "prevalence_family"}, {"sha256": "c" * 64}],
+)
+def test_refuses_a_prevalence_study_candidate(tmp_path, overrides):
+    """A preregistered prevalence candidate cannot be put in the manifest by any route."""
+    registry = tmp_path / "llm_training_exclusion.json"
+    registry.write_text(
+        json.dumps(
+            {
+                "schema": "paneldx-llm-training-exclusion/1",
+                "datasets": [
+                    {
+                        "id": "prevalence_candidate",
+                        "family_id": "prevalence_family",
+                        "files": [{"name": "x.csv", "sha256": "c" * 64}],
+                    }
+                ],
+            }
+        )
+    )
+    dataset = public_dataset(**overrides)
+    assert schema.prevalence_conflicts([dataset], registry)
+    assert not schema.prevalence_conflicts([public_dataset()], registry)
+
+
+def test_no_manifest_dataset_is_a_prevalence_candidate():
+    datasets = json.loads(schema.MANIFEST.read_text())["datasets"]
+    assert schema.prevalence_conflicts(datasets) == []
+
+
 def test_rejects_duplicate_files():
     first = public_dataset()
     second = deepcopy(first)

@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__tushar5harma__aerosol-optical-depth-aod-of-african-countries",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

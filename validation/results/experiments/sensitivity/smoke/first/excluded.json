@@ -1,0 +1,758 @@
+[
+ {
+  "name": "KeyValidationPolicy.fail_discontinuous_share",
+  "basis": "experiment",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.warn_discontinuous_share",
+  "basis": "unjustified",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.fail_contaminated_low",
+  "basis": "unjustified",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.warn_contaminated_fraction",
+  "basis": "experiment",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.warn_contaminated_low",
+  "basis": "unjustified",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.contamination_rise_warn",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 8,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "KeyValidationPolicy.no_continuity_share",
+  "basis": "experiment",
+  "reason": "inactive: no verdict reads it (registry)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): inactive: no verdict reads it (registry)."
+ },
+ {
+  "name": "KeyValidationPolicy.minimum_periods_per_entity",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 39,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "KeyValidationPolicy.sample_cells",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 34,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "KeyValidationPolicy.sample_entities",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 34,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "KeyValidationPolicy.sample_minimum_periods",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 34,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "KeyValidationPolicy.break_scan",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: the on/off switch of the break scan, not a magnitude; off by a preregistered rule (basis experiment)",
+  "reached_cases": 34,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: the on/off switch of the break scan, not a magnitude; off by a preregistered rule (basis experiment)."
+ },
+ {
+  "name": "KeyValidationPolicy.break_alpha",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "KeyValidationPolicy.break_sample_cells",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "KeyValidationPolicy.break_sample_entities",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "TrapPolicy.deterministic_r2",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.reconstructible_r2",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.rows_per_feature",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.strong_persistence_r2",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.moderate_persistence_r2",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.minimum_pairs",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "BreakSettings.alpha",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.minimum_side",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.window",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.trend",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.drop_top",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "BreakSettings.max_gap",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.score_cap",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.minimum_reference",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.macro_minimum_ids",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.positions",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.null",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.null_quantile",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.leave_one_out",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.studentize",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.studentize_prior",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.id_calibration",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.minimum_ids",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "BreakSettings.cells",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "BreakSettings.entities",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "BreakSettings.minimum_periods",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "Shape.level",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.tau",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.kappa",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.jump_min",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.max_step",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.max_steps",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.max_blips",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.min_periods",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.comove_periods",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.comove_cv",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "Shape.rho_min",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup (checking IDs against the issuing system); the benchmark makes no lookups."
+ },
+ {
+  "name": "paneldx.lookup.LOG_2",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup; the benchmark makes no lookups",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup; the benchmark makes no lookups."
+ },
+ {
+  "name": "paneldx.lookup.LOG_1_15",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by paneldx.lookup; the benchmark makes no lookups",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by paneldx.lookup; the benchmark makes no lookups."
+ },
+ {
+  "name": "Pack.min_signature",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by domain packs, which run only when asked; the benchmark asks for none",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by domain packs, which run only when asked; the benchmark asks for none."
+ },
+ {
+  "name": "paneldx.active_anchor.DEFAULT_UNIFORM_SHARE",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design."
+ },
+ {
+  "name": "paneldx.anchor.DEFAULT_BUDGET",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.anchor.DEFAULT_SOURCE_ERROR",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)."
+ },
+ {
+  "name": "paneldx.anchor.DEFAULT_ALPHA",
+  "basis": "convention",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)."
+ },
+ {
+  "name": "paneldx.anchor.DEFAULT_VERIFY_SHARE",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)."
+ },
+ {
+  "name": "paneldx.breaks._TAIL_99_MINIMUM",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "paneldx.breaks._LOG_FLOOR",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.breaks._CHUNK",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.breaks._TAIL_TOP",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "paneldx.breaks._TAIL_TOP_DATES",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "paneldx.breaks._TAIL_DATES",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "paneldx.breaks._ID_CALIBRATION_TOP",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "paneldx.evidence.ALPHA",
+  "basis": "convention",
+  "reason": "not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.alpha explicitly, and its other use (exit_reentry) drives no verdict; varied through that field",
+  "reached_cases": 23,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.alpha explicitly, and its other use (exit_reentry) drives no verdict; varied through that field."
+ },
+ {
+  "name": "paneldx.evidence.MINIMUM_STEPS",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 23,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "paneldx.evidence.REFERENCE_MINIMUM_PERIODS_PER_WINDOW",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 39,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "paneldx.evidence.KDE_GRID",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 23,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.SCALE_CANDIDATES",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 23,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.BOOTSTRAP_SCALE_NEIGHBOURHOOD",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 23,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.packs.matching.TYPE_SHARE",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none."
+ },
+ {
+  "name": "paneldx.packs.matching.SAMPLE",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.packs.matching.MAX_CATEGORIES",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none."
+ },
+ {
+  "name": "paneldx.packs.matching.YEAR_RANGE",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none."
+ },
+ {
+  "name": "paneldx.review.RANDOM_SHARE",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: chooses which entities a person is shown; no verdict reads it",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: chooses which entities a person is shown; no verdict reads it."
+ },
+ {
+  "name": "paneldx.sampling.WINDOWS",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.sources.DEFAULT_DELTA",
+  "basis": "convention",
+  "reason": "not reached by the development benchmark: read only by source cards, which the benchmark does not build",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by source cards, which the benchmark does not build."
+ },
+ {
+  "name": "paneldx.sources.MAX_USABLE_RATE",
+  "basis": "derivation",
+  "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice."
+ },
+ {
+  "name": "paneldx.active_anchor.design(budget)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.active_anchor.estimate(source_error)",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design."
+ },
+ {
+  "name": "paneldx.active_anchor.estimate(alpha)",
+  "basis": "convention",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design."
+ },
+ {
+  "name": "paneldx.active_anchor.estimate(verify_share)",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design."
+ },
+ {
+  "name": "paneldx.audit.audit(max_columns)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.audit.audit(top_k)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.breaks.empirical_null_p(level)",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it."
+ },
+ {
+  "name": "paneldx.evidence.linkage_information(alternatives)",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.linkage_alternatives explicitly; varied through that field",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.linkage_alternatives explicitly; varied through that field."
+ },
+ {
+  "name": "paneldx.evidence._expectation_maximisation(iterations)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence._expectation_maximisation(start)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence._three_component_share(iterations)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.estimate_contamination(n_shuffles)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.estimate_contamination(n_bootstrap)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.contaminated_fraction(n_shuffles)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.evidence.contaminated_fraction(n_bootstrap)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.keys.discover_keys(max_columns)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.keys.discover_keys(top_k)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.keys.discover_keys(n_shuffles)",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by key discovery; the benchmark supplies the key",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by key discovery; the benchmark supplies the key."
+ },
+ {
+  "name": "paneldx.review.review_candidates(n)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.review.pairs_to_review(n)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.sources.cluster_bootstrap_upper(draws)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "TrapPolicy.nonlinear_deterministic_r2",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.nonlinear_reconstructible_r2",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.nonlinear_minimum_rows",
+  "basis": "experiment",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.nonlinear_minimum_entities",
+  "basis": "unjustified",
+  "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)."
+ },
+ {
+  "name": "TrapPolicy.nonlinear_sample_rows",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": 0,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ },
+ {
+  "name": "paneldx.nonlinear._contributors(limit)",
+  "basis": "engineering",
+  "reason": "engineering budget or resolution: it sets how much is measured, not the rule",
+  "reached_cases": null,
+  "note": "Not varied by the one-at-a-time sensitivity study (plan 211e1e74252b): engineering budget or resolution: it sets how much is measured, not the rule."
+ }
+]

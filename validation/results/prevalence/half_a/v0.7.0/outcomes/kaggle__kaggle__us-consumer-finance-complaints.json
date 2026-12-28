@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__kaggle__us-consumer-finance-complaints",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 3605,
+  "periods": 1608,
+  "median_periods_per_entity": 6.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.7866851595006935
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 37.3% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 2839,
+  "coverage": 0.9986221956014584,
+  "duplicate_rate": 0.3730396788656296,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 12.9
+}

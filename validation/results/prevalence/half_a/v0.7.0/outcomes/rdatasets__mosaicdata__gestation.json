@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__mosaicdata__gestation",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

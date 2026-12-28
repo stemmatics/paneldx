@@ -1,0 +1,876 @@
+{
+ "status": "post hoc sensitivity analysis; not preregistered",
+ "environment": {
+  "python": "3.13.18",
+  "platform": "macOS-26.6.2-x86_64-i386-64bit-Mach-O",
+  "pandas": "2.3.3",
+  "numpy": "2.1.3",
+  "code": {
+   "control": {
+    "commit": "cdc443d5e374301f911eb86cce5b01eaba104ef5",
+    "paneldx_sha256": "919bcabafa204fc15f2d999c81801aca3b1dd0b325fca0996be4ca597fdcaec6"
+   },
+   "shipped": {
+    "commit": "70573857c44708f43bf1fbd2a08610080125bfa0",
+    "paneldx_sha256": "47e287ee4ff75300607f613be54c161b8150e0ad7549207da352bb7aceedbb68"
+   }
+  }
+ },
+ "half_a": {
+  "control_differs_from_saved": [],
+  "arms": {
+   "control": {
+    "n": 207,
+    "counts": {
+     "fail": 87,
+     "warn": 13,
+     "inconclusive": 47,
+     "pass": 60,
+     "refused": 0,
+     "error": 0
+    },
+    "fail_share": 0.4203,
+    "fail_wilson95": [
+     0.3551,
+     0.4884
+    ]
+   },
+   "shipped": {
+    "n": 207,
+    "counts": {
+     "fail": 76,
+     "warn": 13,
+     "inconclusive": 46,
+     "pass": 58,
+     "refused": 14,
+     "error": 0
+    },
+    "fail_share": 0.3671,
+    "fail_wilson95": [
+     0.3045,
+     0.4347
+    ]
+   },
+   "parsed": {
+    "n": 207,
+    "counts": {
+     "fail": 89,
+     "warn": 14,
+     "inconclusive": 47,
+     "pass": 57,
+     "refused": 0,
+     "error": 0
+    },
+    "fail_share": 0.43,
+    "fail_wilson95": [
+     0.3644,
+     0.4981
+    ]
+   }
+  },
+  "changed": [
+   {
+    "id": "kaggle__ahdvnd__database-for-ceo-dismissal-19922018",
+    "v070": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "shipped": [
+     "warn",
+     "positional_key_suspected"
+    ],
+    "parsed": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "id": "kaggle__aparnashastry__building-permit-applications-data",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     1291,
+     1291
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "kaggle__apoorvaappz__global-super-store-dataset",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %d-%m-%Y); periods put in time order",
+    "periods_before_after": [
+     1430,
+     1430
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "kaggle__etsc9287__2020-general-election-polls",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (mixed date formats); periods put in time order",
+    "periods_before_after": [
+     457,
+     457
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "kaggle__imdevskp__covid19-corona-virus-india-dataset",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %d/%m/%Y); periods put in time order",
+    "periods_before_after": [
+     161,
+     161
+    ],
+    "rows_without_a_period": 2
+   },
+   {
+    "id": "kaggle__kaggle__us-consumer-finance-complaints",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     1608,
+     1608
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "kaggle__mattop__daily-solar-power-generation",
+    "v070": [
+     "pass",
+     "supported"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "pass",
+     "supported"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     1592,
+     1592
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "kaggle__missionjee__car-sales-report",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     612,
+     612
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "ons__index-private-housing-rental-prices",
+    "v070": [
+     "pass",
+     "supported"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "pass",
+     "supported"
+    ],
+    "time_order": "time column is text (dates, %b-%y); periods put in time order",
+    "periods_before_after": [
+     229,
+     229
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "ons__output-in-the-construction-industry",
+    "v070": [
+     "pass",
+     "supported"
+    ],
+    "shipped": [
+     "pass",
+     "supported"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (month, quarter, year); periods put in time order",
+    "periods_before_after": [
+     341,
+     276
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "ons__retail-sales-index-all-businesses",
+    "v070": [
+     "pass",
+     "supported"
+    ],
+    "shipped": [
+     "pass",
+     "supported"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (month, quarter, year); periods put in time order",
+    "periods_before_after": [
+     647,
+     495
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "ons__retail-sales-index-large-and-small-businesses",
+    "v070": [
+     "pass",
+     "supported"
+    ],
+    "shipped": [
+     "pass",
+     "supported"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (month, quarter, year); periods put in time order",
+    "periods_before_after": [
+     647,
+     495
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "openml__46894",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     2977,
+     2977
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "rdatasets__agridat__usgs.herbicides",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     62,
+     62
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "socrata__data.novascotia.ca__3rmt-ggpk",
+    "v070": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "time_order": "time column is text (dates, %B %d %Y); periods put in time order",
+    "periods_before_after": [
+     11,
+     11
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "socrata__data.ny.gov__iisn-hnyv",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     1964,
+     1964
+    ],
+    "rows_without_a_period": 104
+   },
+   {
+    "id": "socrata__opendata.howardcountymd.gov__v5ne-5agr",
+    "v070": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "fail",
+     "duplicate_entity_period"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     1324,
+     1324
+    ],
+    "rows_without_a_period": 0
+   },
+   {
+    "id": "uci__312",
+    "v070": [
+     "warn",
+     "weak_support"
+    ],
+    "shipped": [
+     "refused",
+     "text_dates_out_of_order"
+    ],
+    "parsed": [
+     "warn",
+     "weak_support"
+    ],
+    "time_order": "time column is text (dates, %m/%d/%Y); periods put in time order",
+    "periods_before_after": [
+     25,
+     25
+    ],
+    "rows_without_a_period": 0
+   }
+  ]
+ },
+ "locked_tests": {
+  "summary": {
+   "locked_control_differs": [],
+   "documented_keys_failed_v071": 0,
+   "renumberings": {
+    "held_out_2": {
+     "n": 3,
+     "fail_v070": 3,
+     "fail_v071": 0,
+     "warn_naming_damage_v071": 3
+    },
+    "held_out_3": {
+     "n": 9,
+     "fail_v070": 8,
+     "fail_v071": 0,
+     "warn_naming_damage_v071": 8
+    }
+   }
+  },
+  "cases": [
+   {
+    "split": "held_out_2",
+    "panel": "wdi_population",
+    "corruption": "none",
+    "saved": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "control": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "v071": [
+     "inconclusive",
+     "insufficient_evidence"
+    ]
+   },
+   {
+    "split": "held_out_2",
+    "panel": "wdi_population",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_2",
+    "panel": "imf_weo",
+    "corruption": "none",
+    "saved": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "control": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "v071": [
+     "inconclusive",
+     "insufficient_evidence"
+    ]
+   },
+   {
+    "split": "held_out_2",
+    "panel": "imf_weo",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_2",
+    "panel": "bea_state_income",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_2",
+    "panel": "bea_state_income",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "cms_nursing_homes",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "cms_nursing_homes",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "eicu_demo_labs",
+    "corruption": "none",
+    "saved": [
+     "inconclusive",
+     "no_within_entity_continuity"
+    ],
+    "control": [
+     "inconclusive",
+     "no_within_entity_continuity"
+    ],
+    "v071": [
+     "inconclusive",
+     "no_within_entity_continuity"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "eicu_demo_labs",
+    "corruption": "positional_rekey",
+    "saved": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "control": [
+     "inconclusive",
+     "insufficient_evidence"
+    ],
+    "v071": [
+     "inconclusive",
+     "insufficient_evidence"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "faostat_crops",
+    "corruption": "none",
+    "saved": [
+     "warn",
+     "persistence_only"
+    ],
+    "control": [
+     "warn",
+     "persistence_only"
+    ],
+    "v071": [
+     "warn",
+     "persistence_only"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "faostat_crops",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "fdic_banks",
+    "corruption": "none",
+    "saved": [
+     "warn",
+     "persistence_only"
+    ],
+    "control": [
+     "warn",
+     "persistence_only"
+    ],
+    "v071": [
+     "warn",
+     "persistence_only"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "fdic_banks",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "gss_panel_2010",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "gss_panel_2010",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "ipeds_institutions",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "ipeds_institutions",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "irs_soi_county",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "irs_soi_county",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "nces_ccd_wa",
+    "corruption": "none",
+    "saved": [
+     "warn",
+     "persistence_only"
+    ],
+    "control": [
+     "warn",
+     "persistence_only"
+    ],
+    "v071": [
+     "warn",
+     "persistence_only"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "nces_ccd_wa",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "ncua_credit_unions",
+    "corruption": "none",
+    "saved": [
+     "pass",
+     "supported"
+    ],
+    "control": [
+     "pass",
+     "supported"
+    ],
+    "v071": [
+     "pass",
+     "supported"
+    ]
+   },
+   {
+    "split": "held_out_3",
+    "panel": "ncua_credit_unions",
+    "corruption": "positional_rekey",
+    "saved": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "control": [
+     "fail",
+     "positional_key_detected"
+    ],
+    "v071": [
+     "warn",
+     "positional_key_suspected"
+    ]
+   }
+  ]
+ }
+}

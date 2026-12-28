@@ -4,6 +4,61 @@
 supports, contradicts, or cannot evaluate a proposed panel structure. It never
 establishes that a key is correct.
 
+## What 0.7.0 does not claim (pre-release review)
+
+A review of the 0.7.0 candidate found defects, fixed before release (see the
+changelog), and gaps that no fix to the code closes. These bound what the
+release may claim:
+
+- **No look-ahead (future-information) check.** The leakage screens, linear and
+  non-linear, ask whether a target can be rebuilt from the other columns of the
+  same row, with whole entities held out. None asks whether a feature was
+  recorded after the outcome it would predict. The future-information detector
+  planned since 0.6.0 (roadmap, Workstream B) was not built. A clean leakage
+  result does not mean no look-ahead leakage.
+- **The non-linear screen's lines are development values.** The fail line
+  (0.95), warning line (0.86) and minimum size (5,000 rows) were chosen on one
+  small synthetic development experiment, re-run on the corrected code (the
+  target is no longer ranked with the held-out rows; the fail line moved from
+  0.945). They are not confirmed on independent data. Random forests were compared in part;
+  generalised additive models, mutual information and distance correlation
+  were not evaluated.
+- **Domain packs are experimental.** One rule had a suitable development
+  evaluation; every other rule is unmeasured on panels from its own domain
+  (below, and `validation/feature_status.json`).
+- **Human review is measured with oracle answers.** Every review experiment
+  answered from the planted corruption, so it measures what perfect answers do.
+  How accurately real reviewers answer, and how often two of them agree, is not
+  measured.
+- **A nominal 5% is not a 5% error rate.** The permutation test controls the
+  false discovery rate across columns, not how often a verdict is wrong; the
+  anchor's bounds hold under stated assumptions whose coverage is not shown on
+  independent data; and how risk trades against coverage (abstaining more to
+  err less) is not characterised.
+- **On real public panels a `fail` usually means "this declared key is not a
+  key", not "this ID changes meaning".** In prevalence half A, 84 of 86 fails
+  were duplicate entity-period cells, and of the fails a reviewer could judge
+  only 2 of 30 were broken IDs. Read a `fail` with reason
+  `duplicate_entity_period` as a missing key dimension first.
+- **The real-data verification has no human labels.** The half-A rates that
+  correct for verdict errors rest on an AI reviewer's labels, audited by a
+  second AI reviewer, not by a person (below).
+  A blind packet for two human labellers is prepared, and its use is fixed in
+  advance (`validation/prevalence/deviations_A.md`, A2); no human label exists
+  yet.
+- **Text dates are ordered as text.** paneldx orders the time column by its
+  raw values. Dates stored as text, such as `06/14/1982` or `Jul-17`, are
+  therefore compared in alphabetical order, not in time order, and steps
+  between "adjacent" periods are not steps in time. Convert such a column to
+  dates (or to sortable numbers) before checking. In prevalence half A this
+  affected 17 of 207 eligible panels. Seven of them (5 `pass`, 1 `warn`,
+  1 `inconclusive`) were judged on that order. The other 10 failed on
+  duplicate entity-period cells, which does not depend on order (A2).
+- **Damage present from the first period** can look internally consistent.
+  Without an independent anchor, trusted records or constraints justified from
+  outside the file, the correct answer is "not verified", however well the code
+  behaves (next section).
+
 ## Damage present from the first period is not detected without help
 
 This is the limitation to read first, because it is the one a user is most
@@ -86,8 +141,9 @@ customers, 37.8% of them present from one month to the next. Eleven of the
 other twelve panels are balanced academic data at 100% recurrence, where nobody
 joins or leaves. Retail failed the within-file reference, both oracles and the
 transition detector. Until the benchmark holds several such panels, no claim
-about customer data here rests on more than one file. That is deferred to 0.7.0
-and recorded as the most consequential deferral.
+about customer data here rests on more than one file. It was deferred to 0.7.0
+and 0.7.0 did not close it: the benchmark still holds one customer-shaped panel,
+and no pack has been measured on a panel from its own domain.
 
 ### Scale is tested, and it is sampled
 
@@ -124,16 +180,58 @@ inside the model (worst false fail 0.86α, worst false verified 0.29α).
   says. Definitional differences behave like this: the World Bank's population
   series disagreed with the UN's for the same economies year after year (the
   locked final test flagged it, C1).
-- **A source worse than stated.** In the locked final test (3.33.1) the
-  stated e came from documentation, and two of three sources exceeded it: UN
-  population against the World Bank on 17 of 217 economies (0.078, stated
-  0.05), against the IMF on 42 of 197 (0.213, stated 0.10). The default rule
-  then wrongly failed the correct key up to 7% (WDI) and 45% (IMF) of the time.
-  Where the source was as good as stated (Census against BEA, 0 of 51), a
+- **A source worse than assumed.** In the locked final test (3.33.1) e was
+  set in the preregistration, from documentation: 5% (paneldx's default) and
+  10% (an allowance for documented definitional differences). They are the
+  study's limits, not error rates the agencies state. Two of three sources
+  exceeded them under the lookup rule and tolerance used: UN population
+  disputed 17 of 217 World Bank economies (0.078, against 0.05) and 42 of 197
+  IMF economies (0.213, against 0.10). A dispute does not say which source is
+  wrong. The default rule then wrongly failed the correct key up to 7% (WDI)
+  and 45% (IMF) of the time.
+  Where the source stayed within its limit (Census against BEA, 0 of 51), a
   correct key was wrongly failed in none of 24 cells, including an AI aimed at
   the source's disputes. Hence the instruction in
-  [how it works](how-it-works.md#measure-your-source-first): **measure e on IDs
-  whose key you trust, and use its upper confidence bound.**
+  [how it works](how-it-works.md#measure-your-source-first): **measure e on a
+  random sample of your own IDs whose key you trust, and use its upper
+  confidence bound.**
+- **A measured e that does not carry over.** Source cards
+  (`paneldx.sources`) record e as measured. E1 (preregistered, run once)
+  asked whether a card's bound holds on IDs it was not measured on. Of the
+  five panel-rule pairs where the source disputed correct keys, the
+  prespecified criterion was met by two under random ID splitting and by one
+  (wdi_population under the default rule) under both ID and regional
+  splitting (`validation/results/experiments/e1/run/summary.md`). The other
+  half exceeded one half's 95% Clopper-Pearson bound in 13.5% of 200 random
+  ID halvings on cigar and 11-12% on imf_weo, and in 10-20.5% of regional
+  halvings on imf_weo, against 8.1% allowed. A cluster bootstrap over regions
+  did no better. A post hoc calculation explains the random-ID results
+  without any recurrence: when the disputed IDs are fixed, the number falling
+  in the measured half is hypergeometric, and the exact probability that the
+  other half exceeds the binomial bound (11.7% on cigar, 11.9% and 12.4% on
+  imf_weo) matches the rates observed (13.5%, 12.0% and 11.0%). A binomial
+  bound on one half is not a confidence bound for the dispute share of the
+  other half. The random-ID splits therefore do not show that disputes recur
+  for particular IDs. Nor do the regional splits: with the same disputes
+  shuffled over IDs, regional halving exceeded the bound 5-12% of the time,
+  and the observed regional rates were not unusual against that (permutation
+  p = 0.11-0.63). A hypergeometric bound held under ID halving (at most 3.4%)
+  but not under regional halving (12-14% on two pairs), which it does not
+  assume (`validation/results/experiments/e1_posthoc_finite_population/`).
+  A card is an exact count on the IDs it measured. It is not a guarantee for
+  another panel, or for other IDs of the same one. `CardUse` checks that a
+  card's population name and lookup rule match where it is used, not that
+  its bound covers the IDs there. At a card's
+  own bound the fail test held (E1-a), and honest e is expensive: at the
+  cigar and imf_weo cards' bounds, 20% partial or late-window damage was found
+  1-12% of the time at budget 30.
+- **The shape rule was removed.** A lookup rule meant to forgive stable
+  definitional level differences (the shape rule, F2) halved the WDI and IMF
+  disputes (59 to 28). It also accepted many renumbered keys that the default
+  rule caught: on wdi_population 60% of rekeyed IDs passed as one entity,
+  against 6%, and on sumhes 80% against 29% (E1-e failed). It was removed
+  before release, so R3 is the only lookup rule in paneldx. The code E1 ran
+  is kept in `validation/harness/e1_shape.py` to reproduce the experiment.
 - **`--independent-errors`** assumes more: that the source's errors do not
   depend on which IDs are asked. An AI aligned with fixed disputes breaks it:
   a correct key failed 96–100% of the time in simulation, 64% on a real source
@@ -193,6 +291,115 @@ the method at 85fc3ae.
   keys were caught 99–100% of the time with 10 lookups on all three panels; 20%
   partial and late-window damage at least half the time at budget 30 on all
   three.
+
+**Natural experiments** (0.7.0, `validation/natural/plan.json`). Real ID
+breaks that happened in the world, not planted ones: 23 documented breaks
+(country splits and mergers in COW, county FIPS changes in QCEW, recycled
+tickers in FINRA, reused airport codes) and 18 documented non-changes (shocks,
+renames), run once on 2026-12-08 at the 0.7.0 freeze.
+
+- Stage 1 named none of the 23 breaks and caught none, with or without the
+  domain pack. It named 4 of the 18 controls, all of them share splits and
+  renames in the ticker panel. One documented break among 30-100 steps is
+  trimmed out of an entity's score, and a recycled code with a gap leaves no
+  adjacent step to see.
+- The review queue showed 1 break at its change (Pakistan 1971) and 1 control
+  (Kuwait 1990).
+- The anchor, answered from the issuers' own change lists, met the registered
+  power criterion on no panel at the shipped source error of 5%: the largest
+  robust fail rate was 0.007. At 1% and 100 lookups it failed the COW
+  country key in 82% of designs. Targeting by suspicion did worse than a
+  uniform draw there (47% against 82%): the contamination fit flagged one
+  country, and not a broken one.
+
+paneldx 0.7.0 therefore makes no claim to detect real, documented ID breaks
+from the file alone. Findings: `validation/results/natural/v0.7.0/findings.md`.
+
+An exploratory comparison, added after the run and not preregistered
+(`validation/results/natural/v0.7.0/exploratory_baselines/findings.md`), ran
+generic file-only methods on the same breaks. A robust per-ID jump detector
+named 10 of the 23 breaks in their change windows, where paneldx named none.
+It also named 7 of the 18 controls (Kuwait 1990, Katrina, four share splits)
+and flagged 25% to 59% of each panel's other IDs. A uniqueness constraint
+passed every panel. So a break is often visible in the values, but none of
+these four methods told it apart from a real event.
+
+**Locked test, `held_out_3`** (0.7.0, `validation/held_out_3/plan.json`,
+protocol 3.35.0 run under 3.35.1). Nine panels not used in development, run
+once on Kaggle on 2026-12-10 at the frozen method, with three domain-pack arms
+in Stage 1 and a source card measured on 60 random IDs in Stage 2.
+
+- Domain packs warned no correct key on any panel (H1 met), and lowered no
+  unsafe acceptance (H2 not met). One key-dependent rule found its columns, on
+  eICU, where Stage 1 alone read every broken key `inconclusive`; with the
+  named pack, 73 of those 169 became a warning, and no correct key was warned.
+- A source card measured on 60 IDs held its bound: no correct key was failed
+  beyond it on FDIC or NCES, including where the source disagreed on 16.5% of
+  IDs. On FAOSTAT the source disagreed on 54% and the card was reported
+  unusable.
+- At the card's bound, 30 lookups caught 20% partial and late-window damage in
+  under half the designs on every panel (G2 not met; FDIC 53% and 39%, NCES
+  28% and 28%). Shuffled and renumbered keys were caught in 99-100%. A card
+  with 0 disagreements on 60 IDs still bounds the error at 0.074, so a
+  measured card costs power against the stated 5%.
+- Stage 1 alone: 0 of 1,601 correct keys rejected, 8 of 9 rekeys failed, a
+  within-period shuffle `inconclusive` in 89 of 90, half-corrupted keys
+  accepted 88% of the time. Gate A not green, as predicted.
+
+Findings: `validation/results/held_out_3/v0.7.0/findings.md`.
+
+**Prevalence, half A** (0.7.0, `validation/prevalence/plan_draft.md`). Not a
+test with planted corruption. It is a random half of a registry of public panel
+datasets (Kaggle, Socrata, Rdatasets, Eurostat, ONS, OECD, World Bank, Zenodo,
+Dataverse and others), each with the key its metadata declares, run once on
+2026-12-08/09. Of 207 eligible panels paneldx failed 86 (0.415 [0.350,
+0.484]); 84 of those are duplicate entity-period cells. A blind sample of 201
+rows was labelled under a written protocol from the publishers' documentation
+and registers:
+
+| | Value (95%) |
+|---|---|
+| Fails that are broken IDs (PPV of `fail`) | 2 / 30 = 0.067 [0.018, 0.213] |
+| Passes that are broken IDs (miss rate) | 2 / 43 = 0.047 [0.013, 0.155] |
+| **Corrected share of panels with a broken ID column** (AI labels; `cannot tell` assumed like the judged rows) | **0.063 [0.020, 0.113]** |
+| the same, every `cannot tell` counted broken / not broken | 0.407 / 0.041 |
+| supplementary, finite-population interval (not registered; amendment A1) | 0.070 [0.044, 0.112] |
+
+What a reader must know:
+
+- **The labels are an AI reviewer's** (Claude Opus 5.5, blind to the verdicts,
+  deviation D1). A second AI reviewer on a different model labelled a random
+  40 rows (D2). It agreed on 27 (kappa 0.42) and on 16 of 18 where both gave a
+  definite label, and with its labels the corrected rate is unchanged.
+  Agreement between two models is not agreement with a person: no label here
+  has a human check.
+- **`cannot tell` is large**: 61 of 173 key rows, mostly IDs with no public
+  register or Kaggle pages the reviewer could not read. The estimator drops
+  them and lets each verdict's judged rows stand for the rest, which assumes
+  they are alike; they are not a random subset. 4% and 41% are the rates if
+  none or all of them are broken: the extremes of that assumption, not bounds
+  on the population.
+- **What a `not broken` label checks**: five ID lookups at the first and last
+  period and documentation of stable IDs. It can miss partial damage (if 10%
+  of IDs were damaged, five lookups all miss it with probability 0.59), and
+  its false-negative rate is not measured. The interval covers sampling of
+  the judged rows only, not label error. Read 0.063 as the rate under this
+  protocol and these assumptions, not as an established population rate.
+- **Duplicate files and the one error** (amendment A1, 2026-12-11). One
+  dataset was registered twice in half A, and one analysed half-A panel has a
+  byte-identical copy in half B. The one error was raised in the descriptive
+  pack arm after the primary check had returned `fail`; primary-only, paneldx
+  failed 87 of 207. Neither changes the corrected rate (0.063). Half B leaves
+  out its copies of half-A files and counts identical files once
+  (`validation/prevalence/deviations_A.md`, A1).
+- **Both broken passes are documented recodes** (a Correlates of War code,
+  and Bedford City merged into Bedford County). This repeats the natural
+  experiments: a real recode among many stable periods passes. The miss rate
+  rests on these two, and the second reviewer labelled Bedford `not broken`,
+  so treat it as 1 or 2 in about 40.
+- One panel crashed on a time column with time zones, which is a defect.
+- Findings: `validation/results/prevalence/half_a/v0.7.0/findings.md`. Half B
+  of the registry is not opened and is reserved for 0.8.0.
 
 Report: `validation/results/held_out_2/v0.6.0/report.md`. Both held-out splits
 are now spent: their results stand as recorded, and no later version may be
@@ -419,6 +626,17 @@ present from the first period.
 `scripts/threshold_sensitivity.py` and shows how each panel's verdict moves as
 one threshold at a time is varied. Every case in it is development data, so it
 is a sensitivity record and not a calibration.
+
+The 0.7.0 one-at-a-time study varies 30 of the registered thresholds on 598
+development cases
+([summary](../validation/results/experiments/sensitivity/full/summary.md)).
+It too is a sensitivity record, not a calibration. It ran on the code of commit
+747add6, before the row-index fix, the rank-lock change and the non-linear fix
+of the pre-release review; its baseline was re-checked against the row-index
+fix (no verdict moved), but not against the rank-lock change, which can turn
+`fail / positional_key_detected` verdicts into warnings. 45 active unjustified
+thresholds are read by no case of that benchmark (the break scan, lookups,
+leakage and persistence, anchors and packs) and were not varied.
 
 ## What a big panel is cut down to
 
@@ -668,7 +886,105 @@ mixes types so that no ordering exists, or a compound key. It also yields to
 declared knowledge: if you declared an invariant that the key breaks, the report
 names that rule rather than the fingerprint. Both are `fail`.
 
-## The leakage screen is linear and row-random
+### A row numbering behind a lookup table: the rank lock
+
+The fingerprint above reads the key's labels. Map the row numbers through a
+lookup table or a hash and the labels order nothing, while the column the rows
+were sorted on persists perfectly under the key and corroborates it: such a key
+used to come back `pass`, with about half its rows linked to the wrong entity.
+
+Since 0.7.0 a second, label-free check runs when the first finds nothing
+(`paneldx/rank_lock.py`). Under a row numbering each ID's within-period rank on
+the sort column *is* its row number, so it never changes; under a real key the
+ranks of a measurement move as entities cross, enter and leave. If every judged
+ID — at least 20, each with at least three periods untied on the column —
+keeps one rank throughout, the key is `fail / positional_key_detected`, and the
+report's fingerprint says `evidence="rank_lock"`.
+
+Measured once, on the seven development panels, under a plan committed before
+the run ([results](../validation/results/experiments/rank_lock/summary.md)):
+
+| | result |
+|---|---|
+| false positives, correct keys, raw files and harness frames | **0 of 14** (largest share 0.22) |
+| relabelled rekeys caught, panels with 20+ entities | **4 of 4** (10 of 10 relabellings each) |
+| relabelled rekeys caught, panels under 20 entities | 0 of 3 (by design) |
+| false positives, 920 windows of 3-6 periods | 0 (largest share with 20+ IDs: 0.92) |
+
+What it does not catch: panels with fewer than 20 IDs judged on the sort column
+(grunfeld, gasoline and beijing among the development panels), a sort column so
+tied that too few rows are untied, rows dropped after numbering, a sort on
+several columns, and a numbering made with missing values sorted *first* on an
+unbalanced panel. Since the pre-release review of 0.7.0 a rank lock alone is a
+warning (`positional_key_suspected`), never a rejection: it caught a row
+numbering on the development panels, but it also failed a correct key whose
+entities never cross on one column. A hashed row numbering is therefore flagged,
+not rejected. The label-order fingerprint still fails a key, so a correct key
+whose labels were assigned in the order of such a column (IDs numbered by size
+once, entities that never cross since) is still rejected. What the lock can get
+wrong, now as a warning: a correct key with a column whose
+ranks genuinely never change — 20 or more entities that never cross over a
+short record, or a column built as an entity constant moved by a common period
+effect (`a_i + b_t`, `a_i * b_t`) that is not flat enough for
+`identifier_like` to remove. The closest a development panel came was produc
+over three years, 44 of 48 states locked on personal income. This is a
+development result only; it has not been run on a held-out split.
+
+## Raw files and row identifiers
+
+The benchmark reads every Rdatasets panel through the manifest's
+`drop_columns`, which removes `rownames`, the row index R writes out. A user
+runs the file as downloaded. Until this was fixed the row index was measured as
+evidence for the key there: a file sorted by key and then time numbers each
+entity's rows consecutively, so `rownames` rises by one inside every entity and
+reads as a counter. It agrees with whatever key the file was sorted by, right
+or wrong. On the raw Snmesp file it was one of seven supporting columns and
+`firm` read `pass / supported`; without it, as the benchmark saw it, `warn /
+persistence_only`.
+
+`validate_key` now sets row identifiers aside before measuring anything and
+lists them in `KeyReport.row_index_columns` (and in the text, HTML and JSON
+reports and the audit's key finding). A row identifier is a numeric column,
+present on at least half the rows, whose values are all distinct, lie on one
+arithmetic progression, and fill at least half of it. That is a row index or a
+record number in any row order, any unit and any step, with gaps left by
+deleted rows. A record number handed out over time across all entities is set
+aside too: it is a function of file position, not of the entity.
+`fingerprints.identifier_like` is not used for this, because it also matches
+an age rising by one each period, which is a measurement of the person and
+still counts.
+
+Measured once, under a plan committed before the rule existed
+([results](../validation/results/experiments/row_index/summary.md)), on the 7
+development, 6 calibration and 1 external panel, each as the raw file and as the
+benchmark frame (28 frames):
+
+| | result |
+|---|---|
+| row identifiers set aside, against names and documentation | exactly `rownames` on the 10 raw Rdatasets files, nothing on the other 18 frames |
+| raw file reads as the benchmark frame (same verdict and evidence) | **28 of 28** |
+| verdicts moved on frames with no row identifier | **0 of 18** |
+| verdicts that changed | 1: raw `snmesp`, `pass / supported` to `warn / persistence_only` |
+
+The other nine raw Rdatasets files already read as their benchmark frames. On
+six of them (emplUK, produc, cigar, crime, laborsupply, sumhes) `rownames` was
+counted as support without deciding the verdict; grunfeld, gasoline and parity
+have too few entities to be measured at all.
+
+What it does not catch: an identifier stored as text that does not parse as a
+number (`"r0001"`), one built from the key (`firm * 100 + year`, not a
+progression), and a row index present on fewer than half the rows or filling
+less than half its range. What it could get wrong: a measurement that happens
+to be all distinct and dense on a progression would be set aside. Within a
+panel that needs a row-level column with no repeats, which no development,
+calibration or external panel has: the closest, gasoline's `lrpmg`, is all
+distinct but on no progression and fills 0.005 of its range. A column set aside
+is treated exactly as if it had been dropped by hand: it can no longer support
+the key, and the share of supporting columns is taken over the rest. A declared
+column is never set aside. The fill of one half is argued, not fitted: every
+row index on the local panels is complete.
+
+## The leakage screens
 
 `target_leakage` fits ordinary least squares on a random half of the rows and
 scores the other half. It detects arithmetic composition of the target from its
@@ -677,6 +993,35 @@ predictive validation, and repeated measurements of one entity can land on both
 sides of the split. With `features=None` it screens every numeric column, which
 may include columns no model used. Coefficient rankings are unstable under
 correlated features.
+
+`nonlinear_leakage` (opt-in, the `ml` extra) fits gradient-boosted trees with
+whole entities held out and catches products, ratios, thresholds, lookups and
+the like. In the development benchmark
+(`validation/results/development/nonlinear_leakage/`) it caught every planted
+form from 5,000 rows up, where the linear screen caught none of the non-linear
+ones. What it does not do:
+
+- **It cannot tell a leak from a strong real relationship.** A high score says
+  the target can be rebuilt from the features, not how the columns were made.
+  A legitimate target was never failed; at 95% shared signal 36% of them were
+  warned (18 of 50), at 90% none. On the development panels the four flags were columns computed from
+  the same raw rows (line items and distinct products; energy and peak power).
+- **Small panels are `inconclusive`.** Below 5,000 complete rows, a product of
+  two columns scored as low as 0.70, inside the range of strong legitimate
+  relationships, so no verdict is given.
+- **Without a key it can warn but not fail**, because a model scored on rows of
+  entities it was trained on can win by recognising the entity.
+- **Its lines were set on synthetic forms** with five features and one fixed
+  trait, from development data only. They have not been tested on held-out
+  panels.
+- **On real panels it misses leaks of a kind it does not look for.** In
+  prevalence half A (28 leakage runs, underpowered), a reviewer judged 5 of 6
+  flagged targets leaks, and also 5 of 11 unflagged ones. Three of the five
+  unflagged leaks are columns recorded with or after the outcome (a week's
+  sales, news mentions after a funding round, the coded reason for an
+  absence), which neither screen tests (look-ahead, above). The other two
+  are computed from the target in ways the screens did not rebuild. AI-reviewer labels; see "What has been
+  measured out of sample".
 
 ## Cadence must be declared
 
@@ -689,9 +1034,65 @@ aggregation.
 
 ## Counters
 
+**Opt-in since 0.7.0.** `audit()` and `paneldx audit` no longer look for
+cumulative counters unless asked: pass `counters=True` or `--counters`.
+`detect_counters` itself is unchanged and can still be called directly. The
+reason is the measurement below: on the thirteen real panels the check never
+flagged a documented running total, flagged 14 of the 103 non-counter columns
+it tested (10 of them the `rownames` row number), and on 7 of the 13 raw files
+a plain audit read `warn` because of this finding alone. The plan written
+before the run said that result makes the check opt-in, and it now is.
+Upgrading changes default output: an audit that read `warn` only because of a
+`counters` finding now reads `pass`, and the `counters` finding and the HTML
+"Cumulative counters" section no longer appear without the option.
+
+When asked for, the check now sets row identifiers aside first (the same rule
+`validate_key` uses, `paneldx.keys.row_index_columns`) and lists them in
+`CounterReport.row_index_columns`, so `rownames` is no longer reported as a
+counter. That removes 10 of the 14 false flags above; the other four (Cigar
+`cpi` and `ndi`, LaborSupply `age`, SumHes `pop`) are steadily rising levels,
+which the rule cannot tell from running totals.
+
 A "counter" is a non-negative numeric column that moves in at least half of
 its within-entity steps and decreases in at most 5% of them. That describes
 accumulation, not size of movement: a counter may double every period.
+
+The rule cannot tell a running total from anything else that rarely falls.
+Measured under a plan committed before the run
+(`validation/results/experiments/counters/`), on the seven development and six
+calibration panels and 40 synthetic panels:
+
+- **It finds running totals whose flow is usually non-zero.** Every planted
+  counter whose flow was non-zero in at least half the steps, with at most 5%
+  corrections, was flagged (recall 1.000). Sparse counters (a flow that is
+  zero in most periods) and counters corrected in 10% of steps were never
+  flagged.
+- **It also flags levels that trend up.** Of the synthetic non-counters that
+  trend upward, 0.457 were flagged: nominal GDP and age every time, population
+  and a price index in most panels. Capital stocks, real GDP per capita and a
+  random walk with drift were not.
+- **Every flag on real data was false.** None of the 112 documented columns of
+  the thirteen panels is a running total. The check flagged 14 of the 103 it
+  tested: the `rownames` row number in all ten Rdatasets files as downloaded,
+  Cigar's `cpi` and `ndi`, LaborSupply's `age` and SumHes's `pop`.
+- **A plain audit can read `warn` for this alone.** `paneldx audit FILE --key
+  K --time T` on the raw files ended `warn` because of the counters finding
+  and nothing else on 7 of 13 (3 of 13 with `rownames` dropped), every time a
+  false warn. The exit code does not change: `warn` and `pass` both exit 0,
+  and `inconclusive` outranks `warn`. What changes is `AuditResult.worst` and
+  the status in the JSON and HTML reports.
+- **Tuning does not fix it.** Swept on the development and synthetic panels
+  (decrease allowance 0 to 0.20, movement share 0.3 to 0.9, 10 to 40 steps),
+  no setting removes a false warn. The development panels' false warns are the
+  row numbers, which rise by one every step; with no decrease allowed at all,
+  0.18 of the synthetic upward-trending levels are still flagged and recall on
+  planted counters drops to 0.83. A higher movement share only loses
+  counters.
+
+The plan's pre-written rule puts the check opt-in, and since 0.7.0 it is.
+When you do ask for it, read a `counters` warning as "these columns rarely
+fall", not as "these are cumulative": drop a row-number column before
+auditing, and exclude price indices, populations and ages by reading the list.
 
 ## `inconclusive` is now common
 
@@ -714,6 +1115,65 @@ key more to explain.
 
 ## Weak keys
 
-Counters and the persistence baseline run only under a key with `pass`
-status. `allow_weak_key=True` extends this to `warn`; the key's own warning
+The persistence baseline, and counter detection when asked for, run only
+under a key with `pass` status. `allow_weak_key=True` extends this to `warn`; the key's own warning
 still stands in the findings.
+
+## Key discovery
+
+When no key is given, `audit` searches for one (`discover_keys`) and builds
+every later check on the candidate it ranks first. Measured on the development
+panels and, as a confirmation set, the six calibration panels
+(`validation/results/experiments/discovery/v2/summary.md`): the documented key
+ranked first on every panel with 20 or more entities, no wrong key ranked first
+with `pass`, and none reported `pass` with the key removed. That is thirteen
+public econometric and utility panels and synthetic panels; it is not a
+held-out result. What it cannot do:
+
+- **Panels with fewer than 20 entities cannot be searched.** `audit` says so
+  (`discovery_inconclusive`) when a combination would otherwise qualify; pass
+  the key. On a panel like the twelve Beijing stations it can instead name a
+  measurement combination as its best candidate, at `warn` or `inconclusive`;
+  no later check runs on a key that is not `pass`, but read the named key
+  before trusting anything built on it.
+- **A key that places less than half the rows is never found.** On a panel
+  where most entities are seen in one period only, discovery returns nothing;
+  pass the key.
+- **An alias is as good as the key.** A column constant within each entity and
+  different between all of them (crime's `pctmin`, a census share per county)
+  induces the same partition and can be chosen in the key's place.
+- **Compound keys need `max_columns=2`** (the default), and keys of three or
+  more columns are not searched.
+- **Ranking is by status first.** Among candidates that pass the screens, a
+  `pass` outranks a `warn` whatever their coverage; the coverage screen is what
+  keeps a sliver of the panel from being ranked first.
+
+## Domain packs
+
+Every pack rule is warn-only: a rule can fail a key only once its natural
+violation rate has been measured on development panels and it has met the
+promotion rule written before the run
+(`validation/results/experiments/domain_packs/plan.md`). None has. The local
+development and calibration panels are econometric, sensor, retail and
+utility panels, so the development run could measure exactly one rule,
+`hospital.age_advances_with_time`, on one panel, laborsupply (PSID): 25 of
+4,788 annual steps break it under the correct key (0.52%, upper bound
+0.73%), and the promotion rule needs two panels from two families. Ten of the
+eleven hospital rules and every lab, finance and education_hr rule have
+never been run on a real panel of their domain; their lines are the policy's
+declared-column tolerances and, for the lab delta checks, the source's own
+p5/p95.
+
+On laborsupply the age rule warned on no correct-key case (0 of 161) and cut
+unsafe acceptance on broken keys from 63.2% to 28.7%. It cannot see an entity
+split, and a delta check on one column sees few steps of a damage that
+touches 1-2% of entities. That is one panel and one rule; it says nothing
+about how often a pack warns on correct keys in its own domain.
+
+Pack suggestion runs in every audit. On the 13 local panels it made no
+confident suggestion; it recorded one wrong non-confident one, snmesp's `k`
+(log capital) read as potassium. Lab v2 no longer matches one- and
+two-letter names automatically, so that suggestion no longer happens; other
+short names can still collide with econometric notation, and no local panel belongs to a pack's domain, so how often a
+suggestion finds a pack that applies is not measured
+(`validation/results/experiments/domain_packs/summary.md`).

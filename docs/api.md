@@ -68,14 +68,19 @@ Thresholds are fields on two frozen dataclasses in `paneldx.policy`:
 
 ---
 
-## `audit(df, time_col, *, key=None, target=None, invariant_cols=None, monotone_cols=None, features=None, max_columns=2, top_k=3, period_step=None, allow_weak_key=False, key_policy=DEFAULT_KEY_POLICY, trap_policy=DEFAULT_TRAP_POLICY, source=None, review=None, anchor=None)`
+## `audit(df, time_col, *, key=None, target=None, invariant_cols=None, monotone_cols=None, features=None, max_columns=2, top_k=3, period_step=None, allow_weak_key=False, key_policy=DEFAULT_KEY_POLICY, trap_policy=DEFAULT_TRAP_POLICY, source=None, review=None, anchor=None, packs=None, pack_map=None, nonlinear=False, counters=False)`
 
 Run every check in one pass. Validates `key` if given, otherwise searches for one
 and runs the rest under the best candidate.
 
-Counters and the persistence baseline run only when the chosen key is
-supported; `allow_weak_key=True` extends that to a weakly supported key. Under
-a failed or unjudged key they are skipped and the findings say so. The leakage
+The persistence baseline, and counter detection when asked for, run only when
+the chosen key is supported; `allow_weak_key=True` extends that to a weakly
+supported key. Under a failed or unjudged key they are skipped and the findings
+say so. Counter detection (`detect_counters`) is off by default since 0.7.0:
+pass `counters=True` to run it and get the `counters` or
+`counters_inconclusive` finding. On real panels it warned about row numbers,
+ages, populations and price indices, never about a documented running total
+(see [limitations.md](limitations.md#counters)). The leakage
 test uses `features` when given; by default it uses every numeric column except
 the key columns, the time column and the target, since identifiers and time
 indexes are not predictors just because they are numeric. `period_step`
@@ -94,8 +99,9 @@ Returns `AuditResult`. Raises `KeyError` if `time_col` is not in the frame.
 | `key_was_supplied` | `bool` | False when the key was discovered |
 | `key_reports` | `list[KeyReport]` | Best first |
 | `rejected_candidates` | `list[tuple[tuple[str, ...], str]]` | Discovery candidates that raised a data error, with the reason |
-| `counters` | `CounterReport \| None` | |
+| `counters` | `CounterReport \| None` | Only when `counters=True` and the key is supported (or weak, with `allow_weak_key=True`) |
 | `leakage` | `LeakageReport \| None` | Only when `target` was given |
+| `nonlinear_leakage` | `NonlinearLeakageReport \| None` | Only when `target` was given and `nonlinear=True` |
 | `baseline` | `BaselineReport \| None` | Only when `target` was given |
 | `chosen` | `KeyReport \| None` | The key the rest of the audit ran under |
 | `findings` | `list[Finding]` | Worst first |
@@ -109,7 +115,7 @@ identifier; headline and detail are prose and may change between releases.
 
 | Field | Notes |
 |-------|-------|
-| `code` | One of `key_not_verified`, `key_checked_against`, `key_weak`, `key_inconclusive`, `key_contradicted`, `key_positional`, `key_missing`, `discovery_inconclusive`, `leakage`, `leakage_suspect`, `leakage_clean`, `leakage_inconclusive`, `baseline`, `baseline_inconclusive`, `counters`, `counters_inconclusive`. 0.6.0 replaced `key_supported` with `key_not_verified` (nothing independent was checked) and `key_checked_against` (something was) |
+| `code` | One of `key_not_verified`, `key_checked_against`, `key_weak`, `key_inconclusive`, `key_contradicted`, `key_positional`, `key_positional_suspected`, `key_break_suspected`, `key_pack_violation`, `key_missing`, `discovery_inconclusive`, `leakage`, `leakage_suspect`, `leakage_clean`, `leakage_inconclusive`, `nonlinear_leakage`, `nonlinear_leakage_suspect`, `nonlinear_leakage_clean`, `nonlinear_leakage_inconclusive`, `baseline`, `baseline_inconclusive`, `counters`, `counters_inconclusive`. 0.6.0 replaced `key_supported` with `key_not_verified` (nothing independent was checked) and `key_checked_against` (something was) |
 | `status` | See [Statuses](#statuses) |
 | `headline` | One-line summary |
 | `detail` | Explanation, including what additional data an inconclusive check needs |
@@ -138,6 +144,16 @@ Returns `KeyReport`. Raises `KeyError` for missing columns, and `ValueError`
 when a declared column is part of the key or the time column, or when a
 declared monotone column is not numeric.
 
+`packs=` applies domain packs: a name (`"hospital"`, `"lab"`, `"finance"`,
+`"geography"`, `"education_hr"`), a list of them, a `paneldx.packs.Pack`, or
+`"auto"` for the packs `suggest_packs(df, key, time_col)` is confident about.
+`pack_map=` maps columns to roles (`{"born": "birth_date"}` or
+`{"born": "hospital.birth_date"}`). None runs by default. A rule broken above
+its warning line gives `warn / pack_rule_violated`; only a rule with a natural
+rate measured on development data, broken above twice its upper bound, gives
+`fail / pack_rule_broken`. Results are on `KeyReport.packs`, what the key read
+before on `KeyReport.pack_before`. See [domain packs](domain-packs.md).
+
 ### `KeyReport`
 
 | Attribute | Type | Notes |
@@ -158,8 +174,10 @@ declared monotone column is not numeric.
 | `split` | `SplitCheck` | The exit/re-entry split check; reported, drives no verdict in 0.6.0 |
 | `reviewed` | `Contamination \| None` | The unreviewed estimate, kept when a review re-fitted `contamination`; `review_confirmed` and `review_answered` say how many a person looked at |
 | `anchor` | `AnchorResult \| None` | Anchor lookups and their exact tests; see [Anchor lookups](#anchor-lookups) |
-| `fingerprint` | `Fingerprint \| None` | Set when the key is a row numbering: the column it reproduces, the weakest period's rank correlation, the number of periods |
+| `breaks` | `BreakScan \| None` | The single-ID break scan, when `policy.break_scan` ran it; `break_before` holds what the key read before a suspected break made it a warning. See [Single-ID breaks](how-it-works.md#single-id-breaks-one-code-two-entities) |
+| `fingerprint` | `Fingerprint \| None` | Set when the key is a row numbering: the column it reproduces, the weakest period's rank correlation (None for a rank lock), the number of periods, `evidence` (`label_order` or `rank_lock`) and, for a rank lock, `n_entities` |
 | `supporting_cols` | `list[str]` | Columns that support the key by any route |
+| `row_index_columns` | `list[str]` | Row identifiers set aside before measuring: numeric, all distinct, on one arithmetic progression filling at least half of it (`paneldx.keys.row_index_columns`). Not evidence, because they follow the file's sort order. Empty when none; also in the text, HTML and JSON reports. See [how-it-works](how-it-works.md#what-counts-as-evidence) |
 | `evidence_detail` | `list[ColumnEvidence]` | Per-column persistence: observed, null mean and sd, p, adjusted p, whether it supports, or why it was skipped |
 | `discontinuous_share` | `float` | Deprecated in favour of `contamination`; removed in 0.7 |
 | `declared_violations` | `dict[str, float]` | Declared columns the key contradicts, and by how much |
@@ -255,10 +273,38 @@ The statistics are in `paneldx.active_anchor`: `design`, `estimate`,
 
 ---
 
+## `detect_breaks(df, key, time_col, *, settings=DEFAULT_SETTINGS, random_state=0)`
+
+Scan every ID for one date at which its history becomes a different entity's.
+The method is in
+[how-it-works](how-it-works.md#single-id-breaks-one-code-two-entities). Returns
+a `BreakScan`:
+
+| Attribute | Notes |
+|-----------|-------|
+| `measured` | False when the panel is too small to scan; `reason` says why |
+| `flagged` | `SuspectedBreak`s at q <= `alpha`, most certain first: `entity` (the key as text, compound keys joined with `\|`), `period` (first period of the new history), `p_value`, `q_value`, `statistic`, `columns` (`ColumnShift`: `column`, `score`, `shift`, `before`, `after`, largest first) |
+| `p_values`, `q_values` | Per scanned ID |
+| `ids_scanned`, `ids_available`, `candidates`, `columns`, `sample` | What was covered |
+| `suspicion()` | 1 - q per scanned ID, the score `paneldx anchor` targets with |
+
+`BreakSettings` holds every setting (`alpha` 0.01, `minimum_side` 3, `window`
+6, `minimum_ids` 20, ...). In `validate_key` and `audit` the scan runs when
+`KeyValidationPolicy.break_scan` is true, at `break_alpha`.
+
+---
+
 ## `discover_keys(df, time_col, *, max_columns=2, top_k=5, candidate_columns=None, invariant_cols=None, monotone_cols=None, policy=DEFAULT_KEY_POLICY, n_shuffles=2, random_state=0, rejections=None)`
 
 Search column combinations for one that behaves like an entity key. Returns up to
-`top_k` `KeyReport` objects, best first.
+`top_k` `KeyReport` objects, best first. A combination is considered only if it
+repeats in no period, leaves `policy.minimum_entities` entities seen in two or
+more periods, and places at least half the rows in them. A column that is a key
+by itself and constant within a candidate's entities is left out of that
+candidate's evidence, so a candidate's report can list fewer columns than
+`validate_key` on the same key. Returns an empty list when nothing qualifies;
+`audit` then reports `discovery_inconclusive` if the panel is too small to
+search and `key_missing` otherwise. See docs/how-it-works.md, Discovery.
 
 Cost is roughly O(n²) in columns at `max_columns=2`. Narrow it with
 `candidate_columns` on wide tables. Raises `ValueError` if `time_col` has fewer
@@ -282,9 +328,12 @@ Find columns behaving as running totals. A counter is numeric, non-negative,
 actually moves, and essentially never decreases within an entity. Columns in
 `exclude` (typically the modelling target) are not examined.
 
+`audit` calls it only with `counters=True` (`paneldx audit --counters`).
+
 Returns `CounterReport` with `counters: list[str]`,
 `autocorrelation: dict[str, float]` (lag-1, within entity),
-`n_columns_tested: int` and `status`.
+`n_columns_tested: int`, `row_index_columns: list[str]` (row identifiers set
+aside before scoring, as `validate_key` does) and `status`.
 
 ---
 
@@ -299,6 +348,31 @@ Returns `LeakageReport` with `r2` (held out), `n_features`,
 `top_contributors: list[tuple[str, float]]` (standardised coefficients, largest
 absolute first), `status` and `verdict`. Raises `KeyError` for a missing target
 or feature column and `ValueError` for a non-numeric requested feature.
+
+---
+
+## `nonlinear_leakage(df, target, features=None, *, key=None, random_state=0, policy=DEFAULT_TRAP_POLICY)`
+
+Test whether the target can be rebuilt from its features by a model that is not
+a straight line: a product, a ratio, a threshold, a lookup. Needs scikit-learn
+(`pip install "paneldx[ml]"`); raises `MissingDependency` without it. Also run
+by `audit(..., nonlinear=True)` and `paneldx audit --target COL --nonlinear`,
+under the chosen key.
+
+Gradient-boosted trees are trained on half the entities in `key` and scored on
+the other half, on the target's rank scale. Without `key`, rows are held out and
+the verdict is capped at `warn`. Fewer than `policy.nonlinear_minimum_rows`
+(5,000) complete rows, or fewer than twice `policy.nonlinear_minimum_entities`
+entities, is `inconclusive`. Larger panels are subsampled by entity to
+`policy.nonlinear_sample_rows`.
+
+Returns `NonlinearLeakageReport` with `r2` (held out, rank scale), `linear_r2`
+(a straight line on the raw target over the same split, for comparison),
+`n_features`, `n_rows`, `n_entities`, `split` (`"entity"` or `"row"`),
+`top_contributors` (R² lost when each feature is shuffled), `status` and
+`verdict`. `fail` at `policy.nonlinear_deterministic_r2` (0.95), `warn` at
+`policy.nonlinear_reconstructible_r2` (0.86). A high score is a reconstruction,
+not proof of leakage: see `docs/limitations.md`.
 
 ---
 
@@ -352,7 +426,9 @@ paneldx audit DATA --time COL [--key COL ...] [--target COL] [--html PATH]
                    [--period-step STEP] [--invariant COL ...] [--monotone COL ...]
                    [--allow-weak-key] [--review PATH]
                    [--anchor DESIGN [--anchor-answers CSV] [--source-error E]]
-                   [--quiet]
+                   [--pack NAME ... | --auto-pack] [--pack-map COL=ROLE ...]
+                   [--json PATH] [--nonlinear] [--counters] [--quiet]
+paneldx packs [NAME]
 paneldx review DATA --key COL ... --time COL [--sheet NAME] [--n 20] [--out PATH]
 paneldx anchor DATA --key COL ... --time COL [--sheet NAME] [--budget 30] [--seed N]
                    [--scores CSV] [--uniform-share 0.5] [--source-error 0.05]

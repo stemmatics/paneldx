@@ -1,0 +1,6 @@
+{
+ "id": "oecd__oecd.sti.stp-dsd-innostat-df-innoemp-1.0",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

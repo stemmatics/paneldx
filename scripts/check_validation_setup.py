@@ -23,6 +23,8 @@ from pathlib import Path
 from validation.manifest import (
     GATED_ROLES,
     HELD_OUT_2_ROLES,
+    HELD_OUT_3_ROLES,
+    LOCKED_ROLES,
     ROOT,
     ManifestError,
     load_manifest,
@@ -157,12 +159,13 @@ def _split_membership(protocol: dict, known: dict) -> list[str]:
 def _awaiting_its_amendment(dataset: dict, protocol: dict) -> bool:
     """A locked-split panel registered before protocol.json names its split.
 
-    The panels of the locked final test (protocol 3.33.0) are registered with
-    their checksums before the amendment that names the split is inserted. Until
-    protocol.json has a `held_out_2` split they are exempt from this check; once
-    it does, every one of them must be listed in it like any other dataset.
+    The panels of a locked test (held_out_2, protocol 3.33.0; held_out_3,
+    protocol 3.34.0) are registered with their checksums before the amendment
+    that names the split is inserted. Until protocol.json has that split they
+    are exempt from this check; once it does, every one of them must be listed
+    in it like any other dataset.
     """
-    return dataset["role"] in HELD_OUT_2_ROLES and dataset["role"] not in protocol["splits"]
+    return dataset["role"] in LOCKED_ROLES and dataset["role"] not in protocol["splits"]
 
 
 def _expectations_match(manifest: dict) -> list[str]:
@@ -363,14 +366,18 @@ def check_data(manifest: dict) -> list[str]:
 
 def _print_gated(manifest: dict, protocol: dict) -> None:
     roles = {d["id"]: d["role"] for d in manifest["datasets"] if d["role"] in GATED_ROLES}
-    held = sorted(i for i, role in roles.items() if role not in HELD_OUT_2_ROLES)
+    held = sorted(i for i, role in roles.items() if role not in LOCKED_ROLES)
     locked = sorted(i for i, role in roles.items() if role in HELD_OUT_2_ROLES)
+    locked_3 = sorted(i for i, role in roles.items() if role in HELD_OUT_3_ROLES)
     if held:
         status = protocol.get("held_out_status", "registered and not evaluated")
         print(f"Held out ({status}): {', '.join(held)}.")
     if locked:
         status = protocol.get("held_out_2_status", "registered, not run; protocol 3.33.0")
         print(f"Locked final test ({status}): {', '.join(locked)}.")
+    if locked_3:
+        status = protocol.get("held_out_3_status", "registered, not run; protocol 3.34.0")
+        print(f"0.7.0 locked test, held_out_3 ({status}): {', '.join(locked_3)}.")
 
 
 def main(argv: list[str] | None = None) -> int:

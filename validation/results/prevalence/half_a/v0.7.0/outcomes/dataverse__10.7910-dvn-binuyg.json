@@ -1,0 +1,35 @@
+{
+ "id": "dataverse__10.7910-dvn-binuyg",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 199,
+  "periods": 19,
+  "median_periods_per_entity": 19.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "positional_key_suspected",
+  "verdict": "weak - each of its 45 IDs holds the same rank of 'state_system_membership_length' in every one of 19 periods. A row numbering made through a lookup table or a hash does this by construction; so does a correct key whose entities never cross on 'state_system_membership_length' (sizes under a common trend). This is a warning, not a rejection: check how the IDs were assigned. Measured without 'state_system_membership_length', the key read pass (supported)",
+  "measurement": "complete",
+  "n_entities": 199,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 55,
+  "evidence_frac": 0.8909090909090909,
+  "discontinuous_share": 0.01507537688442211,
+  "row_index_columns": [],
+  "rank_lock_before": "pass (supported)",
+  "verification": "damage_suspected",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 4.8
+}

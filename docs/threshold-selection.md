@@ -36,53 +36,53 @@ counted in the last column instead.
 
 ## `warn_supported_fraction` (default 0.15)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0.05 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| **0.15** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.2 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.3 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.05 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| **0.15** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.2 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.3 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
 
 ## `pass_supported_fraction` (default 0.4)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0.3 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| **0.4** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.5 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.6 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.3 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| **0.4** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.5 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.6 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
 
 ## `alpha` (default 0.05)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0.01 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| **0.05** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.01 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| **0.05** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
 
 ## `minimum_usable_columns` (default 3)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 2 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| **3** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 5 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| **3** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 5 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
 
 ## `minimum_entities` (default 20)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 10 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 0 | 0 |
-| 15 | inconclusive | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 1 | 0 |
-| **20** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 30 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | warn | pass | pass | warn | pass | pass | pass | warn | warn | pass | warn | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 0 | 0 |
+| 15 | inconclusive | pass | pass | warn | pass | pass | pass | warn | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 2 | 0 |
+| **20** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 30 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
 
 ## `invariant_violation_rate` (default 0.02)
 
-| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0.01 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| **0.02** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.05 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
-| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | pass | pass | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 3 | 0 |
+| value | grunfeld | emplUK | produc | gasoline | cigar | crime | laborsupply | parity | snmesp | sumhes | beijing_air_quality | online_retail_ii | electricity_load | synthetic-0 | positional-0 | synthetic-1 | positional-1 | synthetic-2 | positional-2 | synthetic-3 | positional-3 | synthetic-4 | positional-4 | documented keys failed | inconclusive | broken accepted |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0.01 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| **0.02** | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.05 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |
+| 0.1 | inconclusive | pass | pass | inconclusive | pass | pass | pass | inconclusive | warn | pass | inconclusive | pass | warn | pass | fail | pass | fail | pass | fail | pass | fail | pass | fail | 0 | 4 | 0 |

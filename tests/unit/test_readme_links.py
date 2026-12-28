@@ -36,7 +36,44 @@ def test_the_repository_metadata_agrees():
 def test_the_repository_metadata_matches_its_own_tag():
     import paneldx
 
-    assert metadata.check(f"v{paneldx.__version__}") == []
+    # The date is set in the release-day commit; the release workflow checks it.
+    assert metadata.check(f"v{paneldx.__version__}", dated=False) == []
+
+
+def test_an_undated_release_is_reported_at_the_tag(tmp_path):
+    changelog = tmp_path / "CHANGELOG.md"
+    changelog.write_text("## [0.7.0] - TBD (set on release day)\n")
+    citation = tmp_path / "CITATION.cff"
+    citation.write_text("version: 0.7.0\ndate-released: 2026-11-30\n")
+
+    problems = metadata.release_date_problems("0.7.0", changelog, citation)
+
+    assert problems == [
+        "CHANGELOG's 0.7.0 entry has no release date ('TBD (set on release day)'); "
+        "set it on release day"
+    ]
+
+
+def test_a_citation_date_other_than_the_changelog_is_reported(tmp_path):
+    changelog = tmp_path / "CHANGELOG.md"
+    changelog.write_text("## [0.7.0] - 2026-12-20\n")
+    citation = tmp_path / "CITATION.cff"
+    citation.write_text("version: 0.7.0\ndate-released: 2026-11-30\n")
+
+    problems = metadata.release_date_problems("0.7.0", changelog, citation)
+
+    assert problems == [
+        "CITATION.cff date-released is 2026-11-30, but CHANGELOG dates 0.7.0 2026-12-20"
+    ]
+
+
+def test_a_dated_release_with_a_matching_citation_passes(tmp_path):
+    changelog = tmp_path / "CHANGELOG.md"
+    changelog.write_text("## [0.7.0] - 2026-12-20\n")
+    citation = tmp_path / "CITATION.cff"
+    citation.write_text("version: 0.7.0\ndate-released: '2026-12-20'\n")
+
+    assert metadata.release_date_problems("0.7.0", changelog, citation) == []
 
 
 def test_a_different_tag_is_reported():
@@ -242,7 +279,9 @@ def test_the_shipped_readme_has_pinned_urls_to_verify():
     # 18 since 0.6.0: the review-mode paragraph links to how-it-works.
     # 19 links and 14 distinct targets since cef7d6c and 4fd0a19 (2026-09-19):
     # REPRODUCE.md is linked, and LICENSE twice.
-    assert len(urls) == 19
+    # 20 links, still 14 targets, since the 0.7.0 pre-release review: the
+    # 0.7.0 findings bullet links to CHANGELOG.md a second time.
+    assert len(urls) == 20
     assert len(set(urls)) == 14
     assert all("/blob/v" in url for url in urls)
     import paneldx

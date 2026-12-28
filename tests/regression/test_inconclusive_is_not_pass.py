@@ -6,6 +6,7 @@ import pandas as pd
 from paneldx import audit, target_leakage, to_html, validate_key
 from paneldx.cli import main
 from paneldx.status import worst
+from tests.factories import make_panel
 
 
 def tiny_panel(n_entities=2, n_periods=2):
@@ -41,7 +42,7 @@ def test_two_entities_is_inconclusive_not_pass():
 
 
 def test_diagnostics_do_not_run_under_an_unjudged_key():
-    res = audit(tiny_panel(), "t", key="id", target="y")
+    res = audit(tiny_panel(), "t", key="id", target="y", counters=True)
     assert res.counters is None
     assert res.baseline is None
 
@@ -138,7 +139,35 @@ def test_untestable_counters_are_surfaced():
             )
         )
     df = pd.concat(frames, ignore_index=True)
-    res = audit(df, "t", key="id")
+    res = audit(df, "t", key="id", counters=True)
     assert res.counters is not None
     assert res.counters.status == "inconclusive"
     assert any(f.code == "counters_inconclusive" for f in res.findings)
+
+
+def test_a_ten_entity_panel_says_the_search_could_not_run():
+    """Ten firms observed for twenty years have a key; the search needs twenty
+    entities to judge one. It used to report `key_missing / fail`, "Nothing in
+    this table behaves like an entity tracked over time"
+    (validation/results/experiments/discovery/plan_v2.md, fix B)."""
+    res = audit(make_panel(n_entities=10, n_periods=20), "period")
+    codes = [f.code for f in res.findings]
+    assert "key_missing" not in codes
+    finding = next(f for f in res.findings if f.code == "discovery_inconclusive")
+    assert finding.status == "inconclusive"
+    assert "uid" in finding.detail and "identifies 10" in finding.detail
+    assert res.worst == "inconclusive"
+
+
+def test_a_table_with_nothing_key_like_is_still_key_missing():
+    rng = np.random.default_rng(0)
+    df = pd.DataFrame(
+        {
+            "t": np.repeat(np.arange(4), 30),
+            "group": rng.integers(0, 3, 120),
+            "value": rng.normal(size=120),
+        }
+    )
+    res = audit(df, "t")
+    assert res.findings[0].code == "key_missing"
+    assert res.findings[0].status == "fail"

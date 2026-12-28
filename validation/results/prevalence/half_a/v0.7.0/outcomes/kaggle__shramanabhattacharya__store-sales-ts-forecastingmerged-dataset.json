@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__shramanabhattacharya__store-sales-ts-forecastingmerged-dataset",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

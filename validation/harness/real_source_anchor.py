@@ -76,6 +76,9 @@ from paneldx.active_anchor import (
     fail_p_value,
 )
 from paneldx.evidence import worst_transition_scores
+from paneldx.lookup import Check, Lookup, LookupRule
+from paneldx.lookup import answer_all as _answer_all
+from paneldx.lookup import lookup as _lookup
 from validation.harness.corruptions import (
     POSITIONAL_KEY,
     entity_merge,
@@ -86,6 +89,7 @@ from validation.harness.corruptions import (
     rng_for,
     within_period_shuffle,
 )
+from validation.manifest import HELD_OUT_3_ROLES, held_out_3_digests, load_manifest, sha256_file
 
 ORIGIN = "_true_entity"  # hidden truth column; never shown to the oracle or the score
 ALPHA = 0.05
@@ -115,37 +119,12 @@ CELLS: tuple[tuple[str, str, float], ...] = (
 
 
 # --------------------------------------------------------------------------
-# The lookup rule
+# The lookup rule: paneldx.lookup since 0.7.0 (R1 unresolved, R2 coverage, R3
+# tolerance), with the R2 window over every panel period as 3.32.1 ran it.
+# validation/results/lookup_regression/answers_0.6.0.json holds every per-ID
+# answer the harness code gave before the move; lookup_regression --check
+# reproduces it.
 # --------------------------------------------------------------------------
-
-
-@dataclass(frozen=True)
-class Check:
-    """One compared column: panel column, official column, tolerance and its kind."""
-
-    panel: str
-    official: str
-    tolerance: float
-    kind: str = "relative"  # "relative": |x - o| / |o|; "absolute": |x - o|
-
-    def disagrees(self, x: np.ndarray, o: np.ndarray) -> np.ndarray:
-        both = np.isfinite(x) & np.isfinite(o)
-        if self.kind == "relative":
-            with np.errstate(divide="ignore", invalid="ignore"):
-                gap = np.abs(x - o) / np.abs(o)
-            gap = np.where(o == 0, np.where(x == 0, 0.0, np.inf), gap)
-        elif self.kind == "absolute":
-            gap = np.abs(x - o)
-        else:
-            raise ValueError(f"unknown tolerance kind {self.kind!r}")
-        return np.asarray(both & (gap > self.tolerance))
-
-
-@dataclass(frozen=True)
-class Lookup:
-    not_one_entity: bool
-    clause: str  # "", "unresolved", "missing_period", "duplicate_period" or "value"
-    compared_periods: int
 
 
 def lookup(
@@ -157,31 +136,9 @@ def lookup(
 ) -> Lookup:
     """One real lookup: do this ID's rows agree with the official record it claims?
 
-    ``rows`` are the panel rows under the ID; ``official`` is the official series
-    for the entity the ID maps to, indexed by period (None when the ID does not
-    resolve). ``panel_periods`` are the periods in which the panel has any rows.
-    The first check's official column defines where the official record exists.
+    ``paneldx.lookup.lookup`` with the 3.32.1 window (every panel period).
     """
-    if official is None or official.empty:
-        return Lookup(True, "unresolved", 0)
-    primary = checks[0].official
-    present = official.index[np.isfinite(official[primary].to_numpy(dtype=float))]
-    window = np.intersect1d(np.asarray(present), panel_periods)
-    if len(window) == 0:
-        return Lookup(True, "unresolved", 0)
-    in_window = rows[rows[time_column].isin(window)]
-    counts = in_window[time_column].value_counts()
-    if len(counts) < len(window):
-        return Lookup(True, "missing_period", int(len(counts)))
-    if int(counts.max()) > 1:
-        return Lookup(True, "duplicate_period", int(len(counts)))
-    aligned = official.reindex(in_window[time_column].to_numpy())
-    for check in checks:
-        x = pd.to_numeric(in_window[check.panel], errors="coerce").to_numpy(dtype=float)
-        o = pd.to_numeric(aligned[check.official], errors="coerce").to_numpy(dtype=float)
-        if check.disagrees(x, o).any():
-            return Lookup(True, "value", int(len(window)))
-    return Lookup(False, "", int(len(window)))
+    return _lookup(rows, time_column, official, LookupRule(tuple(checks)), panel_periods)
 
 
 def answer_all(
@@ -193,14 +150,7 @@ def answer_all(
     checks: tuple[Check, ...],
 ) -> dict:
     """Lookup for every ID in the panel. ``official`` is indexed by (entity, period)."""
-    periods = np.sort(np.asarray(pd.unique(df[time_column].dropna())))
-    known = set(official.index.get_level_values(0))
-    out = {}
-    for ident, rows in df.groupby(key, sort=False):
-        entity = crosswalk.get(ident)
-        record = pd.DataFrame(official.loc[entity]) if entity in known else None
-        out[ident] = lookup(rows, time_column, record, checks, periods)
-    return out
+    return _answer_all(df, key, time_column, crosswalk, official, LookupRule(tuple(checks)))
 
 
 def damaged_ids(df: pd.DataFrame, key: str, original_sizes: Mapping) -> dict:
@@ -363,7 +313,23 @@ PANELS: dict[str, Panel] = {
 }
 
 
+@cache
+def held_out_3_ids() -> frozenset[str]:
+    return frozenset(d["id"] for d in load_manifest()["datasets"] if d["role"] in HELD_OUT_3_ROLES)
+
+
+def refuse_held_out_3(panel: Panel, path: Path) -> None:
+    """The real-source harness never reads a held_out_3 panel (protocol 3.34.0),
+    by its manifest id or by its bytes, whatever the Panel entry calls it."""
+    if panel.name in held_out_3_ids() or sha256_file(path) in held_out_3_digests():
+        raise SystemExit(
+            f"refusing to read {path.name} for panel {panel.name!r}: it is a held_out_3 panel. "
+            "Only the 0.7.0 locked runner opens them (protocol 3.34.0)."
+        )
+
+
 def load_panel(panel: Panel, data_dir: Path) -> pd.DataFrame:
+    refuse_held_out_3(panel, data_dir / panel.file)
     df = pd.read_csv(data_dir / panel.file).drop(columns=["rownames"], errors="ignore")
     if panel.name == "cigar":
         df["year"] = df["year"] + 1900  # stored as two digits, 63-92

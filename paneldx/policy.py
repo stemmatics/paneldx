@@ -131,6 +131,21 @@ class KeyValidationPolicy:
     # Periods kept per entity however tight the budget: fewer than this cannot
     # say whether one entity is steady.
     sample_minimum_periods: int = 30
+    # The single-ID break scan (paneldx/breaks.py). When on, IDs whose history
+    # looks like a different entity from one date on turn a `pass`, an
+    # `inconclusive` or a warn that names no damage into
+    # `warn / entity_break_suspected`. Never `fail`. Off: the preregistered rule
+    # in validation/results/experiments/break_detector/ turns it on only if a
+    # random switch is found at least half the time, and it was found 3.6%.
+    break_scan: bool = False
+    # IDs are flagged at this Benjamini-Hochberg q-value.
+    break_alpha: float = 0.01
+    # What the scan covers inside validate_key: the measurement's own budget,
+    # whole IDs and blocks of periods (paneldx.sampling). A full scan of
+    # 50,000 IDs x 20 periods took 102 s and 0.8 GB; the report says how many
+    # IDs were scanned whenever it sampled.
+    break_sample_cells: int = 200_000
+    break_sample_entities: int = 5_000
 
 
 @dataclass(frozen=True)
@@ -143,6 +158,27 @@ class TrapPolicy:
     strong_persistence_r2: float = 0.95
     moderate_persistence_r2: float = 0.70
     minimum_pairs: int = 20
+    # Non-linear reconstruction (`nonlinear_leakage`, the `ml` extra). Held-out
+    # R² of gradient-boosted trees on the target's rank scale, whole entities
+    # held out. All three set by the rule written into
+    # validation/harness/nonlinear_leakage_dev.py before it ran, re-run on the
+    # corrected screen (results in
+    # validation/results/development/nonlinear_leakage_split_first; 0.945 before
+    # the held-out rows were kept out of the target's scale): the fail line is the
+    # highest at which every planted leak form is caught in 95% of seeds while
+    # a target with 95% shared signal reaches it in at most 5%; the warning
+    # line the lowest that a target with 90% shared signal reaches in at most
+    # 5% of seeds.
+    nonlinear_deterministic_r2: float = 0.95
+    nonlinear_reconstructible_r2: float = 0.86
+    # The smallest benchmark size at which the fail rule holds. Below it a
+    # product of two columns scored as low as 0.70 and a three-way interaction
+    # 0.72, inside the range of strong legitimate relationships.
+    nonlinear_minimum_rows: int = 5_000
+    # Entities in each half of the split.
+    nonlinear_minimum_entities: int = 50
+    # Rows fitted at most; larger panels are subsampled by entity.
+    nonlinear_sample_rows: int = 100_000
 
 
 DEFAULT_KEY_POLICY = KeyValidationPolicy()

@@ -1,0 +1,37 @@
+{
+ "id": "dataverse__10.7910-dvn-u8glns",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 221,
+  "periods": 205,
+  "median_periods_per_entity": 56.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.11764705882352941
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "no_linkage_information",
+  "verdict": "the linkage check did not establish stronger linkage than random: the assigned next row was the closest of 21 candidates 3% of the time against 5% by chance (p = 1.00). A panel with no structure can give the same result; this does not establish damage. The result alone does not determine whether within-entity modelling is appropriate",
+  "measurement": "complete",
+  "n_entities": 221,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0001861850679575498,
+  "n_usable_cols": 3,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [
+   "obs"
+  ],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.8
+}

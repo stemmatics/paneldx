@@ -1,0 +1,35 @@
+{
+ "id": "zenodo__23862159",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 6254,
+  "periods": 12,
+  "median_periods_per_entity": 12.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "positional_key_suspected",
+  "verdict": "weak - each of its 3370 IDs holds the same rank of 'edu2011_post' in every one of 3 periods. A row numbering made through a lookup table or a hash does this by construction; so does a correct key whose entities never cross on 'edu2011_post' (sizes under a common trend). This is a warning, not a rejection: check how the IDs were assigned. Measured without 'edu2011_post', the key read pass (supported)",
+  "measurement": "complete",
+  "n_entities": 6254,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 97,
+  "evidence_frac": 0.8144329896907216,
+  "discontinuous_share": 0.16533418612088263,
+  "row_index_columns": [],
+  "rank_lock_before": "pass (supported)",
+  "verification": "damage_suspected",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 117.3
+}

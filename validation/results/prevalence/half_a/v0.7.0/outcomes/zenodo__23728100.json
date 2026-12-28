@@ -1,0 +1,35 @@
+{
+ "id": "zenodo__23728100",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 51,
+  "periods": 15,
+  "median_periods_per_entity": 15.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 98.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 51,
+  "coverage": 1.0,
+  "duplicate_rate": 0.9803921568627451,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.2
+}

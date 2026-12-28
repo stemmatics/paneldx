@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__bayesrules__climbers-sub",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

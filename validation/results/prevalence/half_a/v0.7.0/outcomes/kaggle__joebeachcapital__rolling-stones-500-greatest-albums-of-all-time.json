@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__joebeachcapital__rolling-stones-500-greatest-albums-of-all-time",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

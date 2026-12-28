@@ -1,0 +1,77 @@
+{
+  "experiment": "rank_lock",
+  "title": "Label-free positional-key fingerprint (rank lock): development evaluation, written before the run",
+  "written": "2026-12-01",
+  "status": "written and committed before the statistic exists in code and before any panel is run through it",
+  "question": "Can a statistic that never reads key label values catch a positional rekey whose labels were mapped through a random bijection, without rejecting the correct key of any development panel?",
+  "statistic": {
+    "name": "rank lock share",
+    "per_column": "Within each period, over rows with the column observed: rank_desc = 1 + #rows with a strictly greater value; rank_asc = 1 + #rows with a strictly smaller value. Rows tied with another row of the same period on the column are dropped after ranking. An ID is eligible with >= MINIMUM_PERIODS (3) untied rows; locked in a direction when its rank takes one value over all its untied rows. share = locked / eligible, per direction; the column statistic is the larger direction.",
+    "columns": "keys._usable_columns(frame, key, time), numeric and not boolean, minus every column fingerprints.identifier_like marks as a fixed function of the key",
+    "keys": "single-column keys only",
+    "exact_under_manufactured_key": "1.0 in the sort direction on balanced and unbalanced panels, with missing values sorted last, and on any subset of IDs",
+    "not_exact_when": [
+      "missing values sorted first on a column whose missingness varies per period",
+      "rows dropped after numbering",
+      "a sort on several columns",
+      "a column other than the sort column"
+    ]
+  },
+  "decision_rule": {
+    "fires_when": "for some considered column, in either direction: share == RANK_LOCK_SHARE and eligible_ids >= RANK_LOCK_MINIMUM_ENTITIES",
+    "RANK_LOCK_SHARE": 1.0,
+    "RANK_LOCK_SHARE_basis": "derivation: a manufactured key gives exactly 1.0",
+    "RANK_LOCK_MINIMUM_ENTITIES": 20,
+    "RANK_LOCK_MINIMUM_ENTITIES_basis": "KeyValidationPolicy.minimum_entities, fixed before the run",
+    "MINIMUM_PERIODS": 3,
+    "descriptive_only_not_selectable": {
+      "share_thresholds": [0.99, 0.95, 0.9],
+      "entity_floors": [5, 10]
+    }
+  },
+  "data": {
+    "manifest": "validation/manifests/datasets.json",
+    "roles": ["development"],
+    "panels": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load"],
+    "data_dir": "tests/validation/data",
+    "frames": {
+      "raw": "pd.read_csv of the file as downloaded, nothing dropped",
+      "harness": "validation.harness.cases.load_panel (sha256 checked, drop_columns dropped)"
+    },
+    "not_opened": ["calibration", "held_out", "held_out_2", "held_out_3", "external", "case_study", "prevalence registry"]
+  },
+  "cases": {
+    "correct_keys": "documented key on raw and harness frame of every panel: 14 cases",
+    "positional_rekeys": {
+      "procedure": "validation.harness.corruptions.positional_rekey at level 1.0 on the harness frame",
+      "rng": "corruptions.rng_for('rank_lock', 'positional_rekey', 1.0, 0)",
+      "counts_only_if": "achieved_level >= minimum_effect (0.5)",
+      "variants": "unrelabelled, plus relabel seeds [0, 1, 2, 3, 4] x kinds ['int', 'str']",
+      "relabel": "tests/metamorphic/test_invariance.py::relabel: numpy.random.default_rng(seed); int: choice(10_000_000, replace=False); str: 'ID-%07x' of choice(2**28, replace=False)",
+      "recorded": "label-order fingerprint (fingerprints.rekey_fingerprint) and rank lock on every variant"
+    },
+    "secondary_not_gated": {
+      "every_column_rekeys": "harness frames, every considered column, sorted descending and ascending, numbered by cumcount, relabelled with seed 0 kind str",
+      "short_record_stress": "correct keys, both frames, contiguous windows of 3, 4 and 6 periods, at most 40 evenly spaced starts per length; the rule applied to each window"
+    },
+    "sampling": "none; statistic on the whole frame"
+  },
+  "gates": {
+    "A_false_positives": "rule fires on 0 of the 14 correct-key cases",
+    "B_detection": "K = development panels where rekey_fingerprint catches the unrelabelled rekey. The rank lock catches the relabelled rekey on all 10 relabellings on at least N panels of K.",
+    "N": 4,
+    "N_reason": "every development panel with >= 20 entities: emplUK, produc, online_retail_ii, electricity_load; grunfeld (10), gasoline (18) and beijing_air_quality (12) are below the floor by construction",
+    "both_required": true
+  },
+  "consequences": {
+    "gates_met_and_no_short_record_false_positive": "wire into validate_key by default, after the label-order fingerprint and only when it found nothing; fail with reason positional_key_detected; remove the strict xfail on relabelling a positional key (the test must pass)",
+    "gates_met_with_short_record_false_positives": "wire in opt-in (policy field, default off); keep the xfail with an updated reason; document the false positives",
+    "gates_not_met": "do not wire in; record in summary.md and docs/limitations.md as a known limitation; keep the xfail"
+  },
+  "run_rule": "One run, reported as found. A harness defect found afterwards is fixed and the rerun reported beside the first result, not in place of it.",
+  "outputs": {
+    "directory": "validation/results/experiments/rank_lock/",
+    "files": ["results.csv", "summary.md", "run.json"],
+    "run_json": "python, numpy, pandas versions; sha256 of paneldx/fingerprints.py, validation/harness/corruptions.py, validation/harness/rank_lock_eval.py; git commit; data sha256s"
+  }
+}

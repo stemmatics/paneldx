@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__agridat__usgs.herbicides",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 48,
+  "periods": 62,
+  "median_periods_per_entity": 3.0,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 19.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 48,
+  "coverage": 1.0,
+  "duplicate_rate": 0.19078947368421054,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

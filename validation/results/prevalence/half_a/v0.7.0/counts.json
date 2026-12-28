@@ -1,0 +1,11 @@
+{
+ "registered": 278,
+ "ineligible": 71,
+ "error": 1,
+ "eligible_with_verdict": 206,
+ "key_fail": 86,
+ "key_warn": 13,
+ "key_inconclusive": 47,
+ "key_pass": 60,
+ "key_error": 0
+}

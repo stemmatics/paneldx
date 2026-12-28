@@ -1,0 +1,80 @@
+{
+ "id": "dataverse__10.7910-dvn-25423",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 225,
+  "periods": 22,
+  "median_periods_per_entity": 22.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 223,
+  "coverage": 0.998683633172444,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 491,
+  "evidence_frac": 0.570264765784114,
+  "discontinuous_share": 0.0045662100456621,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [
+  "eyear",
+  "bday",
+  "byear",
+  "sumyears",
+  "polyear",
+  "turnovers",
+  "leadnofull",
+  "lyear",
+  "banksregvoters",
+  "order",
+  "aclpyear",
+  "cowcode2year",
+  "cowcodeyear",
+  "s15_64",
+  "s15_plus",
+  "s15_plus_p",
+  "s15_plus_s",
+  "gas_price_nom",
+  "cyear",
+  "tpop",
+  "styear",
+  "maxyear",
+  "mincase",
+  "case"
+ ],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "death_date": "deathdate",
+    "sex": "gender"
+   },
+   "confident": true
+  },
+  {
+   "pack": "education_hr",
+   "matched": {
+    "birth_year": "byear"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": {
+  "status": "warn",
+  "reason": "pack_rule_violated",
+  "pack_before": "pass (supported)"
+ },
+ "seconds": 49.8
+}

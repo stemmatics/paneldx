@@ -1,0 +1,35 @@
+{
+ "id": "zenodo__4988196",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 21,
+  "periods": 24,
+  "median_periods_per_entity": 24.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "persistence_only",
+  "verdict": "weak - 75% of usable columns persist within this key, but nothing here can be broken by a partly corrupted key; declare an invariant or a counter to get a definite answer",
+  "measurement": "complete",
+  "n_entities": 21,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 12,
+  "evidence_frac": 0.75,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.5
+}

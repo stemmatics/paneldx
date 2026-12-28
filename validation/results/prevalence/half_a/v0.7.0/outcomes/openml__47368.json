@@ -1,0 +1,55 @@
+{
+ "id": "openml__47368",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 115,
+  "periods": 8,
+  "median_periods_per_entity": 4.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.2956521739130435
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 70.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 90,
+  "coverage": 0.995521083679266,
+  "duplicate_rate": 0.701171875,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.052289218323307685,
+  "n_features": 3,
+  "top_contributors": [
+   "founded_year",
+   "news_mentions",
+   "investor_count"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.06218374654802261,
+  "n_features": 3,
+  "top_contributors": [
+   "founded_year",
+   "investor_count",
+   "news_mentions"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.8
+}

@@ -1,0 +1,67 @@
+{
+ "id": "kaggle__rabieelkharoua__monthly-births-in-europe-1960-2025",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 52,
+  "periods": 792,
+  "median_periods_per_entity": 382.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.3076923076923077
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 52,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 9,
+  "evidence_frac": 0.6666666666666666,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.7786685139794303,
+  "n_features": 3,
+  "top_contributors": [
+   "is_country_group",
+   "year",
+   "month"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "52 entities; holding out half needs at least 100 so each half is more than a handful",
+  "r2": null,
+  "n_features": 3,
+  "top_contributors": []
+ },
+ "persistence": {
+  "status": "inconclusive",
+  "verdict": "period column 'period' is neither numeric nor datetime, so adjacency is undefined; map the periods onto an ordered numeric scale first",
+  "target_autocorrelation": null
+ },
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "geography",
+   "matched": {
+    "iso2": "country_code"
+   },
+   "confident": true
+  }
+ ],
+ "pack_arm": {
+  "status": "pass",
+  "reason": "supported",
+  "pack_before": ""
+ },
+ "seconds": 11.1
+}

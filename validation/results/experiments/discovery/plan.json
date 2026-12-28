@@ -1,0 +1,86 @@
+{
+  "experiment": "key_discovery",
+  "title": "Key discovery (discover_keys): development evaluation",
+  "written": "2026-12-01",
+  "status": "written and committed before discover_keys is run on any panel for this evaluation",
+  "question": "When audit() or `paneldx audit` is run without a key, does discover_keys rank the documented key first, and does it refuse to name a supported key when the documented key is not in the frame?",
+  "code_under_test": {
+    "function": "paneldx.keys:discover_keys",
+    "changed_by_this_work": false
+  },
+  "call": {
+    "form": "discover_keys(df, time_column, max_columns=M, top_k=<number of candidates>)",
+    "max_columns": [1, 2],
+    "top_k_read": 3,
+    "other_arguments": "defaults: policy DEFAULT_KEY_POLICY, n_shuffles 2, random_state 0, no invariant_cols, no monotone_cols, no candidate_columns",
+    "top_k_note": "The full ranking is kept and top-1/top-3 are read from it. Identical to top_k=3: discover_keys ranks every candidate and then truncates.",
+    "defaults_of_audit": {"max_columns": 2, "top_k": 3}
+  },
+  "panels": {
+    "development": {
+      "source": "validation/manifests/datasets.json, role development only",
+      "ids": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load"],
+      "not_opened": "Any panel whose role is not development: calibration, held_out, held_out_2, held_out_3, external, case_study.",
+      "frame": "As validation/harness/cases.py::load_panel reads it: the manifest file, sha256 checked, held_out_3 bytes refused, pandas.read_csv(low_memory=False), the manifest's drop_columns dropped (rownames on the four Rdatasets panels; none on the three UCI panels). Nothing else is removed or converted. For the UCI panels the manifest file is the prepared panel the harness runs on.",
+      "documented_key": "manifest entity_key",
+      "time_column": "manifest time_column"
+    },
+    "synthetic": {
+      "factory": "tests/factories.py::make_panel",
+      "seeds": [0, 1, 2, 3, 4],
+      "generators": {
+        "syn_single": {"build": "make_panel(n_entities=250, n_periods=4, seed)", "key": ["uid"]},
+        "syn_single_long": {"build": "make_panel(n_entities=60, n_periods=10, seed)", "key": ["uid"]},
+        "syn_compound_mod": {"build": "make_panel(n_entities=150, n_periods=4, seed); site = uid % 3; local_id = uid // 3; uid dropped", "key": ["site", "local_id"]},
+        "syn_compound_region": {"build": "make_panel(n_entities=250, n_periods=4, seed); local_no = dense rank of uid within region; uid dropped", "key": ["region", "local_no"]}
+      }
+    },
+    "key_absent_variants": {
+      "absent": "every panel above with all of its documented key columns dropped; the time column stays",
+      "partial": "the two compound generators with only the finer key column dropped (local_id, local_no)"
+    }
+  },
+  "definitions": {
+    "key_match": "candidate columns equal the documented key columns as a set",
+    "same_partition": "on rows where candidate and documented key are both complete, each candidate value maps to one documented entity and each documented entity to one candidate value",
+    "supported": "status pass",
+    "eligible": "the documented key passes discover_keys' own structural screen (_qualifying_entities: at least minimum_entities=20 entities seen in minimum_periods_per_entity=2 or more periods, duplicate entity-period cells at most duplicate_cell_rate=0.01). Computed by the harness. Expected from the manifest shapes: emplUK, produc, online_retail_ii, electricity_load eligible; grunfeld, gasoline, beijing_air_quality not.",
+    "key_present": {
+      "top_1_key_recovery": "documented key ranked first",
+      "top_3_key_recovery": "documented key among the first three",
+      "equivalent_partition_recovery": "first candidate induces the documented key's partition",
+      "top_1_supported": "documented key ranked first with status pass",
+      "wrong_pass_at_rank_1": "first candidate has status pass and does not induce the documented key's partition"
+    },
+    "key_absent": {
+      "refuses_correctly": "no candidate has status pass",
+      "alias": "at least one candidate has status pass and every pass candidate induces the documented key's partition",
+      "false_discovery": "some candidate has status pass and does not induce the documented key's partition; recorded with its columns, status, reason, entities and evidence"
+    },
+    "recorded_per_run": ["n_candidates", "rejections", "first three candidates with status, reason, entities, coverage, evidence_frac", "documented key rank and status", "runtime_seconds of the discover_keys call"]
+  },
+  "aggregation": {
+    "development": "each panel is its own family: one binary outcome per metric, a count over 7 (or over the eligible panels) with a Wilson 95% interval",
+    "synthetic": "per generator, a share over its five seeds; never pooled with the development panels",
+    "runtime": "per panel in seconds, median and maximum"
+  },
+  "decision_rule": {
+    "at": {"max_columns": 2, "top_k": 3},
+    "D1": "top-1 recovery on every eligible development panel",
+    "D2": "no false discovery in any key-absent run (7 development panels, 20 synthetic, 10 partial), at max_columns 1 and 2",
+    "D3": "no wrong pass at rank 1 in any key-present run (7 development panels eligible or not, 20 synthetic), at max_columns 1 and 2",
+    "D4": "top-1 recovery on all 20 synthetic key-present panels at max_columns 2, and on all 10 single-key synthetic panels at max_columns 1; compound keys at max_columns 1 are reported, not scored",
+    "keep_on_by_default": "D1, D2, D3 and D4 all hold. Then the discovery capabilities move to development in validation/feature_status.json with this evidence and their strict xfails are removed from tests/unit/test_feature_status.py.",
+    "recommend_opt_in": "D2 or D3 fails: discovery reports a wrong key as supported, which silently decides every later check.",
+    "recommend_warning": "D2 and D3 hold but D1 or D4 fails: keep on, with a warning that the key was searched for rather than given and what the search cannot see.",
+    "if_not_met": "The strict xfails stay. The register test ties a finding to an experimental capability, so the discovery capabilities keep status experimental and their finding, with this evidence added and the finding reworded to cite the measurement. The recommendation is recorded in summary.md. Discovery's behaviour and defaults are not changed by this work in any case.",
+    "runtime": "reported, decides nothing; any development panel over 60 s at the defaults is named in summary.md"
+  },
+  "outputs": [
+    "validation/harness/discovery_eval.py",
+    "validation/results/experiments/discovery/results.csv",
+    "validation/results/experiments/discovery/summary.md",
+    "validation/results/experiments/discovery/run.json"
+  ],
+  "limits": "Development panels only; agreement on them is expected and is not evidence of accuracy on new data. Run once after this plan is committed; any re-run is reported beside it."
+}

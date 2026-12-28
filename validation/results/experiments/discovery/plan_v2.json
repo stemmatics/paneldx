@@ -1,0 +1,79 @@
+{
+  "experiment": "key_discovery_v2",
+  "title": "Key discovery v2: fixes for the v1 failures, re-test on development, confirmation on calibration",
+  "written": "2026-12-01",
+  "status": "written and committed before the fixed discovery code is run on any panel",
+  "supersedes": null,
+  "v1": {
+    "plan": "validation/results/experiments/discovery/plan.json",
+    "results": "validation/results/experiments/discovery/summary.md",
+    "failures_seen": [
+      "electricity_load, max_columns=2: peak_kw + min_kw ranked first with pass above the documented key client (warn); it covered 880 of 14,696 rows (6.0%) and passed because client, still in the frame, counted as its invariant support",
+      "grunfeld and gasoline (10 and 18 entities, below minimum_entities=20): discovery returned nothing and audit reported key_missing / fail, 'Nothing in this table behaves like an entity tracked over time'"
+    ],
+    "consequence": "The fixes respond to these failures, designed after seeing them; the development panels are no longer an unbiased test of them. A confirmation set the discovery work has not used decides."
+  },
+  "other_code_changes_since_v1": "The rank lock (paneldx/rank_lock.py) is wired into validate_key at 72712cd and can fail a candidate as positional_key_detected. v2 development results reflect the rank lock and the fixes together.",
+  "fixes": {
+    "A1_coverage_screen": {
+      "where": "paneldx/keys.py, the structural screen discover_keys applies before measuring a combination",
+      "rule": "A combination is a candidate only if the rows it places in entities seen in at least minimum_periods_per_entity periods are at least MINIMUM_KEY_COVERAGE = 0.5 of the frame's rows; rows with a missing key or period value are not placed.",
+      "basis": "derivation: an entity key identifies every row of a panel; a combination that places less than half the rows describes a minority of the data and cannot be the panel's key. 'At least half' is the plain reading of 'most'. Not fitted: any value between 0.06 (v1's wrong candidate) and the documented keys' coverage would have removed the v1 failure; 0.5 comes from the requirement, not that interval.",
+      "cost": "On a panel where most rows belong to entities seen once, discovery finds no key and the user must name it (the safe direction).",
+      "ranking": "_rank unchanged; every ranked candidate now covers at least half the rows.",
+      "threshold_registry": "validation/thresholds.json, basis derivation"
+    },
+    "A2_no_leaning_on_a_coarser_key": {
+      "where": "paneldx/keys.py, discover_keys, per candidate",
+      "rule": "A column c not in the candidate K and not declared by the caller is withheld from K's evidence when c is itself a candidate under the same screen (A1 included, as a one-column combination) and c is constant within K's entities within invariant_violation_rate, i.e. exactly when c would be counted as K's invariant support.",
+      "reason": "c has at most one row per entity-period, so a K whose entities sit inside c's can only cut c's histories into pieces; c constant within the pieces follows from the cut and is not evidence that K follows one entity over time.",
+      "scope": "discover_keys only; validate_key on a named key is unchanged"
+    },
+    "B_could_not_search": {
+      "where": "paneldx/audit.py with a helper in paneldx/keys.py",
+      "rule": "When discovery returns no candidate and some combination of up to max_columns columns passes the duplicate and coverage screens but identifies fewer than minimum_entities entities, audit sets discovery_blocked and reports the existing discovery_inconclusive finding (inconclusive), naming the closest combination and its entity count. key_missing / fail remains only when no combination behaves like a key at all."
+    },
+    "defaults_changed": false
+  },
+  "panels": {
+    "development": {
+      "ids": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load"],
+      "use": "re-run post-fix and reported; not decisive"
+    },
+    "calibration": {
+      "ids": ["cigar", "crime", "laborsupply", "parity", "snmesp", "sumhes"],
+      "use": "confirmation set; opened for this purpose only, after the fixes are committed; run once; decides",
+      "expected_eligible": ["cigar", "crime", "laborsupply", "snmesp", "sumhes"],
+      "expected_ineligible": ["parity"]
+    },
+    "not_opened": "held_out, held_out_2, held_out_3, external, case_study and any other locked role",
+    "frame": "validation/harness/cases.py::load_panel: sha256 checked, held_out_3 bytes refused, drop_columns dropped (rownames on every calibration panel)",
+    "synthetic": "the v1 set unchanged: syn_single, syn_single_long, syn_compound_mod, syn_compound_region, seeds 0-4",
+    "variants": "the v1 set unchanged: present, absent (all key columns dropped), partial (finer column of a compound synthetic key dropped)"
+  },
+  "call": "as v1: discover_keys(df, time_column, max_columns=M, top_k=<all>) for M in (1, 2), every other argument at its default; top-1 and top-3 read from the full ranking",
+  "definitions": "as v1 (plan.json definitions), eligibility now through the screen including A1",
+  "reported_not_decisive": {
+    "empty_search_finding": "for each key-present run where discovery returns nothing, the finding audit would give (discovery_inconclusive or key_missing), from the helper audit uses",
+    "runtime": "seconds per discover_keys call"
+  },
+  "criterion": {
+    "at": {"max_columns": 2, "top_k": 3},
+    "D1": "top-1 recovery on every eligible panel of the set",
+    "D2": "no false discovery in any key-absent run of the set or of the synthetic panels, at max_columns 1 and 2",
+    "D3": "no wrong pass at rank 1 in any key-present run of the set or of the synthetic panels, at max_columns 1 and 2",
+    "D4": "top-1 recovery on all 20 synthetic key-present panels at max_columns 2 and on the 10 single-key synthetic panels at max_columns 1",
+    "applied_to": ["development (post-fix, reported)", "calibration (confirmation, decides)"]
+  },
+  "decision": {
+    "calibration_meets_D1_to_D4": "discovery stays on by default; its capabilities move to development in validation/feature_status.json with the v2 evidence; their strict xfails are removed from tests/unit/test_feature_status.py",
+    "calibration_fails_any": "discovery stays experimental with its strict xfails; the recommendation is again to make it opt-in; summary.md names the check that failed and where",
+    "development": "published either way; does not decide"
+  },
+  "outputs": [
+    "validation/results/experiments/discovery/v2/results.csv",
+    "validation/results/experiments/discovery/v2/summary.md",
+    "validation/results/experiments/discovery/v2/run.json"
+  ],
+  "limits": "Six calibration panels, one family each; calibration panels fitted key-check thresholds in 0.6.0, so they are unseen by the discovery work only. Run once after this plan and the fixes are committed; any re-run is reported beside it."
+}

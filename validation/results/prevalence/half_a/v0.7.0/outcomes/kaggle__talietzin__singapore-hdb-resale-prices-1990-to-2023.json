@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__talietzin__singapore-hdb-resale-prices-1990-to-2023",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 5768,
+  "periods": 120,
+  "median_periods_per_entity": 35.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9580443828016644
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 30.7% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 5714,
+  "coverage": 0.9716918062925668,
+  "duplicate_rate": 0.3066710045237653,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.8046499295100842,
+  "n_features": 8,
+  "top_contributors": [
+   "floor_area_sqm",
+   "year",
+   "cbd_dist",
+   "lease_commence_date",
+   "years_remaining"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is nearly deterministic under non-linear reconstruction (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target); a straight line reaches only R2 0.80 on the same split, so the linear screen does not see it. Check how the leading contributors were made.",
+  "r2": 0.9646417939726694,
+  "n_features": 8,
+  "top_contributors": [
+   "floor_area_sqm",
+   "year",
+   "cbd_dist",
+   "longitude",
+   "lease_commence_date"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 12.3
+}

@@ -1,4 +1,8 @@
-# Reproducing paneldx 0.6.0
+# Reproducing paneldx 0.6.0 and 0.7.0
+
+Sections 1-7 are the 0.6.0 recipe (environment, data, gates, benchmark,
+experiments, scale); their figures are 0.6.0's, rebuilt from the `v0.6.0` tag.
+Section 8 re-derives the three 0.7.0 studies.
 
 Everything in the forthcoming paper and in `validation/results/` can be rebuilt
 from this repository on one machine. This document is the recipe. The executable
@@ -137,10 +141,43 @@ on a sample** — 540 of 140,256 periods, 0.48% of the rows — while the
 structural checks see every row. `validation/results/scale/electricity_41M.md`
 records exactly which checks saw what.
 
+## 8. The 0.7.0 studies
+
+Each 0.7.0 study ran once on Kaggle on the code frozen at 8a92e01, and each
+records a code digest. `paneldx/` is byte-identical in this release, and the
+`held_out_3` and prevalence digests still match it. The natural-experiments
+digest also covers all of `scripts/` and `validation/harness/`, where the
+`held_out_3` runner and the prevalence audit stage were added after that run,
+so its runner refuses this checkout; re-run it from `git checkout c65c4e9`.
+That commit is 8a92e01 plus the freeze record the runner requires
+(`validation/natural/freeze.json`); `paneldx/`, `scripts/` and
+`validation/harness/` are identical to 8a92e01, and `check_freeze()` accepts it.
+8a92e01 itself has no freeze record, so the runner refuses it too.
+The outputs are committed, so every reported number can be re-derived without
+re-running a study. Re-running one repeats a recorded result; none of them is
+a new test.
+
+| study | re-derive from the committed outputs | recorded in |
+|---|---|---|
+| natural experiments | `python -m validation.natural.evaluate --results <copy of validation/results/natural/v0.7.0>` rewrites `criteria.json` | `validation/natural/plan.json`, `freeze.json` |
+| natural experiments, competing methods (exploratory, post hoc) | `python -m scripts.natural_baselines --data <natural bundle> --out <dir>` rewrites `results.json` and `table.md` of `exploratory_baselines/` (runs on this checkout; the bundle is checked against `validation/natural/cases.json`) | `scripts/natural_baselines.py` docstring |
+| prevalence, half A | `python -m scripts.prevalence.verification estimate --run <copy of validation/results/prevalence/half_a/v0.7.0> --out <copy>/verification` rewrites `estimate.json` and `leakage_estimate.json`; `agree` rewrites `audit_agreement.json`. Both read label files that are not published (`verification/NOT_PUBLISHED.md`); reviewers and editors can request them | `validation/prevalence/plan_draft.md`, `freeze_A.json`, `deviations_A.md` |
+| locked test, `held_out_3` | `python -m validation.harness.locked_070 --open-held-out-3 --merge --shards-dir validation/results/held_out_3/v0.7.0/shards --out <dir>` rebuilds every case file and `gates.json` | protocol 3.35.0, 3.35.1; `validation/held_out_3/plan.json`, `freeze.json` |
+
+Work on a copy: each command writes into the folder it reads. The rebuilt
+files match the committed ones except for the protocol version stamped in
+`run.json` and `gate_a.md`, and the gzip timestamps of `cases.csv.gz`.
+
+`held_out_3`'s panels are not redistributed. `scripts/prepare_heldout3.py
+--raw <dir> --out <dir>` builds them from the issuers' files, whose sources and
+SHA-256 are in `validation/manifests/datasets.json`; `locked_070` refuses a
+bundle whose digests differ. The prevalence panels are public datasets listed
+with their sources in `validation/prevalence/candidates.json`.
+
 ## 7. What "reproduced" means here
 
 A reproduction has succeeded when `check_validation_setup` reports `Ready`, the
-gate table from `run_ci_locally.sh` is thirteen passes, and a fresh benchmark
+gate table from `run_ci_locally.sh` is fifteen passes, and a fresh benchmark
 run under the same profile matches the committed one in every column except
 `runtime_seconds`, `median_runtime_seconds`, `elapsed_seconds` and `workers`.
 Verdicts, reasons, estimates and intervals are seeded and must match exactly.

@@ -1,0 +1,53 @@
+[
+ {
+  "id": "ons__output-in-the-construction-industry",
+  "periods_by_kind": {
+   "month": 195,
+   "quarter": 117,
+   "year": 29
+  },
+  "positions_shared_under_a2_rule": 65,
+  "all_rows_untied": {
+   "status": "pass",
+   "reason": "supported"
+  },
+  "months_only": {
+   "status": "pass",
+   "reason": "supported"
+  }
+ },
+ {
+  "id": "ons__retail-sales-index-all-businesses",
+  "periods_by_kind": {
+   "month": 457,
+   "quarter": 152,
+   "year": 38
+  },
+  "positions_shared_under_a2_rule": 152,
+  "all_rows_untied": {
+   "status": "pass",
+   "reason": "supported"
+  },
+  "months_only": {
+   "status": "pass",
+   "reason": "supported"
+  }
+ },
+ {
+  "id": "ons__retail-sales-index-large-and-small-businesses",
+  "periods_by_kind": {
+   "month": 457,
+   "quarter": 152,
+   "year": 38
+  },
+  "positions_shared_under_a2_rule": 152,
+  "all_rows_untied": {
+   "status": "pass",
+   "reason": "supported"
+  },
+  "months_only": {
+   "status": "pass",
+   "reason": "supported"
+  }
+ }
+]

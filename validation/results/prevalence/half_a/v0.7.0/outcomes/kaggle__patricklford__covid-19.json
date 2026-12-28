@@ -1,0 +1,74 @@
+{
+ "id": "kaggle__patricklford__covid-19",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 255,
+  "periods": 1498,
+  "median_periods_per_entity": 1478.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.011764705882352941
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 254,
+  "coverage": 0.9999973225879865,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 65,
+  "evidence_frac": 0.8769230769230769,
+  "discontinuous_share": 0.003937007874015748,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "inconclusive",
+  "verdict": "too few complete rows to test reliably",
+  "r2": null,
+  "n_features": 61,
+  "top_contributors": []
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "too few complete rows to test reliably",
+  "r2": null,
+  "n_features": 61,
+  "top_contributors": []
+ },
+ "persistence": {
+  "status": "inconclusive",
+  "verdict": "period column 'date' is neither numeric nor datetime, so adjacency is undefined; map the periods onto an ordered numeric scale first",
+  "target_autocorrelation": null
+ },
+ "counters": [
+  "total_tests",
+  "total_tests_per_thousand",
+  "total_vaccinations",
+  "people_vaccinated",
+  "people_fully_vaccinated",
+  "total_boosters",
+  "total_vaccinations_per_hundred",
+  "people_vaccinated_per_hundred",
+  "people_fully_vaccinated_per_hundred",
+  "total_boosters_per_hundred"
+ ],
+ "pack_suggestions": [
+  {
+   "pack": "geography",
+   "matched": {
+    "iso3": "iso_code"
+   },
+   "confident": true
+  }
+ ],
+ "pack_arm": {
+  "status": "pass",
+  "reason": "supported",
+  "pack_before": ""
+ },
+ "seconds": 229.6
+}

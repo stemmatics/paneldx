@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__itzdhruv45__modified-cars",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

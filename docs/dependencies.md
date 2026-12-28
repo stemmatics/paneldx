@@ -23,7 +23,7 @@ the install command; `import paneldx` never fails because an extra is absent.
 |---|---|---|---|
 | `excel` | `openpyxl` | MIT | Reading `.xlsx` panels from the CLI. |
 | `parquet` | `pyarrow` | Apache-2.0 | Reading Parquet and Feather panels from the CLI. |
-| `ml` | `scikit-learn` | BSD-3-Clause | Declared for the non-linear target reconstruction and the entity-grouped and forward-time splitters planned for 0.7.0. No 0.6.0 check uses it. |
+| `ml` | `scikit-learn` | BSD-3-Clause | The non-linear leakage screen (`nonlinear_leakage`, `audit(nonlinear=True)`, `paneldx audit --nonlinear`), which fits gradient-boosted trees. Nothing else uses it, and the base install never imports it. |
 | `full` | all of the above | | Convenience. |
 
 `scikit-learn` pulls in `scipy`, `joblib`, `threadpoolctl` and `narwhals`.

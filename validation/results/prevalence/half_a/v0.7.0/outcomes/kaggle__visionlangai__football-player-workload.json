@@ -1,0 +1,63 @@
+{
+ "id": "kaggle__visionlangai__football-player-workload",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 493,
+  "periods": 66,
+  "median_periods_per_entity": 66.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 493,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 25,
+  "evidence_frac": 0.76,
+  "discontinuous_share": 0.008113590263691683,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.6720187272905025,
+  "n_features": 20,
+  "top_contributors": [
+   "Fatigue Score",
+   "High Speed Distance Metres",
+   "Seven Day Load AU",
+   "Maximum Speed Kilometres Per Hour",
+   "Sprint Distance Metres"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.6472330975389484,
+  "n_features": 20,
+  "top_contributors": [
+   "Fatigue Score",
+   "High Speed Distance Metres",
+   "Total Distance Metres",
+   "Sprint Distance Metres",
+   "Maximum Speed Kilometres Per Hour"
+  ]
+ },
+ "persistence": {
+  "status": "inconclusive",
+  "verdict": "period column 'Session Date' is neither numeric nor datetime, so adjacency is undefined; map the periods onto an ordered numeric scale first",
+  "target_autocorrelation": null
+ },
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 21.2
+}

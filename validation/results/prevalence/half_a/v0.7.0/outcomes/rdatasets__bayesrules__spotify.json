@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__bayesrules__spotify",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

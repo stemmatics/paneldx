@@ -1,0 +1,21 @@
+{
+ "release_commit": "8a92e012c6644692df36c01460310f8e3e581a20",
+ "paneldx_version": "0.7.0",
+ "frozen_on": "2026-12-08",
+ "code_sha256": "b1a1624dfd63ca7fc63aea2ed33cab3eb89a5f777a11d6c082a5f9442e13a445",
+ "pack_binding": {
+  "cow_nmc": {
+   "packs": "geography"
+  },
+  "qcew_county": {
+   "packs": "geography"
+  },
+  "finra_monthly": {
+   "packs": "finance"
+  },
+  "asa_airports": null
+ },
+ "relabels_split_pairs": false,
+ "relabels_split_pairs_basis": "KeyReport.split.pairs is built as in 0.6.0 (internal entity codes and sampled period positions; no change in how pairs are made since release/0.6.0); natural.split_pairs_labelled maps them as planned, checked by its unit tests at this commit",
+ "single_break_changes": "none motivated by single-break detection; the 0.7.0 break scan (paneldx.breaks) is opt-in, off by default, and was developed on development and synthetic panels only (validation/results/experiments/break_detector/)"
+}

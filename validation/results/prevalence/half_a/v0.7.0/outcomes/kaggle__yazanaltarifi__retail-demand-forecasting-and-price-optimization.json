@@ -1,0 +1,57 @@
+{
+ "id": "kaggle__yazanaltarifi__retail-demand-forecasting-and-price-optimization",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 50,
+  "periods": 1826,
+  "median_periods_per_entity": 1826.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 50,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.01712463670173492,
+  "n_features": 4,
+  "top_contributors": [
+   "promo",
+   "sales",
+   "month",
+   "weekday"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.00511318765361668,
+  "n_features": 4,
+  "top_contributors": [
+   "promo",
+   "sales",
+   "month",
+   "weekday"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 51.1
+}

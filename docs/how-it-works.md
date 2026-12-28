@@ -78,6 +78,23 @@ adjacent within-entity steps whose value does not change. Columns with more
 than half their values distinct are skipped: a near-identifier is stable under
 any key that contains it, so it cannot be evidence for one.
 
+**Not evidence: row identifiers.** A row index (the `rownames` column R
+writes out) or a record number is set aside before anything is measured. A
+file is usually sorted by its key and then by time, so the row number rises by
+one inside every entity: it reads as a counter, and it agrees with whatever key
+the file was sorted by, right or wrong. On the raw Snmesp file it was one of
+seven supporting columns and made `firm` read `pass / supported`, where the
+file without it reads `warn / persistence_only`. A column is a row identifier
+when it is numeric, present on at least half the rows, all distinct across the
+frame, on one arithmetic progression (consecutive integers in any unit and
+step), and fills at least half of that progression, so a filtered file with
+gaps is still caught. Neither the key nor the row order is read, so a shuffled
+file gives the same answer. An `age` that rises by one each period is *not* a
+row identifier: it repeats across people, and it is a measurement of the
+person, so it still counts. A declared column is never set aside. What was set
+aside is listed in `KeyReport.row_index_columns` and in every report (see
+[limitations](limitations.md#raw-files-and-row-identifiers)).
+
 A column supports the key when it beats that null at `alpha` (0.05), corrected
 across the panel's usable columns with Benjamini-Hochberg over 199 permutations.
 
@@ -148,6 +165,13 @@ Two and three are domain knowledge, and they are the reason the parameters
 exist. Without them the tool can only say how much the data supports the key;
 with them it can say the data rules the key out.
 
+Domain packs (0.7.0, opt-in, [domain-packs.md](domain-packs.md)) write that
+knowledge down for recognised kinds of panel - patients, laboratory results,
+securities, places, students and employees. A pack rule broken well above its
+warning line makes the key `warn / pack_rule_violated`; it can fail a key
+(`pack_rule_broken`) only once its natural violation rate has been measured on
+development data, which no shipped rule has yet.
+
 ### The rekey fingerprint
 
 A positional key *is* a rank. For every numeric column, paneldx computes the
@@ -166,6 +190,28 @@ told about the rule you stated. Both are `fail`.
 
 The check reports `positional_key_detected` and names the column, so the user
 learns what happened rather than that something is wrong.
+
+**Without the labels.** That test reads the key's label values, so a row
+numbering mapped through a lookup table or a hash slips past it. When it finds
+nothing, a second test reads only which rows share an ID (`paneldx/rank_lock.py`).
+For each column, inside each period, an ID's rank is one plus the number of rows
+strictly above it; rows tied with another are left out, because the order
+among ties is arbitrary. Under a row numbering an ID's rank on the sort column
+is its row number in every period it appears, balanced panel or not, so every
+ID keeps one rank. If every ID judged on a column (at least 20, each with three
+or more untied periods) keeps one rank in either direction, and the column is
+not a fixed function of the key, the key *may* be a row numbering:
+`warn`, reason `positional_key_suspected`, with `fingerprint.evidence ==
+"rank_lock"`. Not `fail`, because a correct key whose entities never cross on
+that column keeps every rank too (each entity's size under a common trend, for
+example), and the lock alone cannot tell the two apart. The key is still
+measured, without the locked column, which under a row numbering would
+corroborate the key it is suspected of manufacturing; the report says what that
+measurement read. A `fail` from anything else stands, and so does a warning that
+already names damage.
+The rule and its development evaluation are in
+[validation/results/experiments/rank_lock](../validation/results/experiments/rank_lock/summary.md);
+what it misses is in [limitations](limitations.md#a-row-numbering-behind-a-lookup-table-the-rank-lock).
 
 ### Entity continuity: how much of the panel is mislinked
 
@@ -417,9 +463,18 @@ rule 100% with an aligned AI.
 
 So before relying on lookups:
 
-1. **Take a trusted sample.** IDs whose key you know is right: entities you
-   have checked by hand, an extract you trust, a subset reconciled before.
-   Thirty is a floor; fifty to a hundred is better.
+1. **Take a trusted sample of your own IDs, at random.** IDs of the panel you
+   will anchor whose key you know is right: entities you have checked by hand,
+   an extract you trust, a subset reconciled before. Draw them at random from
+   the panel, not the ones easiest to check. Thirty is a floor; fifty to a
+   hundred is better. A rate measured on someone else's panel, or published
+   with the source, is not a substitute. In E1 (`validation/results/experiments/e1/run/summary.md`)
+   a binomial bound measured on half of a panel's IDs often failed to cover
+   the other half. When each ID's dispute is fixed, a binomial bound is not a
+   bound for the rest of a finite population, and the shortfall grows as the
+   sample nears half the IDs; with 60 IDs out of 326 or more it was small
+   (`validation/results/experiments/e1_posthoc_finite_population/`, post hoc).
+   Keep the sample a small share of the IDs you will anchor.
 2. **Look each one up with the rule you will use** for the anchor: the same
    source, the same fields, the same tolerance, written down before you start.
 3. **Count the disagreements**, k out of n.
@@ -443,11 +498,115 @@ So before relying on lookups:
    entities across years, or crowd into one period, the source's errors are
    not independent and the error bound does not cover them (WDI's disputes
    recurred for the same economies). Fix the lookup rule, or choose another
-   source.
+   source. A rule that forgives a stable level difference is not that fix:
+   E1 tested one (the shape rule), found that it let through renumbered keys
+   the default rule caught, and it was removed before release.
+
+A source card (`paneldx.sources`, `paneldx anchor --source-card`) records
+these counts with their bounds. It is an exact count on the IDs it measured.
+Build it from your own sample. Matching a card's population and lookup rule
+says where it was measured, not that its bound covers other IDs (step 1).
 
 A larger e costs power, not validity: the fail test needs more `different`
 answers and `verified` needs more lookups. That is the cost of a noisy
 source. If the bound comes out near 0.5, the source cannot check this key.
+
+### Single-ID breaks: one code, two entities
+
+The entity score above is a trimmed mean of an entity's steps with the largest
+tenth dropped. That protects a verdict against shocks, and it makes a single
+break invisible: a country that split but kept its code, a county that absorbed
+a city, a ticker or an airport code handed to someone else. Each is one large
+step in an otherwise steady history, and the trim drops it. The break scan
+(`paneldx.breaks.detect_breaks`, or `KeyValidationPolicy(break_scan=True)`, or
+`paneldx audit --breaks`) looks for exactly that step, one ID at a time.
+
+1. **Positions, not values.** Each numeric column becomes the row's distance
+   from its period's median, in the column's pooled spread (logged first when
+   the column is non-negative). Units, inflation and anything that moves
+   every ID together are gone; what is left is where the ID sits among the
+   others.
+2. **Each entity on its own scale.** Positions are divided by the history's
+   own step volatility (the median absolute step, shrunk towards the panel's),
+   so a restless entity is judged against its own restlessness.
+3. **A jump at each date.** For every date with at least three of the ID's rows
+   on each side, up to six rows each side give a robust level (a median), each
+   side's own robust slope (the median step) is removed, and the two lines are
+   compared at the date. An entity that starts growing has no jump; a shock
+   shorter than half a window does not move a median; a level that changes at
+   one date does.
+4. **Against the panel's own entities.** Each column's jump is divided by a
+   scale measured on every other date of the same shape (gap, window sizes) in
+   the panel, matched to the 50th, 90th and 99th percentiles of those jumps so a
+   heavy-tailed column counts for less. A shift shared by many IDs at one date
+   is taken out first (each date is centred on its median jump and shrunk by how
+   much wider its spread is than the panel's).
+5. **Several columns at once.** A switch to another entity moves several
+   columns; a stock split or a change of units moves one. The statistic is the
+   mean squared standardised jump *after the largest column is dropped*.
+6. **A calibrated p-value.** The statistic's null is the panel's own: below its
+   upper decile, the share of dates at least as large; above it, a generalized
+   Pareto tail read from the 90th, 95th and 99th percentiles (the top 1%, where
+   a break's dates sit, is never read). Each ID's dates are tested against a
+   null fitted to the *other* IDs' dates, because a break lights up a run of
+   neighbouring dates that would otherwise raise its own bar. An ID's p-value is
+   its smallest over its dates times their number (Bonferroni); IDs are then
+   corrected together by Benjamini-Hochberg, and those at or below `alpha`
+   (0.01; `KeyValidationPolicy.break_alpha`) are flagged. On a panel with more
+   than 100 IDs each suspicious ID's p-value is also calibrated against the
+   other IDs' and the larger kept.
+7. **The date.** Median windows leave a plateau around a break, so the reported
+   date is the least-squares change point (Bai 1994) within the plateau.
+
+Each flag names the ID, the first period of the new history, the p- and
+q-value, and the columns that moved with their medians before and after.
+
+**What it does to a verdict.** A flag turns `pass`, `inconclusive`, or a `warn`
+that names no damage into `warn`, reason `entity_break_suspected`, which is
+`damage_suspected`. A `fail` keeps its own reason, and so does a warn that
+already names damage; the scan is reported beside them. **It never fails a
+key.** A real entity can change abruptly (an acquisition is a real merger), and
+no natural false-alarm rate has been measured on panels with documented breaks;
+as with domain-pack rules, a rule may fail a key only through a measured
+natural rate. The rule a later version would need is recorded in
+`validation/results/experiments/break_detector/plan.json`.
+
+**Off by default, and why.** The preregistered development evaluation
+(`validation/results/experiments/break_detector/`, run once on six panels the
+detector was not tuned on) found it rarely misleads: 1.9% of clean sub-panels
+warned, and at most 2% on every negative control (shocks that recover, one
+column rescaled by 0.5 or 1000, shifts shared by half or all IDs, trends of 5%
+and 10% a period, gaps and re-entry). It also found it rarely helps: 3.6% of
+planted switches to a random other entity were flagged (9.3% with one broken ID
+per panel), none on the customer panel. The plan turned it on by default only
+at 50%, so it is opt-in. Its ranking is better than its flags (at a threshold
+flagging 1% of clean IDs it found 79% of switches on one panel), which is why
+`paneldx anchor` uses it.
+
+**On a large panel** the scan inside `validate_key` covers what the measurement
+covers: 200,000 entity-period cells and at most 5,000 IDs
+(`break_sample_cells`, `break_sample_entities`), whole IDs and blocks of
+periods. A break in an ID outside the sample is not seen, and the report says
+how many IDs were scanned. `detect_breaks` on its own scans up to 2,000,000
+cells; on 50,000 IDs x 20 periods that took 102 s and 0.8 GB.
+
+**Anchor lookups use it only under `--independent-errors`.** There
+`paneldx anchor` runs the scan, and an ID it flagged gets a suspicion score of
+1 - q (the larger of that and the contamination fit's score), so targeted
+lookups go to the named IDs first. Measured against the 0.6.0 suspicion and
+uniform designs (`validation/results/experiments/anchor_targeting/`), this did
+not pay under the default fail test: the scan names one to three IDs, too few
+to reach the all-lookups count, and where it alone flagged, targeting halved
+the uniform part and lowered power by about half. Under independent errors it
+raised power (12 to 64 fails per 100 designs at budget 10 where it alone
+flagged). So the default anchor targets as 0.6.0 did. Validity was unaffected
+either way.
+
+**What it cannot see.** A break inside a gap longer than six periods (the
+history is scanned as two pieces), a break within three rows of either end, a
+switch to an entity that sits where the old one sat in every column, a split or
+merge that changes only one column, and any panel with fewer than 20 IDs or 100
+candidate dates, where it reports why and stays silent.
 
 ### What a large panel is measured on
 
@@ -472,13 +631,32 @@ the coarse half loses the key. Only per-row-unique columns are excluded, since
 they make every row its own entity.
 
 Shape is screened before scoring, because screening is far cheaper: a candidate
-must appear at most once per period and leave enough entities with enough
-observations to measure a rate.
+must appear at most once per period, leave enough entities with enough
+observations to measure a rate, and place at least half the panel's rows in
+entities seen in two or more periods (`MINIMUM_KEY_COVERAGE`). A panel's key
+identifies every row; a combination that places a minority of them describes a
+minority of the data. Without this, two measurements that happen to repeat on
+a few rows (a meter's monthly peak and minimum) were ranked first with `pass`
+above the documented key.
+
+A candidate may not lean on a coarser key. A column that is a key by itself,
+and is constant within every entity of the candidate, is withheld from that
+candidate's evidence: the candidate can only be cutting that column's
+histories into pieces, so the column being constant inside the pieces says
+nothing about whether each piece is one entity. Declared columns are never
+withheld, and `validate_key` on a key you name is unaffected.
 
 Ranking discounts explanatory power by coverage. A key specific enough to
 fragment the panel into slivers is not useful even when every sliver looks
 clean. Ties break toward the finer partition, since two keys can score alike
 while one quietly merges entities that share a value.
+
+When nothing qualifies, `audit` tells two cases apart. If some combination
+would be a key but identifies fewer entities than the search needs to judge one
+(`minimum_entities`, 20), the panel is too small to search and the finding is
+`discovery_inconclusive`, naming that combination: pass it as the key. Only
+when no combination behaves like a key at all is the finding `key_missing`.
+The search is evaluated in `validation/results/experiments/discovery/`.
 
 ## The three traps
 
@@ -490,7 +668,9 @@ answer whether the resulting numbers will mislead you.
 Lifetime totals barely move between periods, so a target built from them is
 near-perfectly autocorrelated. A model fitted to it reports excellent R² for
 restating its own inputs. `detect_counters` flags them along with their lag-1
-autocorrelation. Difference them into per-period flows.
+autocorrelation. Difference them into per-period flows. `audit` runs it only
+with `counters=True` (`--counters`): it also flags levels that trend up and row
+numbers ([limitations](limitations.md#counters)).
 
 ### Target composition
 
@@ -538,9 +718,11 @@ The method is a consistency check, not a proof. A passing verdict says the data
 is consistent with the key, not that the key is correct.
 
 Tolerances exist because real keys collide, so a key that accidentally merges a
-couple of entities can score like a clean one. Leakage detection is linear, so a
-target built from its features by a non-linear rule can slip through. A high
-leakage score is strong evidence; a low one is not a clearance.
+couple of entities can score like a clean one. The default leakage screen is linear,
+so a target built from its features by a non-linear rule can slip through it;
+`nonlinear_leakage` (opt-in, 5,000 rows or more) covers products, ratios and
+thresholds. A high leakage score is strong evidence; a low one is not a
+clearance.
 
 ## Policies
 

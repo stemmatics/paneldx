@@ -1,0 +1,35 @@
+{
+ "id": "eurostat__tec00127",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 93,
+  "periods": 12,
+  "median_periods_per_entity": 12.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - only 1 column(s) could be tested, too few to decide; this is not evidence against the key",
+  "measurement": "complete",
+  "n_entities": 93,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 1,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.13978494623655913,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.3
+}

@@ -1,6 +1,7 @@
 # paneldx 0.7.0 roadmap
 
-Status: planned
+Status: closed; delivered in 0.7.0, frozen at 8a92e01 (what shipped and every
+study's result are in `CHANGELOG.md`; the shape-aware lookup rule was dropped)
 Starting point: 0.6.0
 Publication: Paper 1
 

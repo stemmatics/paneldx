@@ -1,0 +1,7 @@
+threshold,group,basis,arm,default,label,value,cases,reached_cases,changed,changed_share,clean_cases,clean_changed,clean_changed_share,damaged_cases,damaged_changed,damaged_changed_share,clean_to_fail,clean_from_fail,clean_to_inconclusive,clean_from_inconclusive,clean_pass_warn,clean_error,damaged_to_fail,damaged_from_fail,damaged_to_inconclusive,damaged_from_inconclusive,damaged_pass_warn,damaged_error,status_changed,anchored_changed,reason_only_changes,baseline_false_fail,false_fail,baseline_detection,detection,baseline_unsafe,unsafe,errors
+KeyValidationPolicy.minimum_entities,comparison,experiment,key,20,x0.5,10,37,31,9,0.243243,20,7,0.35,17,2,0.117647,0,0,0,7,0,0,0,0,0,2,0,0,9,0,0,0.0,0.0,0.529412,0.529412,0.357143,0.5,0
+KeyValidationPolicy.minimum_entities,comparison,experiment,key,20,x2,40,37,31,0,0.0,20,0,0.0,17,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.529412,0.529412,0.357143,0.357143,0
+TrapPolicy.minimum_steps,unjustified,unjustified,counters,20,x0.5,10,37,36,0,0.0,20,0,0.0,17,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,,0
+TrapPolicy.minimum_steps,unjustified,unjustified,counters,20,x2,40,37,36,0,0.0,20,0,0.0,17,0,0.0,0,0,0,0,0,0,0,0,0,0,0,0,,,,,,,,,,0
+paneldx.evidence.MIN_SCALE,unjustified,unjustified,key,0.02,x0.5,0.01,37,21,1,0.027027,20,0,0.0,17,1,0.058824,0,0,0,0,0,0,0,1,0,0,0,0,1,1,0,0.0,0.0,0.529412,0.529412,0.357143,0.357143,0
+paneldx.evidence.MIN_SCALE,unjustified,unjustified,key,0.02,x2,0.04,37,21,1,0.027027,20,0,0.0,17,1,0.058824,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,0.0,0.0,0.529412,0.470588,0.357143,0.428571,0

@@ -1,0 +1,120 @@
+{
+ "purpose": "criteria.md S1.8: declared targets of registry 1.0.0's OpenML and UCI candidates, by S1.2 rules 1 to 4 (metadata only); halves unchanged",
+ "created": "2026-12-01",
+ "targets": {
+  "openml__372": {
+   "target_column": "Actual_Time",
+   "target_column_basis": "declared:is_target",
+   "set_aside_columns": [],
+   "reason": "target_is_key",
+   "leakage_eligible": false
+  },
+  "openml__455": {
+   "target_column": "origin",
+   "target_column_basis": "declared:is_target",
+   "set_aside_columns": [
+    "name"
+   ],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  },
+  "openml__981": {
+   "target_column": "Who_Pays_for_Access_Work",
+   "target_column_basis": "declared:is_target",
+   "set_aside_columns": [],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  },
+  "openml__1119": {
+   "target_column": "class",
+   "target_column_basis": "declared:is_target",
+   "set_aside_columns": [
+    "ID"
+   ],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  },
+  "uci__9": {
+   "target_column": "mpg",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "car_name"
+   ],
+   "reason": null,
+   "leakage_eligible": true
+  },
+  "uci__16": {
+   "target_column": "Outcome",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "ID"
+   ],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  },
+  "uci__189": {
+   "reason": "multiple_declared_targets",
+   "leakage_eligible": false
+  },
+  "uci__275": {
+   "target_column": "cnt",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "instant"
+   ],
+   "reason": null,
+   "leakage_eligible": true
+  },
+  "uci__312": {
+   "target_column": "percent_change_next_weeks_price",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [],
+   "reason": null,
+   "leakage_eligible": true
+  },
+  "uci__357": {
+   "target_column": "Occupancy",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "id"
+   ],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  },
+  "uci__390": {
+   "reason": "multiple_declared_targets",
+   "leakage_eligible": false
+  },
+  "uci__445": {
+   "target_column": "Absenteeism time in hours",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "ID"
+   ],
+   "reason": null,
+   "leakage_eligible": true
+  },
+  "uci__477": {
+   "target_column": "Y house price of unit area",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "No"
+   ],
+   "reason": null,
+   "leakage_eligible": true
+  },
+  "uci__880": {
+   "reason": "multiple_declared_targets",
+   "leakage_eligible": false
+  },
+  "uci__890": {
+   "target_column": "cid",
+   "target_column_basis": "declared:uci_role_target",
+   "set_aside_columns": [
+    "pidnum"
+   ],
+   "reason": "target_not_numeric",
+   "leakage_eligible": false
+  }
+ }
+}

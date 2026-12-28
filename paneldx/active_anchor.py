@@ -52,6 +52,12 @@ panel's IDs (for misses: over this panel's mislinked IDs), and IDs err
 independently of one another. A register wrong on particular IDs every time is
 allowed; a source that answers every lookup the same way at once is not.
 
+The two rates can be given apart (``false_alarm`` and ``miss``; each defaults
+to ``source_error``, so a caller who gives neither scores exactly as before).
+The ``fail`` test uses only the false-alarm rate and the ``verified`` bound only
+the miss rate, so each claim rests on its own measured bound
+(``paneldx.sources`` measures both for a lookup rule and a second source).
+
 - ``fail`` (default): on a correct key a "no" is a false alarm, and the AI may
   know which IDs the source disputes. Two counts are bounded whatever it chose:
   the uniform part's "no" answers (each ID enters with a fixed probability q,
@@ -148,13 +154,23 @@ class AnchorResult:
     uniform_asked: int
     uniform_no: int
     alpha: float
-    source_error: float
+    source_error: float  # the larger of the two rates below
     verify_share: float
     reason: str
     # Whether the caller asserted that the source's errors are independent of
     # which IDs were asked; False (the default) is the test that holds whatever
     # the AI chose.
     independent_errors: bool = False
+    # The rates each test used: the fail test the false-alarm rate, the verified
+    # bound and the estimate's de-biasing the miss rate. Both equal source_error
+    # unless they were given apart.
+    false_alarm: float = float("nan")
+    miss: float = float("nan")
+
+    @property
+    def rates_apart(self) -> bool:
+        """Whether the false-alarm and miss rates were given apart and differ."""
+        return not math.isnan(self.false_alarm) and self.false_alarm != self.miss
 
 
 def _scores(scores, n: int) -> np.ndarray:
@@ -382,12 +398,18 @@ def _verified_bound(u_no: int, u_asked: int, alpha: float, source_error: float) 
 
 
 def _aipw(
-    d: AnchorDesign, answer: np.ndarray, answered: np.ndarray, source_error: float
+    d: AnchorDesign, answer: np.ndarray, answered: np.ndarray, false_alarm: float, miss: float
 ) -> tuple[float, tuple[float, float]]:
-    """Active-inference estimate over answered IDs, de-biased for the stated error,
-    and its asymptotic 95% interval (reported, never used for a verdict)."""
+    """Active-inference estimate over answered IDs, de-biased for the stated errors,
+    and its asymptotic 95% interval (reported, never used for a verdict).
+
+    E[answer] = theta (1 - miss) + (1 - theta) false_alarm, so
+    (answer - false_alarm) / (1 - false_alarm - miss) has expectation theta. With
+    equal rates e this is (answer - e) / (1 - 2e), bit for bit (e + e is exact).
+    """
     n = len(d.ids)
-    z = np.where(answered, (np.nan_to_num(answer) - source_error) / (1.0 - 2.0 * source_error), 0.0)
+    scale = 1.0 - (false_alarm + miss)
+    z = np.where(answered, (np.nan_to_num(answer) - false_alarm) / scale, 0.0)
     pi_eff = np.where(answered, d.pi, 1.0)
     terms = d.scores + np.where(answered, (z - d.scores) / pi_eff, 0.0)
     theta_hat = float(terms.mean())
@@ -400,24 +422,28 @@ def _verdict(
     counts: tuple[int, int, int, int],
     fail_p: float,
     upper: float,
-    source_error: float,
+    rates: tuple[float, float],
     alpha: float,
     verify_share: float,
 ) -> tuple[str, str]:
-    """The verdict and its reason sentence, from the two exact tests."""
+    """The verdict and its reason sentence, from the two exact tests.
+
+    ``rates`` is (false-alarm rate, miss rate): each sentence names the one its
+    test used."""
     n_asked, n_no, u_asked, u_no = counts
+    false_alarm, miss = rates
     if n_asked and fail_p <= alpha:
         return FAIL, (
             f"{n_no} of {n_asked} lookups say the rows are not one entity; a correct key "
             f"gives that many with probability at most {fail_p:.2g} even if the source raises a "
-            f"false alarm {source_error:.0%} of the time"
+            f"false alarm {false_alarm:.0%} of the time"
         )
     if upper < verify_share:
         return VERIFIED, (
             f"{u_no} of {u_asked} uniformly drawn lookups said no or were unanswered; fewer "
             f"than {upper:.1%} of IDs are mislinked at {1 - alpha:.0%} confidence "
             f"(below the {verify_share:.0%} claim), allowing for a source that misses "
-            f"damage up to {source_error:.0%} of the time"
+            f"damage up to {miss:.0%} of the time"
         )
     return INCONCLUSIVE, (
         f"{n_no} of {n_asked} lookups said no (p = {fail_p:.2g}); the uniform part bounds the "
@@ -432,35 +458,37 @@ def estimate(
     alpha: float = 0.05,
     verify_share: float = 0.10,
     independent_errors: bool = False,
+    *,
+    false_alarm: float | None = None,
+    miss: float | None = None,
 ) -> AnchorResult:
     """Score the lookups. ``answers[id]`` is True when the ID's rows are NOT one entity.
 
     ``source_error`` is an upper bound on *both* ways a lookup can be wrong: a
     false alarm (a correct ID answered "no") and a miss (a mislinked ID answered
     "yes"). The ``fail`` test needs only the first, the ``verified`` bound only
-    the second. Answers for IDs that were not drawn are ignored: using them
-    would break the design.
+    the second; ``false_alarm`` and ``miss`` set either apart (each defaults to
+    ``source_error``, which scores exactly as before). Answers for IDs that were
+    not drawn are ignored: using them would break the design.
     """
-    if not 0 <= source_error < 0.5:
-        raise ValueError("source_error must be in [0, 0.5)")
+    false_alarm, miss = split_rates(source_error, false_alarm, miss)
     if not 0 < alpha < 1:
         raise ValueError("alpha must be in (0, 1)")
     asked = d.asked
     answer = _answers_on(d, answers)
     answered = asked & ~np.isnan(answer)
     said_no = answered & (answer == 1.0)
-
     n_asked, n_no = int(asked.sum()), int(said_no.sum())
-    fail_p = _fail_p(d, said_no, n_asked, source_error, independent_errors)
+    fail_p = _fail_p(d, said_no, n_asked, false_alarm, independent_errors)
 
     # VERIFIED: uniform part only; unanswered IDs count as "no"; corrected for misses.
     u_asked = int(d.uniform.sum())
     u_no = int((d.uniform & (said_no | ~answered)).sum())
-    upper = _verified_bound(u_no, u_asked, alpha, source_error)
+    upper = _verified_bound(u_no, u_asked, alpha, miss)
 
-    theta_hat, approx = _aipw(d, answer, answered, source_error)
+    theta_hat, approx = _aipw(d, answer, answered, false_alarm, miss)
     verdict, reason = _verdict(
-        (n_asked, n_no, u_asked, u_no), fail_p, upper, source_error, alpha, verify_share
+        (n_asked, n_no, u_asked, u_no), fail_p, upper, (false_alarm, miss), alpha, verify_share
     )
     if verdict == FAIL and not independent_errors:
         reason += "; this holds even for a source wrong on fixed IDs that the AI singled out"
@@ -476,11 +504,26 @@ def estimate(
         uniform_asked=u_asked,
         uniform_no=u_no,
         alpha=alpha,
-        source_error=source_error,
+        source_error=max(false_alarm, miss),
         verify_share=verify_share,
         reason=reason,
         independent_errors=independent_errors,
+        false_alarm=false_alarm,
+        miss=miss,
     )
+
+
+def split_rates(
+    source_error: float, false_alarm: float | None = None, miss: float | None = None
+) -> tuple[float, float]:
+    """(false-alarm rate, miss rate), each defaulting to ``source_error``, checked."""
+    out = []
+    for name, given in (("false_alarm", false_alarm), ("miss", miss)):
+        value, label = (source_error, "source_error") if given is None else (given, name)
+        if not 0 <= value < 0.5:
+            raise ValueError(f"{label} must be in [0, 0.5)")
+        out.append(float(value))
+    return out[0], out[1]
 
 
 def _fail_p(

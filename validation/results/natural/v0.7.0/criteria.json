@@ -1,0 +1,50 @@
+{
+ "C1_stage1_catches": {
+  "met": false,
+  "primary_caught": 0,
+  "kinds_with_a_catch": 0,
+  "control_false_alarms_named": 4
+ },
+ "C1_pack": {
+  "met": false,
+  "primary_caught": 0,
+  "kinds_with_a_catch": 0,
+  "control_false_alarms_named": 4
+ },
+ "C2_stage1_names": {
+  "met": false,
+  "primary_named": 0,
+  "control_false_alarms_named": 4
+ },
+ "C3_review_surfaces": {
+  "met": false,
+  "primary_queued_at_change": 1,
+  "primary": 23,
+  "control_queued_at_event": 1,
+  "controls": 18,
+  "primary_share": 0.0435,
+  "control_share": 0.0556
+ },
+ "C4_anchor_fails": {
+  "met": false,
+  "fail_rate_by_panel": {
+   "cow_nmc": 0.007,
+   "qcew_county": 0.0,
+   "finra_monthly": 0.0,
+   "asa_airports": 0.0
+  }
+ },
+ "C5_anchor_fails_secondary": {
+  "met": true,
+  "cells_at_or_above_0.5": [
+   {
+    "panel": "cow_nmc",
+    "arm": "none",
+    "source_error": 0.01,
+    "budget": 100,
+    "rule": "robust",
+    "fail_rate": 0.822
+   }
+  ]
+ }
+}

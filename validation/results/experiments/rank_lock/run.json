@@ -1,0 +1,112 @@
+{
+  "experiment": "rank_lock",
+  "plan": "validation/results/experiments/rank_lock/plan.json",
+  "started": "2026-11-30T16:44:17+00:00",
+  "git_commit": "d5986500f67aea3f58f35a295522de64aeba7286",
+  "paneldx": "0.6.0",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "code_sha256": {
+    "paneldx/fingerprints.py": "49f0f24cc2aad34c359dec950033df864f5d0c4dc50eacbec3adf770f4187e9c",
+    "paneldx/rank_lock.py": "26f601763069fca1a36c1b413d30868804922107e142e4e50a358025be98153b",
+    "validation/harness/corruptions.py": "86bdbb2ae01f4d4c9cb891cc8c9539f7bcde137ed350789f7ed8e2daffdd9471",
+    "validation/harness/rank_lock_eval.py": "511153de42be33c432cfd9b4dc8cd16e25169e576ccd7aa56c437cd032c15cc9"
+  },
+  "data_sha256": {
+    "grunfeld": "12ff1bcf9491d2349115203f3bb7212c158754051ab180a814585d8656458204",
+    "emplUK": "4c5b5c875cb58d50b81387ffdbfc367b678a4c2d6572c8e92a8f1fa2f2fe04a4",
+    "produc": "c32f302e697f36e9c2c750a6e210366396ba60f24301448d11ade569a3ec483c",
+    "gasoline": "0e3282c26c12dd9fb814c8735857785df83cf5389871b0faa998dc1815c2ba3a",
+    "beijing_air_quality": "5b5290d15e5ffe7522deacfcc5c581f9e0ffdb53095d567d3d6b43a7d89db95d",
+    "online_retail_ii": "5545ae46bc407ed877f8e118c4709edf1b3641c37629b2b39e0a7160ee76c062",
+    "electricity_load": "6ee8c413e3ef628b06a09d55b379fbbd630649b60da20a048490d2a58125f36f"
+  },
+  "rule": {
+    "share": 1.0,
+    "minimum_entities": 20
+  },
+  "gates": {
+    "A_false_positives": [],
+    "A_met": true,
+    "K_label_order_catches_unrelabelled": [
+      "beijing_air_quality",
+      "electricity_load",
+      "emplUK",
+      "gasoline",
+      "grunfeld",
+      "online_retail_ii",
+      "produc"
+    ],
+    "B_caught_on_all_relabellings": [
+      "electricity_load",
+      "emplUK",
+      "online_retail_ii",
+      "produc"
+    ],
+    "B_N": 4,
+    "B_met": true,
+    "met": true
+  },
+  "descriptive_false_positives_on_correct_keys": {
+    "share>=1.0,floor>=20": [],
+    "share>=1.0,floor>=5": [],
+    "share>=1.0,floor>=10": [],
+    "share>=0.99,floor>=20": [],
+    "share>=0.99,floor>=5": [],
+    "share>=0.99,floor>=10": [],
+    "share>=0.95,floor>=20": [],
+    "share>=0.95,floor>=5": [],
+    "share>=0.95,floor>=10": [],
+    "share>=0.9,floor>=20": [],
+    "share>=0.9,floor>=5": [],
+    "share>=0.9,floor>=10": []
+  },
+  "secondary": {
+    "every_column_rekeys": 82,
+    "every_column_caught": 43,
+    "every_column_missed": [
+      "beijing_air_quality/CO/ascending",
+      "beijing_air_quality/CO/descending",
+      "beijing_air_quality/DEWP/ascending",
+      "beijing_air_quality/DEWP/descending",
+      "beijing_air_quality/NO2/ascending",
+      "beijing_air_quality/NO2/descending",
+      "beijing_air_quality/O3/ascending",
+      "beijing_air_quality/O3/descending",
+      "beijing_air_quality/PM10/ascending",
+      "beijing_air_quality/PM10/descending",
+      "beijing_air_quality/PM2.5/ascending",
+      "beijing_air_quality/PM2.5/descending",
+      "beijing_air_quality/PRES/ascending",
+      "beijing_air_quality/PRES/descending",
+      "beijing_air_quality/RAIN/ascending",
+      "beijing_air_quality/RAIN/descending",
+      "beijing_air_quality/SO2/ascending",
+      "beijing_air_quality/SO2/descending",
+      "beijing_air_quality/TEMP/ascending",
+      "beijing_air_quality/TEMP/descending",
+      "beijing_air_quality/WSPM/ascending",
+      "beijing_air_quality/WSPM/descending",
+      "emplUK/output/descending",
+      "gasoline/lcarpcap/ascending",
+      "gasoline/lcarpcap/descending",
+      "gasoline/lgaspcar/ascending",
+      "gasoline/lgaspcar/descending",
+      "gasoline/lincomep/ascending",
+      "gasoline/lincomep/descending",
+      "gasoline/lrpmg/ascending",
+      "gasoline/lrpmg/descending",
+      "grunfeld/capital/ascending",
+      "grunfeld/capital/descending",
+      "grunfeld/inv/ascending",
+      "grunfeld/inv/descending",
+      "grunfeld/value/ascending",
+      "grunfeld/value/descending",
+      "online_retail_ii/invoices/ascending",
+      "online_retail_ii/invoices/descending"
+    ],
+    "windows": 920,
+    "window_false_positives": []
+  }
+}

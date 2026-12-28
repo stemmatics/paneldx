@@ -1,0 +1,43 @@
+{
+ "id": "zenodo__2595588",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 246,
+  "periods": 339,
+  "median_periods_per_entity": 293.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9349593495934959
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 88.9% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 246,
+  "coverage": 0.8977471574463317,
+  "duplicate_rate": 0.8885579983066187,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "finance",
+   "matched": {
+    "ticker": "symbol"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 44.1
+}

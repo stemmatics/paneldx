@@ -3,7 +3,7 @@
 [![CI](https://github.com/stemmatics/paneldx/actions/workflows/ci.yml/badge.svg)](https://github.com/stemmatics/paneldx/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/downloads/)
 [![PyPI](https://img.shields.io/pypi/v/paneldx)](https://pypi.org/project/paneldx/)
-[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)](https://github.com/stemmatics/paneldx/blob/v0.6.0/LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-green)](https://github.com/stemmatics/paneldx/blob/v0.7.0/LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22339487.svg)](https://doi.org/10.5281/zenodo.22339487)
 
 **Check that your longitudinal dataset is what it claims to be, before you model it.**
@@ -67,7 +67,7 @@ it: a target reconstructible from its own features at R² 0.923, and a
 carry-forward baseline that beat the model by 2.9x once the key was fixed.
 
 The audit, the numbers and the reasoning are in
-[case_studies/popnet_reanalysis](https://github.com/stemmatics/paneldx/blob/v0.6.0/case_studies/popnet_reanalysis/README.md).
+[case_studies/popnet_reanalysis](https://github.com/stemmatics/paneldx/blob/v0.7.0/case_studies/popnet_reanalysis/README.md).
 The checks were carried out after the PopNet paper was published in 2025. They
 were not included in the paper and are not corrected PopNet results.
 
@@ -87,13 +87,14 @@ Optional extras:
 
 ```bash
 pip install "paneldx[excel,parquet]"   # more input formats
-pip install "paneldx[ml]"              # scikit-learn; no 0.6.0 check uses it yet
+pip install "paneldx[ml]"              # scikit-learn, for the opt-in non-linear leakage check
 pip install "paneldx[full]"            # all of the above
 ```
 
 Reading a format whose extra is missing stops with the install command, and
-`import paneldx` never fails because an extra is absent. The `ml` extra is
-declared for the non-linear target reconstruction planned for 0.7.0.
+`import paneldx` never fails because an extra is absent. Only the opt-in
+non-linear leakage check (`audit(..., nonlinear=True)`, `--nonlinear`) needs the
+`ml` extra.
 
 ---
 
@@ -117,7 +118,7 @@ print(
     persistence_baseline(df, "patient_id", "quarter", "risk_score", period_step="QS")
 )  # declare the cadence
 
-# Or all of it at once
+# Or all of it at once (counter detection only when asked: counters=True)
 result = audit(df, "quarter", key="patient_id", target="risk_score")
 open("report.html", "w").write(to_html(result))
 ```
@@ -136,7 +137,9 @@ paneldx audit panel.xlsx --time t --key site_id patient_id --target outcome
 **Cumulative features.** Lifetime totals barely move between periods, so a target
 built from them is near-perfectly autocorrelated. Models trained on them report
 excellent R² for restating what they were handed. Difference them into
-per-period flows.
+per-period flows. `detect_counters` looks for them; `audit` runs it only with
+`counters=True` (`--counters`), because on real panels it also flags row
+numbers and levels that trend up, such as age or population.
 
 **Target composition.** When the target is computed from columns that are also
 features, the model is not predicting, it is recovering arithmetic. The metrics
@@ -243,7 +246,7 @@ the IDs the source happens to dispute. The "if" is yours to establish: use the
 source's documentation. In this project's final test two of three official
 sources disagreed with a correct key more often than documented (7.8% against
 a stated 5%, 21% against 10%), and on those two the bound did not hold. See
-[how it works](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/how-it-works.md).
+[how it works](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/how-it-works.md).
 
 ### When the data cannot decide, a person can
 
@@ -278,9 +281,11 @@ period, ordering the rows by that column reproduces the key exactly.
   exist because genuinely valid keys contain a few violations of their own, so
   a key that merges a small number of entities can score like a clean one. Ties
   break toward the finer partition, which mitigates but does not eliminate this.
-- **Leakage detection is linear.** A target computed from its features by some
-  non-linear rule can slip past `target_leakage`. A high score is strong
-  evidence; a low one is not a clearance.
+- **The default leakage screen is linear.** A target computed from its features
+  by some non-linear rule can slip past `target_leakage`; the opt-in
+  `nonlinear_leakage` (`--nonlinear`, 5,000 rows or more) catches products,
+  ratios and thresholds. A high score is strong evidence; a low one is not a
+  clearance.
 - **Two-column search is O(n²)** in columns. On a 24k x 31 table the full pair
   search takes about 23 seconds. Pass `--key` when you already know it.
 - **A pass is `not verified` unless something independent was checked against.**
@@ -323,6 +328,7 @@ period, ordering the rows by that column reproduces the key exactly.
   | development (`v0.6.0-final`) | 13 | 0 of 13 | 0.287 [0.181, 0.385] | 0.280 |
   | held-out (3.30.4) | 7 | 0 of 7 | 0.456 [0.424, 0.494] | 0.160 |
   | locked final test, file only (3.33.1) | 3 | 0 of 568 cases | 0.139 | 0.572 |
+  | 0.7.0 locked test, file only (`held_out_3`, 3.35.0) | 9 | 0 of 9 (0 of 1,601 cases) | 0.372 [0.271, 0.436] | 0.209 |
 
   Renumbered keys were caught wherever one could be judged (the one miss was a
   held-out panel left with two entities). Partial damage from the first period
@@ -334,12 +340,23 @@ period, ordering the rows by that column reproduces the key exactly.
   damage on no clean file. Eleven of the thirteen development panels are
   balanced academic data; the one customer-shaped panel is where every method
   fails.
-  See [limitations](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/limitations.md) for what has and has not
-  been measured, [REPRODUCE.md](https://github.com/stemmatics/paneldx/blob/v0.6.0/REPRODUCE.md) to rebuild it, and the
-  [validation protocol](https://github.com/stemmatics/paneldx/blob/v0.6.0/validation/protocol/protocol.md) for every
+  See [limitations](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/limitations.md) for what has and has not
+  been measured, [REPRODUCE.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/REPRODUCE.md) to rebuild it, and the
+  [validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.0/validation/protocol/protocol.md) for every
   experiment, recorded before it ran. The full validation package (protocol,
   harnesses and recorded results) is in the GitHub repository and its Zenodo
   archive, not in the PyPI source distribution.
+- **Real, documented ID breaks are not caught from the file alone.** In
+  0.7.0's study of documented breaks, the file-only checks caught 0 of 23, with
+  or without domain packs. On the nine-panel locked test the domain packs
+  warned on no correct key but lowered no unsafe acceptance; on one clinical
+  panel, where every broken key read `inconclusive`, a named pack rule warned
+  on 73 of 169. On half of a registry of public panels, the corrected share
+  with a broken ID column is 0.063 [0.020, 0.113], from labels an AI reviewer
+  made and no person checked, and if the 61 of 173 rows the reviewer could not
+  decide are like the decided ones (4% if none is broken, 41% if all are).
+  Details and every miss are in the
+  [changelog](https://github.com/stemmatics/paneldx/blob/v0.7.0/CHANGELOG.md).
 - **Scale is tested and sampled.** 41 million rows validate in 147 seconds at
   7.9 GB, but the statistical checks see a fixed 200,000-cell sample of any file
   that large; only the structural checks see every row.
@@ -349,36 +366,36 @@ period, ordering the rows by that column reproduces the key exactly.
 
 ## Roadmap
 
-0.6.0 is the publication release: the method is frozen, and its benchmark is
-published with its failures. 0.7.0 (no language models) adds curated domain
-packs that declare invariants and counters, source cards that record a
-source's measured error, a shape-aware lookup rule, a study of real documented
-ID breaks, and a new locked test. 0.8.0 studies language models as dispute
-judges and rule proposers. See the
-[development roadmap](https://github.com/stemmatics/paneldx/blob/v0.6.0/ROADMAP.md).
+0.7.0 (this release, no language models) adds curated domain packs that
+declare invariants and counters, source cards that record a source's measured
+error, a study of real documented ID breaks, a study of how often keys are
+broken in public panels, and a locked test on nine untouched panels, each
+published with its failures. 0.6.0 was the publication release of the frozen
+method. 0.8.0 studies language models as dispute judges and rule proposers. See the
+[development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.0/ROADMAP.md).
 
 ---
 
 ## Documentation
 
-- [Getting started](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/getting-started.md)
-- [How it works](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/how-it-works.md)
-- [Interpreting results](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/interpreting-results.md)
-- [API reference](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/api.md)
-- [Limitations](https://github.com/stemmatics/paneldx/blob/v0.6.0/docs/limitations.md)
-- [Validation protocol](https://github.com/stemmatics/paneldx/blob/v0.6.0/validation/protocol/protocol.md)
-- [Development roadmap](https://github.com/stemmatics/paneldx/blob/v0.6.0/ROADMAP.md)
+- [Getting started](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/getting-started.md)
+- [How it works](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/how-it-works.md)
+- [Interpreting results](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/interpreting-results.md)
+- [API reference](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/api.md)
+- [Limitations](https://github.com/stemmatics/paneldx/blob/v0.7.0/docs/limitations.md)
+- [Validation protocol](https://github.com/stemmatics/paneldx/blob/v0.7.0/validation/protocol/protocol.md)
+- [Development roadmap](https://github.com/stemmatics/paneldx/blob/v0.7.0/ROADMAP.md)
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/stemmatics/paneldx/blob/v0.6.0/CONTRIBUTING.md). False positives are bugs: if `paneldx`
+See [CONTRIBUTING.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/CONTRIBUTING.md). False positives are bugs: if `paneldx`
 rejects a key you know is correct, that is worth an issue.
 
-Release notes are in [CHANGELOG.md](https://github.com/stemmatics/paneldx/blob/v0.6.0/CHANGELOG.md).
+Release notes are in [CHANGELOG.md](https://github.com/stemmatics/paneldx/blob/v0.7.0/CHANGELOG.md).
 
 ## Citation
 
-If you use `paneldx` in your research, please see [CITATION.cff](https://github.com/stemmatics/paneldx/blob/v0.6.0/CITATION.cff).
+If you use `paneldx` in your research, please see [CITATION.cff](https://github.com/stemmatics/paneldx/blob/v0.7.0/CITATION.cff).
 
 Releases are archived on Zenodo. The badge above is the **concept DOI**,
 [10.5281/zenodo.22339487](https://doi.org/10.5281/zenodo.22339487), which always
@@ -387,4 +404,4 @@ version DOI; cite that one when the exact version matters.
 
 ## License
 
-Apache License 2.0. See [LICENSE](https://github.com/stemmatics/paneldx/blob/v0.6.0/LICENSE) and [NOTICE](https://github.com/stemmatics/paneldx/blob/v0.6.0/NOTICE).
+Apache License 2.0. See [LICENSE](https://github.com/stemmatics/paneldx/blob/v0.7.0/LICENSE) and [NOTICE](https://github.com/stemmatics/paneldx/blob/v0.7.0/NOTICE).
