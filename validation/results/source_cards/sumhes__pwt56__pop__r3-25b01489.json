@@ -1,0 +1,90 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "sumhes:pwt56:pop:r3-25b01489",
+ "panel": "sumhes",
+ "panel_issuer": "Summers and Heston, Penn World Table Mark 5, plm::SumHes (125 countries, 1960-85)",
+ "source": "Penn World Table 5.6 (the issuer's next release), POP",
+ "variable": "pop",
+ "rule": {
+  "name": "r3-3.32.1-primary",
+  "window": "panel",
+  "checks": [
+   {
+    "panel": "pop",
+    "official": "pop",
+    "tolerance": 0.1,
+    "kind": "relative"
+   }
+  ]
+ },
+ "rule_hash": "25b014890cf0ab6b2accbee29cb407091a4a79fa4b19a6eba04825118f0221f6",
+ "split": "calibration",
+ "n_ids": 125,
+ "false_alarms": 0,
+ "n_damaged": 3028,
+ "misses": 34,
+ "false_alarm_ucb": 0.03617097637603006,
+ "miss_ucb": 0.3954259859149105,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [],
+ "miss_by_cell": {
+  "late_window_10": {
+   "n": 120,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 250,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 60,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 120,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 120,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 250,
+   "misses": 0
+  },
+  "rekey": {
+   "n": 118,
+   "misses": 34
+  },
+  "shuffle": {
+   "n": 1250,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 240,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 500,
+   "misses": 0
+  }
+ },
+ "data": {
+  "panel_file": "SumHes.csv",
+  "panel_sha256": "c4196e8083d474bad9c63fa4ee285db1aa23e1dc848d2d88b049dbb63beba3ab",
+  "source_url": "https://www.rug.nl/ggdc/docs/pwt56_forweb.xls",
+  "source_combined_sha256": "8e948f03a0f576a95d53f2eec3cbcdd1e9bd5f44e5ea3220064baca27673c058",
+  "source_combined_sha256_kind": "sha256 of sorted 'path:sha256\\n' lines"
+ },
+ "measured_from": {
+  "false_alarms": "validation/results/experiments/real_source_anchor_final_rule/results.json",
+  "false_alarms_sha256": "a13b064de1cab2da4fa88394ddae89dac156bdbedd36ef6ddb526728ad2e3c3e",
+  "false_alarms_commit": "3390d97",
+  "misses": "validation/results/lookup_regression/answers_0.6.0.json",
+  "misses_sha256": "dd0bbf1bd79be7affe9ec86e303fee073285c9a0d12cd3e70dc40c6bba0fa2ed",
+  "misses_in_committed_run": true
+ },
+ "notes": "Registered primary rule of 3.32.1. The rekey cell's miss rate (0.288) dominates the worst-cell miss bound: relabelled IDs keep many rows of their own country."
+}

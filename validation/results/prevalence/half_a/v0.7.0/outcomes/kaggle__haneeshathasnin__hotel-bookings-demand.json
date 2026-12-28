@@ -1,0 +1,61 @@
+{
+ "id": "kaggle__haneeshathasnin__hotel-bookings-demand",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 174,
+  "periods": 984,
+  "median_periods_per_entity": 10.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.8160919540229885
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 61.6% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 145,
+  "coverage": 0.9956696540748806,
+  "duplicate_rate": 0.6159588789621834,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "Booking ID"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.7998534733399448,
+  "n_features": 7,
+  "top_contributors": [
+   "Nights",
+   "Revenue Loss",
+   "Avg Daily Rate",
+   "Cancelled (0/1)",
+   "Lead Time"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is nearly deterministic under non-linear reconstruction (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target); a straight line reaches only R2 0.79 on the same split, so the linear screen does not see it. Check how the leading contributors were made.",
+  "r2": 0.9994068933306112,
+  "n_features": 7,
+  "top_contributors": [
+   "Revenue Loss",
+   "Nights",
+   "Avg Daily Rate",
+   "Cancelled (0/1)",
+   "Lead Time"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 26.9
+}

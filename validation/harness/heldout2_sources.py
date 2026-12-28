@@ -34,10 +34,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from validation.harness.real_source_anchor import Check, Lookup, lookup
+from paneldx.lookup import WINDOW_FROM_FIRST, Check, Lookup, LookupRule
+from paneldx.lookup import answer_all as _answer_all
+from paneldx.lookup import lookup as _lookup
 
 # --------------------------------------------------------------------------
-# Lookup: the 3.32.1 rule, window from the ID's first period
+# Lookup: the 3.32.1 rule, window from the ID's first period (paneldx.lookup
+# since 0.7.0, with window="from_first")
 # --------------------------------------------------------------------------
 
 
@@ -48,16 +51,14 @@ def lookup_from_first(
     checks: tuple[Check, ...],
     panel_periods: np.ndarray,
 ) -> Lookup:
-    """``real_source_anchor.lookup`` with the R2 window starting at the ID's first period.
+    """The 3.32.1 lookup with the R2 window starting at the ID's first period.
 
     An economy the issuer starts reporting in 2002 is not "missing" 1980-2001.
     A split's early fragment still ends before the panel does, so R2 still fires
     on it; a merge still has two rows in a period.
     """
-    if rows.empty:
-        return Lookup(True, "unresolved", 0)
-    start = rows[time_column].min()
-    return lookup(rows, time_column, official, checks, panel_periods[panel_periods >= start])
+    rule = LookupRule(tuple(checks), window=WINDOW_FROM_FIRST)
+    return _lookup(rows, time_column, official, rule, panel_periods)
 
 
 def answer_all_from_first(
@@ -69,14 +70,8 @@ def answer_all_from_first(
     checks: tuple[Check, ...],
 ) -> dict:
     """Every ID's lookup. ``official`` is indexed by (entity, period)."""
-    periods = np.sort(np.asarray(pd.unique(df[time_column].dropna())))
-    known = set(official.index.get_level_values(0))
-    out = {}
-    for ident, rows in df.groupby(key, sort=False):
-        entity = crosswalk.get(ident)
-        record = pd.DataFrame(official.loc[entity]) if entity in known else None
-        out[ident] = lookup_from_first(rows, time_column, record, checks, periods)
-    return out
+    rule = LookupRule(tuple(checks), window=WINDOW_FROM_FIRST)
+    return _answer_all(df, key, time_column, crosswalk, official, rule)
 
 
 # --------------------------------------------------------------------------

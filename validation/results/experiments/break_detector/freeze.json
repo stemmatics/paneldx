@@ -1,0 +1,43 @@
+{
+  "experiment": "break_detector",
+  "written": "2026-11-30",
+  "status": "frozen before the evaluation half is run; committed before validation.harness.break_experiment --half evaluation",
+  "breaks_py_sha256": "85e4b51ddfc9f5fc892bca2683d030a27f90b92505f608b97aa1567256f8ed73",
+  "corruptions_py_sha256": "86bdbb2ae01f4d4c9cb891cc8c9539f7bcde137ed350789f7ed8e2daffdd9471",
+  "break_experiment_py_sha256": "b2dff94525fe78d50c4ed5fb73777af2c24d301261ccf2fd2086e03d7052f2f9",
+  "settings": {
+    "alpha": 0.01,
+    "minimum_side": 3,
+    "window": 6,
+    "trend": true,
+    "drop_top": 1,
+    "max_gap": 6,
+    "score_cap": 10.0,
+    "minimum_reference": 30,
+    "macro_minimum_ids": 8,
+    "positions": "robust",
+    "null": "pareto",
+    "null_quantile": 0.9,
+    "leave_one_out": 100,
+    "studentize": true,
+    "studentize_prior": 5.0,
+    "id_calibration": true,
+    "minimum_ids": 20,
+    "cells": 2000000,
+    "entities": 200000,
+    "minimum_periods": 30
+  },
+  "policy": {
+    "break_alpha": 0.01,
+    "break_scan_default_before_evaluation": false
+  },
+  "tuning_record": "tuning/tuning.md and tuning/summary_final.json (run H, the frozen settings, full tuning replicates)",
+  "tuning_half_result_of_frozen_settings": {
+    "clean_panel_false_alarm": 0.0119,
+    "worst_control": {
+      "macro_half": 0.0643
+    },
+    "switch_random_recall": 0.1155
+  },
+  "evaluation_rule": "plan.json gates and default rule, unchanged. One run. Reported as found."
+}

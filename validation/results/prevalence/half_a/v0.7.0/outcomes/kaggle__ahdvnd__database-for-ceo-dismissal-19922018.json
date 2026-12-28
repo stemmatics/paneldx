@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__ahdvnd__database-for-ceo-dismissal-19922018",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 3819,
+  "periods": 31,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.6142969363707776
+ },
+ "key": {
+  "status": "fail",
+  "reason": "positional_key_detected",
+  "verdict": "contradicted - this key is a row numbering: in all 28 periods it reproduces the order of 'dismissal_dataset_id', so it links a different entity every period",
+  "measurement": "skipped_contradiction",
+  "n_entities": 2565,
+  "coverage": 0.8664536741214057,
+  "duplicate_rate": 0.004170676932948348,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.2
+}

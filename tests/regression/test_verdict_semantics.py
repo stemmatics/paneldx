@@ -175,8 +175,7 @@ def test_audit_chooses_the_supported_key_when_none_is_supplied():
 def test_the_new_parameters_are_optional():
     """Every existing caller passes neither, and must keep working."""
     assert validate_key(make_panel(), "uid", "period").status == "pass"
-    # The audit still warns about the panel's cumulative counters; what matters
-    # here is that the key itself is reported as supported.
+    # What matters here is that the key itself is reported as supported.
     assert audit(make_panel(), "period", key="uid").chosen.status == "pass"
 
 

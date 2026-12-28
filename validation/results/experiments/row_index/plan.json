@@ -1,0 +1,102 @@
+{
+  "experiment": "row_index",
+  "title": "Row identifiers are not evidence for a key: rule and acceptance, written before the run",
+  "written": "2026-12-01",
+  "status": "written and committed before paneldx.keys.row_index_columns and validation/harness/row_index_eval.py exist, and before the rule has been run on any panel",
+  "defect": {
+    "panel": "snmesp",
+    "call": "validate_key(pd.read_csv('Snmesp.csv'), 'firm', 'year')",
+    "raw": "pass / supported, supporting_cols include rownames (7 usable)",
+    "without_rownames": "warn / persistence_only (6 usable)",
+    "cause": "R's row index rises by one inside each entity and persists, because the file is sorted by key then time; it agrees with whatever key the file was sorted by, right or wrong. The benchmark harness drops it (manifest drop_columns), so the benchmark never measured it."
+  },
+  "not_reused": "fingerprints.identifier_like: it also matches columns rising by a constant step within an entity, such as age, which are genuine evidence.",
+  "rule": {
+    "function": "paneldx.keys.row_index_columns(frame, skip)",
+    "conditions": [
+      "numeric and not boolean; not the key, the period column, or a column declared invariant or monotone",
+      "non-missing values number at least 3 and at least ROW_INDEX_FILL of the frame's rows",
+      "non-missing values all distinct across the whole frame",
+      "sorted, with d the smallest gap, every (value - minimum) / d is within ROW_INDEX_LATTICE_TOLERANCE of an integer",
+      "fill = n / ((maximum - minimum) / d + 1) >= ROW_INDEX_FILL"
+    ],
+    "constants": {
+      "ROW_INDEX_FILL": 0.5,
+      "ROW_INDEX_LATTICE_TOLERANCE": 1e-06
+    },
+    "reads_row_order": false,
+    "reads_key": false,
+    "applied_to": "dropped from the frame inside validate_key before any column-reading step: usable evidence columns (invariance, monotonicity, persistence, contamination, within-file reference, linkage, exit/re-entry), fingerprint candidate columns (label order and rank lock), and the break scan when on. discover_keys inherits it through validate_key.",
+    "reported_as": "KeyReport.row_index_columns; text report line, HTML key card row, JSON key 'row_index_columns'",
+    "edge_cases": {
+      "integral_floats_and_nullable_ints": "same as integers; values are read, not dtypes",
+      "step_other_than_one": "allowed; d is the smallest gap",
+      "units": "affine images of consecutive integers are row identifiers too, so the verdict does not depend on the unit (metamorphic relation 5 rescales rownames)",
+      "missing_values": "ignored if at least half the rows carry a value",
+      "gaps": "tolerated down to fill 0.5: deletion does not remove the defect; an all-distinct measurement on one progression at fill 0.5 has probability at most exp(-(n-1)/4) under independent draws (6e-5 at 40 rows); a false exclusion can only remove support",
+      "sequential_record_id_across_entities": "excluded on purpose: a function of file position; in arrival order it carries no linkage information (shuffled keys share the rise), in key order it reproduces the key's own order",
+      "not_caught": ["non-numeric text identifiers", "identifiers built from the key (firm*100+year)", "row index on fewer than half the rows or filling under half its range"]
+    },
+    "threshold_registry": {
+      "paneldx.keys.ROW_INDEX_FILL": "unjustified: argued, not fitted or compared; every local row index has fill 1.0",
+      "paneldx.keys.ROW_INDEX_LATTICE_TOLERANCE": "engineering: numerical guard for float rounding"
+    }
+  },
+  "data": {
+    "directory": "tests/validation/data",
+    "roles": ["development", "calibration", "external"],
+    "never_opened": ["held_out", "held_out_2", "held_out_3", "case_study", "prevalence", "kaggle"],
+    "panels": {
+      "development": ["grunfeld", "emplUK", "produc", "gasoline", "beijing_air_quality", "online_retail_ii", "electricity_load"],
+      "calibration": ["cigar", "crime", "laborsupply", "parity", "snmesp", "sumhes"],
+      "external": ["mimic_iv_demo_omr"]
+    },
+    "frames": {
+      "raw": "pd.read_csv of the file as downloaded (what `paneldx audit FILE` reads)",
+      "harness": "validation.harness.cases.load_panel: sha256 checked, held_out_3 bytes refused, manifest drop_columns removed"
+    },
+    "call": "validate_key(frame, documented key, documented period) with every default (n_shuffles 3, random_state 0)",
+    "before": "paneldx at 60a5310 (release/0.7.0 branch point), exported and run in a subprocess",
+    "after": "the fix"
+  },
+  "ground_truth": {
+    "source": "column names, Rdatasets plm documentation Format sections, manifest correct_key_evidence and drop_columns, docstrings of scripts/prepare_*.py; fixed before the rule ran",
+    "expected_row_index_columns": {
+      "raw": {
+        "grunfeld": ["rownames"],
+        "emplUK": ["rownames"],
+        "produc": ["rownames"],
+        "gasoline": ["rownames"],
+        "cigar": ["rownames"],
+        "crime": ["rownames"],
+        "laborsupply": ["rownames"],
+        "parity": ["rownames"],
+        "snmesp": ["rownames"],
+        "sumhes": ["rownames"],
+        "beijing_air_quality": [],
+        "online_retail_ii": [],
+        "electricity_load": [],
+        "mimic_iv_demo_omr": []
+      },
+      "harness": "[] on all 14 panels"
+    }
+  },
+  "acceptance": {
+    "A1_raw_reads_like_harness": "for every panel and both frames: verdict after == verdict after on the frame with the expected row identifiers dropped == verdict before on the frame with them dropped. Verdict = (status, reason); supporting_cols, n_usable_cols and evidence_frac must match too.",
+    "A2_nothing_else_moves": "on every frame without a row identifier (14 harness frames, 4 prepared raw files): verdict and the three evidence fields after == before",
+    "B_exact_exclusion": "row_index_columns(frame) and KeyReport.row_index_columns equal expected_row_index_columns on all 28 frames",
+    "C_tests": "metamorphic suite passes with no new xfail; unit tests: age-like constant-step column not set aside and still evidence; shuffled-order row index set aside; gapped (fill >= 0.5), partly missing (< half missing), rescaled, step-10 row index set aside; column with a repeat, continuous measurement, row index at fill < 0.5 not set aside; discover_keys reports carry the field; raw Snmesp regression reads warn / persistence_only with rownames set aside (skipped when not fetched)",
+    "on_failure": "reported as found; the rule and its constants are not adjusted after the run to meet a criterion"
+  },
+  "descriptive": [
+    "before/after verdict of every frame",
+    "which raw verdicts changed; expected: exactly those whose raw verdict differed from the harness verdict before the fix, snmesp among them",
+    "per numeric non-key column of every frame: all distinct, on a progression, fill"
+  ],
+  "outputs": [
+    "validation/harness/row_index_eval.py",
+    "validation/results/experiments/row_index/results.csv",
+    "validation/results/experiments/row_index/summary.md",
+    "validation/results/experiments/row_index/run.json"
+  ]
+}

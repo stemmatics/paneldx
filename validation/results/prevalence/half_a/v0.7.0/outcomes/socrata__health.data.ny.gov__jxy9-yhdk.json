@@ -1,0 +1,43 @@
+{
+ "id": "socrata__health.data.ny.gov__jxy9-yhdk",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 61,
+  "periods": 17,
+  "median_periods_per_entity": 17.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.2786885245901639
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 94.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 61,
+  "coverage": 1.0,
+  "duplicate_rate": 0.9417372881355932,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "sex": "Sex"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 1.4
+}

@@ -1,0 +1,119 @@
+{
+ "study": "held_out_3: the 0.7.0 locked test",
+ "protocol_amendment": "3.35.0",
+ "date": "2026-12-08",
+ "status": "frozen before the split is opened; run once on Kaggle and published as found",
+ "design_source": "validation/freeze_0.7.0_draft.md section 3 (written 2026-12-08, before this runner existed)",
+ "runner": "validation/harness/locked_070.py (second sources: validation/harness/heldout3_sources.py)",
+ "question": "On nine panels nobody in this project has used, does 0.7.0 do what its release notes claim: the key check unchanged in validity; domain packs warn on damaged keys and stay quiet on correct ones; pack suggestion makes no confident wrong suggestion; a source error measured as the guide tells users keeps the anchor's fail test valid on the other IDs.",
+ "not_tested": [
+  "the non-linear leakage screen (no declared target; the prevalence study covers it)",
+  "the break scan (in development, opt-in)"
+ ],
+ "stage1": {
+  "benchmark": "cases.py on all nine panels, development profile: seeds 0-9, 3 shuffles, every declared level, the same per-case records (locked_070.STAGE1_PROFILE)",
+  "arms": {
+   "none": "no pack (0.7.0's default)",
+   "auto": "packs='auto' (applies only confident suggestions)",
+   "named": "each panel's domain pack named, no column map (locked_070.NAMED)"
+  },
+  "named_mapping": {
+   "faostat_crops": [
+    "geography"
+   ],
+   "irs_soi_county": [
+    "geography"
+   ],
+   "fdic_banks": [
+    "finance"
+   ],
+   "ncua_credit_unions": [
+    "finance"
+   ],
+   "cms_nursing_homes": [
+    "hospital"
+   ],
+   "eicu_demo_labs": [
+    "hospital",
+    "lab"
+   ],
+   "nces_ccd_wa": [
+    "education_hr"
+   ],
+   "ipeds_institutions": [
+    "education_hr"
+   ],
+   "gss_panel_2010": [
+    "education_hr"
+   ]
+  },
+  "fourth_arm_with_pack_map": "not run (decision 2026-12-08: a per-panel column map written with knowledge of the columns is not what a user gets)",
+  "packs_unit": "per panel: each arm's validate_key on the documented key (status, reason, pack_before, key-dependent rules that ran), suggest_packs on the panel, and the numeric-only view under packs='auto'",
+  "numeric_only_view": "registration B4: the panel with every name removed: key columns renamed k1.., the time column t, numeric columns x1..; non-numeric columns dropped. Run on the documented (uncorrupted) panel only: pack matching reads names and types, which corruption does not change."
+ },
+ "stage2": {
+  "panels": [
+   "fdic_banks",
+   "nces_ccd_wa",
+   "faostat_crops"
+  ],
+  "checks_and_tolerances": "freeze draft 3.2 table, implemented in heldout3_sources.SPECS",
+  "scope": "IDs whose crosswalk entity appears in the official extract (paneldx.lookup answers 'not one entity' for an uncovered ID; a user measures a card only on IDs the source covers). Decided from code lists, before any comparison.",
+  "faostat_hemisphere": "PSD market year Y = FAO year Y (northern) or Y + 1 (southern); the hemisphere fixed by geography (heldout3_sources.SOUTHERN) because PSD's marketing-year table is not among the registered raw files. Millet is not compared (not in the freeze list).",
+  "faostat_key": "the compound key area_code x item_code joined as one column, 'area|item'",
+  "card": {
+   "ids": 60,
+   "draw": "uniform without replacement, random.Random('20261129:card'), IDs ordered by text",
+   "bound": "one-sided Clopper-Pearson, delta 0.01 (paneldx.sources.make_card)",
+   "e": "the card's false_alarm_ucb, used as source_error for every design"
+  },
+  "fail_test": "on the remaining in-scope IDs: cells clean, rekey, shuffle, merge/split/partial_first/late_window at 10% and 20%; budgets 10/20/30; corruption seeds 0-9; 2,000 designs per cell (200 per corrupted panel; 2,000 on the single clean and rekey panels); both fail rules; drawn through paneldx.anchor.draw_anchor as a user runs it",
+  "arms": {
+   "none": "uniform",
+   "paneldx": "the CLI's default scores: suspicion_from on a validate_key report, break scan on under independent errors only (paneldx/cli.py _draw)"
+  },
+  "card_unusable": "a card whose bound is 0.5 or more is reported; the anchor refuses it, and G1/G2 for that panel are 'not met'"
+ },
+ "gates_and_predictions": {
+  "H1_packs_do_no_harm": {
+   "measure": "per panel and arm (auto, named): share of correct-key cases (expectation key_correct) whose reason is pack_rule_violated",
+   "violated_if": "Wilson 95% lower bound > 0.05",
+   "also": "no case may end pack_rule_broken (all 0.7.0 rules are warn-only)",
+   "prediction": "met on all nine panels; most at risk eicu_demo_labs and gss_panel_2010"
+  },
+  "H2_packs_help": {
+   "measure": "unsafe acceptance = share of broken-key cases (expectation broken_key) with status pass, pooled over the panels where the named arm applied at least one key-dependent rule (from the packs unit), arm named against none",
+   "met_if": "falls by at least 0.10",
+   "prediction": "met, driven by eicu_demo_labs and gss_panel_2010 only; most panels get no rule; arm auto changes almost nothing"
+  },
+  "H3_inconclusive": {
+   "measure": "share of inconclusive per arm (cases with an effect)",
+   "gated": false,
+   "prediction": "the packs lower it by less than 5 points over the nine panels"
+  },
+  "H4_pack_suggestion": {
+   "measure": "confident suggestions on each panel whose pack is not in NAMED; confident suggestions and key rules on the numeric-only views",
+   "met_if": "none of either",
+   "prediction": "met"
+  },
+  "G1_measured_e_holds": {
+   "measure": "per Stage 2 panel, clean-key false fail on the remaining IDs at the card's bound, robust rule, every arm and budget",
+   "violated_if": "Wilson 95% lower bound > 0.05 in any arm x budget, or the card unusable",
+   "prediction": "met on fdic_banks and nces_ccd_wa; at risk on faostat_crops"
+  },
+  "G2_power_at_measured_e": {
+   "measure": "fail rate at budget 30, arm paneldx (the shipped default), robust rule, on partial_first_20 and late_window_20",
+   "met_if": "both at least 0.5",
+   "decides": "which power claims may be made",
+   "prediction": "met on fdic_banks, not met on faostat_crops"
+  },
+  "G4_stage1_gate_a": {
+   "measure": "the eight Gate A criteria (gate_a.py) on arm none",
+   "prediction": "not green, as 3.33.0"
+  }
+ },
+ "rules": "Run once on Kaggle and published as found. No threshold, tolerance, arm, seed, gate or crosswalk changes after a result is seen. A paneldx/ defect found in the run spends the split: its results become development results. An infrastructure failure (crash, timeout) is re-run with the same code, bundle and shard index, and recorded.",
+ "units": 10764,
+ "plan_sha256": "f9b32b1e8c847027b68b0d1af119206a6070bcc1d1a8c8f6cedd7708980217e6",
+ "code_sha256": "recorded in validation/held_out_3/freeze.json at the freeze commit"
+}

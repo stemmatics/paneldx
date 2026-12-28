@@ -1,0 +1,1022 @@
+{
+ "about": "Provenance of every numeric default in paneldx that can change a verdict. tests/unit/test_threshold_provenance.py keeps this file and the code in step; scripts/threshold_report.py prints it by basis.",
+ "bases": {
+  "derivation": "Follows by arithmetic from a stated requirement.",
+  "experiment": "A recorded development experiment varied this value, or a gate written before the run was set for this rule and met.",
+  "convention": "A conventional choice, such as alpha = 0.05.",
+  "engineering": "A budget, resolution or numerical guard: it changes how much is measured or how precisely, not what is true.",
+  "unjustified": "Chosen by hand. A later measurement of the whole method at this value may exist, but nothing compared it with other values."
+ },
+ "entry_keys": {
+  "inactive": "Present only on policy fields that no verdict reads any more; kept so frozen calibration grids still name real fields.",
+  "evidence": "Repository path, with an optional #section (a heading slug for Markdown, a top-level key for JSON). Null only when the basis is unjustified and no record exists."
+ },
+ "scope": "Every field of the dataclasses in paneldx.policy and of BreakSettings and Pack.min_signature; every module-level UPPER_CASE int or float in paneldx; every literal int or float keyword default of a paneldx function (random_state and seed excepted). Per-rule values inside domain packs (for example the lab delta limits) carry their own cited source in paneldx/packs and are not listed here. Inline literals in expressions are not covered.",
+ "thresholds": [
+  {
+   "name": "KeyValidationPolicy.invariant_violation_rate",
+   "value": 0.02,
+   "basis": "unjustified",
+   "evidence": "docs/threshold-selection.md#invariant_violation_rate-default-002",
+   "note": "Chosen while developing the rules; the sweep from 0.01 to 0.10 moves no verdict on the development panels, so the value is not identified by them."
+  },
+  {
+   "name": "KeyValidationPolicy.monotone_violation_rate",
+   "value": 0.05,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#thresholds-are-provisional",
+   "note": "Chosen while developing the rules and held fixed in every calibration grid; no recorded run varied it."
+  },
+  {
+   "name": "KeyValidationPolicy.duplicate_cell_rate",
+   "value": 0.01,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/protocol.md#3307--a-copy-is-not-a-conflict-2026-09-20-defect-correction",
+   "note": "The 1% tolerance for scattered duplicates was chosen while developing the rules and kept by 3.30.0; no run compared other tolerances."
+  },
+  {
+   "name": "KeyValidationPolicy.merge_entities",
+   "value": 2,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#3307--a-copy-is-not-a-conflict-2026-09-20-defect-correction",
+   "note": "Written into the 3.30.0 rule before it was built, with its own gate; met in 3.30.1 (entity_merge 13 of 13) and after 3.30.7 (26 of 26), clean verdicts unchanged."
+  },
+  {
+   "name": "KeyValidationPolicy.merge_periods",
+   "value": 3,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#3307--a-copy-is-not-a-conflict-2026-09-20-defect-correction",
+   "note": "Same 3.30.0 rule and gate as merge_entities; the half-history alternative tried in 3.30.6 was measured and withdrawn."
+  },
+  {
+   "name": "KeyValidationPolicy.linkage_alternatives",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#3303--alternatives-come-from-persisting-entities-2026-09-20-defect-correction",
+   "note": "Fixed by the 3.30.0 rule before measurement; its gate held: 0 of 13 clean panels flagged, 9 of 9 shuffled panels caught."
+  },
+  {
+   "name": "KeyValidationPolicy.alpha",
+   "value": 0.05,
+   "basis": "convention",
+   "evidence": "validation/protocol/protocol.md#amendments",
+   "note": "The usual 0.05 significance level, set in protocol 3.2.0 for the per-column permutation test with Benjamini-Hochberg correction."
+  },
+  {
+   "name": "KeyValidationPolicy.pass_supported_fraction",
+   "value": 0.4,
+   "basis": "unjustified",
+   "evidence": "docs/threshold-selection.md#pass_supported_fraction-default-04",
+   "note": "A developed value; the 0.5.0 grid kept 0.4 for a different quantity, and the 0.6.0 sweep from 0.30 to 0.60 moves no verdict on the development panels."
+  },
+  {
+   "name": "KeyValidationPolicy.pass_minimum_supported_columns",
+   "value": 2,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#thresholds-are-provisional",
+   "note": "Two columns rather than one is argued in the code comment but was never measured against other counts."
+  },
+  {
+   "name": "KeyValidationPolicy.warn_supported_fraction",
+   "value": 0.15,
+   "basis": "unjustified",
+   "evidence": "docs/threshold-selection.md#warn_supported_fraction-default-015",
+   "note": "A developed value; the sweep from 0.05 to 0.30 moves no verdict on the development panels."
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_usable_columns",
+   "value": 3,
+   "basis": "unjustified",
+   "evidence": "docs/threshold-selection.md#minimum_usable_columns-default-3",
+   "note": "A developed value; the sweep over 2, 3 and 5 moves no verdict on the development panels."
+  },
+  {
+   "name": "KeyValidationPolicy.fail_discontinuous_share",
+   "value": 0.3,
+   "basis": "experiment",
+   "evidence": "validation/results/calibration/v0.6.0/calibration.json",
+   "note": "Chosen by the 0.6.0 calibration grid (0.25 rejected a correct key); no verdict reads it since protocol 3.16.0.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.warn_discontinuous_share",
+   "value": 0.15,
+   "basis": "unjustified",
+   "evidence": "validation/results/calibration/v0.6.0/calibration.json",
+   "note": "The 0.6.0 grid scored 0.10 to 0.20 identically, so it stayed at the developed value; no verdict reads it since protocol 3.16.0.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.fail_contaminated_low",
+   "value": 0.35,
+   "basis": "unjustified",
+   "evidence": "validation/results/calibration/v0.6.0b/calibration.json",
+   "note": "Not identified by the 0.6.0b grid (0.30, 0.35 and 0.40 scored the same); no verdict reads it since protocol 3.16.0.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.warn_contaminated_fraction",
+   "value": 0.06,
+   "basis": "experiment",
+   "evidence": "validation/results/calibration/v0.6.0b/calibration.json",
+   "note": "Won at the lower edge of the 0.6.0b grid; no verdict reads it since protocol 3.16.0.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.warn_contaminated_low",
+   "value": 0.05,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/calibration_grid_0.6.0b.json",
+   "note": "Fixed outside the 0.6.0b grid as a statement about intervals, never varied; no verdict reads it.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.contamination_rise_warn",
+   "value": 0.1,
+   "basis": "derivation",
+   "evidence": "validation/protocol/protocol.md#the-alarm-level-the-rise-not-the-level",
+   "note": "The largest clean-panel rise (0.04) plus the width of the clean band (0.06), from clean panels of the v0.6.0-gateA3 run, protocol 3.16.0."
+  },
+  {
+   "name": "KeyValidationPolicy.stranger_persistence_margin",
+   "value": 0.5,
+   "basis": "experiment",
+   "evidence": "validation/results/calibration/v0.6.0b/calibration.json",
+   "note": "Fitted on the calibration split under the grid frozen in calibration_grid_0.6.0b.json: unsafe acceptance 0.705 at 0, 0.471 at 0.5, no false rejection at any setting."
+  },
+  {
+   "name": "KeyValidationPolicy.no_continuity_share",
+   "value": 0.7,
+   "basis": "experiment",
+   "evidence": "validation/results/calibration/v0.6.0/calibration.json",
+   "note": "Chosen by the 0.6.0 calibration grid; no code reads this field now (the identifiability check uses evidence.IDENTIFIABLE_SCALE), although its comment says it decides `inconclusive`.",
+   "inactive": true
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_entities",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/results/calibration/v0.5.0/calibration.json",
+   "note": "Kept at 20 from the grid 15, 20, 30 by the 0.5.0 calibration, under a method since replaced; the 0.6.0 sweep shows 10 or 15 would decide more development panels with no error."
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_periods_per_entity",
+   "value": 2,
+   "basis": "derivation",
+   "evidence": "validation/protocol/calibration_grid.json",
+   "note": "An entity seen in one period has no within-entity step, so two periods is the least that contributes anything."
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_steps",
+   "value": 20,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/calibration_grid.json",
+   "note": "Twenty transitions before a key is measured; held fixed in every grid and never varied."
+  },
+  {
+   "name": "KeyValidationPolicy.sample_cells",
+   "value": 200000,
+   "basis": "engineering",
+   "evidence": "validation/protocol/protocol.md#amendments",
+   "note": "The measurement budget from protocol 3.10.0; every benchmark panel fits inside it and is measured whole."
+  },
+  {
+   "name": "KeyValidationPolicy.sample_entities",
+   "value": 5000,
+   "basis": "engineering",
+   "evidence": "docs/limitations.md#what-a-big-panel-is-cut-down-to",
+   "note": "Cap on entities measured; a synthetic panel measured at a fifth and a twentieth of the budget agreed on verdict and estimate within 0.05."
+  },
+  {
+   "name": "KeyValidationPolicy.sample_minimum_periods",
+   "value": 30,
+   "basis": "engineering",
+   "evidence": "validation/protocol/protocol.md#amendments",
+   "note": "Floor of periods per entity under a tight budget, set in protocol 3.10.0."
+  },
+  {
+   "name": "KeyValidationPolicy.break_scan",
+   "value": false,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/results.md#gates-planjson",
+   "note": "Off because the preregistered rule required random-switch recall of at least 0.5 and the evaluation half gave 0.036."
+  },
+  {
+   "name": "KeyValidationPolicy.break_alpha",
+   "value": 0.01,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#tuning-half",
+   "note": "0.05, 0.02 and 0.01 were compared on the tuning half; at 0.05 clean sub-panels warned 9.5% of the time."
+  },
+  {
+   "name": "KeyValidationPolicy.break_sample_cells",
+   "value": 200000,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "The break scan inside validate_key covers the same cell budget as the measurement."
+  },
+  {
+   "name": "KeyValidationPolicy.break_sample_entities",
+   "value": 5000,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "The break scan inside validate_key covers at most as many IDs as the measurement."
+  },
+  {
+   "name": "TrapPolicy.counter_decrease_rate",
+   "value": 0.05,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/counters/run.json#sweep",
+   "note": "A counter may decrease in at most 5% of its steps. Not selected by a rule; the counters evaluation swept 0 to 0.20 on the development and synthetic panels: in-scope recall falls to 0.83 at 0 to 0.01 and 0.93 at 0.02, synthetic upward-trending non-counters flagged rise from 0.18 at 0 to 0.46 at 0.05 and 0.79 at 0.20, and the development false warns (the raw files' rownames) are 4 at every value up to 0.05. No value reaches zero false warns, so the outcome does not hinge on it."
+  },
+  {
+   "name": "TrapPolicy.minimum_steps",
+   "value": 20,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/counters/run.json#sweep",
+   "note": "Twenty steps before the counter check runs. Not selected by a rule; the counters evaluation's sweep over 10, 20 and 40 moves no flag, because every development and synthetic column it tested had at least 190 steps, so the value is not identified by those panels."
+  },
+  {
+   "name": "TrapPolicy.deterministic_r2",
+   "value": 0.99,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#target-composition",
+   "note": "Held-out R2 above which the target is called a deterministic function of its features; documented, never measured."
+  },
+  {
+   "name": "TrapPolicy.reconstructible_r2",
+   "value": 0.9,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#target-composition",
+   "note": "Held-out R2 above which the target is called largely reconstructible; documented, never measured."
+  },
+  {
+   "name": "TrapPolicy.rows_per_feature",
+   "value": 4,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Rows needed per feature before the leakage screen runs; no record."
+  },
+  {
+   "name": "TrapPolicy.strong_persistence_r2",
+   "value": 0.95,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#thresholds-are-provisional",
+   "note": "Baseline R2 level for the strong-persistence warning; listed but never measured."
+  },
+  {
+   "name": "TrapPolicy.moderate_persistence_r2",
+   "value": 0.7,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#thresholds-are-provisional",
+   "note": "Baseline R2 level for the moderate-persistence warning; listed but never measured."
+  },
+  {
+   "name": "TrapPolicy.minimum_pairs",
+   "value": 20,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Twenty adjacent pairs before the persistence baseline is scored; no record."
+  },
+  {
+   "name": "BreakSettings.alpha",
+   "value": 0.01,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#tuning-half",
+   "note": "0.05, 0.02 and 0.01 were compared on synthetic panels and the tuning half; 0.01 kept clean false alarms near zero."
+  },
+  {
+   "name": "BreakSettings.minimum_side",
+   "value": 3,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Rows needed each side of a date; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.window",
+   "value": 6,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Rows used each side of a date; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.trend",
+   "value": true,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#synthetic-panels-60-firms-x-20-years-100-draws-one-switch-each",
+   "note": "Without slope removal a random switch was found 0.15 of the time against 0.37 with it."
+  },
+  {
+   "name": "BreakSettings.drop_top",
+   "value": 1,
+   "basis": "derivation",
+   "evidence": "validation/results/experiments/break_detector/results.md#gates-planjson",
+   "note": "Dropping the single largest column means a change confined to one column (a stock split, a unit change) cannot flag; the one-column controls warned at most 1.7%."
+  },
+  {
+   "name": "BreakSettings.max_gap",
+   "value": 6,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "A gap longer than six periods splits a history; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.score_cap",
+   "value": 10.0,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Cap on one column's standardised jump; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.minimum_reference",
+   "value": 30,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Fewest candidate dates of one shape to measure a scale; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.macro_minimum_ids",
+   "value": 8,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Fewest IDs at a date for its own centre and spread to be used; frozen before the evaluation but never varied."
+  },
+  {
+   "name": "BreakSettings.positions",
+   "value": "robust",
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#decisions-taken-on-this-evidence-and-why",
+   "note": "Ranks were tried first; with 7 to 10 IDs they were too coarse and the scale and null collapsed."
+  },
+  {
+   "name": "BreakSettings.null",
+   "value": "pareto",
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#tuning-half",
+   "note": "A chi-square null flagged dozens of IDs on clean panels and a moment-fitted tail let a break set its own bar; the percentile Pareto tail was kept."
+  },
+  {
+   "name": "BreakSettings.null_quantile",
+   "value": 0.9,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#decisions-taken-on-this-evidence-and-why",
+   "note": "The tail method was compared, but the 90th-percentile matching point was never varied."
+  },
+  {
+   "name": "BreakSettings.leave_one_out",
+   "value": 100,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#tuning-half",
+   "note": "Leave-one-out on and off were compared (switch recall 0.064 without, 0.155 with); the count of 100 IDs was not varied."
+  },
+  {
+   "name": "BreakSettings.studentize",
+   "value": true,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#decisions-taken-on-this-evidence-and-why",
+   "note": "Adopted on the tuning half because restless real entities otherwise dominated the flags."
+  },
+  {
+   "name": "BreakSettings.studentize_prior",
+   "value": 5.0,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Weight, in steps, pulling a history's volatility towards the panel's; frozen but never varied."
+  },
+  {
+   "name": "BreakSettings.id_calibration",
+   "value": true,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/freeze.json",
+   "note": "Calibrating suspicious IDs against the other IDs' p-values is on; no tuning run compares it off."
+  },
+  {
+   "name": "BreakSettings.minimum_ids",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#tuning-half",
+   "note": "Without a 20-ID floor Beijing's 12 stations warned on 83% of clean sub-panels; 20 is also the key check's own minimum."
+  },
+  {
+   "name": "BreakSettings.cells",
+   "value": 2000000,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "Cell cap for a stand-alone scan; 50,000 IDs by 20 periods took 102 s and 0.8 GB."
+  },
+  {
+   "name": "BreakSettings.entities",
+   "value": 200000,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "ID cap for a stand-alone scan; larger panels are sampled by whole IDs."
+  },
+  {
+   "name": "BreakSettings.minimum_periods",
+   "value": 30,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "Periods kept per ID however tight the scan's budget."
+  },
+  {
+   "name": "Pack.min_signature",
+   "value": 2,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/domain_packs/run.json#suggestion",
+   "note": "Signature roles needed for a confident suggestion (packs set their own: 1 to 3); acts on a verdict only under packs='auto'. Not selected by any run. The domain-packs development run (13 development and calibration panels) found at most one signature role in any panel (snmesp `k` named like lab.potassium, against lab's 3), so no suggestion was confident and the value decided nothing on those panels."
+  },
+  {
+   "name": "paneldx.active_anchor.DEFAULT_UNIFORM_SHARE",
+   "value": 0.5,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them",
+   "note": "An even split between uniform and targeted lookups; the literature supports mixing in a uniform part but no run compared other shares."
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_BUDGET",
+   "value": 30,
+   "basis": "engineering",
+   "evidence": "validation/results/experiments/active_anchor/results.md",
+   "note": "Thirty lookups by default; the budget changes power, and the fail test's error bound does not depend on it."
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_SOURCE_ERROR",
+   "value": 0.05,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#measure-your-source-first",
+   "note": "A placeholder: the docs tell users to measure e with a trusted sample, and in the locked final test documented figures were wrong for two of three sources."
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_ALPHA",
+   "value": 0.05,
+   "basis": "convention",
+   "evidence": "docs/how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them",
+   "note": "The usual 0.05 error rate for the anchor's fail and verified claims."
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_VERIFY_SHARE",
+   "value": 0.1,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them",
+   "note": "`verified` means fewer than 10% of IDs mislinked; the 10% is a stated tolerance with no recorded reason for that level."
+  },
+  {
+   "name": "paneldx.breaks._TAIL_99_MINIMUM",
+   "value": 100,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Reference values needed before a column's 99th percentile is trusted; no record."
+  },
+  {
+   "name": "paneldx.breaks._LOG_FLOOR",
+   "value": 1e-06,
+   "basis": "engineering",
+   "evidence": "paneldx/breaks.py",
+   "note": "Added before taking logs so a statistic of zero has a finite log; a numerical guard."
+  },
+  {
+   "name": "paneldx.breaks._CHUNK",
+   "value": 20000,
+   "basis": "engineering",
+   "evidence": "paneldx/breaks.py",
+   "note": "Candidate dates processed at once; bounds memory and changes no result."
+  },
+  {
+   "name": "paneldx.breaks._TAIL_TOP",
+   "value": 0.01,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "The top 1% of date statistics is never read when fitting the tail; the percentile tail was compared with other nulls, this share was not varied."
+  },
+  {
+   "name": "paneldx.breaks._TAIL_TOP_DATES",
+   "value": 5,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "At least five dates are kept out of the tail fit; no record."
+  },
+  {
+   "name": "paneldx.breaks._TAIL_DATES",
+   "value": 100,
+   "basis": "derivation",
+   "evidence": "paneldx/breaks.py",
+   "note": "With the top share a = max(1%, 5 dates), the threshold at 1 - 10a sits at or above the median only when 5/n <= 0.05, that is n >= 100."
+  },
+  {
+   "name": "paneldx.breaks._ID_CALIBRATION_TOP",
+   "value": 100,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#single-id-breaks-one-code-two-entities",
+   "note": "How many of the most suspicious IDs are calibrated against the rest; no record."
+  },
+  {
+   "name": "paneldx.evidence.MAX_DISTINCT_FRACTION",
+   "value": 0.5,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/protocol.md#persistence-evidence",
+   "note": "Categorical columns more than half distinct are skipped as near-identifiers; the half is not measured."
+  },
+  {
+   "name": "paneldx.evidence.PERMUTATIONS",
+   "value": 199,
+   "basis": "convention",
+   "evidence": "validation/protocol/protocol.md#amendments",
+   "note": "199 permutations, the usual choice that puts the smallest p at 1/200 = 0.005, under alpha (protocol 3.2.0)."
+  },
+  {
+   "name": "paneldx.evidence.ALPHA",
+   "value": 0.05,
+   "basis": "convention",
+   "evidence": "validation/protocol/protocol.md#persistence-evidence",
+   "note": "The usual 0.05 significance level for a column's adjusted p (protocol 3.2.0)."
+  },
+  {
+   "name": "paneldx.evidence.NO_COMPARISON_SHARE",
+   "value": 0.9,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Above 90% of entities flagged the stranger check has no rest to compare with; the 90% is not measured."
+  },
+  {
+   "name": "paneldx.evidence.MINIMUM_STEPS",
+   "value": 2,
+   "basis": "derivation",
+   "evidence": "validation/protocol/protocol.md#which-panels-may-use-their-own-early-window",
+   "note": "One step gives one squared difference and no spread; with such entities in the fit, clean online_retail_ii read anywhere from 0.185 to 0.772 across six null draws."
+  },
+  {
+   "name": "paneldx.evidence.TRIM_SHARE",
+   "value": 0.1,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#how-an-entitys-steps-become-one-score",
+   "note": "Chosen in protocol 3.19.0 against criteria declared in 3.18.0; 3.19.1 found 10% the only share on the curve that passes."
+  },
+  {
+   "name": "paneldx.evidence.REFERENCE_MINIMUM_ENTITIES",
+   "value": 20,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/protocol.md#which-panels-may-use-their-own-early-window",
+   "note": "Carries minimum_entities over unchanged (protocol 3.15.0); no run varied it for the reference."
+  },
+  {
+   "name": "paneldx.evidence.REFERENCE_MINIMUM_PERIODS_PER_WINDOW",
+   "value": 3,
+   "basis": "derivation",
+   "evidence": "validation/protocol/protocol.md#which-panels-may-use-their-own-early-window",
+   "note": "MINIMUM_STEPS + 1: two steps need three observations, so each half needs three periods."
+  },
+  {
+   "name": "paneldx.evidence.KDE_GRID",
+   "value": 512,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Grid points for the density in the mixture fit; a resolution setting."
+  },
+  {
+   "name": "paneldx.evidence.SCALE_CANDIDATES",
+   "value": 60,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Candidate scales in the mixture fit's search; a resolution setting."
+  },
+  {
+   "name": "paneldx.evidence.MIN_SCALE",
+   "value": 0.02,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Smallest scale the mixture fit may choose; it bounds the fit, and no record says why 0.02."
+  },
+  {
+   "name": "paneldx.evidence.IDENTIFIABLE_SCALE",
+   "value": 0.8,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Above this fitted scale the estimate is called not identifiable; it decides `inconclusive`, and no record says why 0.8."
+  },
+  {
+   "name": "paneldx.evidence.BOOTSTRAP_SCALE_NEIGHBOURHOOD",
+   "value": 3,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Candidates re-searched per bootstrap draw; searching all sixty cost fifty seconds at the sampling budget."
+  },
+  {
+   "name": "paneldx.fingerprints.RANK_CORRELATION_THRESHOLD",
+   "value": 0.98,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#what-the-fingerprint-does-and-does-not-catch",
+   "note": "Measured only at this value (0 of 10 false positives on raw files, 13 of 13 rekeys caught in v0.6.0-final); no other value was compared."
+  },
+  {
+   "name": "paneldx.fingerprints.MINIMUM_PERIODS",
+   "value": 3,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#what-the-fingerprint-does-and-does-not-catch",
+   "note": "Three periods before a rank agreement counts; argued in a comment, not measured."
+  },
+  {
+   "name": "paneldx.fingerprints.IDENTIFIER_SHARE",
+   "value": 0.99,
+   "basis": "unjustified",
+   "evidence": "validation/protocol/protocol.md#rekey-fingerprint",
+   "note": "Share of flat histories that marks a column as a function of the key; the filter was measured (8 of 10 false positives to 0), the 0.99 was not varied."
+  },
+  {
+   "name": "paneldx.rank_lock.RANK_LOCK_SHARE",
+   "value": 1.0,
+   "basis": "derivation",
+   "evidence": "validation/results/experiments/rank_lock/plan.md#decision-rule-fixed-now",
+   "note": "A row numbering keeps every untied ID's within-period rank by construction, so it gives exactly 1.0; fixed before the run. On the development panels no correct key exceeded 0.222 (validation/results/experiments/rank_lock/summary.md)."
+  },
+  {
+   "name": "paneldx.rank_lock.RANK_LOCK_MINIMUM_ENTITIES",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/results/experiments/rank_lock/summary.md",
+   "note": "Set to KeyValidationPolicy.minimum_entities in the plan written before the run (plan.json gates A and B), and the gates were met: 0 of 14 correct keys fired, 4 of 4 relabelled rekeys caught. Floors 5 and 10 were reported, not compared: they fired on no correct key either, and short windows reached share 1.0 only with at most four judged IDs."
+  },
+  {
+   "name": "paneldx.keys.MINIMUM_KEY_COVERAGE",
+   "value": 0.5,
+   "basis": "derivation",
+   "evidence": "validation/results/experiments/discovery/plan_v2.md#the-fixes-paneldxkeyspy-paneldxauditpy",
+   "note": "From the requirement that a panel's entity key places most of its rows in entities followed over time; at least half is the plain reading of 'most'. Not fitted: v1's wrong candidate placed 6.0% of electricity_load and any value up to the documented keys' coverage would have removed it. A panel where most rows belong to entities seen once gets no discovered key."
+  },
+  {
+   "name": "paneldx.keys.NEAR_FLAT_SHARE",
+   "value": 0.99,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Carried over from fingerprints.IDENTIFIER_SHARE rather than chosen; the electricity case shows the filter is needed, not that 0.99 is right."
+  },
+  {
+   "name": "paneldx.keys.ROW_INDEX_FILL",
+   "value": 0.5,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/row_index/plan.md#edge-cases-decided",
+   "note": "Share of the rows a row identifier must be present on, and share of its arithmetic progression it must fill, before it is set aside as not evidence. Argued, not fitted or compared: deleting rows does not remove the defect, and n independent values on a progression of 2n points are all distinct with probability at most exp(-(n-1)/4). Every row index on the local panels is complete (fill 1.0), so they cannot tell 0.5 from 0.9."
+  },
+  {
+   "name": "paneldx.keys.ROW_INDEX_LATTICE_TOLERANCE",
+   "value": 1e-06,
+   "basis": "engineering",
+   "evidence": "validation/results/experiments/row_index/plan.md#edge-cases-decided",
+   "note": "Distance from the progression, in steps, still read as on it: a numerical guard for float rounding of a rescaled row index (about 1e-11 of a step, tests/metamorphic relation 5)."
+  },
+  {
+   "name": "paneldx.packs.matching.TYPE_SHARE",
+   "value": 0.9,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/domain_packs/run.json#suggestion",
+   "note": "Share of sampled values that must have a role's type; acts on a verdict only under packs='auto'. Not selected by any run. In the domain-packs development run the only columns named like a role (laborsupply age, snmesp k) were numeric roles, which this share does not test, so it decided nothing."
+  },
+  {
+   "name": "paneldx.packs.matching.SAMPLE",
+   "value": 500,
+   "basis": "engineering",
+   "evidence": "docs/domain-packs.md#how-a-pack-is-selected",
+   "note": "Values sampled per column for type matching."
+  },
+  {
+   "name": "paneldx.packs.matching.MAX_CATEGORIES",
+   "value": 20,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/domain_packs/run.json#suggestion",
+   "note": "Most distinct values for a category role. Not selected by any run. No column of the 13 development and calibration panels is named like a category role, so the domain-packs development run did not test it."
+  },
+  {
+   "name": "paneldx.packs.matching.YEAR_RANGE",
+   "value": [
+    1800,
+    2100
+   ],
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/domain_packs/run.json#suggestion",
+   "note": "Whole years in 1800 to 2100 count as a year column. Not selected by any run. No column of the 13 development and calibration panels is named like a year role, so the domain-packs development run did not test it."
+  },
+  {
+   "name": "paneldx.review.CONFIRMED_REAL_SHARE",
+   "value": 0.8,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Above 80% confirmed-real among reviewed entities the estimate is re-fitted with them held real; no record."
+  },
+  {
+   "name": "paneldx.review.RANDOM_SHARE",
+   "value": 0.2,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#review-twenty-answers-from-a-person",
+   "note": "A fifth of the review budget goes to random entities; protocol 3.25.0 asked for a small random share but set no value."
+  },
+  {
+   "name": "paneldx.sampling.WINDOWS",
+   "value": 20,
+   "basis": "engineering",
+   "evidence": "docs/limitations.md#what-a-big-panel-is-cut-down-to",
+   "note": "Kept periods are spread over twenty blocks so a mid-record change lands in one."
+  },
+  {
+   "name": "paneldx.sampling.MINIMUM_WINDOW",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#amendments",
+   "note": "Raised from 3 to 20 in protocol 3.11.0 after short windows biased persistence down by up to 0.23; after the fix sample and whole panel agree to 0.002."
+  },
+  {
+   "name": "paneldx.sources.DEFAULT_DELTA",
+   "value": 0.01,
+   "basis": "convention",
+   "evidence": "validation/results/experiments/e1/plan.md",
+   "note": "Source cards report one-sided 99% upper bounds, a conventional confidence level."
+  },
+  {
+   "name": "paneldx.sources.MAX_USABLE_RATE",
+   "value": 0.5,
+   "basis": "derivation",
+   "evidence": "docs/how-it-works.md#measure-your-source-first",
+   "note": "A source wrong half the time carries no information about the key, and the verified bound divides by 1 - e, so the anchor's tests need each rate below one half."
+  },
+  {
+   "name": "paneldx.active_anchor.design(budget)",
+   "value": 30,
+   "basis": "engineering",
+   "evidence": "validation/results/experiments/active_anchor/results.md",
+   "note": "Same as anchor.DEFAULT_BUDGET."
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(source_error)",
+   "value": 0.05,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#measure-your-source-first",
+   "note": "Same as anchor.DEFAULT_SOURCE_ERROR: a placeholder that should be measured."
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(alpha)",
+   "value": 0.05,
+   "basis": "convention",
+   "evidence": "docs/how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them",
+   "note": "Same as anchor.DEFAULT_ALPHA."
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(verify_share)",
+   "value": 0.1,
+   "basis": "unjustified",
+   "evidence": "docs/how-it-works.md#anchor-lookups-checking-ids-against-the-system-that-issued-them",
+   "note": "Same as anchor.DEFAULT_VERIFY_SHARE."
+  },
+  {
+   "name": "paneldx.audit.audit(max_columns)",
+   "value": 2,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#discovery",
+   "note": "Largest key combination searched when no key is given."
+  },
+  {
+   "name": "paneldx.audit.audit(top_k)",
+   "value": 3,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#discovery",
+   "note": "Candidate keys kept from discovery."
+  },
+  {
+   "name": "paneldx.breaks.empirical_null_p(level)",
+   "value": 0.9,
+   "basis": "unjustified",
+   "evidence": "validation/results/experiments/break_detector/tuning/tuning.md#decisions-taken-on-this-evidence-and-why",
+   "note": "Same as BreakSettings.null_quantile."
+  },
+  {
+   "name": "paneldx.evidence.linkage_information(alternatives)",
+   "value": 20,
+   "basis": "experiment",
+   "evidence": "validation/protocol/protocol.md#3303--alternatives-come-from-persisting-entities-2026-09-20-defect-correction",
+   "note": "Same as KeyValidationPolicy.linkage_alternatives."
+  },
+  {
+   "name": "paneldx.evidence._expectation_maximisation(iterations)",
+   "value": 200,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Iteration cap for the two-component fit."
+  },
+  {
+   "name": "paneldx.evidence._expectation_maximisation(start)",
+   "value": 0.5,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Starting mixing weight for the fit."
+  },
+  {
+   "name": "paneldx.evidence._three_component_share(iterations)",
+   "value": 200,
+   "basis": "engineering",
+   "evidence": "paneldx/evidence.py",
+   "note": "Iteration cap for the three-component fit used after review."
+  },
+  {
+   "name": "paneldx.evidence.estimate_contamination(n_shuffles)",
+   "value": 5,
+   "basis": "engineering",
+   "evidence": "validation/protocol/calibration_grid_0.6.0b.json",
+   "note": "Shuffled draws pooled for the stranger reference; fixed in the frozen 0.6.0b grid and never varied."
+  },
+  {
+   "name": "paneldx.evidence.estimate_contamination(n_bootstrap)",
+   "value": 100,
+   "basis": "engineering",
+   "evidence": "validation/protocol/calibration_grid_0.6.0b.json",
+   "note": "Bootstrap draws for the 95% interval whose lower end can fail a key; fixed in the frozen 0.6.0b grid and never varied."
+  },
+  {
+   "name": "paneldx.evidence.contaminated_fraction(n_shuffles)",
+   "value": 5,
+   "basis": "engineering",
+   "evidence": "validation/protocol/calibration_grid_0.6.0b.json",
+   "note": "Same as estimate_contamination(n_shuffles)."
+  },
+  {
+   "name": "paneldx.evidence.contaminated_fraction(n_bootstrap)",
+   "value": 100,
+   "basis": "engineering",
+   "evidence": "validation/protocol/calibration_grid_0.6.0b.json",
+   "note": "Same as estimate_contamination(n_bootstrap)."
+  },
+  {
+   "name": "paneldx.keys.validate_key(n_shuffles)",
+   "value": 3,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#what-the-permutation-test-does-and-does-not-control",
+   "note": "Shuffles behind the invariant and counter checks' reference; a sanity reference with no p-value, and three was never varied."
+  },
+  {
+   "name": "paneldx.keys.discover_keys(max_columns)",
+   "value": 2,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#discovery",
+   "note": "Largest key combination searched."
+  },
+  {
+   "name": "paneldx.keys.discover_keys(top_k)",
+   "value": 5,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#discovery",
+   "note": "Candidate keys returned."
+  },
+  {
+   "name": "paneldx.keys.discover_keys(n_shuffles)",
+   "value": 2,
+   "basis": "unjustified",
+   "evidence": "docs/limitations.md#what-the-permutation-test-does-and-does-not-control",
+   "note": "Shuffles behind the invariant and counter reference during discovery; never varied."
+  },
+  {
+   "name": "paneldx.review.review_candidates(n)",
+   "value": 20,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#review-twenty-answers-from-a-person",
+   "note": "Twenty review questions by default; protocol 3.24.0 measured budgets of 10, 20 and 50."
+  },
+  {
+   "name": "paneldx.review.pairs_to_review(n)",
+   "value": 20,
+   "basis": "engineering",
+   "evidence": "docs/how-it-works.md#review-twenty-answers-from-a-person",
+   "note": "Same budget as review_candidates."
+  },
+  {
+   "name": "paneldx.sources.cluster_bootstrap_upper(draws)",
+   "value": 10000,
+   "basis": "engineering",
+   "evidence": "paneldx/sources.py",
+   "note": "Bootstrap draws for a source card's clustered bound; a precision setting."
+  },
+  {
+   "name": "TrapPolicy.nonlinear_deterministic_r2",
+   "value": 0.95,
+   "basis": "experiment",
+   "evidence": "validation/results/development/nonlinear_leakage_split_first/summary.md",
+   "note": "Fail line chosen by the benchmark's pre-written rule: every planted form caught in 95% of seeds at 5,000 rows, a 95%-signal legitimate target at or above it in at most 5%. Re-derived on the corrected screen (split before the rank scale); the same rule gave 0.945 on the previous code."
+  },
+  {
+   "name": "TrapPolicy.nonlinear_reconstructible_r2",
+   "value": 0.86,
+   "basis": "experiment",
+   "evidence": "validation/results/development/nonlinear_leakage/summary.md",
+   "note": "Warning line chosen by the same rule: the lowest that a 90%-signal legitimate target reaches in at most 5% of seeds."
+  },
+  {
+   "name": "TrapPolicy.nonlinear_minimum_rows",
+   "value": 5000,
+   "basis": "experiment",
+   "evidence": "validation/results/development/nonlinear_leakage/summary.md",
+   "note": "The smallest benchmark size at which the fail rule holds; below it a product of two columns scored as low as 0.70."
+  },
+  {
+   "name": "TrapPolicy.nonlinear_minimum_entities",
+   "value": 50,
+   "basis": "unjustified",
+   "evidence": null,
+   "note": "Entities in each half of the split; chosen by hand, never varied."
+  },
+  {
+   "name": "TrapPolicy.nonlinear_sample_rows",
+   "value": 100000,
+   "basis": "engineering",
+   "evidence": "paneldx/nonlinear.py",
+   "note": "Rows fitted at most; larger panels are subsampled by entity to keep the fit to seconds."
+  },
+  {
+   "name": "paneldx.nonlinear._contributors(limit)",
+   "value": 5,
+   "basis": "engineering",
+   "evidence": "paneldx/nonlinear.py",
+   "note": "How many contributors the report names; display only."
+  }
+ ],
+ "not_thresholds": [
+  {
+   "name": "paneldx.anchor.FORMAT_VERSION",
+   "reason": "File format version of the design file."
+  },
+  {
+   "name": "paneldx.sources.FORMAT_VERSION",
+   "reason": "File format version of a source card."
+  },
+  {
+   "name": "paneldx.packs.evaluate._EXAMPLES",
+   "reason": "How many violating entities a report names."
+  },
+  {
+   "name": "paneldx.breaks.BreakScan.describe(limit)",
+   "reason": "How many flagged IDs a description lists."
+  },
+  {
+   "name": "paneldx.report._num(digits)",
+   "reason": "Digits printed in the HTML report."
+  },
+  {
+   "name": "paneldx.evidence._assembled(too_short)",
+   "reason": "A count passed through, not a setting."
+  },
+  {
+   "name": "paneldx.active_anchor.plan_budget(detect_share)",
+   "reason": "plan_budget suggests a budget and decides nothing."
+  },
+  {
+   "name": "paneldx.active_anchor.plan_budget(source_error)",
+   "reason": "plan_budget suggests a budget and decides nothing."
+  },
+  {
+   "name": "paneldx.active_anchor.plan_budget(alpha)",
+   "reason": "plan_budget suggests a budget and decides nothing."
+  },
+  {
+   "name": "paneldx.active_anchor.plan_budget(power)",
+   "reason": "plan_budget suggests a budget and decides nothing."
+  },
+  {
+   "name": "paneldx.active_anchor.plan_budget(reps)",
+   "reason": "plan_budget suggests a budget and decides nothing."
+  },
+  {
+   "name": "paneldx.evidence.exit_reentry(permutations)",
+   "reason": "The split check is reported and drives no verdict (protocol 3.30.1)."
+  },
+  {
+   "name": "paneldx.evidence.exit_reentry(cap)",
+   "reason": "The split check is reported and drives no verdict (protocol 3.30.1)."
+  },
+  {
+   "name": "paneldx.evidence.entity_discontinuity(n_shuffles)",
+   "reason": "Feeds KeyReport.discontinuous_share, which no verdict reads since protocol 3.16.0."
+  },
+  {
+   "name": "paneldx.evidence.entity_discontinuity(percentile)",
+   "reason": "Feeds KeyReport.discontinuous_share, which no verdict reads since protocol 3.16.0."
+  },
+  {
+   "name": "paneldx.transitions.ALTERNATIVES",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  },
+  {
+   "name": "paneldx.transitions.NUMERIC_SHARE",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  },
+  {
+   "name": "paneldx.transitions.EM_ROUNDS",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  },
+  {
+   "name": "paneldx.transitions.EM_TOLERANCE",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  },
+  {
+   "name": "paneldx.transitions.VARIANCE_FLOOR",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  },
+  {
+   "name": "paneldx.transitions.fit_transition_mixture(initial_share)",
+   "reason": "paneldx.transitions is used only by the 3.26.0 experiment harness, not by any verdict."
+  }
+ ]
+}

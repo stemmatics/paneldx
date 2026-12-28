@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__adilashrafi__elecrict-vehicle",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 184,
+  "periods": 22,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.3423913043478261
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 65.7% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 103,
+  "coverage": 0.9994669743583312,
+  "duplicate_rate": 0.6572481572481572,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 3.8
+}

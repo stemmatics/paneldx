@@ -42,6 +42,49 @@ def test_a_documented_key_is_not_called_a_row_numbering(dataset):
     )
 
 
+ROW_INDEXED = [dataset for dataset in RAW if dataset.get("drop_columns")]
+
+
+@pytest.mark.parametrize("dataset", ROW_INDEXED, ids=[d["id"] for d in ROW_INDEXED])
+def test_a_raw_file_reads_like_the_benchmark_frame(dataset):
+    """The row index R writes out is set aside, so the raw file is the harness frame.
+
+    validation/results/experiments/row_index/: before the fix `rownames` was
+    counted as support, and the raw Snmesp file read `pass / supported` where
+    the benchmark frame, without it, read `warn / persistence_only`.
+    """
+    path = DATA / dataset["file"]
+    if not path.exists():
+        pytest.skip(f"{dataset['id']} not fetched")
+
+    frame = pd.read_csv(path)
+    key, time = dataset["entity_key"], dataset["time_column"]
+    raw = validate_key(frame, key, time)
+    harness = validate_key(frame.drop(columns=dataset["drop_columns"]), key, time)
+
+    assert raw.row_index_columns == ["rownames"]
+    assert (raw.status, raw.reason, raw.supporting_cols, raw.n_usable_cols) == (
+        harness.status,
+        harness.reason,
+        harness.supporting_cols,
+        harness.n_usable_cols,
+    )
+
+
+def test_the_raw_snmesp_file_is_not_supported_by_its_row_index():
+    """The defect as found: `firm` read `pass / supported` on the raw file."""
+    dataset = next(d for d in MANIFEST["datasets"] if d["id"] == "snmesp")
+    path = DATA / dataset["file"]
+    if not path.exists():
+        pytest.skip("snmesp not fetched")
+
+    report = validate_key(pd.read_csv(path), "firm", "year")
+
+    assert (report.status, report.reason) == ("warn", "persistence_only")
+    assert report.row_index_columns == ["rownames"]
+    assert "rownames" not in report.supporting_cols
+
+
 @pytest.mark.xfail(
     strict=True,
     reason=(

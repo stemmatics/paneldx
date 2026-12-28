@@ -1,0 +1,15 @@
+{
+  "what": "python -m validation.harness.break_runtime on one laptop (8 cores, macOS), 2026-11-30, after the evaluation. Synthetic panel: 50,000 IDs x 20 periods x 6 numeric columns, no break planted.",
+  "detect_breaks_full_scan": {
+    "ids_scanned": 50000,
+    "flagged": 0,
+    "seconds": [102.23, 86.05],
+    "max_resident_bytes": [814383104, 763580416]
+  },
+  "validate_key_without_scan_s": [140.94, 113.22],
+  "validate_key_with_scan_s": {
+    "scan on the frozen 2,000,000-cell budget (first run)": 311.72,
+    "scan on the measurement's budget, break_sample_cells 200,000 and 5,000 IDs (second run)": 138.11
+  },
+  "note": "Two runs. Between them the scan inside validate_key was given the measurement's sampling budget. detect_breaks itself is unchanged (frozen); only the budget validate_key passes to it changed, and every evaluation sub-panel was under both budgets."
+}

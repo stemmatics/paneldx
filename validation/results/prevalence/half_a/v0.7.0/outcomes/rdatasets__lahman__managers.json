@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__lahman__managers",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 931,
+  "periods": 155,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.3694951664876477
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 1.4% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 605,
+  "coverage": 0.9260770975056689,
+  "duplicate_rate": 0.014265991716520939,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

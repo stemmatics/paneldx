@@ -1,0 +1,3196 @@
+{
+ "cms_nursing_homes": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "hospital",
+       "version": "1",
+       "title": "Hospital and patient panels",
+       "applied": "explicit",
+       "roles": {
+        "birth_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "sex": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "death_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "age": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "admission_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "discharge_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "event_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "visit_number": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "hospital.birth_date_invariant",
+         "kind": "invariant",
+         "description": "one date of birth per patient",
+         "source": "Finney JM, Walker AS, Peto TEA, Wyllie DH. An efficient record linkage scheme using graphical analysis for identifier error detection. BMC Med Inform Decis Mak. 2011;11:7 <https://doi.org/10.1186/1472-6947-11-7>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_date"
+        },
+        {
+         "rule": "hospital.sex_invariant",
+         "kind": "invariant",
+         "description": "one recorded sex per patient",
+         "source": "Finney JM, Walker AS, Peto TEA, Wyllie DH. An efficient record linkage scheme using graphical analysis for identifier error detection. BMC Med Inform Decis Mak. 2011;11:7 <https://doi.org/10.1186/1472-6947-11-7>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for sex"
+        },
+        {
+         "rule": "hospital.death_date_invariant",
+         "kind": "invariant",
+         "description": "one date of death per patient",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for death_date"
+        },
+        {
+         "rule": "hospital.no_admission_after_death",
+         "kind": "ordering",
+         "description": "no admission after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for admission_date, death_date"
+        },
+        {
+         "rule": "hospital.no_event_after_death",
+         "kind": "ordering",
+         "description": "no clinical event after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for event_date, death_date"
+        },
+        {
+         "rule": "hospital.no_period_after_death",
+         "kind": "ordering",
+         "description": "no observation period beginning after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for death_date"
+        },
+        {
+         "rule": "hospital.no_admission_before_birth",
+         "kind": "ordering",
+         "description": "no admission before the date of birth",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_date, admission_date"
+        },
+        {
+         "rule": "hospital.no_overlapping_stays",
+         "kind": "ordering",
+         "description": "a stay does not begin before the previous one ended (simultaneous admission, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for discharge_date, admission_date"
+        },
+        {
+         "rule": "hospital.admission_before_discharge",
+         "kind": "ordering",
+         "description": "admission is not after discharge within one record (data quality; says nothing about the key)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for admission_date, discharge_date"
+        },
+        {
+         "rule": "hospital.age_advances_with_time",
+         "kind": "delta",
+         "description": "age advances by one a year, within one year either way (rounding to completed years at both observations)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for age"
+        },
+        {
+         "rule": "hospital.visit_number_monotone",
+         "kind": "monotone",
+         "description": "a patient's running visit count never falls",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for visit_number"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "eicu_demo_labs": {
+  "suggestions": [
+   {
+    "pack": "lab",
+    "matched": {
+     "calcium": "calcium",
+     "creatinine": "creatinine",
+     "glucose": "glucose",
+     "potassium": "potassium",
+     "sodium": "sodium",
+     "urea": "bun",
+     "hemoglobin": "hgb",
+     "hematocrit": "hct",
+     "wbc": "wbc",
+     "platelets": "platelets"
+    },
+    "confident": true
+   },
+   {
+    "pack": "hospital",
+    "matched": {
+     "sex": "gender"
+    },
+    "confident": false
+   }
+  ],
+  "arms": {
+   "none": {
+    "status": "inconclusive",
+    "reason": "no_within_entity_continuity",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "inconclusive",
+    "reason": "no_within_entity_continuity",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "lab",
+       "version": "2",
+       "title": "Laboratory result panels (delta checks)",
+       "applied": "auto",
+       "roles": {
+        "alt": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "albumin": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "alp": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "ast": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "bilirubin": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "calcium": {
+         "column": "calcium",
+         "how": "name",
+         "candidates": [
+          "calcium"
+         ],
+         "note": null
+        },
+        "creatinine": {
+         "column": "creatinine",
+         "how": "name",
+         "candidates": [
+          "creatinine"
+         ],
+         "note": null
+        },
+        "glucose": {
+         "column": "glucose",
+         "how": "name",
+         "candidates": [
+          "glucose"
+         ],
+         "note": null
+        },
+        "ggt": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "potassium": {
+         "column": "potassium",
+         "how": "name",
+         "candidates": [
+          "potassium"
+         ],
+         "note": null
+        },
+        "sodium": {
+         "column": "sodium",
+         "how": "name",
+         "candidates": [
+          "sodium"
+         ],
+         "note": null
+        },
+        "urea": {
+         "column": "bun",
+         "how": "name",
+         "candidates": [
+          "bun"
+         ],
+         "note": null
+        },
+        "rbc": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "hemoglobin": {
+         "column": "hgb",
+         "how": "name",
+         "candidates": [
+          "hgb"
+         ],
+         "note": null
+        },
+        "hematocrit": {
+         "column": "hct",
+         "how": "name",
+         "candidates": [
+          "hct"
+         ],
+         "note": null
+        },
+        "mcv": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "wbc": {
+         "column": "wbc",
+         "how": "name",
+         "candidates": [
+          "wbc"
+         ],
+         "note": null
+        },
+        "platelets": {
+         "column": "platelets",
+         "how": "name",
+         "candidates": [
+          "platelets"
+         ],
+         "note": null
+        }
+       },
+       "rules": [
+        {
+         "rule": "lab.alt_delta",
+         "kind": "delta",
+         "description": "alt: consecutive results within a year change by -57% to +109%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for alt"
+        },
+        {
+         "rule": "lab.albumin_delta",
+         "kind": "delta",
+         "description": "albumin: consecutive results within a year change by -17% to +21%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for albumin"
+        },
+        {
+         "rule": "lab.alp_delta",
+         "kind": "delta",
+         "description": "alp: consecutive results within a year change by -39% to +38%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for alp"
+        },
+        {
+         "rule": "lab.ast_delta",
+         "kind": "delta",
+         "description": "ast: consecutive results within a year change by -54% to +144%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ast"
+        },
+        {
+         "rule": "lab.bilirubin_delta",
+         "kind": "delta",
+         "description": "bilirubin: consecutive results within a year change by -46% to +101%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for bilirubin"
+        },
+        {
+         "rule": "lab.calcium_delta",
+         "kind": "delta",
+         "description": "calcium: consecutive results within a year change by -10% to +10%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "calcium": "calcium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.creatinine_delta",
+         "kind": "delta",
+         "description": "creatinine: consecutive results within a year change by -25% to +40%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "creatinine": "creatinine"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.glucose_delta",
+         "kind": "delta",
+         "description": "glucose: consecutive results within a year change by -37% to +68%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "glucose": "glucose"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.ggt_delta",
+         "kind": "delta",
+         "description": "ggt: consecutive results within a year change by -58% to +62%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ggt"
+        },
+        {
+         "rule": "lab.potassium_delta",
+         "kind": "delta",
+         "description": "potassium: consecutive results within a year change by -19% to +22%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "potassium": "potassium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.sodium_delta",
+         "kind": "delta",
+         "description": "sodium: consecutive results within a year change by -4% to +4%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "sodium": "sodium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.urea_delta",
+         "kind": "delta",
+         "description": "urea: consecutive results within a year change by -44% to +77%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "urea": "bun"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.rbc_delta",
+         "kind": "delta",
+         "description": "rbc: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for rbc"
+        },
+        {
+         "rule": "lab.hemoglobin_delta",
+         "kind": "delta",
+         "description": "hemoglobin: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "hemoglobin": "hgb"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.hematocrit_delta",
+         "kind": "delta",
+         "description": "hematocrit: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "hematocrit": "hct"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.mcv_delta",
+         "kind": "delta",
+         "description": "mcv: consecutive results within a year change by -4% to +4%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for mcv"
+        },
+        {
+         "rule": "lab.wbc_delta",
+         "kind": "delta",
+         "description": "wbc: consecutive results within a year change by -43% to +77%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "wbc": "wbc"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.platelets_delta",
+         "kind": "delta",
+         "description": "platelets: consecutive results within a year change by -43% to +60%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "platelets": "platelets"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "named": {
+    "status": "inconclusive",
+    "reason": "no_within_entity_continuity",
+    "pack_before": "",
+    "key_rules_applied": [
+     "hospital.hospital.sex_invariant"
+    ],
+    "packs": {
+     "runs": [
+      {
+       "pack": "hospital",
+       "version": "1",
+       "title": "Hospital and patient panels",
+       "applied": "explicit",
+       "roles": {
+        "birth_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "sex": {
+         "column": "gender",
+         "how": "name",
+         "candidates": [
+          "gender"
+         ],
+         "note": null
+        },
+        "death_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "age": {
+         "column": null,
+         "how": null,
+         "candidates": [
+          "age"
+         ],
+         "note": "named like it but age: not numeric"
+        },
+        "admission_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "discharge_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "event_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "visit_number": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "hospital.birth_date_invariant",
+         "kind": "invariant",
+         "description": "one date of birth per patient",
+         "source": "Finney JM, Walker AS, Peto TEA, Wyllie DH. An efficient record linkage scheme using graphical analysis for identifier error detection. BMC Med Inform Decis Mak. 2011;11:7 <https://doi.org/10.1186/1472-6947-11-7>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_date"
+        },
+        {
+         "rule": "hospital.sex_invariant",
+         "kind": "invariant",
+         "description": "one recorded sex per patient",
+         "source": "Finney JM, Walker AS, Peto TEA, Wyllie DH. An efficient record linkage scheme using graphical analysis for identifier error detection. BMC Med Inform Decis Mak. 2011;11:7 <https://doi.org/10.1186/1472-6947-11-7>",
+         "columns": {
+          "sex": "gender"
+         },
+         "key_dependent": true,
+         "outcome": "held",
+         "unit": "entities",
+         "checked": 2172,
+         "violations": 0,
+         "rate": 0.0,
+         "warn_line": 0.02,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": null
+        },
+        {
+         "rule": "hospital.death_date_invariant",
+         "kind": "invariant",
+         "description": "one date of death per patient",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for death_date"
+        },
+        {
+         "rule": "hospital.no_admission_after_death",
+         "kind": "ordering",
+         "description": "no admission after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for admission_date, death_date"
+        },
+        {
+         "rule": "hospital.no_event_after_death",
+         "kind": "ordering",
+         "description": "no clinical event after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for event_date, death_date"
+        },
+        {
+         "rule": "hospital.no_period_after_death",
+         "kind": "ordering",
+         "description": "no observation period beginning after the death date (re-admission after death, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for death_date"
+        },
+        {
+         "rule": "hospital.no_admission_before_birth",
+         "kind": "ordering",
+         "description": "no admission before the date of birth",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_date, admission_date"
+        },
+        {
+         "rule": "hospital.no_overlapping_stays",
+         "kind": "ordering",
+         "description": "a stay does not begin before the previous one ended (simultaneous admission, Hagger-Johnson et al. 2015)",
+         "source": "Hagger-Johnson G, Harron K, Gonzalez-Izquierdo A, et al. Identifying possible false matches in anonymized hospital administrative data without patient identifiers. Health Serv Res. 2015;50(4):1162-1178 (six implausible scenarios, including re-admission after death and simultaneous admissions; 0.1% of 507,778 infants) <https://doi.org/10.1111/1475-6773.12272>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for discharge_date, admission_date"
+        },
+        {
+         "rule": "hospital.admission_before_discharge",
+         "kind": "ordering",
+         "description": "admission is not after discharge within one record (data quality; says nothing about the key)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for admission_date, discharge_date"
+        },
+        {
+         "rule": "hospital.age_advances_with_time",
+         "kind": "delta",
+         "description": "age advances by one a year, within one year either way (rounding to completed years at both observations)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for age"
+        },
+        {
+         "rule": "hospital.visit_number_monotone",
+         "kind": "monotone",
+         "description": "a patient's running visit count never falls",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for visit_number"
+        }
+       ]
+      },
+      {
+       "pack": "lab",
+       "version": "2",
+       "title": "Laboratory result panels (delta checks)",
+       "applied": "explicit",
+       "roles": {
+        "alt": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "albumin": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "alp": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "ast": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "bilirubin": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "calcium": {
+         "column": "calcium",
+         "how": "name",
+         "candidates": [
+          "calcium"
+         ],
+         "note": null
+        },
+        "creatinine": {
+         "column": "creatinine",
+         "how": "name",
+         "candidates": [
+          "creatinine"
+         ],
+         "note": null
+        },
+        "glucose": {
+         "column": "glucose",
+         "how": "name",
+         "candidates": [
+          "glucose"
+         ],
+         "note": null
+        },
+        "ggt": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "potassium": {
+         "column": "potassium",
+         "how": "name",
+         "candidates": [
+          "potassium"
+         ],
+         "note": null
+        },
+        "sodium": {
+         "column": "sodium",
+         "how": "name",
+         "candidates": [
+          "sodium"
+         ],
+         "note": null
+        },
+        "urea": {
+         "column": "bun",
+         "how": "name",
+         "candidates": [
+          "bun"
+         ],
+         "note": null
+        },
+        "rbc": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "hemoglobin": {
+         "column": "hgb",
+         "how": "name",
+         "candidates": [
+          "hgb"
+         ],
+         "note": null
+        },
+        "hematocrit": {
+         "column": "hct",
+         "how": "name",
+         "candidates": [
+          "hct"
+         ],
+         "note": null
+        },
+        "mcv": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "wbc": {
+         "column": "wbc",
+         "how": "name",
+         "candidates": [
+          "wbc"
+         ],
+         "note": null
+        },
+        "platelets": {
+         "column": "platelets",
+         "how": "name",
+         "candidates": [
+          "platelets"
+         ],
+         "note": null
+        }
+       },
+       "rules": [
+        {
+         "rule": "lab.alt_delta",
+         "kind": "delta",
+         "description": "alt: consecutive results within a year change by -57% to +109%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for alt"
+        },
+        {
+         "rule": "lab.albumin_delta",
+         "kind": "delta",
+         "description": "albumin: consecutive results within a year change by -17% to +21%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for albumin"
+        },
+        {
+         "rule": "lab.alp_delta",
+         "kind": "delta",
+         "description": "alp: consecutive results within a year change by -39% to +38%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for alp"
+        },
+        {
+         "rule": "lab.ast_delta",
+         "kind": "delta",
+         "description": "ast: consecutive results within a year change by -54% to +144%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ast"
+        },
+        {
+         "rule": "lab.bilirubin_delta",
+         "kind": "delta",
+         "description": "bilirubin: consecutive results within a year change by -46% to +101%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for bilirubin"
+        },
+        {
+         "rule": "lab.calcium_delta",
+         "kind": "delta",
+         "description": "calcium: consecutive results within a year change by -10% to +10%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "calcium": "calcium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.creatinine_delta",
+         "kind": "delta",
+         "description": "creatinine: consecutive results within a year change by -25% to +40%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "creatinine": "creatinine"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.glucose_delta",
+         "kind": "delta",
+         "description": "glucose: consecutive results within a year change by -37% to +68%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "glucose": "glucose"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.ggt_delta",
+         "kind": "delta",
+         "description": "ggt: consecutive results within a year change by -58% to +62%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ggt"
+        },
+        {
+         "rule": "lab.potassium_delta",
+         "kind": "delta",
+         "description": "potassium: consecutive results within a year change by -19% to +22%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "potassium": "potassium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.sodium_delta",
+         "kind": "delta",
+         "description": "sodium: consecutive results within a year change by -4% to +4%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "sodium": "sodium"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.urea_delta",
+         "kind": "delta",
+         "description": "urea: consecutive results within a year change by -44% to +77%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "urea": "bun"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.rbc_delta",
+         "kind": "delta",
+         "description": "rbc: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for rbc"
+        },
+        {
+         "rule": "lab.hemoglobin_delta",
+         "kind": "delta",
+         "description": "hemoglobin: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "hemoglobin": "hgb"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.hematocrit_delta",
+         "kind": "delta",
+         "description": "hematocrit: consecutive results within a year change by -18% to +20%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "hematocrit": "hct"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.mcv_delta",
+         "kind": "delta",
+         "description": "mcv: consecutive results within a year change by -4% to +4%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for mcv"
+        },
+        {
+         "rule": "lab.wbc_delta",
+         "kind": "delta",
+         "description": "wbc: consecutive results within a year change by -43% to +77%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "wbc": "wbc"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        },
+        {
+         "rule": "lab.platelets_delta",
+         "kind": "delta",
+         "description": "platelets: consecutive results within a year change by -43% to +60%",
+         "source": "Castro-Castro MJ, Sanchez-Navarro L. Estimation of change limits (deltacheck) in clinical laboratory. Adv Lab Med. 2021;2(3):417-423, Tables 1-2: 5th and 95th percentiles of the relative change between consecutive scheduled inpatient results within one year (Bellvitge University Hospital, 2018) <https://doi.org/10.1515/almed-2020-0114>",
+         "columns": {
+          "platelets": "platelets"
+         },
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "steps",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "the period column holds numbers that are not years"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "inconclusive",
+    "reason": "no_within_entity_continuity",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "faostat_crops": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "geography",
+       "version": "1",
+       "title": "Country and county panels",
+       "applied": "explicit",
+       "roles": {
+        "iso2": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "iso3": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "county_fips": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "geography.iso2_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-2 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso2"
+        },
+        {
+         "rule": "geography.iso3_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-3 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso3"
+        },
+        {
+         "rule": "geography.county_fips_changes",
+         "kind": "code_change",
+         "description": "US county FIPS codes changed inside the panel's span",
+         "source": "U.S. Census Bureau, Substantial Changes to Counties and County Equivalent Entities: 1970-Present <https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for county_fips"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "k2",
+    "t",
+    "x1",
+    "x2",
+    "x3"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "fdic_banks": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "finance",
+       "version": "1",
+       "title": "Securities and company panels",
+       "applied": "explicit",
+       "roles": {
+        "ticker": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "cik": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "permno": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "permco": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "gvkey": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "listing_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "finance.cik_invariant",
+         "kind": "invariant",
+         "description": "one SEC filer (CIK) per security",
+         "source": "U.S. Securities and Exchange Commission, EDGAR: the Central Index Key identifies a filer and is not reassigned",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for cik"
+        },
+        {
+         "rule": "finance.permno_invariant",
+         "kind": "invariant",
+         "description": "one CRSP PERMNO per entity",
+         "source": "Center for Research in Security Prices, US Stock Databases Data Descriptions Guide: PERMNO and PERMCO are permanent identifiers that are never reassigned, unlike tickers and CUSIPs",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for permno"
+        },
+        {
+         "rule": "finance.permco_invariant",
+         "kind": "invariant",
+         "description": "one CRSP PERMCO per entity",
+         "source": "Center for Research in Security Prices, US Stock Databases Data Descriptions Guide: PERMNO and PERMCO are permanent identifiers that are never reassigned, unlike tickers and CUSIPs",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for permco"
+        },
+        {
+         "rule": "finance.gvkey_invariant",
+         "kind": "invariant",
+         "description": "one Compustat GVKEY per entity",
+         "source": "S&P Global Market Intelligence, Compustat data guide: GVKEY is the permanent company identifier",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for gvkey"
+        },
+        {
+         "rule": "finance.listing_date_invariant",
+         "kind": "invariant",
+         "description": "one first-listing date per security",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for listing_date"
+        },
+        {
+         "rule": "finance.ticker_reassigned",
+         "kind": "code_change",
+         "description": "tickers reassigned to a different security inside the panel's span",
+         "source": "Jarmin RS, Miranda J. The Longitudinal Business Database. U.S. Census Bureau, Center for Economic Studies Working Paper CES-WP-02-17, 2002 (identifiers in the Business Register change, so longitudinal links have to be rebuilt)",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ticker"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "gss_panel_2010": {
+  "suggestions": [
+   {
+    "pack": "hospital",
+    "matched": {
+     "sex": "sex"
+    },
+    "confident": false
+   }
+  ],
+  "arms": {
+   "none": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "education_hr",
+       "version": "1",
+       "title": "Education and workforce panels",
+       "applied": "explicit",
+       "roles": {
+        "birth_year": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "hire_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "enrolment_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "tenure": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "grade_level": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "education_hr.birth_year_invariant",
+         "kind": "invariant",
+         "description": "one birth year per person",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year"
+        },
+        {
+         "rule": "education_hr.hire_date_invariant",
+         "kind": "invariant",
+         "description": "one hire date per employee (a re-hire legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.enrolment_date_invariant",
+         "kind": "invariant",
+         "description": "one enrolment date per student (a re-enrolment legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for enrolment_date"
+        },
+        {
+         "rule": "education_hr.tenure_monotone",
+         "kind": "monotone",
+         "description": "tenure never falls",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for tenure"
+        },
+        {
+         "rule": "education_hr.grade_monotone",
+         "kind": "monotone",
+         "description": "grade level never falls (demotion is rare)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for grade_level"
+        },
+        {
+         "rule": "education_hr.no_period_before_hire",
+         "kind": "ordering",
+         "description": "no observation period ends before the hire date",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.born_before_hire",
+         "kind": "ordering",
+         "description": "born before hired",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year, hire_date"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15",
+    "x16",
+    "x17"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "ipeds_institutions": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "education_hr",
+       "version": "1",
+       "title": "Education and workforce panels",
+       "applied": "explicit",
+       "roles": {
+        "birth_year": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "hire_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "enrolment_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "tenure": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "grade_level": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "education_hr.birth_year_invariant",
+         "kind": "invariant",
+         "description": "one birth year per person",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year"
+        },
+        {
+         "rule": "education_hr.hire_date_invariant",
+         "kind": "invariant",
+         "description": "one hire date per employee (a re-hire legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.enrolment_date_invariant",
+         "kind": "invariant",
+         "description": "one enrolment date per student (a re-enrolment legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for enrolment_date"
+        },
+        {
+         "rule": "education_hr.tenure_monotone",
+         "kind": "monotone",
+         "description": "tenure never falls",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for tenure"
+        },
+        {
+         "rule": "education_hr.grade_monotone",
+         "kind": "monotone",
+         "description": "grade level never falls (demotion is rare)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for grade_level"
+        },
+        {
+         "rule": "education_hr.no_period_before_hire",
+         "kind": "ordering",
+         "description": "no observation period ends before the hire date",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.born_before_hire",
+         "kind": "ordering",
+         "description": "born before hired",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year, hire_date"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "irs_soi_county": {
+  "suggestions": [
+   {
+    "pack": "geography",
+    "matched": {
+     "county_fips": "county_fips"
+    },
+    "confident": true
+   }
+  ],
+  "arms": {
+   "none": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "geography",
+       "version": "1",
+       "title": "Country and county panels",
+       "applied": "auto",
+       "roles": {
+        "iso2": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "iso3": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "county_fips": {
+         "column": "county_fips",
+         "how": "name",
+         "candidates": [
+          "county_fips"
+         ],
+         "note": null
+        }
+       },
+       "rules": [
+        {
+         "rule": "geography.iso2_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-2 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso2"
+        },
+        {
+         "rule": "geography.iso3_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-3 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso3"
+        },
+        {
+         "rule": "geography.county_fips_changes",
+         "kind": "code_change",
+         "description": "US county FIPS codes changed inside the panel's span",
+         "source": "U.S. Census Bureau, Substantial Changes to Counties and County Equivalent Entities: 1970-Present <https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html>",
+         "columns": {
+          "county_fips": "county_fips"
+         },
+         "key_dependent": false,
+         "outcome": "held",
+         "unit": "codes",
+         "checked": 2905,
+         "violations": 0,
+         "rate": 0.0,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": null
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "named": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "geography",
+       "version": "1",
+       "title": "Country and county panels",
+       "applied": "explicit",
+       "roles": {
+        "iso2": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "iso3": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "county_fips": {
+         "column": "county_fips",
+         "how": "name",
+         "candidates": [
+          "county_fips"
+         ],
+         "note": null
+        }
+       },
+       "rules": [
+        {
+         "rule": "geography.iso2_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-2 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso2"
+        },
+        {
+         "rule": "geography.iso3_changes",
+         "kind": "code_change",
+         "description": "ISO 3166-1 alpha-3 country codes changed inside the panel's span",
+         "source": "ISO 3166 Maintenance Agency, ISO 3166-1 newsletters and ISO 3166-3 (codes for formerly used names of countries); listing in Wikipedia, 'ISO 3166-3' <https://www.iso.org/iso-3166-country-codes.html>",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for iso3"
+        },
+        {
+         "rule": "geography.county_fips_changes",
+         "kind": "code_change",
+         "description": "US county FIPS codes changed inside the panel's span",
+         "source": "U.S. Census Bureau, Substantial Changes to Counties and County Equivalent Entities: 1970-Present <https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes.html>",
+         "columns": {
+          "county_fips": "county_fips"
+         },
+         "key_dependent": false,
+         "outcome": "held",
+         "unit": "codes",
+         "checked": 2905,
+         "violations": 0,
+         "rate": 0.0,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": null
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "nces_ccd_wa": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "education_hr",
+       "version": "1",
+       "title": "Education and workforce panels",
+       "applied": "explicit",
+       "roles": {
+        "birth_year": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "hire_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "enrolment_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "tenure": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "grade_level": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "education_hr.birth_year_invariant",
+         "kind": "invariant",
+         "description": "one birth year per person",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year"
+        },
+        {
+         "rule": "education_hr.hire_date_invariant",
+         "kind": "invariant",
+         "description": "one hire date per employee (a re-hire legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.enrolment_date_invariant",
+         "kind": "invariant",
+         "description": "one enrolment date per student (a re-enrolment legitimately breaks this)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for enrolment_date"
+        },
+        {
+         "rule": "education_hr.tenure_monotone",
+         "kind": "monotone",
+         "description": "tenure never falls",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for tenure"
+        },
+        {
+         "rule": "education_hr.grade_monotone",
+         "kind": "monotone",
+         "description": "grade level never falls (demotion is rare)",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for grade_level"
+        },
+        {
+         "rule": "education_hr.no_period_before_hire",
+         "kind": "ordering",
+         "description": "no observation period ends before the hire date",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for hire_date"
+        },
+        {
+         "rule": "education_hr.born_before_hire",
+         "kind": "ordering",
+         "description": "born before hired",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for birth_year, hire_date"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8",
+    "x9",
+    "x10",
+    "x11",
+    "x12",
+    "x13",
+    "x14",
+    "x15"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "warn",
+    "reason": "persistence_only",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ },
+ "ncua_credit_unions": {
+  "suggestions": [],
+  "arms": {
+   "none": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": null
+   },
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   },
+   "named": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": [
+      {
+       "pack": "finance",
+       "version": "1",
+       "title": "Securities and company panels",
+       "applied": "explicit",
+       "roles": {
+        "ticker": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "cik": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "permno": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "permco": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "gvkey": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        },
+        "listing_date": {
+         "column": null,
+         "how": null,
+         "candidates": [],
+         "note": "no column with a matching name"
+        }
+       },
+       "rules": [
+        {
+         "rule": "finance.cik_invariant",
+         "kind": "invariant",
+         "description": "one SEC filer (CIK) per security",
+         "source": "U.S. Securities and Exchange Commission, EDGAR: the Central Index Key identifies a filer and is not reassigned",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for cik"
+        },
+        {
+         "rule": "finance.permno_invariant",
+         "kind": "invariant",
+         "description": "one CRSP PERMNO per entity",
+         "source": "Center for Research in Security Prices, US Stock Databases Data Descriptions Guide: PERMNO and PERMCO are permanent identifiers that are never reassigned, unlike tickers and CUSIPs",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for permno"
+        },
+        {
+         "rule": "finance.permco_invariant",
+         "kind": "invariant",
+         "description": "one CRSP PERMCO per entity",
+         "source": "Center for Research in Security Prices, US Stock Databases Data Descriptions Guide: PERMNO and PERMCO are permanent identifiers that are never reassigned, unlike tickers and CUSIPs",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for permco"
+        },
+        {
+         "rule": "finance.gvkey_invariant",
+         "kind": "invariant",
+         "description": "one Compustat GVKEY per entity",
+         "source": "S&P Global Market Intelligence, Compustat data guide: GVKEY is the permanent company identifier",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for gvkey"
+        },
+        {
+         "rule": "finance.listing_date_invariant",
+         "kind": "invariant",
+         "description": "one first-listing date per security",
+         "source": "Definitional: follows from what the quantity is, not from an empirical source",
+         "columns": {},
+         "key_dependent": true,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for listing_date"
+        },
+        {
+         "rule": "finance.ticker_reassigned",
+         "kind": "code_change",
+         "description": "tickers reassigned to a different security inside the panel's span",
+         "source": "Jarmin RS, Miranda J. The Longitudinal Business Database. U.S. Census Bureau, Center for Economic Studies Working Paper CES-WP-02-17, 2002 (identifiers in the Business Register change, so longitudinal links have to be rebuilt)",
+         "columns": {},
+         "key_dependent": false,
+         "outcome": "not_run",
+         "unit": "entities",
+         "checked": 0,
+         "violations": 0,
+         "rate": null,
+         "warn_line": null,
+         "contradiction_line": null,
+         "p_value": null,
+         "natural_rate": "not measured on development data",
+         "examples": [],
+         "note": "no column for ticker"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "numeric_view": {
+   "columns": [
+    "k1",
+    "t",
+    "x1",
+    "x2",
+    "x3",
+    "x4",
+    "x5",
+    "x6",
+    "x7",
+    "x8"
+   ],
+   "suggestions": [],
+   "auto": {
+    "status": "pass",
+    "reason": "supported",
+    "pack_before": "",
+    "key_rules_applied": [],
+    "packs": {
+     "runs": []
+    }
+   }
+  }
+ }
+}

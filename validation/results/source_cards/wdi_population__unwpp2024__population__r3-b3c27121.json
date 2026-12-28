@@ -1,0 +1,112 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "wdi_population:unwpp2024:population:r3-b3c27121",
+ "panel": "wdi_population",
+ "panel_issuer": "World Bank WDI SP.POP.TOTL, 217 economies, 1990-2022 (lastupdated 2026-11-11)",
+ "source": "UN World Population Prospects 2024, total population at 1 July, estimates 1950-2023",
+ "variable": "population",
+ "rule": {
+  "name": "r3-3.33.0",
+  "window": "from_first",
+  "checks": [
+   {
+    "panel": "population",
+    "official": "population",
+    "tolerance": 0.05,
+    "kind": "relative"
+   }
+  ]
+ },
+ "rule_hash": "b3c27121a2e83387d7a35176d2948d2f38ff6b78af90f07506d5276fe7d6e4ad",
+ "split": "held_out_2: opened and spent at 3.33.1 (the locked final test)",
+ "n_ids": 217,
+ "false_alarms": 17,
+ "n_damaged": 5305,
+ "misses": 12,
+ "false_alarm_ucb": 0.13123659630782933,
+ "miss_ucb": 0.10348179641185913,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "ABW",
+  "ALB",
+  "BGR",
+  "BHR",
+  "CUW",
+  "GEO",
+  "MAC",
+  "MDA",
+  "MKD",
+  "MNG",
+  "PSE",
+  "QAT",
+  "SMR",
+  "SYC",
+  "TGO",
+  "TTO",
+  "VIR"
+ ],
+ "miss_by_cell": {
+  "late_window_10": {
+   "n": 220,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 430,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 110,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 210,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 220,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 430,
+   "misses": 0
+  },
+  "rekey": {
+   "n": 215,
+   "misses": 12
+  },
+  "shuffle": {
+   "n": 2170,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 440,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 860,
+   "misses": 0
+  }
+ },
+ "data": {
+  "panel_file": "wdi_population.csv",
+  "panel_sha256": "55f6cf2e9af31e50aa1406489104cd5a4316f7ca695622d75dd2d474c7f1b761",
+  "source_extract": "official_unwpp_population.csv",
+  "source_extract_sha256": "600f62bbdc0f9d6abaa0f0a62a080e8a41f85068f2ca5916a8558ad42360085b",
+  "source_raw_sha256": {
+   "WPP2024_TotalPopulationBySex.csv.gz": "66b84489fd7875b62de9b40d960b803b8c8439367c98deab89c2f770970925b9"
+  },
+  "source_vintage": "WPP 2024 (July 2024)",
+  "source_downloaded": "2026-11-29"
+ },
+ "measured_from": {
+  "false_alarms": "validation/results/held_out_2/v0.6.0/stage2/results.json",
+  "false_alarms_sha256": "aa71362e11ef013f7ecffeb87de30122fe5b70e6a3890a3229dfe48757d4b509",
+  "false_alarms_commit": "ec1ed8f",
+  "misses": "validation/results/lookup_regression/answers_0.6.0.json",
+  "misses_sha256": "dd0bbf1bd79be7affe9ec86e303fee073285c9a0d12cd3e70dc40c6bba0fa2ed",
+  "misses_in_committed_run": true
+ },
+ "notes": "Stated e was 0.05 (from documentation); measured 17/217 = 0.078 is exact on these 217 IDs. C1 flagged correlated disputes (shared years), so Clopper-Pearson, which treats IDs as independent, may understate the rate on new IDs; E1 tests the cluster bootstrap."
+}

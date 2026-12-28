@@ -1,0 +1,35 @@
+{
+ "id": "datagouv__croisement-dvf-x-dpe-prix-par-classe-energetique-et-delai-de-vente-par-commune-vendrebien-com",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 300,
+  "periods": 4,
+  "median_periods_per_entity": 4.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 300,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 5,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.11666666666666667,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 4.0
+}

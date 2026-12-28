@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__aliahmadmphil__asia-flood-25-year-flood-risk-atlas-2000-2024",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 50,
+  "periods": 9132,
+  "median_periods_per_entity": 2005.0,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "positional_key_suspected",
+  "verdict": "weak - each of its 48 IDs holds the same rank of 'flood_event_occurred' in every one of 416 periods. A row numbering made through a lookup table or a hash does this by construction; so does a correct key whose entities never cross on 'flood_event_occurred' (sizes under a common trend). This is a warning, not a rejection: check how the IDs were assigned. Measured without 'flood_event_occurred', the key read pass (supported)",
+  "measurement": "complete",
+  "n_entities": 50,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 18,
+  "evidence_frac": 0.5555555555555556,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "pass (supported)",
+  "verification": "damage_suspected",
+  "counted_as": "warn"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.890709289041347,
+  "n_features": 13,
+  "top_contributors": [
+   "month",
+   "day_of_year",
+   "soil_moisture_percent",
+   "river_level_m",
+   "rainfall_mm"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.8544530479763671,
+  "n_features": 13,
+  "top_contributors": [
+   "rainfall_mm",
+   "river_level_m",
+   "soil_moisture_percent",
+   "longitude",
+   "year"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 28.9
+}

@@ -69,6 +69,9 @@ jobs:
       - run: pip install -e ".[dev,full]"
       # fail_under lives in pyproject.toml [tool.coverage.report].
       - run: pytest -q tests/unit tests/regression --cov=paneldx --cov-report=term-missing
+      # Metamorphic relations (relabel, reorder, rescale, ...): the properties a
+      # verdict must keep under transformations that change no entity.
+      - run: pytest -q tests/metamorphic
 
   # Scientific validation: the frozen environment from validation/protocol/protocol.md,
   # on the pinned public panels. Separate from `test` because it answers a

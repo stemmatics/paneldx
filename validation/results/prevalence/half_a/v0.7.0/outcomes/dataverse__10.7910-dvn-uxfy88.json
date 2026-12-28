@@ -1,0 +1,35 @@
+{
+ "id": "dataverse__10.7910-dvn-uxfy88",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 202,
+  "periods": 70,
+  "median_periods_per_entity": 59.5,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "persistence_only",
+  "verdict": "weak - 100% of usable columns persist within this key, but nothing here can be broken by a partly corrupted key; declare an invariant or a counter to get a definite answer",
+  "measurement": "complete",
+  "n_entities": 202,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 30,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 6.4
+}

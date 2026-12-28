@@ -1,0 +1,909 @@
+{
+  "experiment": "counters",
+  "plan": "validation/results/experiments/counters/plan.json",
+  "started": "2026-11-30T17:59:41+00:00",
+  "git_commit": "54c825d877212fc8408e905eb906cc6d3ad1f455",
+  "paneldx": "0.6.0",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "code_sha256": {
+    "paneldx/traps.py": "bd401e66e44846d42b22c9e801a9a43e472daea2b1263e95ea3db7affdb748c8",
+    "paneldx/policy.py": "1fec62d36c77f4c33e9c4028cb288dd2d0b6012d20cf569d723de48957c4ab24",
+    "validation/harness/counters_eval.py": "1a37606d24046829b0ecce66fa9e09f696ac9c74382e603168d64b184cb8f244"
+  },
+  "data_sha256": {
+    "grunfeld": "12ff1bcf9491d2349115203f3bb7212c158754051ab180a814585d8656458204",
+    "emplUK": "4c5b5c875cb58d50b81387ffdbfc367b678a4c2d6572c8e92a8f1fa2f2fe04a4",
+    "produc": "c32f302e697f36e9c2c750a6e210366396ba60f24301448d11ade569a3ec483c",
+    "gasoline": "0e3282c26c12dd9fb814c8735857785df83cf5389871b0faa998dc1815c2ba3a",
+    "cigar": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b",
+    "crime": "6d58659daed16ebccf18c3cd8ff60771ac9adae82b2c1ee7609c49bbb1bb9053",
+    "laborsupply": "cce2922cef1f4f3977b9ce315b35a9c3317e53092d0fc0c85680b548fd68e9a1",
+    "parity": "70eef87a5e334b4e2647f4c0398f79320b4bb2adaf46dd902c5a662186be7eb2",
+    "snmesp": "84589aa8ca58662c191a1b105b648f7208d36b4d9a144e9aed2c38c3304050e3",
+    "sumhes": "c4196e8083d474bad9c63fa4ee285db1aa23e1dc848d2d88b049dbb63beba3ab",
+    "beijing_air_quality": "5b5290d15e5ffe7522deacfcc5c581f9e0ffdb53095d567d3d6b43a7d89db95d",
+    "online_retail_ii": "5545ae46bc407ed877f8e118c4709edf1b3641c37629b2b39e0a7160ee76c062",
+    "electricity_load": "6ee8c413e3ef628b06a09d55b379fbbd630649b60da20a048490d2a58125f36f"
+  },
+  "shipped_rule": {
+    "decrease_rate": 0.05,
+    "move_share": 0.5,
+    "minimum_steps": 20
+  },
+  "metrics": {
+    "synthetic": {
+      "M1_recall_in_scope": 1.0,
+      "recall_all_planted": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M2b_easy_negative_false_warn_rate": 0.0,
+      "precision_synthetic": 0.6522,
+      "flag_rate_by_family": {
+        "easy_negatives/flow_poisson": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "easy_negatives/stationary_level": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "hard_negatives/age": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "hard_negatives/capital_stock": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "hard_negatives/level_drift": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "hard_negatives/nominal_gdp": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "hard_negatives/population": {
+          "long": 0.7,
+          "short": 0.6
+        },
+        "hard_negatives/price_index": {
+          "long": 0.4,
+          "short": 0.7
+        },
+        "hard_negatives/real_gdp_pc": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "planted/cum_corrected_10": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "planted/cum_corrected_2": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_lognormal_high": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_lognormal_low": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_poisson_0.3": {
+          "long": 0.0,
+          "short": 0.0
+        },
+        "planted/cum_poisson_1": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_poisson_10": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_zero_inflated_40": {
+          "long": 1.0,
+          "short": 1.0
+        },
+        "planted/cum_zero_inflated_70": {
+          "long": 0.0,
+          "short": 0.0
+        }
+      }
+    },
+    "real": {
+      "labelled_columns": 122,
+      "documented_counters": 0,
+      "non_counters_tested": 103,
+      "M3_false_warns": 14,
+      "M3_rate": 0.1359,
+      "real_precision": 0.0,
+      "false_warn_columns": [
+        "grunfeld/rownames (row_index)",
+        "emplUK/rownames (row_index)",
+        "produc/rownames (row_index)",
+        "gasoline/rownames (row_index)",
+        "cigar/cpi (trending_level)",
+        "cigar/ndi (trending_level)",
+        "cigar/rownames (row_index)",
+        "crime/rownames (row_index)",
+        "laborsupply/age (time_trend)",
+        "laborsupply/rownames (row_index)",
+        "parity/rownames (row_index)",
+        "snmesp/rownames (row_index)",
+        "sumhes/pop (stock)",
+        "sumhes/rownames (row_index)"
+      ]
+    },
+    "real_development": {
+      "labelled_columns": 48,
+      "documented_counters": 0,
+      "non_counters_tested": 43,
+      "M3_false_warns": 4,
+      "M3_rate": 0.093,
+      "real_precision": 0.0,
+      "false_warn_columns": [
+        "grunfeld/rownames (row_index)",
+        "emplUK/rownames (row_index)",
+        "produc/rownames (row_index)",
+        "gasoline/rownames (row_index)"
+      ]
+    },
+    "real_calibration": {
+      "labelled_columns": 74,
+      "documented_counters": 0,
+      "non_counters_tested": 60,
+      "M3_false_warns": 10,
+      "M3_rate": 0.1667,
+      "real_precision": 0.0,
+      "false_warn_columns": [
+        "cigar/cpi (trending_level)",
+        "cigar/ndi (trending_level)",
+        "cigar/rownames (row_index)",
+        "crime/rownames (row_index)",
+        "laborsupply/age (time_trend)",
+        "laborsupply/rownames (row_index)",
+        "parity/rownames (row_index)",
+        "snmesp/rownames (row_index)",
+        "sumhes/pop (stock)",
+        "sumhes/rownames (row_index)"
+      ]
+    },
+    "real_secondary": {
+      "labelled_columns": 108,
+      "documented_counters": 0,
+      "non_counters_tested": 89,
+      "M3_false_warns": 12,
+      "M3_rate": 0.1348,
+      "real_precision": 0.0,
+      "false_warn_columns": [
+        "grunfeld/rownames (row_index)",
+        "emplUK/rownames (row_index)",
+        "produc/rownames (row_index)",
+        "gasoline/rownames (row_index)",
+        "cigar/cpi (trending_level)",
+        "cigar/ndi (trending_level)",
+        "cigar/rownames (row_index)",
+        "crime/rownames (row_index)",
+        "laborsupply/rownames (row_index)",
+        "parity/rownames (row_index)",
+        "snmesp/rownames (row_index)",
+        "sumhes/rownames (row_index)"
+      ]
+    },
+    "real_documented_only": {
+      "labelled_columns": 112,
+      "documented_counters": 0,
+      "non_counters_tested": 93,
+      "M3_false_warns": 4,
+      "M3_rate": 0.043,
+      "real_precision": 0.0,
+      "false_warn_columns": [
+        "cigar/cpi (trending_level)",
+        "cigar/ndi (trending_level)",
+        "laborsupply/age (time_trend)",
+        "sumhes/pop (stock)"
+      ]
+    },
+    "decision": "opt_in"
+  },
+  "plain_audits": [
+    {
+      "panel": "grunfeld",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/Grunfeld.csv --time year --key firm",
+      "raw": {
+        "exit_code": 2,
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    },
+    {
+      "panel": "emplUK",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/EmplUK.csv --time year --key firm",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": false,
+        "worst": "pass",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": []
+    },
+    {
+      "panel": "produc",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/Produc.csv --time year --key state",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": false,
+        "worst": "pass",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": []
+    },
+    {
+      "panel": "gasoline",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/Gasoline.csv --time year --key country",
+      "raw": {
+        "exit_code": 2,
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    },
+    {
+      "panel": "cigar",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/Cigar.csv --time year --key state",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "counters_flagged_harness": [
+        "cpi",
+        "ndi"
+      ]
+    },
+    {
+      "panel": "crime",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/Crime.csv --time year --key county",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": false,
+        "worst": "pass",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": []
+    },
+    {
+      "panel": "laborsupply",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/LaborSupply.csv --time year --key id",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "counters_flagged_harness": [
+        "age"
+      ]
+    },
+    {
+      "panel": "parity",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/Parity.csv --time time --key country",
+      "raw": {
+        "exit_code": 2,
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    },
+    {
+      "panel": "snmesp",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/Snmesp.csv --time year --key firm",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "warn",
+        "counters_finding": false,
+        "worst": "warn",
+        "worst_without_counters": "warn",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    },
+    {
+      "panel": "sumhes",
+      "role": "calibration",
+      "command": "paneldx audit tests/validation/data/SumHes.csv --time year --key country",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": true,
+        "worst": "warn",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": true
+      },
+      "counters_flagged_harness": [
+        "pop"
+      ]
+    },
+    {
+      "panel": "beijing_air_quality",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/beijing_air_quality_daily.csv --time date --key station",
+      "raw": {
+        "exit_code": 2,
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "inconclusive",
+        "counters_finding": false,
+        "worst": "inconclusive",
+        "worst_without_counters": "inconclusive",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    },
+    {
+      "panel": "online_retail_ii",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/online_retail_ii_customer_month.csv --time month --key customer_id",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "pass",
+        "counters_finding": false,
+        "worst": "pass",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "pass",
+        "counters_finding": false,
+        "worst": "pass",
+        "worst_without_counters": "pass",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": []
+    },
+    {
+      "panel": "electricity_load",
+      "role": "development",
+      "command": "paneldx audit tests/validation/data/electricity_load_client_month.csv --time month --key client",
+      "raw": {
+        "exit_code": 0,
+        "key_status": "warn",
+        "counters_finding": false,
+        "worst": "warn",
+        "worst_without_counters": "warn",
+        "warn_because_of_counters_alone": false
+      },
+      "harness": {
+        "key_status": "warn",
+        "counters_finding": false,
+        "worst": "warn",
+        "worst_without_counters": "warn",
+        "warn_because_of_counters_alone": false
+      },
+      "counters_flagged_harness": null
+    }
+  ],
+  "sweep": [
+    {
+      "decrease_rate": 0.0,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.8333,
+      "M2_hard_negative_false_warn_rate": 0.1821,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.0,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.8333,
+      "M2_hard_negative_false_warn_rate": 0.1821,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.0,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.5,
+      "M2_hard_negative_false_warn_rate": 0.1821,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.0,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.5,
+      "M2_hard_negative_false_warn_rate": 0.1821,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.01,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.8333,
+      "M2_hard_negative_false_warn_rate": 0.2,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.01,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.8333,
+      "M2_hard_negative_false_warn_rate": 0.2,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.01,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.5,
+      "M2_hard_negative_false_warn_rate": 0.2,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.01,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.5,
+      "M2_hard_negative_false_warn_rate": 0.2,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.02,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.9333,
+      "M2_hard_negative_false_warn_rate": 0.25,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.02,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.9333,
+      "M2_hard_negative_false_warn_rate": 0.25,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.02,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6,
+      "M2_hard_negative_false_warn_rate": 0.25,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.02,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6,
+      "M2_hard_negative_false_warn_rate": 0.25,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.1,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.5607,
+      "M3_dev_false_warns": 5,
+      "M3_dev_rate": 0.1163,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.1,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.5607,
+      "M3_dev_false_warns": 5,
+      "M3_dev_rate": 0.1163,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.1,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.5607,
+      "M3_dev_false_warns": 5,
+      "M3_dev_rate": 0.1163,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.1,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.5607,
+      "M3_dev_false_warns": 5,
+      "M3_dev_rate": 0.1163,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.2,
+      "move_share": 0.3,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.7857,
+      "M3_dev_false_warns": 10,
+      "M3_dev_rate": 0.2326,
+      "M3_dev_columns": [
+        "grunfeld/capital",
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pcap",
+        "produc/water",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames",
+        "beijing_air_quality/RAIN",
+        "online_retail_ii/invoices"
+      ]
+    },
+    {
+      "decrease_rate": 0.2,
+      "move_share": 0.5,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.7857,
+      "M3_dev_false_warns": 8,
+      "M3_dev_rate": 0.186,
+      "M3_dev_columns": [
+        "grunfeld/capital",
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pcap",
+        "produc/water",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.2,
+      "move_share": 0.7,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.7857,
+      "M3_dev_false_warns": 8,
+      "M3_dev_rate": 0.186,
+      "M3_dev_columns": [
+        "grunfeld/capital",
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pcap",
+        "produc/water",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.2,
+      "move_share": 0.9,
+      "minimum_steps": 20,
+      "M1_recall_in_scope": 0.6667,
+      "M2_hard_negative_false_warn_rate": 0.7857,
+      "M3_dev_false_warns": 8,
+      "M3_dev_rate": 0.186,
+      "M3_dev_columns": [
+        "grunfeld/capital",
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/pcap",
+        "produc/water",
+        "produc/pc",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.5,
+      "minimum_steps": 10,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    },
+    {
+      "decrease_rate": 0.05,
+      "move_share": 0.5,
+      "minimum_steps": 40,
+      "M1_recall_in_scope": 1.0,
+      "M2_hard_negative_false_warn_rate": 0.4571,
+      "M3_dev_false_warns": 4,
+      "M3_dev_rate": 0.093,
+      "M3_dev_columns": [
+        "grunfeld/rownames",
+        "emplUK/rownames",
+        "produc/rownames",
+        "gasoline/rownames"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+ "analysis": "post hoc, not registered; E1-b's gates and decision are unchanged",
+ "code_sha256": "722d35ac87db6ce30d07ed3cf3d028d745b71ba138325bca7a9cdff833b9fc39",
+ "inputs_sha256": {
+  "validation/results/experiments/e1/run/results.json.gz": "cdf172981ee483c7160b1e712ae4a63b985f7cff196470a4c83c95cc9039e21f",
+  "validation/results/held_out_3/v0.7.0/stage2/results.json": "79cfcdddde569073857ad95ac3d2b5d5482f32a71488015d5677c8ca047c74fe"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "paneldx": "0.7.0"
+ },
+ "delta": 0.05,
+ "halvings": 200,
+ "limit": 0.08082207001484489,
+ "bound_replayed": "clopper-pearson",
+ "permutations": 10000,
+ "permutation_seed": 20261212,
+ "pairs": [
+  {
+   "panel": "produc",
+   "rule": "R3",
+   "ids": 48,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "produc",
+   "rule": "F2",
+   "ids": 48,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "cigar",
+   "rule": "R3",
+   "ids": 46,
+   "disputes": 3,
+   "id_observed": 0.135,
+   "cluster_observed": 0.045,
+   "id_exact": 0.11666666666666667,
+   "id_exact_mc_se": 0.022699730786460395,
+   "id_observed_minus_exact_in_se": 0.8076454080357879,
+   "cluster_permutation": {
+    "draws": 10000,
+    "null_mean_share": 0.051950500000000004,
+    "null_95th_share": 0.11,
+    "p_at_least_observed": 0.5241475852414759
+   },
+   "finite_bound": {
+    "id_exact": 0.0,
+    "id_observed": 0.0,
+    "cluster_observed": 0.005
+   }
+  },
+  {
+   "panel": "cigar",
+   "rule": "F2",
+   "ids": 46,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "sumhes",
+   "rule": "R3",
+   "ids": 125,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "sumhes",
+   "rule": "F2",
+   "ids": 125,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "wdi_population",
+   "rule": "R3",
+   "ids": 217,
+   "disputes": 17,
+   "id_observed": 0.065,
+   "cluster_observed": 0.055,
+   "id_exact": 0.06629403799660921,
+   "id_exact_mc_se": 0.01759248966501236,
+   "id_observed_minus_exact_in_se": -0.07355627436762234,
+   "cluster_permutation": {
+    "draws": 10000,
+    "null_mean_share": 0.0874315,
+    "null_95th_share": 0.21524999999999636,
+    "p_at_least_observed": 0.6260373962603739
+   },
+   "finite_bound": {
+    "id_exact": 0.021231950729060863,
+    "id_observed": 0.025,
+    "cluster_observed": 0.0
+   }
+  },
+  {
+   "panel": "wdi_population",
+   "rule": "F2",
+   "ids": 217,
+   "disputes": 8,
+   "id_observed": 0.015,
+   "cluster_observed": 0.15,
+   "id_exact": 0.03361970924611535,
+   "id_exact_mc_se": 0.012745474568709086,
+   "id_observed_minus_exact_in_se": -1.460887874024547,
+   "cluster_permutation": {
+    "draws": 10000,
+    "null_mean_share": 0.06839100000000001,
+    "null_95th_share": 0.175,
+    "p_at_least_observed": 0.1070892910708929
+   },
+   "finite_bound": {
+    "id_exact": 0.03361970924611535,
+    "id_observed": 0.015,
+    "cluster_observed": 0.12
+   }
+  },
+  {
+   "panel": "imf_weo",
+   "rule": "R3",
+   "ids": 197,
+   "disputes": 42,
+   "id_observed": 0.12,
+   "cluster_observed": 0.205,
+   "id_exact": 0.11875863857619509,
+   "id_exact_mc_se": 0.022875207577170067,
+   "id_observed_minus_exact_in_se": 0.054266673629830085,
+   "cluster_permutation": {
+    "draws": 10000,
+    "null_mean_share": 0.1146915,
+    "null_95th_share": 0.25,
+    "p_at_least_observed": 0.14138586141385862
+   },
+   "finite_bound": {
+    "id_exact": 0.02985841561350032,
+    "id_observed": 0.04,
+    "cluster_observed": 0.14
+   }
+  },
+  {
+   "panel": "imf_weo",
+   "rule": "F2",
+   "ids": 197,
+   "disputes": 20,
+   "id_observed": 0.11,
+   "cluster_observed": 0.1,
+   "id_exact": 0.12369602794426929,
+   "id_exact_mc_se": 0.023280390956240387,
+   "id_observed_minus_exact_in_se": -0.5883074717264584,
+   "cluster_permutation": {
+    "draws": 10000,
+    "null_mean_share": 0.0947575,
+    "null_95th_share": 0.22,
+    "p_at_least_observed": 0.45125487451254875
+   },
+   "finite_bound": {
+    "id_exact": 0.01675636837605917,
+    "id_observed": 0.01,
+    "cluster_observed": 0.005
+   }
+  },
+  {
+   "panel": "bea_state_income",
+   "rule": "R3",
+   "ids": 51,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  },
+  {
+   "panel": "bea_state_income",
+   "rule": "F2",
+   "ids": 51,
+   "disputes": 0,
+   "id_observed": 0.0,
+   "cluster_observed": 0.0
+  }
+ ],
+ "nces_ccd_wa": {
+  "card": "6/60",
+  "remaining": "44/266",
+  "remaining_share": 0.16541353383458646,
+  "clopper_pearson_99": 0.22591223433713445,
+  "finite_99": 0.23684210526315788,
+  "exact_exceed_clopper-pearson": 0.007279006608570587,
+  "exact_exceed_finite": 0.007279006608570587
+ },
+ "guidance_grid_99": [
+  {
+   "ids": 120,
+   "drawn": 60,
+   "disputes": 6,
+   "clopper-pearson": {
+    "exceed": 0.013705816774870483,
+    "mean_bound": 0.15676319961792123
+   },
+   "finite": {
+    "exceed": 0.0,
+    "mean_bound": 0.19410976207651404
+   }
+  },
+  {
+   "ids": 120,
+   "drawn": 60,
+   "disputes": 12,
+   "clopper-pearson": {
+    "exceed": 0.014740668248015816,
+    "mean_bound": 0.2250126420525395
+   },
+   "finite": {
+    "exceed": 0.0020830559525752807,
+    "mean_bound": 0.2699641796912334
+   }
+  },
+  {
+   "ids": 120,
+   "drawn": 60,
+   "disputes": 24,
+   "clopper-pearson": {
+    "exceed": 0.019257346234793422,
+    "mean_bound": 0.34571056847119996
+   },
+   "finite": {
+    "exceed": 0.005502295784415482,
+    "mean_bound": 0.40190943114840444
+   }
+  },
+  {
+   "ids": 326,
+   "drawn": 60,
+   "disputes": 16,
+   "clopper-pearson": {
+    "exceed": 0.0,
+    "mean_bound": 0.15477469225396645
+   },
+   "finite": {
+    "exceed": 0.0,
+    "mean_bound": 0.16470434715689408
+   }
+  },
+  {
+   "ids": 326,
+   "drawn": 60,
+   "disputes": 33,
+   "clopper-pearson": {
+    "exceed": 0.007751821203415966,
+    "mean_bound": 0.22604106349283487
+   },
+   "finite": {
+    "exceed": 0.007751821203415966,
+    "mean_bound": 0.23769793651837134
+   }
+  },
+  {
+   "ids": 326,
+   "drawn": 60,
+   "disputes": 65,
+   "clopper-pearson": {
+    "exceed": 0.007072156842774636,
+    "mean_bound": 0.34455924506122104
+   },
+   "finite": {
+    "exceed": 0.007072156842774636,
+    "mean_bound": 0.3590824810480312
+   }
+  },
+  {
+   "ids": 1000,
+   "drawn": 60,
+   "disputes": 50,
+   "clopper-pearson": {
+    "exceed": 0.0,
+    "mean_bound": 0.15587868245500258
+   },
+   "finite": {
+    "exceed": 0.0,
+    "mean_bound": 0.15865725905423272
+   }
+  },
+  {
+   "ids": 1000,
+   "drawn": 60,
+   "disputes": 100,
+   "clopper-pearson": {
+    "exceed": 0.0014634758607571,
+    "mean_bound": 0.22423874574703234
+   },
+   "finite": {
+    "exceed": 0.0014634758607571,
+    "mean_bound": 0.2277886276580563
+   }
+  },
+  {
+   "ids": 1000,
+   "drawn": 60,
+   "disputes": 200,
+   "clopper-pearson": {
+    "exceed": 0.010255086154678978,
+    "mean_bound": 0.34508364703215344
+   },
+   "finite": {
+    "exceed": 0.003178327322672529,
+    "mean_bound": 0.34923818620891633
+   }
+  },
+  {
+   "ids": 5000,
+   "drawn": 60,
+   "disputes": 250,
+   "clopper-pearson": {
+    "exceed": 0.0,
+    "mean_bound": 0.15578670078202078
+   },
+   "finite": {
+    "exceed": 0.0,
+    "mean_bound": 0.1563848914366779
+   }
+  },
+  {
+   "ids": 5000,
+   "drawn": 60,
+   "disputes": 500,
+   "clopper-pearson": {
+    "exceed": 0.0017271255393126825,
+    "mean_bound": 0.22415546031612882
+   },
+   "finite": {
+    "exceed": 0.0017271255393126825,
+    "mean_bound": 0.2247973710270173
+   }
+  },
+  {
+   "ids": 5000,
+   "drawn": 60,
+   "disputes": 1000,
+   "clopper-pearson": {
+    "exceed": 0.0037749047285211036,
+    "mean_bound": 0.34501556454014953
+   },
+   "finite": {
+    "exceed": 0.0037749047285211036,
+    "mean_bound": 0.3458111003310568
+   }
+  }
+ ]
+}

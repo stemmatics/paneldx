@@ -1,0 +1,28 @@
+{
+ "paneldx_version": "0.7.0",
+ "code_sha256": "c2d6f299774d41f8efc7ec4ce277eb31ce5f66a5b6cd167d780464c69030b230",
+ "policies": {
+  "key_policy": "54d9e6f3358531e17b11e67f54bc0f8edb335e313bd553a403c854969cabec85",
+  "trap_policy": "9e7b8549b4d53d35839bc9a404d037b82d2d6c2fac73bb57b73e24415a5b2c51"
+ },
+ "freeze": {
+  "half": "A",
+  "release_commit": "8a92e012c6644692df36c01460310f8e3e581a20",
+  "paneldx_version": "0.7.0",
+  "frozen_on": "2026-12-08",
+  "code_sha256": "c2d6f299774d41f8efc7ec4ce277eb31ce5f66a5b6cd167d780464c69030b230",
+  "code_sha256_covers": "paneldx/**/*.py and scripts/prevalence/run_half.py",
+  "policies": {
+   "key_policy": "54d9e6f3358531e17b11e67f54bc0f8edb335e313bd553a403c854969cabec85",
+   "trap_policy": "9e7b8549b4d53d35839bc9a404d037b82d2d6c2fac73bb57b73e24415a5b2c51"
+  },
+  "timeout_seconds": 3600,
+  "shards": 4,
+  "seed": 20261129,
+  "plan": "validation/prevalence/plan_draft.md (sections 2.1, 3, 4, 5 as of this commit)"
+ },
+ "shard": 2,
+ "shards": 4,
+ "timeout_seconds": 3600,
+ "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+}

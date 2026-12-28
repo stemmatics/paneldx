@@ -77,7 +77,12 @@ def identifier_like(
     ordered = ordered.dropna(subset=["value"]).sort_values([*key, "_t"])
 
     grouped = ordered.groupby(list(key), sort=False)["value"]
-    curved = grouped.diff().diff().abs() > 1e-8
+    # Flat relative to the column's own magnitude, not to an absolute 1e-8:
+    # second differences of values near 1e8 carry rounding above 1e-8, which
+    # made a scaled row index read as a measurement and a correct key fail
+    # (tests/metamorphic, relation 5).
+    tolerance = 1e-8 * max(1.0, float(ordered["value"].abs().max()))
+    curved = grouped.diff().diff().abs() > tolerance
     # Groups of fewer than three rows have no second difference to judge.
     judgeable = grouped.transform("size") >= 3
     if not judgeable.any():
@@ -89,13 +94,26 @@ def identifier_like(
     return float((~per_entity).mean()) >= IDENTIFIER_SHARE
 
 
+# What gave the row numbering away: the key's own label order, or (when the
+# labels were mapped through a lookup and no longer order anything) the rank
+# each ID holds, which paneldx.rank_lock reads without the labels.
+LABEL_ORDER, RANK_LOCK = "label_order", "rank_lock"
+
+
 @dataclass(frozen=True)
 class Fingerprint:
-    """A key identified as a within-period row numbering."""
+    """A key identified as a within-period row numbering.
+
+    `rank_correlation` is the weakest period's agreement between the labels and
+    the column; a rank lock reads no labels and leaves it None, and records how
+    many IDs kept their rank in `n_entities` instead.
+    """
 
     column: str
-    rank_correlation: float
+    rank_correlation: float | None
     n_periods: int
+    evidence: str = LABEL_ORDER
+    n_entities: int | None = None
 
 
 def _is_numeric(series: pd.Series) -> bool:
@@ -208,6 +226,7 @@ def rekey_fingerprint(
         return None
 
     best: Fingerprint | None = None
+    best_weakest = -1.0
     for column in columns:
         if not _is_numeric(frame[column]):
             continue
@@ -219,6 +238,7 @@ def rekey_fingerprint(
         weakest = min(per_period)
         if weakest < rank_correlation_threshold:
             continue
-        if best is None or weakest > best.rank_correlation:
+        if weakest > best_weakest:
+            best_weakest = weakest
             best = Fingerprint(column=column, rank_correlation=weakest, n_periods=len(per_period))
     return best

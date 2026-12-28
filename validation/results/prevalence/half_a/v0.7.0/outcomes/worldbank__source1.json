@@ -1,0 +1,35 @@
+{
+ "id": "worldbank__source1",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 190,
+  "periods": 17,
+  "median_periods_per_entity": 17.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 5.8% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 190,
+  "coverage": 0.9953051643192489,
+  "duplicate_rate": 0.05789473684210526,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.1
+}

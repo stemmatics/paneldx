@@ -1,0 +1,6 @@
+{
+ "id": "openml__46787",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

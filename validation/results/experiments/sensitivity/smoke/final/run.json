@@ -1,0 +1,106 @@
+{
+ "study": "threshold-sensitivity-1",
+ "plan_sha256": "211e1e74252bdc7fd5ad580b686f06fbeff8df9fb50a7fcd36e2b7326d7d7d03",
+ "selection": {
+  "only": [
+   "KeyValidationPolicy.minimum_entities",
+   "TrapPolicy.minimum_steps",
+   "paneldx.evidence.MIN_SCALE"
+  ],
+  "max_values": 2,
+  "datasets": [],
+  "max_cases": 39
+ },
+ "task_sha256": "519294765d47c7282e55c42d5b3005c03bd6351043219b6e680fe42d873cf7e4",
+ "code_sha256": "e44639825294f30be7200eb9291fb729d56fbf5e210c0e5d0e4dac32376649e1",
+ "code_files": {
+  "paneldx/__init__.py": "a3adc22041cb4f79e47dc761080c08e66d14c9a39a62f7a2037ab9822a196db3",
+  "paneldx/active_anchor.py": "169ce6eeea00a645e93d146c10cbd0cb6dfd150cd1d4d7ccaba3f18eeaeea3bb",
+  "paneldx/anchor.py": "2bf6467563c3a4aaf2ded11f2c62899b85ddc2ce65ab0f72f00f71d01cf9f597",
+  "paneldx/audit.py": "6a548d5992493d7b90d6ec9d18af1d578543c84dc2f1743d1a3bf0ae1e76f3b2",
+  "paneldx/breaks.py": "85e4b51ddfc9f5fc892bca2683d030a27f90b92505f608b97aa1567256f8ed73",
+  "paneldx/classify.py": "2f2cf685db06d9e4f048459cff109258c39842ca80d28c5c59cd680543789657",
+  "paneldx/cli.py": "751b94bdd92bade8e0246f138a51ef45ce338406738ec0391dbede06790d9e7f",
+  "paneldx/describe.py": "461715b7cda503ef303c91bfe89b6ec3a1e575a788d63768064738b976307257",
+  "paneldx/evidence.py": "78f45fc662160ff51e43cb0369f30c2246b4282d44152f24d8c8d6a82abeaa9a",
+  "paneldx/fingerprints.py": "49f0f24cc2aad34c359dec950033df864f5d0c4dc50eacbec3adf770f4187e9c",
+  "paneldx/keys.py": "54a7633e3ac6281976c90be583780f2ad7c71ef53d6d4b2d41b48164f7b4ccc7",
+  "paneldx/lookup.py": "bb8a1bb379290536ecdea681cf19dd3f456ce6797a7163bff7f88402b790e904",
+  "paneldx/nonlinear.py": "d0fed9d548a011afb7e5a442d78740d3e1a472cf0a0d3336e18577a32120d4b6",
+  "paneldx/optional.py": "c2ee3b47df5e4f12148f059770f0e77f4e4ec24735244a1fe15f5ab36f1a653b",
+  "paneldx/packs/__init__.py": "0b15a163bad52ea0a9d3b5321e08d76ca1408a80e5ef9ef81261c4951e9b3992",
+  "paneldx/packs/codes.py": "fc017cced34f2fe3924540dcb534d9e1b882a27699bd361c98b5033f95cb7f00",
+  "paneldx/packs/education_hr.py": "2de8a25ceff4cbb67b1e661f9681cd090f6e0d3e4ff513fce09e03e1eafff5b9",
+  "paneldx/packs/evaluate.py": "a57041dce70f48e0b58f545d512c65ef6bd87712c4b58a89a103e8fe6108a9cc",
+  "paneldx/packs/finance.py": "a6aa115911059bc12479f303cd2af83d088ed1962467d7f43cda05d6a967ca6f",
+  "paneldx/packs/geography.py": "1861d0ec068c687c65cda56ac4067382a6360ada4c785a8117ffd42a4c612b13",
+  "paneldx/packs/hospital.py": "ebcbc2e174e0b1f998b1c377ba331d7e9233b92fe3d2718122fd7796f09f787c",
+  "paneldx/packs/lab.py": "eee70e935a15977ecf579718a946e4566e7262aee7a0d4c2976d9b4aa6c20b41",
+  "paneldx/packs/matching.py": "3db9516c7bc9b9c924baa7131be8beada8ec111c5fb8d9d8591a693685756146",
+  "paneldx/packs/rules.py": "79963fd9675f1a4b2b6109a9d7db98140d09579b2bd1901cfaff93c87bc3aeea",
+  "paneldx/packs/sources.py": "46a859109a72d16c53cc2a8f3a14927664e999c55c71254b8aa3a6c7e1e55704",
+  "paneldx/periods.py": "2cd589132356e9fc6274ae4a79433aeec9a6180e9496cfc1ae10b7eca726bdb2",
+  "paneldx/policy.py": "1fec62d36c77f4c33e9c4028cb288dd2d0b6012d20cf569d723de48957c4ab24",
+  "paneldx/report.py": "c690e363b2e803295d237aa100501887f8c774066d5975912b085c7c9de1c7b1",
+  "paneldx/review.py": "42a94b3051ba16b3bddfaef092c6d14965fc0f8998d000af4c09719b4ebd86ea",
+  "paneldx/sampling.py": "68cd151c42a6d8fcf2f47f4270b1c165ebfaddb75ed8ec54018c6692c0b2aa59",
+  "paneldx/sources.py": "02eeb96d5d3431eb8fe2862ce4f2126637bbd3da62e33c6e8c616e80e9dac0ff",
+  "paneldx/status.py": "1c4cb7bffa6a2aa8c0f21e455e68f988d35f178833c42223e51119de9b6c0f9b",
+  "paneldx/transitions.py": "dd3cfe7d013eee09ba36c8723f41924c9f272bf851cd519fdc4c7a569ee98998",
+  "paneldx/traps.py": "bd401e66e44846d42b22c9e801a9a43e472daea2b1263e95ea3db7affdb748c8",
+  "paneldx/verify.py": "40eb0f8bb9e8bbe0b479dd4616eb9587e6e50418c2e5cd8ddb96caaa4490a156",
+  "validation/harness/sensitivity.py": "4e40651d222a7ff995189aca2506017a1a7d615ce522f3e01a815c2899b4f32c",
+  "validation/harness/sensitivity_probe.py": "f021a716cc58c8e09c19e44b21e2ff38135a4ebe206f5e4a318163abc00b5111",
+  "validation/harness/cases.py": "806a4a85c869ba24eae49becb98001e4f6dc8a90099c2c770c542453007561a9",
+  "validation/harness/corruptions.py": "86bdbb2ae01f4d4c9cb891cc8c9539f7bcde137ed350789f7ed8e2daffdd9471",
+  "validation/harness/metrics.py": "5096c30cfe07ad72e4b29ca6d2be5db8e30984065f21713dda2c9e80f263b790",
+  "validation/manifest.py": "304bc542d417dfb0062ee6dee51ef275aaadabc135c1e594ec28a29d4ef92033"
+ },
+ "bundle_files": {},
+ "environments": [
+  {
+   "paneldx_version": "0.6.0",
+   "python": "3.12.13",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "platform": "macOS-26.6.2-x86_64-i386-64bit",
+   "cpu_count": 8
+  },
+  {
+   "paneldx_version": "0.6.0",
+   "python": "3.12.13",
+   "numpy": "2.5.5",
+   "pandas": "3.1.1",
+   "platform": "macOS-26.6.2-x86_64-i386-64bit",
+   "cpu_count": 8
+  }
+ ],
+ "shards": [
+  {
+   "shard": [
+    1,
+    2
+   ],
+   "elapsed_seconds": 209.1
+  },
+  {
+   "shard": [
+    2,
+    2
+   ],
+   "elapsed_seconds": 133.0
+  }
+ ],
+ "units": 312,
+ "cases_run": 39,
+ "unit_wall_seconds": 1334.5,
+ "unit_cpu_seconds": 1289.5,
+ "integrity": {
+  "cases_run": 39,
+  "cases_skipped": 0,
+  "baseline_errors": 0,
+  "plain_baseline_disagrees_on": [],
+  "unscored_cases": 2
+ },
+ "merged_at": "2026-11-30T17:21:30+00:00"
+}

@@ -1,0 +1,1545 @@
+{
+ "study": "threshold-sensitivity-1",
+ "registry_sha256": "4a0cc1150b5fe39028f21a9b7446a7d71c5f529e175b2b650a6ba0a7f42ebead",
+ "traced_excluded": [
+  "KeyValidationPolicy.fail_discontinuous_share",
+  "KeyValidationPolicy.warn_discontinuous_share",
+  "KeyValidationPolicy.fail_contaminated_low",
+  "KeyValidationPolicy.warn_contaminated_fraction",
+  "KeyValidationPolicy.warn_contaminated_low",
+  "KeyValidationPolicy.contamination_rise_warn",
+  "KeyValidationPolicy.no_continuity_share",
+  "KeyValidationPolicy.minimum_periods_per_entity",
+  "KeyValidationPolicy.sample_cells",
+  "KeyValidationPolicy.sample_entities",
+  "KeyValidationPolicy.sample_minimum_periods",
+  "KeyValidationPolicy.break_scan",
+  "KeyValidationPolicy.break_alpha",
+  "KeyValidationPolicy.break_sample_cells",
+  "KeyValidationPolicy.break_sample_entities",
+  "TrapPolicy.deterministic_r2",
+  "TrapPolicy.reconstructible_r2",
+  "TrapPolicy.rows_per_feature",
+  "TrapPolicy.strong_persistence_r2",
+  "TrapPolicy.moderate_persistence_r2",
+  "TrapPolicy.minimum_pairs",
+  "paneldx.active_anchor.DEFAULT_UNIFORM_SHARE",
+  "paneldx.anchor.DEFAULT_BUDGET",
+  "paneldx.anchor.DEFAULT_SOURCE_ERROR",
+  "paneldx.anchor.DEFAULT_ALPHA",
+  "paneldx.anchor.DEFAULT_VERIFY_SHARE",
+  "paneldx.breaks._TAIL_99_MINIMUM",
+  "paneldx.breaks._LOG_FLOOR",
+  "paneldx.breaks._CHUNK",
+  "paneldx.breaks._TAIL_TOP",
+  "paneldx.breaks._TAIL_TOP_DATES",
+  "paneldx.breaks._TAIL_DATES",
+  "paneldx.breaks._ID_CALIBRATION_TOP",
+  "paneldx.evidence.ALPHA",
+  "paneldx.evidence.MINIMUM_STEPS",
+  "paneldx.evidence.REFERENCE_MINIMUM_PERIODS_PER_WINDOW",
+  "paneldx.evidence.KDE_GRID",
+  "paneldx.evidence.SCALE_CANDIDATES",
+  "paneldx.evidence.BOOTSTRAP_SCALE_NEIGHBOURHOOD",
+  "paneldx.rank_lock.RANK_LOCK_SHARE",
+  "paneldx.rank_lock.RANK_LOCK_MINIMUM_ENTITIES",
+  "paneldx.keys.MINIMUM_KEY_COVERAGE",
+  "paneldx.keys.ROW_INDEX_FILL",
+  "paneldx.keys.ROW_INDEX_LATTICE_TOLERANCE",
+  "paneldx.packs.matching.TYPE_SHARE",
+  "paneldx.packs.matching.SAMPLE",
+  "paneldx.packs.matching.MAX_CATEGORIES",
+  "paneldx.review.RANDOM_SHARE",
+  "paneldx.sampling.WINDOWS",
+  "paneldx.sources.DEFAULT_DELTA",
+  "paneldx.sources.MAX_USABLE_RATE",
+  "TrapPolicy.nonlinear_deterministic_r2",
+  "TrapPolicy.nonlinear_reconstructible_r2",
+  "TrapPolicy.nonlinear_minimum_rows",
+  "TrapPolicy.nonlinear_minimum_entities",
+  "TrapPolicy.nonlinear_sample_rows"
+ ],
+ "cases": {
+  "profile": "development",
+  "roles": [
+   "development",
+   "calibration"
+  ],
+  "seeds": [
+   0
+  ],
+  "n_shuffles": 3,
+  "ends_only": false,
+  "anchored": true
+ },
+ "factors": [
+  0.5,
+  0.8,
+  1.25,
+  2.0
+ ],
+ "steps": [
+  -2,
+  -1,
+  1,
+  2
+ ],
+ "small_count": 10,
+ "inner_labels": [
+  "+1",
+  "-1",
+  "1-x0.8",
+  "1-x1.25",
+  "x0.8",
+  "x1.25"
+ ],
+ "thresholds": [
+  {
+   "name": "KeyValidationPolicy.invariant_violation_rate",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.02,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.01
+    },
+    {
+     "label": "x0.8",
+     "value": 0.016
+    },
+    {
+     "label": "x1.25",
+     "value": 0.025
+    },
+    {
+     "label": "x2",
+     "value": 0.04
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.monotone_violation_rate",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.05,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.025
+    },
+    {
+     "label": "x0.8",
+     "value": 0.04
+    },
+    {
+     "label": "x1.25",
+     "value": 0.0625
+    },
+    {
+     "label": "x2",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.duplicate_cell_rate",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.01,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.005
+    },
+    {
+     "label": "x0.8",
+     "value": 0.008
+    },
+    {
+     "label": "x1.25",
+     "value": 0.0125
+    },
+    {
+     "label": "x2",
+     "value": 0.02
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.merge_entities",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 2,
+   "grid": [
+    {
+     "label": "-1",
+     "value": 1
+    },
+    {
+     "label": "+1",
+     "value": 3
+    },
+    {
+     "label": "+2",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.merge_periods",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 3,
+   "grid": [
+    {
+     "label": "-2",
+     "value": 1
+    },
+    {
+     "label": "-1",
+     "value": 2
+    },
+    {
+     "label": "+1",
+     "value": 4
+    },
+    {
+     "label": "+2",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.linkage_alternatives",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.alpha",
+   "basis": "convention",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.05,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.025
+    },
+    {
+     "label": "x0.8",
+     "value": 0.04
+    },
+    {
+     "label": "x1.25",
+     "value": 0.0625
+    },
+    {
+     "label": "x2",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.pass_supported_fraction",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.4,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.2
+    },
+    {
+     "label": "x0.8",
+     "value": 0.32
+    },
+    {
+     "label": "x1.25",
+     "value": 0.5
+    },
+    {
+     "label": "x2",
+     "value": 0.8
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.pass_minimum_supported_columns",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 2,
+   "grid": [
+    {
+     "label": "-1",
+     "value": 1
+    },
+    {
+     "label": "+1",
+     "value": 3
+    },
+    {
+     "label": "+2",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.warn_supported_fraction",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.15,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.075
+    },
+    {
+     "label": "x0.8",
+     "value": 0.12
+    },
+    {
+     "label": "x1.25",
+     "value": 0.1875
+    },
+    {
+     "label": "x2",
+     "value": 0.3
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_usable_columns",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 3,
+   "grid": [
+    {
+     "label": "-2",
+     "value": 1
+    },
+    {
+     "label": "-1",
+     "value": 2
+    },
+    {
+     "label": "+1",
+     "value": 4
+    },
+    {
+     "label": "+2",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.stranger_persistence_margin",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.5,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.25
+    },
+    {
+     "label": "x0.8",
+     "value": 0.4
+    },
+    {
+     "label": "x1.25",
+     "value": 0.625
+    },
+    {
+     "label": "x2",
+     "value": 0.75
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_entities",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 2,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_steps",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "name": "TrapPolicy.counter_decrease_rate",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "counters",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.05,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.025
+    },
+    {
+     "label": "x0.8",
+     "value": 0.04
+    },
+    {
+     "label": "x1.25",
+     "value": 0.0625
+    },
+    {
+     "label": "x2",
+     "value": 0.1
+    }
+   ]
+  },
+  {
+   "name": "TrapPolicy.minimum_steps",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "policy",
+   "arm": "counters",
+   "rule": "count",
+   "minimum": 1,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ]
+  },
+  {
+   "name": "paneldx.evidence.MAX_DISTINCT_FRACTION",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.5,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.25
+    },
+    {
+     "label": "x0.8",
+     "value": 0.4
+    },
+    {
+     "label": "x1.25",
+     "value": 0.625
+    },
+    {
+     "label": "x2",
+     "value": 0.75
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.MAX_DISTINCT_FRACTION"
+    ],
+    "defaults": [],
+    "statements": 1,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.PERMUTATIONS",
+   "basis": "convention",
+   "group": "comparison",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 19,
+   "default": 199,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 100
+    },
+    {
+     "label": "x0.8",
+     "value": 159
+    },
+    {
+     "label": "x1.25",
+     "value": 249
+    },
+    {
+     "label": "x2",
+     "value": 398
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.PERMUTATIONS"
+    ],
+    "defaults": [
+     "paneldx.evidence.column_evidence(n_shuffles)"
+    ],
+    "statements": 0,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.NO_COMPARISON_SHARE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.9,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.8
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.875
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.92
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.95
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.NO_COMPARISON_SHARE"
+    ],
+    "defaults": [],
+    "statements": 1,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.TRIM_SHARE",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.1,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.05
+    },
+    {
+     "label": "x0.8",
+     "value": 0.08
+    },
+    {
+     "label": "x1.25",
+     "value": 0.125
+    },
+    {
+     "label": "x2",
+     "value": 0.2
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.TRIM_SHARE"
+    ],
+    "defaults": [
+     "paneldx.evidence._trimmed(share)"
+    ],
+    "statements": 0,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.REFERENCE_MINIMUM_ENTITIES",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 2,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.REFERENCE_MINIMUM_ENTITIES"
+    ],
+    "defaults": [
+     "paneldx.evidence.reference_shape_refusal(minimum_entities)",
+     "paneldx.evidence.confirmed_reference(minimum_entities)",
+     "paneldx.evidence.within_file_reference(minimum_entities)"
+    ],
+    "statements": 0,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.MIN_SCALE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.02,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 0.01
+    },
+    {
+     "label": "x0.8",
+     "value": 0.016
+    },
+    {
+     "label": "x1.25",
+     "value": 0.025
+    },
+    {
+     "label": "x2",
+     "value": 0.04
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.MIN_SCALE"
+    ],
+    "defaults": [],
+    "statements": 2,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.evidence.IDENTIFIABLE_SCALE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.8,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.6
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.75
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.84
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.9
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.evidence.IDENTIFIABLE_SCALE"
+    ],
+    "defaults": [],
+    "statements": 1,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.fingerprints.RANK_CORRELATION_THRESHOLD",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.98,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.96
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.975
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.984
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.99
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.fingerprints.RANK_CORRELATION_THRESHOLD"
+    ],
+    "defaults": [
+     "paneldx.fingerprints.rekey_fingerprint(rank_correlation_threshold)"
+    ],
+    "statements": 0,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.fingerprints.MINIMUM_PERIODS",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 2,
+   "default": 3,
+   "grid": [
+    {
+     "label": "-1",
+     "value": 2
+    },
+    {
+     "label": "+1",
+     "value": 4
+    },
+    {
+     "label": "+2",
+     "value": 5
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.fingerprints.MINIMUM_PERIODS",
+     "paneldx.rank_lock.MINIMUM_PERIODS"
+    ],
+    "defaults": [],
+    "statements": 2,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.fingerprints.IDENTIFIER_SHARE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.99,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.98
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.9875
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.992
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.995
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.fingerprints.IDENTIFIER_SHARE"
+    ],
+    "defaults": [],
+    "statements": 1,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.keys.NEAR_FLAT_SHARE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.99,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.98
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.9875
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.992
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.995
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.keys.NEAR_FLAT_SHARE"
+    ],
+    "defaults": [
+     "paneldx.keys.near_flat(share)"
+    ],
+    "statements": 0,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.review.CONFIRMED_REAL_SHARE",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "share",
+   "minimum": null,
+   "default": 0.8,
+   "grid": [
+    {
+     "label": "1-x2",
+     "value": 0.6
+    },
+    {
+     "label": "1-x1.25",
+     "value": 0.75
+    },
+    {
+     "label": "1-x0.8",
+     "value": 0.84
+    },
+    {
+     "label": "1-x0.5",
+     "value": 0.9
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.review.CONFIRMED_REAL_SHARE"
+    ],
+    "defaults": [],
+    "statements": 1,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.sampling.MINIMUM_WINDOW",
+   "basis": "experiment",
+   "group": "comparison",
+   "kind": "constant",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 2,
+   "default": 20,
+   "grid": [
+    {
+     "label": "x0.5",
+     "value": 10
+    },
+    {
+     "label": "x0.8",
+     "value": 16
+    },
+    {
+     "label": "x1.25",
+     "value": 25
+    },
+    {
+     "label": "x2",
+     "value": 40
+    }
+   ],
+   "bindings": {
+    "globals": [
+     "paneldx.sampling.MINIMUM_WINDOW"
+    ],
+    "defaults": [],
+    "statements": 2,
+    "captured_at_import": []
+   }
+  },
+  {
+   "name": "paneldx.keys.validate_key(n_shuffles)",
+   "basis": "unjustified",
+   "group": "unjustified",
+   "kind": "call",
+   "arm": "key",
+   "rule": "count",
+   "minimum": 1,
+   "default": 3,
+   "grid": [
+    {
+     "label": "-2",
+     "value": 1
+    },
+    {
+     "label": "-1",
+     "value": 2
+    },
+    {
+     "label": "+1",
+     "value": 4
+    },
+    {
+     "label": "+2",
+     "value": 5
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "name": "KeyValidationPolicy.fail_discontinuous_share",
+   "basis": "experiment",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.warn_discontinuous_share",
+   "basis": "unjustified",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.fail_contaminated_low",
+   "basis": "unjustified",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.warn_contaminated_fraction",
+   "basis": "experiment",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.warn_contaminated_low",
+   "basis": "unjustified",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.contamination_rise_warn",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "KeyValidationPolicy.no_continuity_share",
+   "basis": "experiment",
+   "reason": "inactive: no verdict reads it (registry)"
+  },
+  {
+   "name": "KeyValidationPolicy.minimum_periods_per_entity",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "KeyValidationPolicy.sample_cells",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "KeyValidationPolicy.sample_entities",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "KeyValidationPolicy.sample_minimum_periods",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "KeyValidationPolicy.break_scan",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: the on/off switch of the break scan, not a magnitude; off by a preregistered rule (basis experiment)"
+  },
+  {
+   "name": "KeyValidationPolicy.break_alpha",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "KeyValidationPolicy.break_sample_cells",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "KeyValidationPolicy.break_sample_entities",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "TrapPolicy.deterministic_r2",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.reconstructible_r2",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.rows_per_feature",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.strong_persistence_r2",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.moderate_persistence_r2",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.minimum_pairs",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "BreakSettings.alpha",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.minimum_side",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.window",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.trend",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.drop_top",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "BreakSettings.max_gap",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.score_cap",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.minimum_reference",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.macro_minimum_ids",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.positions",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.null",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.null_quantile",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.leave_one_out",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.studentize",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.studentize_prior",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.id_calibration",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.minimum_ids",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "BreakSettings.cells",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "BreakSettings.entities",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "BreakSettings.minimum_periods",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "Pack.min_signature",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by domain packs, which run only when asked; the benchmark asks for none"
+  },
+  {
+   "name": "paneldx.active_anchor.DEFAULT_UNIFORM_SHARE",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design"
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_BUDGET",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_SOURCE_ERROR",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)"
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_ALPHA",
+   "basis": "convention",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)"
+  },
+  {
+   "name": "paneldx.anchor.DEFAULT_VERIFY_SHARE",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design (its anchored arm confirms entities through review mode)"
+  },
+  {
+   "name": "paneldx.breaks._TAIL_99_MINIMUM",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "paneldx.breaks._LOG_FLOOR",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.breaks._CHUNK",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.breaks._TAIL_TOP",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "paneldx.breaks._TAIL_TOP_DATES",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "paneldx.breaks._TAIL_DATES",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.breaks._ID_CALIBRATION_TOP",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "paneldx.evidence.ALPHA",
+   "basis": "convention",
+   "reason": "not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.alpha explicitly, and its other use (exit_reentry) drives no verdict; varied through that field"
+  },
+  {
+   "name": "paneldx.evidence.MINIMUM_STEPS",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.evidence.REFERENCE_MINIMUM_PERIODS_PER_WINDOW",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.evidence.KDE_GRID",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.SCALE_CANDIDATES",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.BOOTSTRAP_SCALE_NEIGHBOURHOOD",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.rank_lock.RANK_LOCK_SHARE",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.rank_lock.RANK_LOCK_MINIMUM_ENTITIES",
+   "basis": "experiment",
+   "reason": "own evaluation: the rank lock, evaluated under its own plan (validation/results/experiments/rank_lock/); added after this plan was written"
+  },
+  {
+   "name": "paneldx.keys.MINIMUM_KEY_COVERAGE",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.keys.ROW_INDEX_FILL",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only to set row identifiers aside; the benchmark frames have theirs removed by the manifest's drop_columns, and no other column is all distinct on a progression (validation/results/experiments/row_index/)"
+  },
+  {
+   "name": "paneldx.keys.ROW_INDEX_LATTICE_TOLERANCE",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.packs.matching.TYPE_SHARE",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none"
+  },
+  {
+   "name": "paneldx.packs.matching.SAMPLE",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.packs.matching.MAX_CATEGORIES",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none"
+  },
+  {
+   "name": "paneldx.packs.matching.YEAR_RANGE",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by domain-pack matching, which suggests and decides nothing unless packs are asked for; the benchmark asks for none"
+  },
+  {
+   "name": "paneldx.review.RANDOM_SHARE",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: chooses which entities a person is shown; no verdict reads it"
+  },
+  {
+   "name": "paneldx.sampling.WINDOWS",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.sources.DEFAULT_DELTA",
+   "basis": "convention",
+   "reason": "not reached by the development benchmark: read only by source cards, which the benchmark does not build"
+  },
+  {
+   "name": "paneldx.sources.MAX_USABLE_RATE",
+   "basis": "derivation",
+   "reason": "derivation: the value follows by arithmetic from a stated requirement; varying it would test the requirement, not a hand choice"
+  },
+  {
+   "name": "paneldx.active_anchor.design(budget)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(source_error)",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design"
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(alpha)",
+   "basis": "convention",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design"
+  },
+  {
+   "name": "paneldx.active_anchor.estimate(verify_share)",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by anchor designs and their tests; the benchmark offers no anchor design"
+  },
+  {
+   "name": "paneldx.audit.audit(max_columns)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.audit.audit(top_k)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.breaks.empirical_null_p(level)",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the single-ID break scan, which is off by default (KeyValidationPolicy.break_scan = False); no default verdict can depend on it"
+  },
+  {
+   "name": "paneldx.evidence.linkage_information(alternatives)",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: shadowed: validate_key passes KeyValidationPolicy.linkage_alternatives explicitly; varied through that field"
+  },
+  {
+   "name": "paneldx.evidence._expectation_maximisation(iterations)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence._expectation_maximisation(start)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence._three_component_share(iterations)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.estimate_contamination(n_shuffles)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.estimate_contamination(n_bootstrap)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.contaminated_fraction(n_shuffles)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.evidence.contaminated_fraction(n_bootstrap)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.keys.discover_keys(max_columns)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.keys.discover_keys(top_k)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.keys.discover_keys(n_shuffles)",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by key discovery; the benchmark supplies the key"
+  },
+  {
+   "name": "paneldx.review.review_candidates(n)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.review.pairs_to_review(n)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.sources.cluster_bootstrap_upper(draws)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "TrapPolicy.nonlinear_deterministic_r2",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.nonlinear_reconstructible_r2",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.nonlinear_minimum_rows",
+   "basis": "experiment",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.nonlinear_minimum_entities",
+   "basis": "unjustified",
+   "reason": "not reached by the development benchmark: read only by the leakage and persistence screens, which need a target column; the development benchmark has none (leakage has its own harness)"
+  },
+  {
+   "name": "TrapPolicy.nonlinear_sample_rows",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  },
+  {
+   "name": "paneldx.nonlinear._contributors(limit)",
+   "basis": "engineering",
+   "reason": "engineering budget or resolution: it sets how much is measured, not the rule"
+  }
+ ]
+}

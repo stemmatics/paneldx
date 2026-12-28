@@ -1,0 +1,25 @@
+{
+ "note": "leakage verification, plan section 5.1; labels by the AI reviewer (deviation D1)",
+ "strata": {
+  "unflagged": {
+   "cannot tell": 6,
+   "legitimate": 6,
+   "leak": 5,
+   "leak_share_of_judged": 0.45454545454545453,
+   "wilson95": [
+    0.21271271487637833,
+    0.7199084642140241
+   ]
+  },
+  "flagged": {
+   "legitimate": 1,
+   "leak": 5,
+   "cannot tell": 5,
+   "leak_share_of_judged": 0.8333333333333334,
+   "wilson95": [
+    0.4364971749742326,
+    0.969946630588185
+   ]
+  }
+ }
+}

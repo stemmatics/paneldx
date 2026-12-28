@@ -1,0 +1,57 @@
+{
+ "id": "kaggle__harshitsama__us-electricity-prices-by-state-2010-2026",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 51,
+  "periods": 199,
+  "median_periods_per_entity": 199.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "pass",
+  "reason": "supported",
+  "verdict": "not verified - no contradiction was found, but nothing here can rule out damage that was present from the first period; confirming about 20 entities you know are genuine would give this a reference to be checked against",
+  "measurement": "complete",
+  "n_entities": 51,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 28,
+  "evidence_frac": 0.8571428571428571,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "pass"
+ },
+ "leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly linearly reconstructible from the supplied features.",
+  "r2": 0.9171265102009161,
+  "n_features": 24,
+  "top_contributors": [
+   "all_sectors_sales_mwh",
+   "residential_sales_mwh",
+   "commercial_sales_mwh",
+   "industrial_sales_mwh",
+   "all_sectors_revenue_thousand_usd"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "31 entities; holding out half needs at least 100 so each half is more than a handful",
+  "r2": null,
+  "n_features": 24,
+  "top_contributors": []
+ },
+ "persistence": {
+  "status": "inconclusive",
+  "verdict": "period column 'date' is neither numeric nor datetime, so adjacency is undefined; map the periods onto an ordered numeric scale first",
+  "target_autocorrelation": null
+ },
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 5.6
+}

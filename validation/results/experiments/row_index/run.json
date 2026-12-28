@@ -1,0 +1,1801 @@
+{
+  "experiment": "row_index",
+  "plan": "validation/results/experiments/row_index/plan.json",
+  "started": "2026-11-30T18:40:01+00:00",
+  "git_commit": "c72c822b4b8ed12bbe718b9e7db0e6eeb343887a",
+  "baseline": "60a5310 (paneldx/ exported with git archive)",
+  "paneldx": "0.6.0",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "code_sha256": {
+    "paneldx/keys.py": "cf62a4eca52b38143afd6d012976f5e8edc82a53f2f82a526ca86696bfe28db3",
+    "validation/harness/row_index_eval.py": "a1225b68a3ae0ae8e90334ec122e743b661afc31059bf1630ccf53da9ede966c"
+  },
+  "data_sha256": {
+    "grunfeld": "12ff1bcf9491d2349115203f3bb7212c158754051ab180a814585d8656458204",
+    "emplUK": "4c5b5c875cb58d50b81387ffdbfc367b678a4c2d6572c8e92a8f1fa2f2fe04a4",
+    "produc": "c32f302e697f36e9c2c750a6e210366396ba60f24301448d11ade569a3ec483c",
+    "gasoline": "0e3282c26c12dd9fb814c8735857785df83cf5389871b0faa998dc1815c2ba3a",
+    "cigar": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b",
+    "crime": "6d58659daed16ebccf18c3cd8ff60771ac9adae82b2c1ee7609c49bbb1bb9053",
+    "laborsupply": "cce2922cef1f4f3977b9ce315b35a9c3317e53092d0fc0c85680b548fd68e9a1",
+    "parity": "70eef87a5e334b4e2647f4c0398f79320b4bb2adaf46dd902c5a662186be7eb2",
+    "snmesp": "84589aa8ca58662c191a1b105b648f7208d36b4d9a144e9aed2c38c3304050e3",
+    "sumhes": "c4196e8083d474bad9c63fa4ee285db1aa23e1dc848d2d88b049dbb63beba3ab",
+    "beijing_air_quality": "5b5290d15e5ffe7522deacfcc5c581f9e0ffdb53095d567d3d6b43a7d89db95d",
+    "online_retail_ii": "5545ae46bc407ed877f8e118c4709edf1b3641c37629b2b39e0a7160ee76c062",
+    "electricity_load": "6ee8c413e3ef628b06a09d55b379fbbd630649b60da20a048490d2a58125f36f",
+    "mimic_iv_demo_omr": "3579611d1eb88618132a81fbce524ff366693e69ada91a52807a045d88f5a591"
+  },
+  "acceptance": {
+    "A1_raw_reads_like_harness": true,
+    "A2_nothing_else_moves": true,
+    "B_exact_exclusion": true,
+    "counts": {
+      "A1": [
+        28,
+        28
+      ],
+      "A2": [
+        18,
+        18
+      ],
+      "B": [
+        28,
+        28
+      ]
+    }
+  },
+  "before": {
+    "grunfeld|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "grunfeld|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "grunfeld|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "grunfeld|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "emplUK|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "rownames",
+        "sector",
+        "wage"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "emplUK|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "emplUK|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "emplUK|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "produc|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "rownames",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 10,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "produc|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "produc|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "produc|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "gasoline|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "gasoline|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "gasoline|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "gasoline|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "cigar|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "rownames",
+        "sales"
+      ],
+      "usable": 8,
+      "evidence_frac": 0.875,
+      "row_index_columns": null
+    },
+    "cigar|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": null
+    },
+    "cigar|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": null
+    },
+    "cigar|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": null
+    },
+    "crime|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "rownames",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 43,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "crime|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "crime|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "crime|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "laborsupply|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg",
+        "rownames"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "laborsupply|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "laborsupply|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "laborsupply|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "parity|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "parity|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "parity|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "parity|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "snmesp|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "rownames",
+        "w",
+        "y"
+      ],
+      "usable": 7,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "snmesp|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "snmesp|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "snmesp|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "sumhes|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "rownames",
+        "sr"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "sumhes|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "sumhes|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "sumhes|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "beijing_air_quality|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "beijing_air_quality|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "beijing_air_quality|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "beijing_air_quality|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": null
+    },
+    "online_retail_ii|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "online_retail_ii|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "online_retail_ii|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "online_retail_ii|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "electricity_load|raw|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "electricity_load|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "electricity_load|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "electricity_load|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": null
+    },
+    "mimic_iv_demo_omr|raw|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": null
+    },
+    "mimic_iv_demo_omr|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": null
+    },
+    "mimic_iv_demo_omr|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": null
+    },
+    "mimic_iv_demo_omr|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": null
+    }
+  },
+  "after": {
+    "grunfeld|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "grunfeld|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "grunfeld|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "grunfeld|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "emplUK|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "emplUK|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "emplUK|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "emplUK|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "capital",
+        "emp",
+        "output",
+        "sector",
+        "wage"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "produc|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "produc|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "produc|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "produc|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "emp",
+        "gsp",
+        "hwy",
+        "pc",
+        "pcap",
+        "region",
+        "unemp",
+        "util",
+        "water"
+      ],
+      "usable": 9,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "gasoline|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "gasoline|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "gasoline|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "gasoline|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "cigar|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "cigar|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": []
+    },
+    "cigar|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": []
+    },
+    "cigar|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "ndi",
+        "pimin",
+        "pop",
+        "pop16",
+        "price",
+        "sales"
+      ],
+      "usable": 7,
+      "evidence_frac": 0.857142857143,
+      "row_index_columns": []
+    },
+    "crime|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "crime|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "crime|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "crime|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "avgsen",
+        "crmrte",
+        "density",
+        "lavgsen",
+        "lcrmrte",
+        "ldensity",
+        "lmix",
+        "lpctmin",
+        "lpctymle",
+        "lpolpc",
+        "lprbarr",
+        "lprbconv",
+        "lprbpris",
+        "ltaxpc",
+        "lwcon",
+        "lwfed",
+        "lwfir",
+        "lwloc",
+        "lwmfg",
+        "lwser",
+        "lwsta",
+        "lwtrd",
+        "lwtuc",
+        "mix",
+        "pctmin",
+        "pctymle",
+        "polpc",
+        "prbarr",
+        "prbconv",
+        "prbpris",
+        "region",
+        "smsa",
+        "taxpc",
+        "wcon",
+        "wfed",
+        "wfir",
+        "wloc",
+        "wmfg",
+        "wser",
+        "wsta",
+        "wtrd",
+        "wtuc"
+      ],
+      "usable": 42,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "laborsupply|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "laborsupply|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "laborsupply|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "laborsupply|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "age",
+        "disab",
+        "kids",
+        "lnhr",
+        "lnwg"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "parity|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "parity|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "parity|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "parity|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "snmesp|raw|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "snmesp|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "snmesp|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "snmesp|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "f",
+        "i",
+        "k",
+        "n",
+        "w",
+        "y"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "sumhes|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": [
+        "rownames"
+      ]
+    },
+    "sumhes|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "sumhes|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "sumhes|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "com",
+        "gdp",
+        "opec",
+        "pop",
+        "sr"
+      ],
+      "usable": 5,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "beijing_air_quality|raw|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "beijing_air_quality|raw|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "beijing_air_quality|harness|as_is": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "beijing_air_quality|harness|dropped": {
+      "status": "inconclusive",
+      "reason": "insufficient_evidence",
+      "supporting": [],
+      "usable": 0,
+      "evidence_frac": 0.0,
+      "row_index_columns": []
+    },
+    "online_retail_ii|raw|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "online_retail_ii|raw|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "online_retail_ii|harness|as_is": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "online_retail_ii|harness|dropped": {
+      "status": "pass",
+      "reason": "supported",
+      "supporting": [
+        "country",
+        "distinct_products",
+        "invoices",
+        "line_items",
+        "revenue",
+        "units"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "electricity_load|raw|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "electricity_load|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "electricity_load|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "electricity_load|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "kwh",
+        "min_kw",
+        "night_share",
+        "peak_kw",
+        "variability",
+        "weekend_ratio"
+      ],
+      "usable": 6,
+      "evidence_frac": 1.0,
+      "row_index_columns": []
+    },
+    "mimic_iv_demo_omr|raw|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": []
+    },
+    "mimic_iv_demo_omr|raw|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": []
+    },
+    "mimic_iv_demo_omr|harness|as_is": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": []
+    },
+    "mimic_iv_demo_omr|harness|dropped": {
+      "status": "warn",
+      "reason": "persistence_only",
+      "supporting": [
+        "bmi",
+        "systolic",
+        "weight_lbs"
+      ],
+      "usable": 5,
+      "evidence_frac": 0.6,
+      "row_index_columns": []
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "openml__43927",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 54,
+  "periods": 4,
+  "median_periods_per_entity": 4.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 54,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.07577049530866609,
+  "n_features": 10,
+  "top_contributors": [
+   "Total Bags",
+   "Small Bags",
+   "Large Bags",
+   "XLarge Bags",
+   "Total Volume"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.8036509111299006,
+  "n_features": 10,
+  "top_contributors": [
+   "Total Volume",
+   "Large Bags",
+   "4046",
+   "4225",
+   "Small Bags"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 4.2
+}

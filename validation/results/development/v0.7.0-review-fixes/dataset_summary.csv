@@ -1,0 +1,14 @@
+dataset_id,family_id,role,documented_key_status,false_rejection_on_documented_key,broken_key_pass,broken_key_warn,broken_key_inconclusive,broken_key_fail,broken_key_unsafe_acceptance_rate,broken_key_inconclusive_rate,inconclusive_rate,correct_key_false_rejections,missed_contradictions,sensitivity_ok,median_runtime_seconds,cases
+beijing_air_quality,uci_beijing_air_quality,development,inconclusive,False,0,0,90,31,0.0,0.6666666666666666,0.8142857142857143,0,0,None,1.237,388
+cigar,baltagi_us_state_cigarettes,calibration,pass,False,50,43,10,38,0.44166666666666665,0.16666666666666666,0.1282051282051282,0,0,False,0.7914,388
+crime,cornwell_trumbull_nc_crime,calibration,pass,False,46,52,10,43,0.4083333333333334,0.16666666666666666,0.11904761904761904,0,0,False,3.5461,388
+electricity_load,uci_electricity_load_diagrams,development,warn,False,0,127,10,34,0.4875,0.16666666666666666,0.1282051282051282,0,0,False,3.8334,388
+emplUK,arellano_bond_uk_firms,development,pass,False,53,69,10,39,0.44305555555555554,0.16666666666666666,0.11904761904761904,0,0,True,1.239,388
+gasoline,baltagi_griffin_oecd_gasoline,development,inconclusive,False,0,8,92,31,0.044444444444444446,0.6222222222222222,0.7794871794871795,0,0,False,0.1481,388
+grunfeld,grunfeld_investment,development,inconclusive,False,0,0,90,31,0.0,0.6666666666666666,0.8,0,0,None,0.1591,388
+laborsupply,psid,calibration,pass,False,79,30,10,52,0.4083333333333334,0.16666666666666666,0.1282051282051282,0,0,False,2.8523,388
+online_retail_ii,uci_online_retail_ii,development,pass,False,30,88,10,43,0.2888888888888889,0.16666666666666666,0.11904761904761904,13,0,False,15.7845,388
+parity,coakley_fuertes_smith_parity,calibration,inconclusive,False,0,0,100,31,0.0,0.6666666666666666,0.7846153846153846,0,0,False,0.2525,388
+produc,munnell_us_state_production,development,pass,False,30,60,10,41,0.4083333333333334,0.16666666666666666,0.11904761904761904,0,0,False,0.8762,388
+snmesp,alonso_borrego_arellano_spain_firms,calibration,warn,False,0,109,10,52,0.37083333333333335,0.16666666666666666,0.1282051282051282,0,0,False,3.6894,388
+sumhes,penn_world_table_mark5,calibration,pass,False,65,34,10,42,0.4263888888888889,0.16666666666666666,0.11904761904761904,0,0,False,1.1888,388

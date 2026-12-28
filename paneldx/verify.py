@@ -25,12 +25,15 @@ from .status import (
     CHECKS_DID_NOT_RUN,
     CONTRADICTED,
     DAMAGE_SUSPECTED,
+    ENTITY_BREAK_SUSPECTED,
     ENTITY_SPLIT_SUSPECTED,
     FAIL,
     INCONCLUSIVE,
     INDEPENDENT_SOURCES,
     NOT_VERIFIED,
+    PACK_RULE_VIOLATED,
     PARTIAL_DISCONTINUITY,
+    POSITIONAL_KEY_SUSPECTED,
     REVIEWED_PAIR_MISMATCH,
     WARN,
 )
@@ -43,6 +46,12 @@ DAMAGE_REASONS: tuple[str, ...] = (
     PARTIAL_DISCONTINUITY,
     REVIEWED_PAIR_MISMATCH,
     ENTITY_SPLIT_SUSPECTED,
+    # Only reachable when a domain pack was asked for; the benchmark runs none.
+    PACK_RULE_VIOLATED,
+    # A single-ID break: damage suspected in named IDs at named dates.
+    ENTITY_BREAK_SUSPECTED,
+    # Every ID keeps its rank on a column, as a hashed row numbering does.
+    POSITIONAL_KEY_SUSPECTED,
 )
 
 SOURCE_WORDS = {

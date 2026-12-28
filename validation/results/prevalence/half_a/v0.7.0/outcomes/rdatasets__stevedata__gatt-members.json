@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__stevedata__gatt-members",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

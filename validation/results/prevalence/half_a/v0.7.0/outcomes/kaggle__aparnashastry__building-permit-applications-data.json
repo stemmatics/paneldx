@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__aparnashastry__building-permit-applications-data",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 660,
+  "periods": 1288,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.6575757575757576
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 24.5% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 439,
+  "coverage": 0.14709904474610358,
+  "duplicate_rate": 0.24516980679227168,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 7.9
+}

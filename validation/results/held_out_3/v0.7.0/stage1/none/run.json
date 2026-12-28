@@ -1,0 +1,22 @@
+{
+  "profile": "development settings (locked_070.STAGE1_PROFILE), role held_out_3",
+  "arm": "none",
+  "protocol_version": "3.35.1",
+  "manifest_version": "1.5.0",
+  "paneldx_version": "0.7.0",
+  "held_out_3_opened_at": "2026-12-09T14:40:50+00:00",
+  "held_out_3_opened_under": "protocol 3.35.1",
+  "datasets": [
+    "cms_nursing_homes",
+    "eicu_demo_labs",
+    "faostat_crops",
+    "fdic_banks",
+    "gss_panel_2010",
+    "ipeds_institutions",
+    "irs_soi_county",
+    "nces_ccd_wa",
+    "ncua_credit_unions"
+  ],
+  "cases": 3492,
+  "plan_sha256": "f9b32b1e8c847027b68b0d1af119206a6070bcc1d1a8c8f6cedd7708980217e6"
+}

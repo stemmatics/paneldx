@@ -18,9 +18,14 @@ Generated from the repository history at release preparation (2026-11-30).
 | `validation/results/experiments/anchor_interval_3.31.2/plan.json` | 96ce292 | 2026-11-29 03:28 | `8fd85d7f69fc2fc0` | yes | 96ce292 (2026-11-29 03:28) |
 | `validation/results/experiments/anchor_interval_revision_3.31.3/plan.json` | 96ce292 | 2026-11-29 03:28 | `d534dfea18334ed0` | yes | no result files committed |
 | `validation/results/experiments/anchored_gate6_3.30.9/plan.json` | 96ce292 | 2026-11-29 03:28 | `3942bcc499e9e8c8` | yes | 96ce292 (2026-11-29 03:28) |
+| `validation/results/experiments/e1/plan.json` | 434a4f5 | 2026-11-29 16:53 | `7d49b99aedf826ae` | no: amended before the run (see below); now `5a90342e7a658c75` | 04bfa10 (2026-12-01 01:56) |
 | `validation/results/experiments/real_source_anchor/plan.json` | 56ebaa7 | 2026-11-29 03:54 | `c85d38f89f420562` | yes | 6d5050a (2026-11-29 04:21) |
 | `validation/results/experiments/transfer_split_3.31.1/plan.json` | 96ce292 | 2026-11-29 03:28 | `ffdb4068ad643109` | yes | 96ce292 (2026-11-29 03:28) |
 | `validation/results/held_out_2/plan.json` | 24823c8 | 2026-11-29 14:13 | `3b8d97386c99d36e` | yes | ec1ed8f (2026-11-29 14:44) |
+| `validation/prevalence/plan_draft.md` (half-A freeze) | 8a92e01 | 2026-12-08 20:57 | `b3204835adf5b529` | — | b8a0833 (2026-12-09) |
+| `validation/prevalence/freeze_A.json` | c65c4e9 | 2026-12-08 20:58 | `7470c21a744c08b2` | — | b8a0833 (2026-12-09) |
+| `validation/natural/freeze.json` | c65c4e9 | 2026-12-08 20:58 | `ade438ec4fa333eb` | — | c886f0c (2026-12-08) |
+| `validation/held_out_3/plan.json` (frozen with `freeze.json` at 53ab260, refrozen for 3.35.1 at 488450f) | 51dc59b | 2026-12-08 23:17 | `8a882424bb624741` | yes | e6ea797 (2026-12-10) |
 
 **Read with care.** The five `3.30.9` and `3.31.x` development experiments were written in
 September and committed only on 2026-11-29 (96ce292), together with their results, when an
@@ -28,6 +33,15 @@ uncommitted working tree was saved. For them the repository cannot show that the
 first. They are development experiments; no claim in the documentation or the paper rests on
 them. The real-source test (3.32.1) and the locked final test (3.33.0) are the preregistered
 evaluations, and for both the plan was committed before any result file.
+
+**E1 (0.7.0).** The plan was committed at 434a4f5 and amended twice before any E1
+computation: 9b891a2 (17:10) recorded the runner's code SHA-256, and b868b64 (23:40)
+recorded the corrected runner b7e32ce and the deviation that forced it. The commits were
+rebased onto release/0.7.0; on the development branch they are 702eaa0, 17b448b and
+a1e520f, with byte-identical plan files. The one run started on Kaggle between 23:43 and
+23:45 (+08:00), after a1e520f, under the code SHA-256 the plan records for b7e32ce. The
+first result files (`validation/results/experiments/e1/run/`, with `provenance.json`) were
+committed at 04bfa10.
 
 ## Commits cited in the protocol
 

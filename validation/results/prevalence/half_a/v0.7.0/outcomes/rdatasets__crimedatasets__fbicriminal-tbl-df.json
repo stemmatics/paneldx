@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__crimedatasets__fbicriminal-tbl-df",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 57,
+  "periods": 19,
+  "median_periods_per_entity": 19.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 57,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.2
+}

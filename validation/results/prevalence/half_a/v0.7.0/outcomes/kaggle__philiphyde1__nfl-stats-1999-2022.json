@@ -1,0 +1,67 @@
+{
+ "id": "kaggle__philiphyde1__nfl-stats-1999-2022",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 2706,
+  "periods": 14,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.15594974131559497
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 23.6% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 1828,
+  "coverage": 0.9191230655858511,
+  "duplicate_rate": 0.23629705916008698,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.7977172864055644,
+  "n_features": 577,
+  "top_contributors": [
+   "avg_ayptarget",
+   "avg_rec_adot",
+   "rec_adot",
+   "ayptarget",
+   "z_score_ayptarget"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly reconstructible by a non-linear model (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target); a straight line reaches only R2 -20289561152498419367936.00 on the same split, so the linear screen does not see it. Check how the leading contributors were made.",
+  "r2": 0.937624337515851,
+  "n_features": 577,
+  "top_contributors": [
+   "games_started",
+   "team_offense_snaps",
+   "avg_ybc",
+   "receiving_rat",
+   "avg_receiving_rat"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "birth_date": "birth_date"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 318.9
+}

@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__mohamed044hamedy__superstoredata",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 1094,
+  "periods": 6,
+  "median_periods_per_entity": 3.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.17184643510054845
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 85.6% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 1030,
+  "coverage": 0.9987528742351611,
+  "duplicate_rate": 0.856,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly linearly reconstructible from the supplied features.",
+  "r2": 0.9582595769103045,
+  "n_features": 6,
+  "top_contributors": [
+   "expenses",
+   "revenue ",
+   "quantity",
+   "discount",
+   "Unit Price"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is nearly deterministic under non-linear reconstruction (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target). Check how the leading contributors were made.",
+  "r2": 0.9994050341010026,
+  "n_features": 6,
+  "top_contributors": [
+   "expenses",
+   "discount",
+   "Unit Price",
+   "quantity",
+   "shipping_cost"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 17.7
+}

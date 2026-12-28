@@ -1,5 +1,5 @@
 {
-  "protocol_version": "3.33.3",
+  "protocol_version": "3.35.2",
   "status": "frozen",
   "drafted_on": "2026-09-04",
   "frozen_on": "2026-09-04",
@@ -48,6 +48,17 @@
       "wdi_population",
       "imf_weo",
       "bea_state_income"
+    ],
+    "held_out_3": [
+      "faostat_crops",
+      "nces_ccd_wa",
+      "fdic_banks",
+      "cms_nursing_homes",
+      "eicu_demo_labs",
+      "ncua_credit_unions",
+      "irs_soi_county",
+      "ipeds_institutions",
+      "gss_panel_2010"
     ]
   },
   "split_rules": {
@@ -1736,6 +1747,30 @@
       "date": "2026-11-30",
       "post_hoc": true,
       "summary": "Privacy redactions before publication; no figure, rule or verdict changed. 3.30.2 provenance (protocol.md and protocol.json): the name of the tool that made the edit -> 'a concurrent, unreviewed edit to the working tree', the maintainer's given name -> 'the maintainer', the untracked note's path -> 'a private maintainer's note (not part of the repository)'. experiments/active_anchor/environment.json: Kaggle account and kernel name -> 'private Kaggle kernel'. review_corrections_3.30.9/final-suite.log: home-directory prefix -> '~'. Two recheck scripts: hard-coded home-directory root -> the script's own location. real_source_anchor/results.md: a reference to who asked for two extra outcomes -> 'on request'. Correction: real_source_anchor_frozen_85fc3ae/results.md header now says the registered tables match in 203 of 204 rows and the exploratory e = 0.01 section differs in 20 budget-30 rows after 85fc3ae dropped the Bonferroni factor for untargeted designs. Why: names of a person and a tool, a private file and a personal account in public records. plan.json and amendment_3.33.0_draft.md untouched. Also corrects 3.33.2 item 8: the frozen-rule real-source re-run matches the registered tables in 203 of 204 rows (one cell differs by 0.01), not exactly; 20 exploratory rows differ."
+    },
+    {
+      "version": "3.34.0",
+      "date": "2026-11-29",
+      "post_hoc": false,
+      "summary": "held_out_3 registered before any 0.7 code ran: nine panels (three with official second sources; clinical, finance, geography and education/HR domain panels), families new, excluded from LLM training, the prevalence study and the natural-experiments study; nothing run on them. Entered into the protocol on 2026-12-08, unchanged from the registration draft."
+    },
+    {
+      "version": "3.35.0",
+      "date": "2026-12-08",
+      "post_hoc": false,
+      "summary": "The 0.7.0 locked test on held_out_3, frozen before the split is opened: Stage 1 benchmark in three pack arms (none, auto, named) with pack records and numeric-only views; Stage 2 anchor on three second-source panels with the source error measured by a 60-ID source card and the fail test run on the remaining IDs. Plan validation/held_out_3/plan.json; gates H1-H4, G1, G2, G4 with predictions written before the run."
+    },
+    {
+      "version": "3.35.1",
+      "date": "2026-12-09",
+      "post_hoc": true,
+      "summary": "Execution of the held_out_3 run: the first attempt produced no result (three Kaggle jobs stopped at the 12-hour limit; one stopped because the runner passed an unusable card bound to draw_anchor). Runner fixed in validation/harness/locked_070.py: an unusable card is recorded as plan.json's G1 says, units are saved as they finish, a deadline ends a job before the limit, 20 shards. Plan of units, gates, thresholds and predictions unchanged; no paneldx/ file changed."
+    },
+    {
+      "version": "3.35.2",
+      "date": "2026-12-10",
+      "post_hoc": true,
+      "summary": "0.7.0 pre-release review, privacy redactions; no figure, rule or verdict changed. paneldx/ is byte-identical to the freeze (8a92e01); the held_out_3 (ef58ef0d) and prevalence half-A (c2d6f299) code digests still match. The natural-experiments digest (b1a1624d) also covers all of scripts/, had already moved after its run (held_out_3 runner 51dc59b, 737a52a, e7e4ac4; prevalence audit stage 42ad678) and moves again with this review's scripts/ edits; it matches 8a92e01 only, from which a re-run starts. scripts/prevalence/kaggle_s3 (kernel-metadata.json, paneldx-prevalence-s3.py, s3_driver.py): Kaggle account -> placeholder KAGGLE_USER. prevalence/criteria.md S3.7: account removed from the notebook name. held_out_3/registration.md: an untracked planning file's path naming a tool -> 'a private maintainer's note, not part of the repository'; 'the user' -> 'the maintainer'. protocol.md 3.30.9: 'The user's instruction' -> 'The maintainer's instruction'. experiments counters, rank_lock, row_index plans and run record: home-directory repository root removed. held_out_3/v0.7.0/findings.md: states that stage1/*/environment.json describe the merge machine and that every unit ran on Kaggle (Linux, Python 3.13.18, numpy 2.1.3, pandas 2.3.3). held_out_3_status now records the run (2026-12-10, method 8a92e01, results folder) and 'spent'. The 20 merged shard files are added under held_out_3/v0.7.0/shards/, as for held_out_2. Version stamped in protocol.md, protocol.json, datasets.json and experiments-0.6.0.json."
     }
   ],
   "calibration": {
@@ -2105,5 +2140,6 @@
     "existing_corruptions_are_kept": "They damage the whole file and so exercise the confirmed-entities path, which is the only source that sees damage from period one. Each mode is scored on the damage it is meant to catch."
   },
   "held_out_status": "opened once under 3.28.0; evaluated 2026-09-19/20 under the 3.27.0 method as of commit 5f61f7d; results and report in validation/results/held_out/v0.6.0; not to be re-run for later method changes",
-  "held_out_2_status": "run once on Kaggle 2026-11-29 06:19-06:42 UTC under 3.33.0 (method 85fc3ae); results in validation/results/held_out_2/v0.6.0; spent"
+  "held_out_2_status": "run once on Kaggle 2026-11-29 06:19-06:42 UTC under 3.33.0 (method 85fc3ae); results in validation/results/held_out_2/v0.6.0; spent",
+  "held_out_3_status": "run once on Kaggle 2026-12-10 under 3.35.0 (runner fix 3.35.1; method 8a92e01, code digest ef58ef0d); results in validation/results/held_out_3/v0.7.0; spent"
 }

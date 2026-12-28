@@ -1,6 +1,6 @@
 {
   "schema_version": "0.6.0",
-  "protocol_version": "3.33.3",
+  "protocol_version": "3.35.2",
   "frozen_on": "2026-09-06",
   "frozen_before_any_result": true,
   "note": "The 0.6.0 experiment specification. Measures, thresholds, seeds, folds and permutation counts are fixed here before any 0.6.0 result is produced, so that a comparison between alternatives cannot be chosen after the fact. Changing an entry is a protocol amendment, recorded with its date and reason.",

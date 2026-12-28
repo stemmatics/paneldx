@@ -1,0 +1,102 @@
+{
+ "format": "paneldx-source-card",
+ "version": 1,
+ "card_id": "wdi_population:f2-086d4049",
+ "panel": "wdi_population",
+ "panel_issuer": "as in the R3 card of validation/results/source_cards/",
+ "source": "as in the R3 card of validation/results/source_cards/",
+ "variable": "population",
+ "rule": {
+  "name": "shape-1",
+  "window": "from_first",
+  "checks": [
+   {
+    "panel": "population",
+    "official": "population",
+    "tolerance": 0.05,
+    "kind": "relative"
+   }
+  ],
+  "shape": {
+   "level": 0.6931471805599453,
+   "tau": 0.02,
+   "kappa": 4.0,
+   "jump_min": 0.03,
+   "max_step": 0.13976194237515863,
+   "max_steps": 1,
+   "max_blips": 1,
+   "min_periods": 6,
+   "comove_periods": 8,
+   "comove_cv": 0.5,
+   "rho_min": 0.3
+  }
+ },
+ "rule_hash": "086d404971b3b9393871d4633bf67d19161f60f2b4db92eb6e34a5682b45dd84",
+ "split": "held_out_2 (spent at 3.33.1)",
+ "n_ids": 217,
+ "false_alarms": 8,
+ "n_damaged": 5305,
+ "misses": 129,
+ "false_alarm_ucb": 0.07846917371835192,
+ "miss_ucb": 0.677555142892786,
+ "delta": 0.01,
+ "method": "clopper-pearson",
+ "false_alarm_ids": [
+  "ALB",
+  "CUW",
+  "MDA",
+  "MNE",
+  "POL",
+  "QAT",
+  "SMR",
+  "TTO"
+ ],
+ "miss_by_cell": {
+  "rekey": {
+   "n": 215,
+   "misses": 129
+  },
+  "shuffle": {
+   "n": 2170,
+   "misses": 0
+  },
+  "merge_10": {
+   "n": 110,
+   "misses": 0
+  },
+  "merge_20": {
+   "n": 210,
+   "misses": 0
+  },
+  "split_10": {
+   "n": 440,
+   "misses": 0
+  },
+  "split_20": {
+   "n": 860,
+   "misses": 0
+  },
+  "partial_first_10": {
+   "n": 220,
+   "misses": 0
+  },
+  "partial_first_20": {
+   "n": 430,
+   "misses": 0
+  },
+  "late_window_10": {
+   "n": 220,
+   "misses": 0
+  },
+  "late_window_20": {
+   "n": 430,
+   "misses": 0
+  }
+ },
+ "data": {},
+ "measured_from": {
+  "experiment": "E1",
+  "plan": "validation/results/experiments/e1"
+ },
+ "notes": ""
+}

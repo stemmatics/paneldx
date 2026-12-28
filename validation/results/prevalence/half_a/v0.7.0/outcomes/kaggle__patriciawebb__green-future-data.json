@@ -1,0 +1,37 @@
+{
+ "id": "kaggle__patriciawebb__green-future-data",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 100,
+  "periods": 6,
+  "median_periods_per_entity": 6.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "no_within_entity_continuity",
+  "verdict": "INCONCLUSIVE - no column in this panel keeps its shape within an entity: all 3 move as freely inside one as across the whole panel, so no key can be checked from continuity here. That is a fact about the data, not about this key",
+  "measurement": "complete",
+  "n_entities": 100,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 3,
+  "evidence_frac": 0.0,
+  "discontinuous_share": 0.69,
+  "row_index_columns": [
+   "EnergyID"
+  ],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.4
+}

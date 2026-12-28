@@ -1,0 +1,6 @@
+{
+ "id": "datagouv__primes-exceptionnelles-du-secteur-prive-par-an-par-departement-x-secteur-na17",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "columns_missing"
+}

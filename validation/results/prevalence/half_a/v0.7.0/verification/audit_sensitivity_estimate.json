@@ -1,0 +1,61 @@
+{
+ "eligible_with_verdict": 206,
+ "weights": {
+  "fail": 0.4174757281553398,
+  "warn": 0.06310679611650485,
+  "pass": 0.2912621359223301,
+  "inconclusive": 0.22815533980582525
+ },
+ "per_stratum": {
+  "pass": {
+   "broken": 1,
+   "not_broken": 38,
+   "cannot_tell": 21
+  },
+  "fail": {
+   "broken": 2,
+   "not_broken": 29,
+   "cannot_tell": 29
+  },
+  "inconclusive": {
+   "broken": 4,
+   "not_broken": 28,
+   "cannot_tell": 8
+  },
+  "warn": {
+   "broken": 0,
+   "not_broken": 6,
+   "cannot_tell": 7
+  }
+ },
+ "raw_fail_rate": {
+  "value": 0.4174757281553398,
+  "wilson95": [
+   0.35224643197356736,
+   0.4857264825245478
+  ]
+ },
+ "corrected": 0.06292159531667832,
+ "corrected_interval95": [
+  0.020913542015400067,
+  0.11312475043084069
+ ],
+ "cannot_tell_as_broken": 0.4249190938511327,
+ "cannot_tell_as_not_broken": 0.04158576051779935,
+ "ppv_fail": {
+  "broken": 2,
+  "judged": 31,
+  "wilson95": [
+   0.01787478336061983,
+   0.2071863688721744
+  ]
+ },
+ "miss_rate_pass": {
+  "broken": 1,
+  "judged": 39,
+  "wilson95": [
+   0.004540703050750619,
+   0.13180990297042533
+  ]
+ }
+}

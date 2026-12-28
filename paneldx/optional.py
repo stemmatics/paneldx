@@ -18,9 +18,8 @@ from types import ModuleType
 # extra name -> the modules it provides, and why paneldx needs them.
 EXTRAS: dict[str, dict[str, str]] = {
     "ml": {
-        "sklearn": "reserved for the non-linear target reconstruction and the "
-        "entity-grouped and forward-time splitters planned for 0.7.0; no 0.6.0 "
-        "check uses it",
+        "sklearn": "the non-linear target reconstruction (`nonlinear_leakage`, "
+        "`audit(nonlinear=True)`, `paneldx audit --nonlinear`)",
     },
     "excel": {"openpyxl": "reading .xlsx panels from the CLI"},
     "parquet": {"pyarrow": "reading Parquet and Feather panels from the CLI"},

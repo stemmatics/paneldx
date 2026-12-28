@@ -1,0 +1,47 @@
+{
+ "id": "kaggle__imoore__us-covid19-dataset-live-hourlydaily-updates",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 1932,
+  "periods": 844,
+  "median_periods_per_entity": 780.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0015527950310559005
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 22.3% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 1932,
+  "coverage": 1.0,
+  "duplicate_rate": 0.2233168524013156,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "geography",
+   "matched": {
+    "county_fips": "fips"
+   },
+   "confident": true
+  }
+ ],
+ "pack_arm": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "pack_before": ""
+ },
+ "seconds": 35.5
+}

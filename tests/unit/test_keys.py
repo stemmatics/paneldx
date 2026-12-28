@@ -4,7 +4,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from paneldx import KeyValidationPolicy, discover_keys, entity_key, validate_key
+from paneldx import DEFAULT_KEY_POLICY, KeyValidationPolicy, discover_keys, entity_key, validate_key
+from paneldx.keys import (
+    MINIMUM_KEY_COVERAGE,
+    _coarser_keys,
+    _leaned_on,
+    _screen,
+    _too_small_to_search,
+)
 
 
 def make_panel(n_entities=300, n_periods=4, seed=0):
@@ -126,3 +133,73 @@ def test_control_parameters_are_validated():
         discover_keys(df, "period", max_columns=0)
     with pytest.raises(ValueError, match="top_k"):
         discover_keys(df, "period", top_k=0)
+
+
+# --- discovery v2 (validation/results/experiments/discovery/plan_v2.md) -------
+
+
+def _with_recurring_measurements(seed=0):
+    """Two measurements unique to each row, except that for 30 entities they
+    repeat exactly from one period to the next, as a meter's monthly peak and
+    minimum sometimes do. Together they look like a key on 6% of the rows."""
+    df = make_panel(n_entities=120, n_periods=8, seed=seed)
+    rng = np.random.default_rng(seed)
+    df["m1"] = rng.permutation(len(df)) + 0.5
+    df["m2"] = rng.permutation(len(df)) + 0.25
+    for uid in range(30):
+        first = df.index[(df["uid"] == uid) & (df["period"] == 0)][0]
+        second = df.index[(df["uid"] == uid) & (df["period"] == 1)][0]
+        df.loc[second, ["m1", "m2"]] = df.loc[first, ["m1", "m2"]].to_numpy()
+    return df
+
+
+def test_a_measurement_pair_placing_few_rows_never_outranks_the_key():
+    df = _with_recurring_measurements()
+    entities, coverage = _screen(df, ("m1", "m2"), "period", DEFAULT_KEY_POLICY)
+    # Enough entities to have been a candidate before the coverage screen.
+    assert entities >= DEFAULT_KEY_POLICY.minimum_entities
+    assert coverage < MINIMUM_KEY_COVERAGE
+
+    found = discover_keys(df, "period", max_columns=2, top_k=50)
+
+    assert found[0].key == ("uid",)
+    assert all(set(r.key) != {"m1", "m2"} for r in found)
+    assert all(r.coverage >= MINIMUM_KEY_COVERAGE for r in found)
+
+
+def _with_a_refinement(seed=0):
+    """`segment` cuts every uid's history in two at period 4, under shuffled labels."""
+    df = make_panel(n_entities=120, n_periods=8, seed=seed)
+    perm = np.random.default_rng(seed + 1).permutation(120)
+    late = df["period"] >= 4
+    df["segment"] = np.where(late, perm[df["uid"]] + 1000, perm[(df["uid"] * 7) % 120] + 5000)
+    return df
+
+
+def test_a_candidate_does_not_lean_on_a_coarser_key():
+    """`uid` is constant within every segment because segments cut uid, not
+    because a segment follows one entity; it is withheld from their evidence."""
+    df = _with_a_refinement()
+    singles = _coarser_keys(df, "period", DEFAULT_KEY_POLICY)
+    assert {"uid", "segment"} <= set(singles)
+    assert _leaned_on(df, ("segment",), "period", singles, set(), DEFAULT_KEY_POLICY) == ["uid"]
+    # Not the other way round: segment changes within a uid.
+    assert _leaned_on(df, ("uid",), "period", singles, set(), DEFAULT_KEY_POLICY) == []
+
+    found = {r.key: r for r in discover_keys(df, "period", top_k=50)}
+    segment = found[("segment",)]
+    assert "uid" not in segment.supporting_cols
+    assert "uid" not in {item.column for item in segment.evidence_detail}
+    assert next(iter(found)) == ("uid",)
+
+
+def test_a_declared_column_is_never_withheld():
+    df = _with_a_refinement()
+    singles = _coarser_keys(df, "period", DEFAULT_KEY_POLICY)
+    assert _leaned_on(df, ("segment",), "period", singles, {"uid"}, DEFAULT_KEY_POLICY) == []
+
+
+def test_a_panel_too_small_to_search_names_its_closest_key():
+    closest = _too_small_to_search(make_panel(n_entities=10, n_periods=20), "period", max_columns=2)
+    assert closest == (("uid",), 10)
+    assert _too_small_to_search(make_panel(), "period", max_columns=2) is None

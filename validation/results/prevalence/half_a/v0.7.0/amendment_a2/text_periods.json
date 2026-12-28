@@ -1,0 +1,108 @@
+{
+ "eligible": 207,
+ "time_columns": {
+  "text, alphabetical differs from time order": 17,
+  "text, alphabetical is time order": 47,
+  "text, no time order found": 3,
+  "typed": 140
+ },
+ "misordered": [
+  {
+   "id": "kaggle__aparnashastry__building-permit-applications-data",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "kaggle__apoorvaappz__global-super-store-dataset",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "kaggle__etsc9287__2020-general-election-polls",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "kaggle__imdevskp__covid19-corona-virus-india-dataset",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "kaggle__kaggle__us-consumer-finance-complaints",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "kaggle__mattop__daily-solar-power-generation",
+   "verdict": "pass",
+   "reason": "supported"
+  },
+  {
+   "id": "kaggle__missionjee__car-sales-report",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "ons__index-private-housing-rental-prices",
+   "verdict": "pass",
+   "reason": "supported"
+  },
+  {
+   "id": "ons__output-in-the-construction-industry",
+   "verdict": "pass",
+   "reason": "supported"
+  },
+  {
+   "id": "ons__retail-sales-index-all-businesses",
+   "verdict": "pass",
+   "reason": "supported"
+  },
+  {
+   "id": "ons__retail-sales-index-large-and-small-businesses",
+   "verdict": "pass",
+   "reason": "supported"
+  },
+  {
+   "id": "openml__46894",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "rdatasets__agridat__usgs.herbicides",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "socrata__data.novascotia.ca__3rmt-ggpk",
+   "verdict": "inconclusive",
+   "reason": "insufficient_evidence"
+  },
+  {
+   "id": "socrata__data.ny.gov__iisn-hnyv",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "socrata__opendata.howardcountymd.gov__v5ne-5agr",
+   "verdict": "fail",
+   "reason": "duplicate_entity_period"
+  },
+  {
+   "id": "uci__312",
+   "verdict": "warn",
+   "reason": "weak_support"
+  }
+ ],
+ "misordered_by_verdict": {
+  "fail": 10,
+  "pass": 5,
+  "inconclusive": 1,
+  "warn": 1
+ },
+ "misordered_by_reason": {
+  "duplicate_entity_period": 10,
+  "supported": 5,
+  "insufficient_evidence": 1,
+  "weak_support": 1
+ }
+}

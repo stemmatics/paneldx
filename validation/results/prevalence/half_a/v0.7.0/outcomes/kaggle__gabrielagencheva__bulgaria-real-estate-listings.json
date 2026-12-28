@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__gabrielagencheva__bulgaria-real-estate-listings",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

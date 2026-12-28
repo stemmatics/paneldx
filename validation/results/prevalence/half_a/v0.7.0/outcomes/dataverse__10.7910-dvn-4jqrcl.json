@@ -1,0 +1,35 @@
+{
+ "id": "dataverse__10.7910-dvn-4jqrcl",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 162,
+  "periods": 69,
+  "median_periods_per_entity": 57.5,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - only 1 column(s) could be tested, too few to decide; this is not evidence against the key",
+  "measurement": "complete",
+  "n_entities": 162,
+  "coverage": 1.0,
+  "duplicate_rate": 0.002276867030965392,
+  "n_usable_cols": 1,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.0,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.8
+}

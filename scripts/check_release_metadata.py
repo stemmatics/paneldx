@@ -10,7 +10,8 @@ nor Zenodo will let it be corrected afterwards.
 
 Without --tag this checks that the five agree with each other, which is what a
 pull request can verify. With --tag it also checks they match the tag being
-cut, which is what the release workflow verifies.
+cut, and that the changelog entry is dated and CITATION.cff's date-released
+agrees with it, which is what the release workflow verifies.
 """
 
 from __future__ import annotations
@@ -59,7 +60,36 @@ def concept_doi_problems(readme: Path = README, citation: Path = CITATION) -> li
     return problems
 
 
-def check(tag: str | None = None) -> list[str]:
+def changelog_date(version: str, path: Path = CHANGELOG) -> str | None:
+    match = re.search(rf"^## \[{re.escape(version)}\] - (.+)$", path.read_text(), re.M)
+    return match.group(1).strip() if match else None
+
+
+def citation_date(path: Path = CITATION) -> str | None:
+    match = re.search(r"^date-released:\s*[\"']?(\S+?)[\"']?\s*$", path.read_text(), re.M)
+    return match.group(1) if match else None
+
+
+def release_date_problems(
+    version: str, changelog: Path = CHANGELOG, citation: Path = CITATION
+) -> list[str]:
+    """The release's date, which the changelog leaves as TBD until release day.
+
+    Only a tag is checked for it: the date is set in the release-day commit, and
+    until then CITATION.cff still carries the previous release's date.
+    """
+    dated = changelog_date(version, changelog)
+    if dated is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", dated):
+        return [
+            f"CHANGELOG's {version} entry has no release date ({dated!r}); set it on release day"
+        ]
+    cited = citation_date(citation)
+    if cited != dated:
+        return [f"CITATION.cff date-released is {cited}, but CHANGELOG dates {version} {dated}"]
+    return []
+
+
+def check(tag: str | None = None, *, dated: bool = True) -> list[str]:
     version = paneldx.__version__
     problems = []
 
@@ -80,6 +110,8 @@ def check(tag: str | None = None) -> list[str]:
 
     if tag is not None and tag != f"v{version}":
         problems.append(f"the tag is {tag}, but the package is {version}")
+    if tag is not None and dated:
+        problems.extend(release_date_problems(version))
     return problems
 
 

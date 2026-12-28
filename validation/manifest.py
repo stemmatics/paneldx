@@ -20,6 +20,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "validation" / "manifests" / "datasets.json"
+# Candidates of the prevalence study (validation/prevalence/). None of them may
+# enter this manifest, so no fetcher, profile or harness can reach them.
+PREVALENCE_EXCLUSION = ROOT / "validation" / "prevalence" / "llm_training_exclusion.json"
 
 # Fields every dataset must carry, whatever its access level.
 REQUIRED_FIELDS = (
@@ -38,17 +41,34 @@ REQUIRED_FIELDS = (
 PUBLIC_ONLY_FIELDS = ("file", "sha256", "source_url", "bytes", "shape")
 
 ALLOWED_ROLES = frozenset(
-    {"development", "calibration", "held_out", "held_out_2", "external", "case_study"}
+    {
+        "development",
+        "calibration",
+        "held_out",
+        "held_out_2",
+        "held_out_3",
+        "external",
+        "case_study",
+    }
 )
 # Fetched when no role is asked for. held_out is not here, and adding it needs
 # --include-held-out as well.
 DEFAULT_FETCH_ROLES = ("development", "calibration")
-GATED_ROLES = frozenset({"held_out", "held_out_2"})
+GATED_ROLES = frozenset({"held_out", "held_out_2", "held_out_3"})
 # The locked final test's panels (protocol 3.33.0). Built from recorded raw
 # files by scripts/prepare_heldout2.py, never fetched: the fetcher refuses them
 # whatever flags it is given, and only validation/harness/locked_final.py with
 # --open-held-out-2 runs anything on them.
 HELD_OUT_2_ROLES = frozenset({"held_out_2"})
+# The 0.7.0 locked test's panels (protocol 3.34.0), registered before any 0.7
+# code ran. No runner exists yet, so everything refuses them: the fetcher, every
+# benchmark profile, the 0.6.0 locked runner, the real-source harness and any
+# LLM training-data generator. The 0.7.0 locked runner will be the only opener.
+HELD_OUT_3_ROLES = frozenset({"held_out_3"})
+# Every split that only its own locked runner opens.
+LOCKED_ROLES = HELD_OUT_2_ROLES | HELD_OUT_3_ROLES
+# What every held_out_3 entry must state it is excluded from.
+HELD_OUT_3_EXCLUSIONS = ("llm_training", "prevalence_study")
 # External panels are registered for the cross-domain evaluation and not run
 # until the 0.7 freeze. Fetching one is allowed, so its checksum can be
 # verified, but it has to be asked for by name.
@@ -257,7 +277,21 @@ def _check_dataset(dataset: Any, index: int) -> list[str]:
         )
     if "license" in dataset:
         problems.extend(_check_license(dataset["license"], access, where))
+    problems.extend(_check_held_out_3(dataset, where))
     return problems
+
+
+def _check_held_out_3(dataset: dict, where: str) -> list[str]:
+    """A held_out_3 panel says, in its own entry, what it may never feed."""
+    if dataset.get("role") not in HELD_OUT_3_ROLES:
+        return []
+    excluded = dataset.get("excluded_from")
+    missing = [
+        x for x in HELD_OUT_3_EXCLUSIONS if not isinstance(excluded, list) or x not in excluded
+    ]
+    if missing:
+        return [f"{where}: a held_out_3 panel must list {', '.join(missing)} in excluded_from"]
+    return []
 
 
 def _check_shape(shape: Any, where: str) -> list[str]:
@@ -429,7 +463,34 @@ def check_manifest(manifest: Any) -> list[str]:
     problems.extend(f"duplicate dataset id: {i}" for i, n in ids.items() if n > 1)
     problems.extend(f"duplicate file: {name}" for name, n in files.items() if n > 1)
     problems.extend(_split_conflicts(families))
+    problems.extend(prevalence_conflicts(datasets))
     return problems
+
+
+def prevalence_conflicts(datasets: list, registry: Path = PREVALENCE_EXCLUSION) -> list[str]:
+    """Manifest entries that are prevalence-study candidates, by id, family or sha256.
+
+    The prevalence registry is preregistered and must stay untouched until its
+    run after the 0.7.0 freeze. Every fetcher, profile and harness here selects
+    from this manifest, so refusing such an entry here keeps all of them away.
+    """
+    if not registry.exists():
+        return []
+    entries = json.loads(registry.read_text()).get("datasets", [])
+    ids = {entry["id"] for entry in entries}
+    families = {entry["family_id"] for entry in entries}
+    digests = {f["sha256"] for entry in entries for f in entry.get("files", []) if "sha256" in f}
+    return [
+        f"{dataset.get('id')}: registered for the prevalence study ({registry.name}); "
+        "it may not be fetched, benchmarked or tuned on before that study runs"
+        for dataset in datasets
+        if isinstance(dataset, dict)
+        and (
+            dataset.get("id") in ids
+            or dataset.get("family_id") in families
+            or dataset.get("sha256") in digests
+        )
+    ]
 
 
 def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
@@ -454,6 +515,31 @@ def load_manifest(path: Path = MANIFEST) -> dict[str, Any]:
     return checked
 
 
+def locked_digests(manifest: dict[str, Any], roles: frozenset[str]) -> frozenset[str]:
+    """The SHA-256 of every prepared panel, raw input and second-source file
+    registered for a locked role: what a loader must refuse whatever it is called."""
+    digests: set[str] = set()
+    for dataset in manifest["datasets"]:
+        if dataset.get("role") not in roles:
+            continue
+        if isinstance(dataset.get("sha256"), str):
+            digests.add(dataset["sha256"])
+        for item in [*dataset.get("raw_inputs", []), *dataset.get("second_source_inputs", [])]:
+            if isinstance(item, dict) and isinstance(item.get("sha256"), str):
+                digests.add(item["sha256"])
+    return frozenset(digests)
+
+
+_HELD_OUT_3_DIGESTS: dict[Path, frozenset[str]] = {}
+
+
+def held_out_3_digests(path: Path = MANIFEST) -> frozenset[str]:
+    """`locked_digests` for held_out_3 from the manifest on disk, read once."""
+    if path not in _HELD_OUT_3_DIGESTS:
+        _HELD_OUT_3_DIGESTS[path] = locked_digests(load_manifest(path), HELD_OUT_3_ROLES)
+    return _HELD_OUT_3_DIGESTS[path]
+
+
 def _by_ids(datasets: list[dict[str, Any]], ids: list[str]) -> list[dict[str, Any]]:
     known = {dataset["id"] for dataset in datasets}
     unknown = sorted(set(ids) - known)
@@ -475,7 +561,14 @@ def _check_gate(
             "        They are prepared by scripts/prepare_heldout2.py from recorded raw files,\n"
             "        never fetched, and run once by validation/harness/locked_final.py."
         )
-    gated = sorted(d["id"] for d in chosen if d["role"] in GATED_ROLES - HELD_OUT_2_ROLES)
+    locked = sorted(d["id"] for d in chosen if d["role"] in HELD_OUT_3_ROLES)
+    if locked:
+        raise ManifestError(
+            f"refusing to touch the 0.7.0 locked test's panels (held_out_3): {', '.join(locked)}\n"
+            "        They are prepared by scripts/prepare_heldout3.py from recorded raw files,\n"
+            "        never fetched, and opened once by the 0.7.0 locked runner (protocol 3.34.0)."
+        )
+    gated = sorted(d["id"] for d in chosen if d["role"] in GATED_ROLES - LOCKED_ROLES)
     if gated and not include_held_out:
         raise ManifestError(
             f"refusing to touch held-out data without --include-held-out: {', '.join(gated)}\n"

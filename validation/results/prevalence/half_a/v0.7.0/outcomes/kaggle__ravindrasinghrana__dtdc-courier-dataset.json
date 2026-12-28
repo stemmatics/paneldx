@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__ravindrasinghrana__dtdc-courier-dataset",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 1000,
+  "periods": 30,
+  "median_periods_per_entity": 24.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.999
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 60.9% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 1000,
+  "coverage": 1.0,
+  "duplicate_rate": 0.6088674817833766,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "fail",
+  "verdict": "Target is nearly deterministic under linear reconstruction.",
+  "r2": 1.0,
+  "n_features": 10,
+  "top_contributors": [
+   "Total Amount",
+   "VAS Charges",
+   "Volumetric Wt",
+   "Chargeable Wt",
+   "Receiver Pincode"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is nearly deterministic under non-linear reconstruction (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target). Check how the leading contributors were made.",
+  "r2": 0.9992311761794284,
+  "n_features": 10,
+  "top_contributors": [
+   "Total Amount",
+   "VAS Charges",
+   "Volumetric Wt",
+   "Actual Wt",
+   "Receiver Pincode"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 9.0
+}

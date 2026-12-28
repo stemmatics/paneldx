@@ -1,0 +1,529 @@
+{
+ "date": "2026-11-29",
+ "study": "natural experiments (Paper 1, paneldx 0.7.0, LLM-free)",
+ "status": "PREREGISTRATION. Committed before paneldx, any harness or validation/harness/natural.py was run on any registered panel, and before any value of any registered ID was looked at. Nothing in this file changes after the run starts.",
+ "question": "Does paneldx 0.7.0 (Stage 1 alone, Stage 1 with its domain pack, and the Stage 2 anchor) catch ID breaks that happened in the world, in public panels that kept one code across a documented change, without flagging documented non-changes? This answers the reviewer question 'show paneldx catching a real broken ID, not one you planted'.",
+ "method_frozen_at": {
+  "paneldx": "TO BE FROZEN AT 0.7.0. The run happens after the 0.7.0 method freeze and uses paneldx/ exactly as released at 0.7.0. Before the run, the maintainer commits validation/natural/freeze.json naming (a) the 0.7.0 release commit, (b) natural.code_sha256() at that commit, (c) the domain-pack binding (which paneldx.packs.validate_key_kwargs names exist and what they return for the four names in natural.DOMAIN_PACKS), or that no pack module exists, (d) whether 0.7.0 relabels split pairs (see limitations). That file is the only addition allowed before the run; this plan is not edited.",
+  "harness_commit": "the commit that adds this plan; natural.py, prepare_natural.py, make_natural_kernels.py and cases.json as of this commit. A later change to them before the run is a dated, published amendment and must not depend on any panel value.",
+  "registry": {
+   "file": "validation/natural/cases.json",
+   "sha256": "9ac421a9fa7f3c692829b4582b1f3d2846b8a6be5fc80cbedb63b5cc95931314",
+   "committed_in": "8c2e91d"
+  },
+  "plan_sha256": "668138d704c17d990335e843cc43f5db00d4d1357c7cf526b2299ebbbd7692fc",
+  "plan_sha256_note": "sha256 of the ordered unit list printed by `python -m validation.harness.natural --plan-only` (26 units); every shard records it and the merge refuses a mismatch",
+  "code_sha256_note": "natural.code_sha256() covers paneldx/, validation/harness/, validation/manifest.py, scripts/ and cases.json; recorded in freeze.json (paneldx/ changes before 0.7.0); every shard reports it and the merge refuses shards from different code",
+  "separation_from_method_development": "The registry names real breaks and their dates. It must not be used to develop or tune 0.7.0: no case, control or panel here may be run, inspected or used to choose a threshold before the freeze. A 0.7.0 change motivated by single-break detection is justified on development data and stated in freeze.json."
+ },
+ "registry_summary": {
+  "panels": {
+   "cow_nmc": {
+    "title": "Correlates of War National Material Capabilities v6.0 (abridged), 1946-2016",
+    "key": "ccode",
+    "time": "year",
+    "shape": {
+     "ids": 202,
+     "period_range": [
+      1946,
+      2016
+     ],
+     "periods": 71,
+     "rows": 10518
+    },
+    "sha256": "6ca3c151a1855edb468fb7942f02357482b67f340d607beb757349d0c83499a6",
+    "licence": "COW data are freely available for research with citation (Singer, Bremer and Stuckey 1972; Greig and Enterline 2021); not redistributed here"
+   },
+   "qcew_county": {
+    "title": "BLS QCEW annual averages, county total covered (aggregation level 70), 1990-2025",
+    "key": "area_fips",
+    "time": "year",
+    "shape": {
+     "ids": 3240,
+     "period_range": [
+      1990,
+      2025
+     ],
+     "periods": 36,
+     "rows": 115975
+    },
+    "sha256": "423fb6046040ca46ab585e01c607ad6f6630ead300f14f616d8651541fae9ce3",
+    "licence": "US federal government work (public domain)"
+   },
+   "finra_monthly": {
+    "title": "FINRA Reg SHO daily short-sale volume, consolidated NMS (CNMSshvol), first published trading day of each month, 2018-08 to 2026-11",
+    "key": "symbol",
+    "time": "month",
+    "shape": {
+     "ids": 23327,
+     "period_range": [
+      201808,
+      202611
+     ],
+     "periods": 100,
+     "rows": 967969
+    },
+    "sha256": "e7f4624b0bdbee9a21b7853008cc6af924003f1a28859abfba57f3558459ca2d",
+    "licence": "FINRA website terms of use (public posting, research use; not redistributed here)"
+   },
+   "asa_airports": {
+    "title": "ASA Data Expo 2009 copy of BTS Airline On-Time Performance, 1993-2000, origin airport x month",
+    "key": "origin",
+    "time": "month",
+    "shape": {
+     "ids": 235,
+     "period_range": [
+      199301,
+      200012
+     ],
+     "periods": 96,
+     "rows": 19594
+    },
+    "sha256": "6f6ca29d85b7a0191a567da7007ec32a8a44cc72f383ef8e485de60af6c66af9",
+    "licence": "CC0 1.0"
+   }
+  },
+  "primary_cases": 23,
+  "primary_by_kind": {
+   "county_fips": 9,
+   "register_code_reuse": 2,
+   "territorial": 10,
+   "ticker_recycle": 2
+  },
+  "primary_by_panel": {
+   "cow_nmc": 10,
+   "qcew_county": 9,
+   "finra_monthly": 2,
+   "asa_airports": 2
+  },
+  "secondary_recode_entries": 7,
+  "controls": 18,
+  "controls_by_kind": {
+   "gap": 1,
+   "recode_group": 1,
+   "rename": 6,
+   "shock": 10
+  },
+  "expected_label_per_entry": {
+   "cow-365-ussr-1991": "split",
+   "cow-345-yugoslavia-1992-2008": "split",
+   "cow-530-ethiopia-1993": "split",
+   "cow-625-sudan-2011": "split",
+   "cow-770-pakistan-1971": "split",
+   "cow-816-vietnam-1975": "merge",
+   "cow-820-malaysia-1963-1965": "merge_and_split",
+   "cow-651-egypt-uar-1958-1961": "merge_and_split",
+   "cow-510-tanzania-1964": "merge",
+   "cow-471-cameroon-1961": "merge",
+   "cow-260-255-germany-1990": "recode",
+   "cow-678-679-yemen-1990": "recode",
+   "cow-315-czechoslovakia-1993": "recode",
+   "qcew-08013-boulder-2001": "split",
+   "qcew-08001-adams-2001": "split",
+   "qcew-51005-alleghany-2001": "merge",
+   "qcew-51083-halifax-1995": "merge",
+   "qcew-51019-bedford-2013": "merge",
+   "qcew-02290-yukon-koyukuk-1990": "split",
+   "qcew-02195-petersburg-2013": "merge_and_split",
+   "qcew-02198-pow-hyder-2013": "merge",
+   "qcew-72054-florida-pr-1998": "merge",
+   "qcew-shannon-oglala-lakota-2015": "recode",
+   "qcew-wade-hampton-kusilvak-2015": "recode",
+   "qcew-valdez-cordova-2019": "recode",
+   "qcew-skagway-hoonah-angoon-2007": "recode",
+   "finra-S-sprint-sentinelone": "recycle",
+   "finra-META-roundhill-meta": "recycle",
+   "asa-DEN-stapleton-dia-1995": "recycle",
+   "asa-AUS-mueller-bergstrom-1999": "recycle",
+   "cow-690-kuwait-1990": "control:shock",
+   "cow-517-rwanda-1994": "control:shock",
+   "cow-811-cambodia-1975": "control:shock",
+   "cow-652-syria-gap-1958-1961": "control:gap",
+   "cow-490-zaire-drc-1997": "control:rename",
+   "cow-775-burma-myanmar-1989": "control:rename",
+   "qcew-22071-orleans-katrina-2005": "control:shock",
+   "qcew-22087-st-bernard-katrina-2005": "control:shock",
+   "qcew-22059-lasalle-parish-2011": "control:rename",
+   "qcew-connecticut-planning-regions-2024": "control:recode_group",
+   "finra-AAPL-split-2020": "control:shock",
+   "finra-TSLA-splits-2020-2022": "control:shock",
+   "finra-NVDA-splits-2021-2024": "control:shock",
+   "finra-AMZN-split-2022": "control:shock",
+   "finra-GOOGL-GOOG-split-2022": "control:shock",
+   "finra-SQ-square-block-2021": "control:rename",
+   "finra-FB-facebook-meta-name-2021": "control:rename",
+   "asa-DCA-reagan-1998": "control:rename"
+  }
+ },
+ "bundle": {
+  "builder": "python -m scripts.prepare_natural --raw tests/validation/data/natural_raw --out tests/validation/data/natural_bundle",
+  "bundle_json_sha256": "80b6ce24261ecf94bedc2b3edd4a84965c9a25a38e49ced08b01c00dfcb12036",
+  "files_sha256": {
+   "asa_airports.csv": "6f6ca29d85b7a0191a567da7007ec32a8a44cc72f383ef8e485de60af6c66af9",
+   "cow_nmc.csv": "6ca3c151a1855edb468fb7942f02357482b67f340d607beb757349d0c83499a6",
+   "finra_monthly.csv": "e7f4624b0bdbee9a21b7853008cc6af924003f1a28859abfba57f3558459ca2d",
+   "qcew_county.csv": "423fb6046040ca46ab585e01c607ad6f6630ead300f14f616d8651541fae9ce3"
+  },
+  "determinism": "built twice from the same raw files (natural_bundle and natural_bundle_rebuild): all four panels byte-identical",
+  "verification": "natural.py re-hashes every bundle file against bundle.json and every panel against cases.json before any unit runs, and refuses on a mismatch",
+  "living_sources": "The FINRA CDN and the BLS QCEW files can be revised or withdrawn; the run uses the bundle hashed here, uploaded as a private Kaggle dataset, never a fresh download. A rebuilt bundle that hashes differently is not this study's data."
+ },
+ "stage1": {
+  "call": "paneldx.validate_key(frame, key, time) on each panel's documented key, defaults otherwise (n_shuffles 3, random_state 0); the frame is the prepared panel read with the key as text",
+  "runs": {
+   "shipped|none": "KeyValidationPolicy() as shipped, no domain pack: THE PRIMARY RUN",
+   "shipped|domain": "the same with the panel's domain pack (natural.pack_kwargs: paneldx.packs.validate_key_kwargs(DOMAIN_PACKS[panel]) passed to validate_key; a 'policy' entry replaces the policy). Recorded as skipped when 0.7.0 ships no pack for that name.",
+   "unsampled|none and unsampled|domain": "finra_monthly only (the one panel above the 200,000-cell sampling budget, from its registered counts): sampling switched off, so every registered ticker is measured. Secondary."
+  },
+  "per_id_record": "stranger probability (contamination fit), split pairs naming the ID (mapped back to IDs and periods), the pair `paneldx review` would show (review_candidates + pairs_to_review, n 20, as the CLI does) and the report's status, reason, verification outcome, contamination share and sample",
+  "tiers": {
+   "named": "the ID's stranger probability is at least 0.5 (flagged by the contamination fit), or the ID is leaver or arriver in a split pair whose step (t, next period) lies within one period of a documented change of that entry",
+   "caught": "named, and the key's status is fail, or warn with a reason in paneldx.verify.DAMAGE_REASONS (partial_discontinuity, reviewed_pair_mismatch, entity_split_suspected): a fail or damage warning naming the right ID",
+   "queued_at_change": "the ID is among the 20 entities `paneldx review` offers and the pair it would show lies within one period of a documented change (weaker: a question, not a warning)",
+   "window": "a change's window is [last_before, first_after] from cases.json, widened by one period either side (natural.WINDOW_SLACK)",
+   "entry_rule": "an entry is named / caught / queued when any of its IDs is"
+  },
+  "other_flags": "flagged IDs that are neither cases nor controls; listed per panel, never counted as detections or false alarms; looked up in documentation after the run and labelled, marked exploratory"
+ },
+ "stage2": {
+  "lookup": "the registered official records (criteria section 7): 'not one entity' for an ID with a registered primary change strictly inside its span (first period <= last_before and first_after <= last period); 'one entity' otherwise. Secondary recodes and controls answer 'one entity'. Reads only each ID's first and last period, never a value.",
+  "draw_and_score": "paneldx.anchor.draw_anchor on the panel's anchor population (IDs with two or more rows; drawn from a two-rows-per-ID frame, which has the same population) and Anchor.with_answers(...).score(), as shipped. population() and robust_fail_threshold() are cached per frame / per argument inside natural.run_designs (pure functions; tests/unit/test_natural.py checks designs and verdicts are identical with and without the cache).",
+  "arms": {
+   "none": "no scores: a uniform sample",
+   "paneldx": "suspicion_from(validate_key report): the scores the CLI passes; draw_anchor falls back to uniform where targeted lookups cannot reach a fail"
+  },
+  "budgets": [
+   10,
+   30,
+   100
+  ],
+  "stated_source_error": {
+   "0.05": "paneldx's shipped default: PRIMARY",
+   "0.01": "secondary: the record is the issuers' own dated change lists, whose false alarms come only from registration errors"
+  },
+  "rules": {
+   "robust": "independent_errors=False, the shipped default: PRIMARY",
+   "independent": "independent_errors=True; reported, not gated"
+  },
+  "designs": 1000,
+  "seeds": "design k of (panel, budget, source error) uses seed 10,000,000 (1 + panel index) + 100,000 (1 + budget index) + 10,000 (1 + error index) + k, k = 0..999; the same seeds in both arms and both rules (paired). Design k = 0 is reported in full as 'the user's draw'.",
+  "alpha": 0.05,
+  "verify_share": 0.1,
+  "thresholds_from_counts": {
+   "cow_nmc": {
+    "ids_in_panel": 202,
+    "registered_primary_ids": 10,
+    "robust_all_lookups_count_needed": {
+     "0.05": 18,
+     "0.01": 6
+    },
+    "independent_needed_among_asked": {
+     "0.05": {
+      "10": 3,
+      "30": 5,
+      "100": 10
+     },
+     "0.01": {
+      "10": 2,
+      "30": 2,
+      "100": 4
+     }
+    }
+   },
+   "qcew_county": {
+    "ids_in_panel": 3240,
+    "registered_primary_ids": 9,
+    "robust_all_lookups_count_needed": {
+     "0.05": 188,
+     "0.01": 45
+    },
+    "independent_needed_among_asked": {
+     "0.05": {
+      "10": 3,
+      "30": 5,
+      "100": 10
+     },
+     "0.01": {
+      "10": 2,
+      "30": 2,
+      "100": 4
+     }
+    }
+   },
+   "finra_monthly": {
+    "ids_in_panel": 23327,
+    "registered_primary_ids": 2,
+    "robust_all_lookups_count_needed": {
+     "0.05": 1233,
+     "0.01": 265
+    },
+    "independent_needed_among_asked": {
+     "0.05": {
+      "10": 3,
+      "30": 5,
+      "100": 10
+     },
+     "0.01": {
+      "10": 2,
+      "30": 2,
+      "100": 4
+     }
+    }
+   },
+   "asa_airports": {
+    "ids_in_panel": 235,
+    "registered_primary_ids": 2,
+    "robust_all_lookups_count_needed": {
+     "0.05": 20,
+     "0.01": 7
+    },
+    "independent_needed_among_asked": {
+     "0.05": {
+      "10": 3,
+      "30": 5,
+      "100": 10
+     },
+     "0.01": {
+      "10": 2,
+      "30": 2,
+      "100": 4
+     }
+    }
+   }
+  },
+  "thresholds_note": "robust_fail_threshold(N, e, 0.05) and fail_threshold(asked, e, 0.05) on each panel's registered ID count (the anchor population is at most that, computed at run time). The robust test also fails when the uniform part's count is improbable against Binomial(N, q e), which a few answers can reach when q e N is small (see predictions.stage2_from_counts).",
+  "metrics": [
+   "fail rate with Wilson 95% interval, verified rate, mean lookups asked and 'not one entity' answers, share of designs that asked at least one registered broken ID, share drawn wholly uniform, per panel x arm x budget x source error x rule",
+   "the user's draw (k = 0) in full"
+  ],
+  "verified_is_correct_here": "every panel's registered broken share is below the 10% verify_share, so a 'verified' verdict is correct on these panels; it is reported, not counted against paneldx"
+ },
+ "false_alarms": {
+  "named_control": "a control ID named (flagged, or in a split pair at its event): a false alarm",
+  "split_pair_any": "a control ID in any split pair: reported separately (the split check never drives a verdict)",
+  "queued_control": "a control queued by review with its event pair shown: reported beside the cases' queued rate, not a false alarm by itself (review exists to ask)",
+  "anchor": "no panel has a clean key, so the anchor's false-fail rate is not measured here (it was measured in 3.32-3.33)"
+ },
+ "success_criteria": {
+  "note": "Claims Paper 1 may make from this study. Each is evaluated mechanically from outcomes.json; a claim not met is reported as not met, with the numbers.",
+  "C1_stage1_catches": {
+   "run": "shipped|none",
+   "rule": "primary_caught >= 3 entries spanning >= 2 kinds AND control_false_alarms_named <= 1",
+   "claim_if_met": "paneldx's Stage 1, as shipped, caught real documented ID breaks it was not built around, with at most one false alarm on documented non-changes"
+  },
+  "C1_pack": {
+   "run": "shipped|domain",
+   "rule": "same thresholds as C1",
+   "claim_if_met": "with its domain pack"
+  },
+  "C2_stage1_names": {
+   "run": "shipped|none",
+   "rule": "primary_named >= 5 AND control_false_alarms_named <= 1",
+   "claim_if_met": "Stage 1 names the broken IDs, whatever its panel-level verdict"
+  },
+  "C3_review_surfaces": {
+   "run": "shipped|none",
+   "rule": "primary_queued_at_change / primary > control_queued_at_event / controls, AND primary_queued_at_change >= 5",
+   "claim_if_met": "the shipped review queue puts real breaks in front of a person more often than documented non-changes"
+  },
+  "C4_anchor_fails": {
+   "rule": "on at least one panel, robust fail rate >= 0.5 at arm paneldx, source error 0.05, budget 30",
+   "claim_if_met": "the shipped anchor, answered from official records, fails a key that broke in the world"
+  },
+  "C5_anchor_fails_secondary": {
+   "rule": "C4 at source error 0.01 or budget 100 (any panel, either arm)",
+   "claim_if_met": "reported as conditional on the stated source error or budget"
+  }
+ },
+ "predictions": {
+  "basis": "from the code and the registry only, never from panel values",
+  "stage1": "C1 NOT met and C2 NOT met under the primary run unless 0.7.0 changes the per-entity score. Reason, from paneldx/evidence.py at 0.6.0: an entity's score is the mean of its standardised squared steps with the largest 10% of steps trimmed (ENTITY_SCORE 'trimmed'), so one documented break among 30-100 steps is removed before the fit sees it; the same trim protects the shock controls. Expected: 0-2 primary entries named, 0 caught; 0 controls named. Recycles with a gap (S, META) are invisible to every step-based measure (no adjacent transition crosses the gap). Split check: some secondary recodes (Shannon/Oglala Lakota, Wade Hampton/Kusilvak, possibly Valdez-Cordova, Germany 260->255) may be named as pairs; Connecticut county->region pairs may also be named (a split-pair false alarm).",
+  "review_queue": "C3 uncertain: the queue ranks by the largest raw standardised step, which favours large entities; expect USSR/Russia (365), Pakistan (770), DEN and possibly Kuwait (690, a control) and Orleans Parish (22071, a control) near the top; 2-6 primary entries queued at their change; 1-3 controls queued at their event.",
+  "stage2": "C4 NOT met (cow_nmc about 0.02, every other panel about 0.00 at e 0.05, budget 30). C5 MET on cow_nmc only: about 0.44 at e 0.01 budget 30 and about 0.79 at e 0.01 budget 100, under both rules; qcew_county, finra_monthly and asa_airports about 0.00-0.01 everywhere (2-9 broken IDs among hundreds or thousands). The paneldx arm is predicted to equal the uniform arm within noise, because the contamination fit is predicted to flag none of the broken IDs (suspicion_from then returns a uniform design) or to flag others.",
+  "stage2_from_counts": {
+   "method": "draw_anchor and Anchor.score on SYNTHETIC IDs: N labels, K of them answering 'not one entity' (N = registered ID count, K = registered primary IDs), uniform arm, 300 seeds per cell; no panel read. Values: [robust, independent] fail rate per source error and budget.",
+   "fail_rates": {
+    "cow_nmc (N 202, K 10)": {
+     "0.05": {
+      "10": [
+       0.007,
+       0.01
+      ],
+      "30": [
+       0.017,
+       0.02
+      ],
+      "100": [
+       0.0,
+       0.003
+      ]
+     },
+     "0.01": {
+      "10": [
+       0.08,
+       0.083
+      ],
+      "30": [
+       0.443,
+       0.41
+      ],
+      "100": [
+       0.787,
+       0.79
+      ]
+     }
+    },
+    "qcew_county (N 3240, K 9)": {
+     "0.05": {
+      "10": [
+       0.0,
+       0.0
+      ],
+      "30": [
+       0.0,
+       0.0
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     },
+     "0.01": {
+      "10": [
+       0.003,
+       0.003
+      ],
+      "30": [
+       0.007,
+       0.007
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "finra_monthly (N 23327, K 2)": {
+     "0.05": {
+      "10": [
+       0.0,
+       0.0
+      ],
+      "30": [
+       0.0,
+       0.0
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     },
+     "0.01": {
+      "10": [
+       0.0,
+       0.0
+      ],
+      "30": [
+       0.0,
+       0.0
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     }
+    },
+    "asa_airports (N 235, K 2)": {
+     "0.05": {
+      "10": [
+       0.0,
+       0.0
+      ],
+      "30": [
+       0.0,
+       0.0
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     },
+     "0.01": {
+      "10": [
+       0.0,
+       0.0
+      ],
+      "30": [
+       0.01,
+       0.007
+      ],
+      "100": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "per_entry": "each entry in cases.json carries its own prediction line"
+ },
+ "reporting": {
+  "rule": "The run happens once, at the 0.7.0 freeze recorded in freeze.json, in the shard count below. results.json, outcomes.json and report.md are committed as computed and published as found, every case and control in one table, caught or missed, panels never pooled with the benchmark or the held-out splits. No re-run, no new case, control, window, column, threshold, budget, seed or source error after the run starts.",
+  "infrastructure_failures": "a shard that crashes or times out is re-run with the same code, bundle and shard index (its units are deterministic); the crash is recorded. A shard is never re-run because of its results.",
+  "harness_bugs": "If a harness bug is found after the run, it is fixed and the run repeated only if the bug changed which computation was performed (not merely its outcome); the bug, the fix and the first run's numbers are all published.",
+  "post_hoc": "Anything not listed here (other_flags adjudication, per-column analyses, alternative windows) is labelled exploratory wherever it appears."
+ },
+ "runtime_and_shards": {
+  "measured_on": "SYNTHETIC frames of the registered shapes (cow 202 IDs x 71 years, 7 value columns; asa 300 x 96, 8; qcew 3,240-3,300 x 36, 5; finra 23,327 x 100 with 41% presence, 3), this machine (macOS x86_64, Python 3.12) under load from other jobs; never on a registered panel. Stage 2 timed with 20 designs per budget x rule and scaled to 1,000.",
+  "stage1_seconds_per_unit": {
+   "cow_nmc": 20,
+   "asa_airports": 25,
+   "qcew_county": 170,
+   "finra_monthly_shipped": 22,
+   "finra_monthly_unsampled": 473
+  },
+  "stage2_seconds_per_unit_estimate": {
+   "cow_nmc": 235,
+   "asa_airports": 320,
+   "qcew_county": 55,
+   "finra_monthly": 155,
+   "note": "plus one validate_key run (the Stage 1 time) in each paneldx-arm unit; cow and asa were timed before population() and the threshold were cached, so these are upper bounds"
+  },
+  "total_cpu_seconds_estimate": 5000,
+  "total_cpu_hours_estimate": 1.4,
+  "domain_units": "skipped in seconds when 0.7.0 ships no pack; otherwise about the Stage 1 time again",
+  "per_shard_on_kaggle_4_cpu": "about 20-45 minutes per shard (allowing a 1.5x slower CPU), well inside the 12 h limit; the longest unit is finra unsampled, about 8-12 minutes",
+  "memory": "under 3 GB per worker (finra_monthly: about 970,000 rows)",
+  "units": 26,
+  "shards": 4,
+  "shard_assignment": "unit index modulo 4 over the plan order (Stage 1 units, then Stage 2 units)",
+  "commands": {
+   "plan check (reads no data)": "python -m validation.harness.natural --plan-only --shards 4",
+   "bundle": "python -m scripts.prepare_natural --raw tests/validation/data/natural_raw --out tests/validation/data/natural_bundle",
+   "kaggle": "git archive --format=zip -o paneldx-code-<commit>.zip <freeze commit>; upload it and tests/validation/data/natural_bundle as private datasets (zipped uploads may arrive unpacked; the launcher searches /kaggle/input for the code tree or zip and for bundle.json at any depth); python -m scripts.make_natural_kernels --user <user> --code-dataset <user>/paneldx-code-<commit> --data-dataset <user>/paneldx-natural-bundle --shards 4 --out kaggle_kernels; kaggle kernels push -p kaggle_kernels/shard-K-of-4 for K = 1..4",
+   "per shard": "python -m validation.harness.natural --open-natural --shard K/4 --data-dir <bundle> --out /kaggle/working/natural --workers 4",
+   "merge (local)": "python -m validation.harness.natural --open-natural --merge --shards-dir <downloaded shards> --out validation/results/natural/v0.7.0"
+  }
+ },
+ "seen_before_plan": [
+  "1. Documentation read before and after criteria.md: COW states2016.csv (state list with entry and exit dates), the NMC v6.0 codebook (text extracted and searched for territorial and missing-value rules), the Census Bureau's county change lists for the 1990s, 2000s, 2010s and 2020s, BLS QCEW area pages (county-MSA crosswalk; Connecticut 2024 notice via a search summary), Colorado's 2002 ES-202 publication (via a search summary), Roundhill's METV notice, Meta's ticker press release, SentinelOne's IPO release, T-Mobile's merger release, Fox's separation release (via search summaries), BTS field definitions (via a search summary), the ASA Data Expo variable descriptions, the Harvard Dataverse file list (names, sizes, MD5), the Eurostat GEO code list labels. Record URLs were checked with HTTP requests (status codes only); meta, fema.gov, bls.gov and sentinelone.com refuse automated clients (403/429) and were confirmed through search results instead.",
+  "2. Panel schemas and counts: COW NMC abridged (11 columns, dtypes, 15,951 rows, 217 codes, 1816-2016; 1946-2016: 10,518 rows, 202 codes; every registered COW ID is in that ID list); the QCEW by-industry member header (column names) and member names; the FINRA CNMSshvol header and the line count of one file (2022-06-09: 9,937 lines); the ASA variable list. SHA-256 and sizes of every raw and prepared file. Prepared-panel counts in panels.*.shape (rows, columns, IDs, periods, period range). Whether each registered ID is in its panel's ID list (id_check).",
+  "3. No value of any panel was printed, plotted or summarised per ID; paneldx, the harnesses and natural.py were not run on any registered panel (unit tests use synthetic frames; runtime was measured on synthetic frames of the registered shapes).",
+  "4. BY ACCIDENT, Eurostat values: a web-search summary about the Eurostat DE label quoted DBnomics figures for demo_gind DE (a minimum of about 55.6 million) and DE_TOT (about 72.8 to 83.8 million). Eurostat was dropped as a panel (excluded).",
+  "5. BY ACCIDENT, a market fact about FOXA: a web-search summary said press reports of a roughly 22% drop on 2019-03-19 were misleading because Fox Corporation took over 21CF's tickers. FOXA/FOX were dropped (excluded).",
+  "6. Search summaries also stated that Apple and Tesla shares rose on the day their 2020 splits took effect (headlines). These are negative controls whose split dates and ratios are the record; the panel holds volume, not price, and nothing about volume was seen. Kept, disclosed here.",
+  "7. Magnitudes quoted in the registry (population detached or added, shares of a state's population) come from the Census change lists and general historical documentation, not from any panel.",
+  "8. Unit tests of natural.py, prepare_natural.py, make_natural_kernels.py and the Kaggle launcher ran on synthetic frames only. Runtime was measured on synthetic frames of the registered shapes. Stage 2 predictions were computed on synthetic ID labels from counts. `natural.py --plan-only` (reads no data) was run.",
+  "9. Not run on any registered panel: paneldx (validate_key, audit, review, draw_anchor, CLI), the benchmark harness, the real-source harness, locked_final, natural.py beyond --plan-only."
+ ],
+ "limitations": [
+  "Few cases in two kinds (2 ticker recycles, 2 airport-code reuses after exclusions), so per-kind rates are anecdotes; results are reported entry by entry.",
+  "The lookup is the registry itself: Stage 2 shows what the shipped anchor does with official answers, not how good a user's lookups would be. Unregistered changes (documented_not_registered and any not found) are answered 'one entity' and are misses of the record, not of paneldx.",
+  "Annual and monthly snapshots blur the change date: mid-period changes are given a window of the period before to the period after, plus one period of slack.",
+  "Split pairs in 0.6.0's KeyReport carry internal entity codes and sampled period positions (describe.py prints them as such); natural.py maps them back the way validate_key built them. If 0.7.0 relabels them, the mapping is checked at the freeze and recorded in freeze.json.",
+  "The documented magnitudes are population shares; COW volumes and QCEW employment move with what was transferred, which may differ.",
+  "The FOXA/FOX and Eurostat DE cases were excluded after accidental exposure (seen items 4-5); the S and META recycles both have gaps that step-based checks cannot see, so the ticker kind tests the anchor more than Stage 1."
+ ],
+ "exclusion_recheck": "repeated at this commit with git show: datasets.json unchanged on release/0.6.0; exp/held-out-3 at 3907f62 registers faostat, nces_ccd, fdic, cms nursing homes, eICU demo, NCUA, IRS SOI county, IPEDS and GSS (none used here); exp/prevalence-registry at aebf5e9 holds criteria only. No overlap.",
+ "deviations_policy": "Panels, cases, controls, windows, columns, tiers, thresholds, budgets, seeds, source errors, rules, design counts, success criteria, predictions and shard count do not change after this commit except through a dated amendment made before the run that does not depend on any panel value; freeze.json is the one planned addition."
+}

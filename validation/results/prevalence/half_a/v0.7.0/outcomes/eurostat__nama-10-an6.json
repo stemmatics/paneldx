@@ -1,0 +1,35 @@
+{
+ "id": "eurostat__nama-10-an6",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 12963,
+  "periods": 51,
+  "median_periods_per_entity": 31.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - only 2 column(s) could be tested, too few to decide; this is not evidence against the key",
+  "measurement": "complete",
+  "n_entities": 12963,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 2,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.01645925331192292,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 18.4
+}

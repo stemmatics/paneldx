@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__nwheeler443__gono-unitigs",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 65,
+  "periods": 30,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.47692307692307695
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 65.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 52,
+  "coverage": 0.9305335446381405,
+  "duplicate_rate": 0.6517857142857143,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.0
+}

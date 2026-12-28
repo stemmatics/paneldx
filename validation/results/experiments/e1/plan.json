@@ -1,0 +1,212 @@
+{
+ "experiment": "E1",
+ "date": "2026-11-29",
+ "amendment": "to be assigned by the maintainer (proposed 3.34.x); protocol.md and protocol.json are not edited by this plan",
+ "status": "PREREGISTRATION DRAFT for review. Committed before any E1 computation: no source card has been measured on a half of any panel, no cluster bootstrap has been computed on real data, the shape rule (F2) has not been run on any real panel, and no Stage 2 design has been scored at a card's bound. Nothing in this file changes after the run starts; a change made in review is a new commit of this file before the run.",
+ "release": "0.7.0 (paper 1, no language models): source cards (F1) and the shape-aware lookup rule (F2)",
+ "base": "branch feat/lookup-sources on release/0.6.0 (ec1ed8f): 538d3a7 (0.6.0 answer fixture), 2830b76 (paneldx.lookup with R3 and shape-1; regression gate 828/828 identical), 72f6ffb (false-alarm/miss split, paneldx.sources, the eight R3 cards). The E1 runner was committed at bf75466 and corrected at b7e32ce (see deviations); its code_sha256 is recorded under runner below, before any E1 computation. Its unit tests use synthetic frames only.",
+ "runner": {
+  "module": "validation/harness/e1_source_cards.py (python -m validation.harness.e1_source_cards)",
+  "bundle": "validation/harness/e1_bundle.py (registered SHA-256s, read from the manifest, real_source_anchor_final_rule/results.json and held_out_2/plan.json) and scripts/build_e1_bundle.py (copies the 107 files, writes bundle.json); the runner refuses a bundle that differs, and any listed file not registered for E1",
+  "commit": "b7e32ce (first runner bf75466)",
+  "code_sha256": "17e3488c77104dd21e40ec7fb683b2a985cc9f98f1880d7dc135a404f2b92527",
+  "code_sha256_scope": "locked_final.code_sha256(): every *.py under paneldx/, validation/harness/ and scripts/, and validation/manifest.py (paths and bytes). The runner refuses to run when the code it runs has another value. Untracked .py files in those directories change it too: run from a clean checkout of this commit.",
+  "plan_sha256": "d3ee1bbb362355fe4fb339c2d57673e3a3f22f8de99991af8be755ddcb1dd55d",
+  "plan_sha256_note": "sha256 of the ordered list of 552 grid units (panel x cell x seed) printed by --plan-only; every shard records it and the merge refuses a mismatch",
+  "phases": "Phase 1 (lookups under both rules, cards, Q1 transfer) runs in full in every shard and is deterministic; the merge refuses shards whose phase-1 digests differ. Phase 2 (the Q2 grid) is sharded by unit index k-1 mod n, as locked_final.",
+  "integrity_checks_before_any_result": [
+   "the R3 and F2 rule hashes of every panel equal lookup_rules above (before any data is read)",
+   "R3 answers of every unit equal validation/results/lookup_regression/answers_0.6.0.json (per-unit SHA-256)",
+   "the R3 cards measured equal the committed R3 cards (counts and per-cell misses)",
+   "the first 3 designs of every group are re-scored with paneldx.active_anchor.estimate (direct) and Anchor.score() (shipped) with the two rates; any difference stops the run"
+  ],
+  "commands": [
+   "python -m scripts.build_e1_bundle --data tests/validation/data --heldout2 tests/validation/data/heldout2_bundle --wb-classification <path>/wb_country_classification.json --out <bundle>",
+   "python -m validation.harness.e1_source_cards --precheck-only --data-dir <bundle>   (only the pre-computation checks: code, bundle, rule hashes, R3 answers against the 0.6.0 fixture, R3 cards against the committed cards; no F2, no Q1, no Q2)",
+   "python -m validation.harness.e1_source_cards --plan-only --shards 4",
+   "python -m validation.harness.e1_source_cards --shard k/4 --data-dir <bundle> --out <dir> --workers 4   (k = 1..4, one Kaggle CPU job each, no internet)",
+   "python -m validation.harness.e1_source_cards --merge --out <dir>"
+  ],
+  "implementation_notes": [
+   "An arm of e whose card bound is 0.5 or more is not run and is recorded as skipped (none expected for the six primary rules).",
+   "The aligned arm scores 1 on the IDs the arm's own rule disputes on the clean key.",
+   "F2 cards are written to <out>/cards/; copying them into validation/results/source_cards/ is a separate, reviewed step.",
+   "The stated-e baseline of the held_out_2 panels is read from validation/results/held_out_2/v0.6.0/stage2/results.json."
+  ]
+ },
+ "questions": {
+  "Q1_transfer": "Does a source card measured on a random part of a panel's IDs bound the false-alarm rate on the rest, under Clopper-Pearson and under a cluster bootstrap?",
+  "Q2_cost": "What does an honest source error (the card's upper bound instead of the stated 0.6.0 value) cost in detection on the six measured panels, and does the fail test keep alpha at that bound?",
+  "Q3_shape": "Does the shape rule F2 clear recurring level differences on correct keys without losing planted mix-ups, compared with R3's per-period tolerance, and what are its cards?"
+ },
+ "data": {
+  "panels": {
+   "produc": {
+    "split": "development",
+    "ids": 48,
+    "second_source": "BLS CES (primary check emp, relative 5%)",
+    "R2_window": "panel"
+   },
+   "cigar": {
+    "split": "calibration",
+    "ids": 46,
+    "second_source": "CDC Tax Burden on Tobacco (primary check sales, relative 5%)",
+    "R2_window": "panel"
+   },
+   "sumhes": {
+    "split": "calibration",
+    "ids": 125,
+    "second_source": "Penn World Table 5.6 (primary check pop, relative 10%)",
+    "R2_window": "panel"
+   },
+   "wdi_population": {
+    "split": "held_out_2, opened and spent at 3.33.1",
+    "ids": 217,
+    "second_source": "UN WPP 2024 (population, relative 5%)",
+    "R2_window": "from_first"
+   },
+   "imf_weo": {
+    "split": "held_out_2, opened and spent at 3.33.1",
+    "ids": 197,
+    "second_source": "UN WPP 2024 (population, relative 10%)",
+    "R2_window": "from_first"
+   },
+   "bea_state_income": {
+    "split": "held_out_2, opened and spent at 3.33.1",
+    "ids": 51,
+    "second_source": "Census midyear state population (population, relative 3%)",
+    "R2_window": "from_first"
+   }
+  },
+  "files": "the files and SHA-256s recorded in validation/results/experiments/real_source_anchor_final_rule/results.json (sources) and validation/results/held_out_2/plan.json (bundle), read from the gitignored caches tests/validation/data/real_source/ and tests/validation/data/heldout2_bundle/. The runner refuses a file whose SHA-256 differs.",
+  "secondary_rules": "not in the grid. The two secondary cards (produc emp+unemp, cigar sales+price) are reported as built in validation/results/source_cards/ and not re-measured.",
+  "never": "held_out_3 (registered for 0.7.0's locked test) is not read, opened or listed by E1; the runner refuses the role."
+ },
+ "lookup_rules": {
+  "R3": {
+   "description": "0.6.0's rule exactly: paneldx.lookup.LookupRule(checks, window) with shape=None. Gate: paneldx.lookup reproduces all 828 units of validation/results/lookup_regression/answers_0.6.0.json bit for bit (python -m validation.harness.lookup_regression --check) before E1 runs.",
+   "rule_hash": {
+    "produc": "104ae935b408c150c288e8840afa19b7cce0ba7ffe8e487f25048ff05ed8697a",
+    "cigar": "351e40ea71ae5f0eda8ecac7d6171066cab85244df129f939ba448ddc4c6bbb4",
+    "sumhes": "25b014890cf0ab6b2accbee29cb407091a4a79fa4b19a6eba04825118f0221f6",
+    "wdi_population": "b3c27121a2e83387d7a35176d2948d2f38ff6b78af90f07506d5276fe7d6e4ad",
+    "imf_weo": "638edb757aef9f55513a002afc535c0ff46b6f09e6ba26732f498e4c9ee9ed45",
+    "bea_state_income": "5b408f00599ea26ec49c89f99793efddbd4a3d6722812390910c20c74ee3e257"
+   }
+  },
+  "F2_shape_1": {
+   "description": "The same checks and windows with shape=paneldx.lookup.Shape() (defaults). R1 and R2 unchanged; each relative check judged on r = log(x/o): level |median r| <= log 2; jumps in d = diff(r) beyond max(4 robust sd, 0.03) from median(d) classified as one-period blips (adjacent jump and reversal, or a jump on the first or last change) or steps; at most 1 blip and 1 step, the step at most log 1.15; robust sd of d outside jumps at most 0.02; with >= 8 periods and official log-growth CV > 0.5, growth correlation >= 0.3. Fewer than 6 comparable periods, a non-positive value or an absolute check: R3's tolerance for that check.",
+   "parameters": {
+    "level": 0.6931471805599453,
+    "tau": 0.02,
+    "kappa": 4.0,
+    "jump_min": 0.03,
+    "max_step": 0.13976194237515863,
+    "max_steps": 1,
+    "max_blips": 1,
+    "min_periods": 6,
+    "comove_periods": 8,
+    "comove_cv": 0.5,
+    "rho_min": 0.3
+   },
+   "how_fixed": "a priori, written into paneldx/lookup.py with unit tests on synthetic series only (constant offset, slow drift, entity switch, scattered foreign rows, blips, rebase, level, erratic, growth mismatch). Not tuned on any real panel: the 0.7 plan's step 'tune on produc, cigar and sumhes, then freeze' is replaced by freezing before any real-panel run, so all six panels are evaluation panels for F2. Recorded as a deviation from the 0.7 plan (E2).",
+   "rule_hash": {
+    "produc": "c46685e29b001be4aeaeb6f58426603d8f8f4aaeab6b3be7c23a2efbf912c5b6",
+    "cigar": "c184619ed8fa8f53c38276576dfcef266405368a7f6094d1bef46b8e7dbc5eb8",
+    "sumhes": "b8d06c2139561332ac61d64674c6327f57757ce4d765a7a0499a8ea6a9e4fbad",
+    "wdi_population": "086d404971b3b9393871d4633bf67d19161f60f2b4db92eb6e34a5682b45dd84",
+    "imf_weo": "6fc773427ea4bdc948fe94efc54512188d4bbdf2bc004a82da29eeba03abdd6b",
+    "bea_state_income": "eab9278becfd133c0c6d5c31fd8306a1b77f3f395f1035a4bbe3c95e4c8cf14d"
+   },
+   "name": "shape-1"
+  }
+ },
+ "cards": {
+  "definition": "paneldx.sources.make_card: false alarms = clean-key IDs answered 'not one entity' out of all IDs; misses per corruption cell = damaged IDs answered 'one entity', summed over the cell's seeds; false-alarm bound = one-sided Clopper-Pearson at 1 - delta; miss bound = the largest per-cell Clopper-Pearson bound (worst cell).",
+  "delta": 0.01,
+  "R3_cards": "the six primary-rule cards already committed in validation/results/source_cards/ (built from committed results; E1 does not rebuild them). Their bounds are the e of the R3 card arm.",
+  "F2_cards": "built by the runner with the same function, from F2's answers on the clean key and on every cell and seed of the 3.33.0 grid (same corruptions and seeds as the fixture).",
+  "cluster_bootstrap": {
+   "statistic": "paneldx.sources.cluster_bootstrap_upper(flags, clusters, delta, draws=10000, seed=0): resample clusters with replacement, pooled rate, (1 - delta) percentile (method 'higher')",
+   "clusters": {
+    "produc, cigar, bea_state_income": "US Census Bureau division (9 divisions), by a fixed USPS -> division table written in the runner from the Census Bureau's published list",
+    "wdi_population, imf_weo": "World Bank region (7 regions) from wb_country_classification.json (raw input of held_out_2, sha256 c9acf3932785191a649cbc04c3056af4cf64a236e5c3b49d49be25ddb0440bce), joined on ISO3 after the fixed crosswalk (IMF UVK -> XKX, WBG -> PSE); a code without a region is cluster 'unclassified'",
+    "sumhes": "World Bank region by a fixed country-name -> ISO3 table written in the runner from names only (no values), 'unclassified' when a name has no unambiguous ISO3"
+   },
+   "deviation": "The 0.7 plan said 'region x decade block'. A card counts IDs, and an ID's answer covers its whole window, so a block of years is not a property of an ID: clusters are regions only. Period sharing is reported as 3.33.0's C1 diagnostic (shared_period_disputes) per rule, descriptively."
+  }
+ },
+ "Q1_transfer": {
+  "unit": "panel x rule (R3, F2) x bound method (Clopper-Pearson, cluster bootstrap)",
+  "halvings": 200,
+  "schemes": {
+   "id_halving": "A = a uniform random half of the IDs (floor(N/2)), B = the rest (the 0.7 plan's test)",
+   "cluster_halving": "each cluster goes to A or B with probability 1/2 (redrawn if either side is empty); added here because a uniform split of IDs cannot show clustered disputes: both halves get a share of every cluster"
+  },
+  "seeds": "numpy.random.default_rng([20261130, panel_ordinal, scheme_ordinal, halving]) with panel_ordinal in the order of data.panels above (0-5) and scheme_ordinal 0 (id) / 1 (cluster); the same halvings for both rules and both methods",
+  "metric": "exceed = realised false-alarm rate on B > A's upper bound, at 95% (delta 0.05) and at 99% (delta 0.01); share of the 200 halvings that exceed, with its Monte Carlo SE",
+  "note": "Panels with no clean-key false alarm under a rule give B a rate of 0 in every halving; their exceedance is 0 by construction and is reported as such."
+ },
+ "Q2_grid": {
+  "grid": "3.33.0's Stage 2 exactly (locked_final.run_stage2_unit): cells clean, rekey, shuffle, merge_10/20, split_10/20, partial_first_10/20, late_window_10/20; corruption seeds 0-9 (clean and rekey one panel each); arms none, paneldx, adversarial, aligned (aligned = the rule's own clean-key disputes); budgets 10/20/30; paths direct and shipped; 200 designs per corrupted panel (2,000 per cell); both fail rules; the same seed formula, so only the rule and e differ from 3.33.0.",
+  "panels": "all six. For produc, cigar and sumhes the Context is built from real_source_anchor's panel, official record and crosswalk with the R2 window of 3.32.1; the aligned arm and the shipped path are new for them.",
+  "arms_of_e": {
+   "stated": "the 0.6.0 stated e (0.05; imf 0.10) with R3: not re-run on held_out_2 (its committed rows are the comparison); re-run on produc, cigar and sumhes because 3.32.2 had no aligned arm or shipped path there",
+   "R3_card": "e = the R3 card's 99% Clopper-Pearson bound for both rates (false alarm and miss given apart through estimate(false_alarm=, miss=); fast_estimate is extended the same way and checked against estimate on the first designs of every group, as now)",
+   "F2_card": "F2's answers, e = the F2 card's 99% bounds"
+  },
+  "cluster_bootstrap_grid": "not run, unless Q1's decision rule makes the cluster bootstrap the default; then the grid is re-run at those bounds as a second, labelled run"
+ },
+ "gates": {
+  "E1_a_validity": {
+   "rule": "at e = the card's false-alarm bound (R3_card and F2_card arms), robust clean false fail <= 0.05 in every arm, budget and path on every panel. A cell violates only if its Wilson 95% lower bound exceeds 0.05.",
+   "nature": "a code check: a card measured on the same IDs bounds their realised false-alarm count, so a violation is a defect",
+   "prediction": "pass everywhere"
+  },
+  "E1_b_transfer": {
+   "rule": "per panel, rule and scheme: the share of halvings in which B exceeds A's 95% bound is at most 0.05 + 2 x sqrt(0.05 x 0.95 / 200) = 0.0808",
+   "decision": "Clopper-Pearson stays the default if it passes on every panel in both schemes. If it fails somewhere and the cluster bootstrap passes there in both schemes, the cluster bootstrap becomes the default for cards with a declared clustering. If both fail on a panel, cards are claimed only as exact counts on the population measured (delta = 0, no transfer), and the documentation tells users to calibrate on a random sample of their own IDs.",
+   "reported": "the same at 99% against 0.01 + 2 x sqrt(0.01 x 0.99 / 200) = 0.0241",
+   "prediction": "id_halving: pass on every panel and rule for both methods. cluster_halving: Clopper-Pearson fails on wdi_population under R3 (C1 flagged correlated disputes); uncertain on imf_weo; the cluster bootstrap passes where it has at least 5 clusters with IDs on each side"
+  },
+  "E1_c_cost": {
+   "status": "reported, not gated",
+   "rule": "3.33.0's G3a (shuffle and rekey robust fail at budget 10, arm none, both paths) and G3b (partial_first_20 and late_window_20 robust fail at budget 30, shipped path, arms none and paneldx) at the R3 card's bound and at the F2 card's bound, next to the stated-e values",
+   "prediction": "G3a stays >= 0.95 on every panel under both rules. G3b under R3 falls below 0.5 on imf_weo (e about 0.29) and on cigar (e about 0.20); under F2 it is higher than under R3 on wdi_population and imf_weo"
+  },
+  "E1_d_shape_false_alarms": {
+   "rule": "F2's clean-key false alarms on wdi_population + imf_weo, pooled, are at most 29 (R3: 17 + 42 = 59; a reduction of at least half)",
+   "prediction": "pass, uncertain: at most 29. The whole-history disputes are expected to be stable offsets; the territorial cases (Sudan, Ethiopia) and the two IMF coverage disputes (missing_period, ERI and SYR) stay disputed because R2 is unchanged"
+  },
+  "E1_e_shape_misses": {
+   "rule": "on every panel and every corrupted cell, F2's miss rate (share of truly damaged IDs answered 'one entity', mean over seeds as 3.32.1's oracle_miss_rate) exceeds R3's by at most 0.02",
+   "prediction": "pass on shuffle, rekey, merge and split cells (R2 and scattered foreign rows). AT RISK on late_window_10/20 of the three US-state panels and on sumhes rekey: a switch to an entity within 15% of the original's level is one allowed step, where R3's 5% tolerance would fire"
+  },
+  "E1_f_shape_new_disputes": {
+   "rule": "reported: every ID F2 disputes on a clean key that R3 does not, listed with its clause",
+   "prediction": "a few, from growth_mismatch on cyclical series (produc emp, cigar sales)"
+  },
+  "drop_rule": "If E1_d fails, or E1_e fails on any panel, shape-1 is not shipped as a recommended rule and R3 stays the default; the report says whether the opt-in code stays. F1 is not droppable (it is the honesty fix): if E1_b fails under both methods, the exact-population fallback above applies."
+ },
+ "outputs": "validation/results/experiments/e1/: results.json (cards per rule, transfer tables, grid rows in 3.33.0's format with a 'rule' and 'e_arm' field), results.md, the F2 cards in validation/results/source_cards/ (separate files; the R3 cards are not overwritten)",
+ "compute": "Kaggle CPU, 4 cores, sharded like locked_final (unit = one corrupted panel). Estimated 1.5-3 h wall on 4 shards: about four times 3.33.0's Stage 2 (6 panels x 2 rules against 3 x 1).",
+ "seen_before_plan": [
+  "Everything in the committed 0.6.0 results: clean-key dispute IDs and clauses of all six panels, value_periods (years that fired) of wdi and imf, shared_period_disputes, and every per-cell miss and detection rate.",
+  "The source cards built from them (validation/results/source_cards/, this branch) and their bounds.",
+  "From the WDI and IMF disputes: no disputed value or ratio was looked at by this plan's author, following the 0.7 plan's constraint.",
+  "F2: outputs on synthetic series only (tests/unit/test_lookup.py). No F2 answer on any real panel has been computed."
+ ],
+ "deviations_policy": "Rules, parameters, rule hashes, cells, arms, seeds, budgets, design counts, halvings, clusters, gates, predictions and code do not change after the run starts. A deviation forced by infrastructure is recorded with its reason in the report.",
+ "deviations": [
+  {
+   "date": "2026-11-29",
+   "what": "runner bug found when the first launch stopped at the pre-computation rule-hash check on 2026-11-29; fixed before any E1 quantity was computed",
+   "detail": "All four Kaggle shards stopped in phase 1 at check_committed_r3 ('no committed R3 card with rule hash 2663c966...'). Setup.rule built the R3 rule with the name 'r3', but the committed cards' rules (and the R3 hashes registered above) are named 'r3-3.32.1-primary' (produc, cigar, sumhes) and 'r3-3.33.0' (held_out_2); the name is part of rule_hash. The lookup rule's checks, tolerances and windows were the registered ones, but no answer, card, transfer or grid result existed when it stopped. Fix: the R3 rule carries the committed card's name; a new pre-check refuses any R3 or F2 rule hash that differs from lookup_rules above, before data is read; --precheck-only runs the pre-computation checks alone.",
+   "bad_code_sha256": "1a7acb1c2ff1e290f250bb04bcc06ff1ca09215c9f810308f235c8e2812f9708",
+   "bad_commit": "bf75466",
+   "fixed_code_sha256": "17e3488c77104dd21e40ec7fb683b2a985cc9f98f1880d7dc135a404f2b92527",
+   "fixed_commit": "b7e32ce",
+   "plan_unchanged": "panels, rules and their hashes, cells, arms, seeds, budgets, designs, halvings, clusters, gates and predictions are unchanged"
+  }
+ ]
+}

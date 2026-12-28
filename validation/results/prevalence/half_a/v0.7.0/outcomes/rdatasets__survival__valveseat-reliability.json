@@ -1,0 +1,37 @@
+{
+ "id": "rdatasets__survival__valveseat-reliability",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 41,
+  "periods": 76,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.5853658536585366
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 2.3% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 24,
+  "coverage": 0.8089887640449438,
+  "duplicate_rate": 0.022988505747126436,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

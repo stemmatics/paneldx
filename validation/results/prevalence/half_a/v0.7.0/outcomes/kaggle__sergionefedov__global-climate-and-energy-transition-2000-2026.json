@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__sergionefedov__global-climate-and-energy-transition-2000-2026",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

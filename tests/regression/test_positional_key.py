@@ -104,7 +104,7 @@ def test_broken_key_deflates_the_baseline_so_the_audit_skips_it():
     raw = persistence_baseline(broken, "positional_id", "period", "total_visits")
     assert raw.persistence_r2 < good.baseline.persistence_r2 - 0.3
 
-    bad = audit(broken, "period", key="positional_id", target="total_visits")
+    bad = audit(broken, "period", key="positional_id", target="total_visits", counters=True)
     assert bad.baseline is None
     assert bad.counters is None
 

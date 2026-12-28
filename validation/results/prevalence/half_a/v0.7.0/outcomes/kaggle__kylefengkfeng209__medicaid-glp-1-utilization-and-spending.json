@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__kylefengkfeng209__medicaid-glp-1-utilization-and-spending",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 53,
+  "periods": 8,
+  "median_periods_per_entity": 8.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 53,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.00367747979002786,
+  "n_features": 16,
+  "top_contributors": [
+   "medicaid_amount_reimbursed",
+   "total_amount_reimbursed",
+   "non_medicaid_amount_reimbursed",
+   "number_of_prescriptions",
+   "is_generic"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": -0.024498340307223865,
+  "n_features": 16,
+  "top_contributors": [
+   "reimbursement_per_prescription",
+   "number_of_prescriptions",
+   "medicaid_amount_reimbursed",
+   "non_medicaid_amount_reimbursed",
+   "ndc"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 9.0
+}

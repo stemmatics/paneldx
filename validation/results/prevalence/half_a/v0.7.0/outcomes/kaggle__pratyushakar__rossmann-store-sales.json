@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__pratyushakar__rossmann-store-sales",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 1115,
+  "periods": 942,
+  "median_periods_per_entity": 942.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.16143497757847533
+ },
+ "key": {
+  "status": "warn",
+  "reason": "persistence_only",
+  "verdict": "weak - 57% of usable columns persist within this key, but nothing here can be broken by a partly corrupted key; declare an invariant or a counter to get a definite answer",
+  "measurement": "complete",
+  "n_entities": 1115,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 7,
+  "evidence_frac": 0.5714285714285714,
+  "discontinuous_share": 0.13632286995515694,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "warn"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.8517794075772597,
+  "n_features": 5,
+  "top_contributors": [
+   "Customers",
+   "Open",
+   "Promo",
+   "DayOfWeek",
+   "SchoolHoliday"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "warn",
+  "verdict": "Target is strongly reconstructible by a non-linear model (rows held out, not entities: pass the key to rule out the model recognising entities rather than rebuilding the target); a straight line reaches only R2 0.85 on the same split, so the linear screen does not see it. Check how the leading contributors were made.",
+  "r2": 0.8692776858045017,
+  "n_features": 5,
+  "top_contributors": [
+   "Customers",
+   "Promo",
+   "DayOfWeek",
+   "SchoolHoliday",
+   "Open"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 42.1
+}

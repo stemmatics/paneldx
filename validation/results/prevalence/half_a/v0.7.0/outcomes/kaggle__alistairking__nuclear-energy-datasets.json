@@ -1,0 +1,35 @@
+{
+ "id": "kaggle__alistairking__nuclear-energy-datasets",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 95,
+  "periods": 2023,
+  "median_periods_per_entity": 12.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9368421052631579
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 27.4% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 89,
+  "coverage": 0.499227158232196,
+  "duplicate_rate": 0.27364341085271315,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.1
+}

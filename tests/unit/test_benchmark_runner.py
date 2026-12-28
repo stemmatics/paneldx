@@ -513,3 +513,61 @@ def test_historical_cases_do_not_gain_invented_anchor_provenance(tmp_path):
     assert result.anchor_reference_source == ""
     assert result.anchor_refusal == ""
     assert result.linkage_effect == ""
+
+
+# --------------------------------------------------------------------------
+# one reason-aware calculation, one population (pre-release review of 0.7.0)
+# --------------------------------------------------------------------------
+
+
+def _case(corruption: str, expectation: str, status: str, reason: str) -> runner.Case:
+    nan = float("nan")
+    return runner.Case(
+        dataset_id="example", family_id="example_family", role="development",
+        corruption=corruption, level=None, seed=0, expectation=expectation,
+        correct_key="id", time_column="t", source_sha256="", generated_sha256="",
+        duplicate_rate=0.0, columns_changed=0, achieved_level=None, entities_affected=0,
+        rows_affected=0, rows=10, status=status, reason=reason, n_entities=10,
+        evidence_frac=nan, contaminated_fraction=nan, contaminated_low=nan,
+        contaminated_high=nan, persistence_margin=nan, anchored_status="",
+        anchored_reason="", anchored_outcome="", anchored_rise=nan, anchored_fraction=nan,
+        anchored_low=nan, anchored_high=nan, confirmed_entities=0, runtime_seconds=0.0,
+        outcome=runner.outcome_of(expectation, status, reason),
+    )  # fmt: skip
+
+
+def mixed_cases() -> list[runner.Case]:
+    """A warn naming damage among broken keys, and an abstaining uncorrupted file."""
+    broken = runner.BROKEN_KEY
+    return [
+        _case("none", runner.KEY_CORRECT, "inconclusive", "insufficient_evidence"),
+        _case("shuffle", broken, "pass", "supported"),
+        _case("shuffle", broken, "warn", "weak_support"),
+        _case("shuffle", broken, "warn", "partial_discontinuity"),
+        _case("shuffle", broken, "inconclusive", "insufficient_evidence"),
+    ]
+
+
+def test_every_unsafe_acceptance_figure_is_reason_aware():
+    """A warn naming damage was counted as an acceptance in two exports (17 vs 19 of 56)."""
+    cases = mixed_cases()
+    summary = runner.dataset_summaries(cases)[0]
+    overall = runner.overall([summary], cases)
+
+    assert summary["broken_key_unsafe_acceptance"] == pytest.approx(0.5)
+    assert summary["broken_key"]["unsafe_acceptance_rate"] == pytest.approx(0.5)
+    assert summary["broken_key"]["unsafe_acceptance_rate_status_only"] == pytest.approx(0.75)
+    assert overall["broken_key_unsafe_acceptance_case_weighted"]["rate"] == pytest.approx(0.5)
+
+
+def test_the_abstention_rate_beside_unsafe_acceptance_covers_the_same_cases():
+    cases = mixed_cases()
+    summary = runner.dataset_summaries(cases)[0]
+    overall = runner.overall([summary], cases)
+
+    assert summary["broken_key_inconclusive_rate"] == pytest.approx(0.25)
+    # Over every scored case the uncorrupted file's abstention counts too.
+    assert summary["inconclusive_rate"] != pytest.approx(0.25)
+    assert overall["broken_key_inconclusive_rate"]["point"] == pytest.approx(0.25)
+    row = next(csv.DictReader(io.StringIO(runner._summary_csv([summary]))))
+    assert float(row["broken_key_inconclusive_rate"]) == pytest.approx(0.25)

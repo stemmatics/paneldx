@@ -1,0 +1,459 @@
+{
+ "amendment": "A1",
+ "written": "2026-12-11",
+ "labels": "AI reviewers only (deviations D1, D2); no human check; no interval here includes label error",
+ "duplicates": {
+  "byte_identical_groups": [
+   {
+    "sha256": "107b32cdf44d965567a8a0ca8271809e3e994993d9e988be468bad4a0efded51",
+    "entries": [
+     {
+      "id": "rdatasets__cardata__kosteckidillon",
+      "half": "A",
+      "family_id": "rdatasets:kosteckidillon",
+      "eligible": true,
+      "key_status": "pass"
+     },
+     {
+      "id": "rdatasets__neurodatasets__migraine-treatment-df",
+      "half": "A",
+      "family_id": "rdatasets:migraine_treatment_df",
+      "eligible": true,
+      "key_status": "pass"
+     }
+    ],
+    "kind": "within_A_both_analysed"
+   },
+   {
+    "sha256": "62703670d3be5d49c5476fb7131b020bdca9f1c25bb4522fd6abe8f9dab61f1b",
+    "entries": [
+     {
+      "id": "rdatasets__oncodatasets__rotterdambreastcancer-df",
+      "half": "B",
+      "family_id": "rdatasets:rotterdambreastcancer_df"
+     },
+     {
+      "id": "rdatasets__survival__rotterdam-cancer",
+      "half": "A",
+      "family_id": "rdatasets:rotterdam (cancer)",
+      "eligible": false,
+      "key_status": null
+     }
+    ],
+    "kind": "A_ineligible_with_B_copy"
+   },
+   {
+    "sha256": "6f3472a64f696e3195daa198f054180c3e4c66408f7fb8c548c6f4c7b8f898ee",
+    "entries": [
+     {
+      "id": "rdatasets__oncodatasets__coloncancerchemo-df",
+      "half": "A",
+      "family_id": "rdatasets:coloncancerchemo_df",
+      "eligible": false,
+      "key_status": null
+     },
+     {
+      "id": "rdatasets__survival__colon-cancer",
+      "half": "B",
+      "family_id": "rdatasets:colon (cancer)"
+     }
+    ],
+    "kind": "A_ineligible_with_B_copy"
+   },
+   {
+    "sha256": "72e3f72a7558ae59a24a2eb8b524e8b4a4f5ff2e42333ee8472a5cba2f6adbe1",
+    "entries": [
+     {
+      "id": "rdatasets__crimedatasets__cybersecuritybreaches-df",
+      "half": "B",
+      "family_id": "rdatasets:cybersecuritybreaches_df"
+     },
+     {
+      "id": "rdatasets__ecdat__hhscybersecuritybreaches",
+      "half": "B",
+      "family_id": "rdatasets:hhscybersecuritybreaches"
+     }
+    ],
+    "kind": "within_B"
+   },
+   {
+    "sha256": "80fea92d524abad94e0957a9c79de72ee9f265f02732bb5f696ff0d1093f10e3",
+    "entries": [
+     {
+      "id": "rdatasets__timeseriesdatasets__tourism-tbl-ts",
+      "half": "B",
+      "family_id": "rdatasets:tourism_tbl_ts"
+     },
+     {
+      "id": "rdatasets__tsibble__tourism",
+      "half": "A",
+      "family_id": "rdatasets:tourism",
+      "eligible": true,
+      "key_status": "fail"
+     }
+    ],
+    "kind": "A_analysed_with_B_copy"
+   },
+   {
+    "sha256": "923b0e1969b6a391caa30a938447e60fba8ff6b839bbd49653ac7f84c244b907",
+    "entries": [
+     {
+      "id": "rdatasets__mass__bacteria",
+      "half": "B",
+      "family_id": "rdatasets:bacteria"
+     },
+     {
+      "id": "rdatasets__meddatasets__bacteria-df",
+      "half": "B",
+      "family_id": "rdatasets:bacteria_df"
+     }
+    ],
+    "kind": "within_B"
+   },
+   {
+    "sha256": "9fc2b6a7168a526c60e74b8a88af4dfdc65fa7fa42dfba13bad3989e43d0f209",
+    "entries": [
+     {
+      "id": "rdatasets__cardiodatasets__heart-transplant-df",
+      "half": "B",
+      "family_id": "rdatasets:heart_transplant_df"
+     },
+     {
+      "id": "rdatasets__cardiodatasets__heartdiseaserisk-tbl-df",
+      "half": "B",
+      "family_id": "rdatasets:heartdiseaserisk_tbl_df"
+     },
+     {
+      "id": "rdatasets__survival__heart",
+      "half": "A",
+      "family_id": "rdatasets:heart",
+      "eligible": false,
+      "key_status": null
+     }
+    ],
+    "kind": "A_ineligible_with_B_copy"
+   },
+   {
+    "sha256": "c1cb43a02ef44910669a56fb2823f48f3520ab4bea122cca10e581fe73182dd8",
+    "entries": [
+     {
+      "id": "rdatasets__openintro__ames",
+      "half": "A",
+      "family_id": "rdatasets:ames",
+      "eligible": false,
+      "key_status": null
+     },
+     {
+      "id": "rdatasets__usdatasets__ames-tbl-df",
+      "half": "A",
+      "family_id": "rdatasets:ames_tbl_df",
+      "eligible": false,
+      "key_status": null
+     }
+    ],
+    "kind": "within_A"
+   }
+  ],
+  "half_a_counted_once_drops": [
+   "rdatasets__neurodatasets__migraine-treatment-df"
+  ],
+  "half_b_copies_of_analysed_a": [
+   "rdatasets__timeseriesdatasets__tourism-tbl-ts"
+  ],
+  "half_b_copies_of_any_a": [
+   "rdatasets__cardiodatasets__heart-transplant-df",
+   "rdatasets__cardiodatasets__heartdiseaserisk-tbl-df",
+   "rdatasets__oncodatasets__rotterdambreastcancer-df",
+   "rdatasets__survival__colon-cancer",
+   "rdatasets__timeseriesdatasets__tourism-tbl-ts"
+  ],
+  "half_a_content_identical": [
+   [
+    "rdatasets__cardata__kosteckidillon",
+    "rdatasets__neurodatasets__migraine-treatment-df"
+   ]
+  ]
+ },
+ "populations": {
+  "registered": {
+   "eligible": 207,
+   "with_verdict": 206,
+   "error_counted_as_inconclusive": 1,
+   "counts": {
+    "fail": 86,
+    "warn": 13,
+    "pass": 60,
+    "inconclusive": 47
+   },
+   "fail_over_eligible": {
+    "value": 0.41545893719806765,
+    "wilson95": [
+     0.3504630364531528,
+     0.48353545613124416
+    ]
+   },
+   "stratum_sizes": {
+    "fail": 86,
+    "warn": 13,
+    "pass": 60,
+    "inconclusive": 47
+   },
+   "estimates": {
+    "frozen_estimator": {
+     "corrected": 0.06276835440656281,
+     "bootstrap95": [
+      0.020405966176010024,
+      0.11303797097629192
+     ],
+     "cannot_tell_as_broken": 0.4067556634304207,
+     "cannot_tell_as_not_broken": 0.04073624595469255
+    },
+    "finite_population_jeffreys": {
+     "mean": 0.07011990291262134,
+     "interval95": [
+      0.043689320388349516,
+      0.11165048543689321
+     ],
+     "draws": 20000,
+     "seed": 20261211
+    },
+    "cannot_tell_broken_share": [
+     {
+      "cannot_tell_broken_share": 0.0,
+      "prevalence": 0.04073624595469255
+     },
+     {
+      "cannot_tell_broken_share": 0.05,
+      "prevalence": 0.05903721682847897
+     },
+     {
+      "cannot_tell_broken_share": 0.1,
+      "prevalence": 0.07733818770226536
+     },
+     {
+      "cannot_tell_broken_share": 0.25,
+      "prevalence": 0.1322411003236246
+     },
+     {
+      "cannot_tell_broken_share": 0.5,
+      "prevalence": 0.22374595469255665
+     },
+     {
+      "cannot_tell_broken_share": 1.0,
+      "prevalence": 0.4067556634304207
+     }
+    ]
+   }
+  },
+  "primary_only": {
+   "eligible": 207,
+   "with_verdict": 207,
+   "error_counted_as_inconclusive": 0,
+   "counts": {
+    "fail": 87,
+    "warn": 13,
+    "pass": 60,
+    "inconclusive": 47
+   },
+   "fail_over_eligible": {
+    "value": 0.42028985507246375,
+    "wilson95": [
+     0.35509936125755787,
+     0.4883849317505878
+    ]
+   },
+   "stratum_sizes": {
+    "fail": 87,
+    "warn": 13,
+    "pass": 60,
+    "inconclusive": 47
+   },
+   "estimates": {
+    "frozen_estimator": {
+     "corrected": 0.06278718683294011,
+     "bootstrap95": [
+      0.020380434782608696,
+      0.11325301152627894
+     ],
+     "cannot_tell_as_broken": 0.4073671497584541,
+     "cannot_tell_as_not_broken": 0.040700483091787434
+    },
+    "finite_population_jeffreys": {
+     "mean": 0.07016739130434782,
+     "interval95": [
+      0.043478260869565216,
+      0.11594202898550725
+     ],
+     "draws": 20000,
+     "seed": 20261211
+    },
+    "cannot_tell_broken_share": [
+     {
+      "cannot_tell_broken_share": 0.0,
+      "prevalence": 0.040700483091787434
+     },
+     {
+      "cannot_tell_broken_share": 0.05,
+      "prevalence": 0.059033816425120775
+     },
+     {
+      "cannot_tell_broken_share": 0.1,
+      "prevalence": 0.07736714975845412
+     },
+     {
+      "cannot_tell_broken_share": 0.25,
+      "prevalence": 0.13236714975845412
+     },
+     {
+      "cannot_tell_broken_share": 0.5,
+      "prevalence": 0.22403381642512077
+     },
+     {
+      "cannot_tell_broken_share": 1.0,
+      "prevalence": 0.4073671497584541
+     }
+    ]
+   }
+  },
+  "registered_counted_once": {
+   "eligible": 206,
+   "with_verdict": 205,
+   "error_counted_as_inconclusive": 1,
+   "counts": {
+    "fail": 86,
+    "warn": 13,
+    "pass": 59,
+    "inconclusive": 47
+   },
+   "fail_over_eligible": {
+    "value": 0.4174757281553398,
+    "wilson95": [
+     0.35224643197356736,
+     0.4857264825245478
+    ]
+   },
+   "stratum_sizes": {
+    "fail": 86,
+    "warn": 13,
+    "pass": 59,
+    "inconclusive": 47
+   },
+   "estimates": {
+    "frozen_estimator": {
+     "corrected": 0.06284765551143884,
+     "bootstrap95": [
+      0.02047779128817681,
+      0.1144099018917912
+     ],
+     "cannot_tell_as_broken": 0.40386178861788613,
+     "cannot_tell_as_not_broken": 0.0409349593495935
+    },
+    "finite_population_jeffreys": {
+     "mean": 0.07017487804878049,
+     "interval95": [
+      0.03902439024390244,
+      0.11219512195121951
+     ],
+     "draws": 20000,
+     "seed": 20261211
+    },
+    "cannot_tell_broken_share": [
+     {
+      "cannot_tell_broken_share": 0.0,
+      "prevalence": 0.0409349593495935
+     },
+     {
+      "cannot_tell_broken_share": 0.05,
+      "prevalence": 0.059081300813008136
+     },
+     {
+      "cannot_tell_broken_share": 0.1,
+      "prevalence": 0.07722764227642276
+     },
+     {
+      "cannot_tell_broken_share": 0.25,
+      "prevalence": 0.13166666666666668
+     },
+     {
+      "cannot_tell_broken_share": 0.5,
+      "prevalence": 0.22239837398373985
+     },
+     {
+      "cannot_tell_broken_share": 1.0,
+      "prevalence": 0.40386178861788613
+     }
+    ]
+   }
+  },
+  "primary_only_counted_once": {
+   "eligible": 206,
+   "with_verdict": 206,
+   "error_counted_as_inconclusive": 0,
+   "counts": {
+    "fail": 87,
+    "warn": 13,
+    "pass": 59,
+    "inconclusive": 47
+   },
+   "fail_over_eligible": {
+    "value": 0.4223300970873786,
+    "wilson95": [
+     0.3569073171420759,
+     0.4905966023855618
+    ]
+   },
+   "stratum_sizes": {
+    "fail": 87,
+    "warn": 13,
+    "pass": 59,
+    "inconclusive": 47
+   },
+   "estimates": {
+    "frozen_estimator": {
+     "corrected": 0.06286619440054188,
+     "bootstrap95": [
+      0.02045114585685256,
+      0.11461090556948823
+     ],
+     "cannot_tell_as_broken": 0.4044902912621359,
+     "cannot_tell_as_not_broken": 0.040898058252427184
+    },
+    "finite_population_jeffreys": {
+     "mean": 0.07022233009708737,
+     "interval95": [
+      0.04356796116504866,
+      0.11165048543689321
+     ],
+     "draws": 20000,
+     "seed": 20261211
+    },
+    "cannot_tell_broken_share": [
+     {
+      "cannot_tell_broken_share": 0.0,
+      "prevalence": 0.040898058252427184
+     },
+     {
+      "cannot_tell_broken_share": 0.05,
+      "prevalence": 0.05907766990291262
+     },
+     {
+      "cannot_tell_broken_share": 0.1,
+      "prevalence": 0.07725728155339806
+     },
+     {
+      "cannot_tell_broken_share": 0.25,
+      "prevalence": 0.13179611650485437
+     },
+     {
+      "cannot_tell_broken_share": 0.5,
+      "prevalence": 0.22269417475728157
+     },
+     {
+      "cannot_tell_broken_share": 1.0,
+      "prevalence": 0.4044902912621359
+     }
+    ]
+   }
+  }
+ }
+}

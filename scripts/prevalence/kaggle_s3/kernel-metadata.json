@@ -1,0 +1,15 @@
+{
+  "id": "KAGGLE_USER/paneldx-prevalence-s3",
+  "title": "paneldx prevalence s3",
+  "code_file": "paneldx-prevalence-s3.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": ["KAGGLE_USER/paneldx-s3-input"],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

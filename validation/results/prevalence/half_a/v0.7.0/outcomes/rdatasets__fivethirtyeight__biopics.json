@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__fivethirtyeight__biopics",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

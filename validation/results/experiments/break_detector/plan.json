@@ -1,0 +1,107 @@
+{
+  "experiment": "break_detector",
+  "title": "Single-ID break detector: development evaluation, preregistered",
+  "written": "2026-11-29",
+  "status": "preregistered; written and committed before the detector exists and before any panel is run through it",
+  "question": "Does paneldx/breaks.py find one ID whose history switches to another entity at one date (switch, merge, split), with a calibrated false-alarm rate on correctly keyed panels and on changes a real entity can show (negative controls)?",
+  "panels": {
+    "source": "validation/manifests/datasets.json, roles development and calibration only (13 panels). Nothing else is opened: no held_out, held_out_2, held_out_3 or external panel, no prevalence registry, no natural-experiment case, no documented real-world ID break.",
+    "split_rule": "Panels paired by shape, one of each pair drawn into the tuning half with numpy default_rng(20261129) (rng.random() < 0.5 puts the first of the pair into tuning), then beijing_air_quality assigned by one further draw. Drawn before the detector existed.",
+    "pairs": [
+      ["grunfeld", "gasoline"],
+      ["produc", "cigar"],
+      ["emplUK", "snmesp"],
+      ["laborsupply", "crime"],
+      ["parity", "sumhes"],
+      ["online_retail_ii", "electricity_load"]
+    ],
+    "tuning": ["grunfeld", "produc", "emplUK", "crime", "sumhes", "electricity_load", "beijing_air_quality"],
+    "evaluation": ["gasoline", "cigar", "snmesp", "laborsupply", "parity", "online_retail_ii"],
+    "tuning_use": "The detector may be developed and its settings chosen on synthetic panels and on planted breaks and controls in the tuning half, any number of times.",
+    "evaluation_use": "Run exactly once, by validation/harness/break_experiment.py --half evaluation, after the detector's code and settings are frozen in freeze.json (sha256 of paneldx/breaks.py and every setting) and that file is committed. Whatever it shows is reported as found and not re-run. A defect found afterwards is fixed in a later version and its effect reported separately; the evaluation is not repeated to replace this result."
+  },
+  "panel_handling": {
+    "frame": "The file as validation/harness/cases.py::load_panel reads it (sha256 checked, drop_columns dropped), keyed by its documented entity key and time column.",
+    "extensive_columns": {
+      "note": "Columns summed by a merge and scaled by a split: sizes, counts and totals, read from each panel's documentation and column meaning, fixed here before any run. Per-capita figures, rates, prices, indices and logs are not extensive.",
+      "grunfeld": ["inv", "value", "capital"],
+      "gasoline": [],
+      "produc": ["pcap", "hwy", "water", "util", "pc", "gsp", "emp"],
+      "cigar": ["pop", "pop16"],
+      "emplUK": ["emp", "capital"],
+      "snmesp": [],
+      "crime": [],
+      "laborsupply": [],
+      "parity": [],
+      "sumhes": ["pop"],
+      "beijing_air_quality": [],
+      "online_retail_ii": ["invoices", "line_items", "units", "revenue", "distinct_products"],
+      "electricity_load": ["kwh", "peak_kw", "min_kw"]
+    },
+    "split_applicability": "A split is planted only on panels with at least two extensive columns: with one it is a single-column change, which the detector is built not to call a break (the rescale control). Panels without extensive columns get merges that average every numeric column.",
+    "base_case": "Every case starts from a sub-panel: a random 80% of the panel's IDs (at least 8, or all when fewer), and on panels with 12 or more periods a random contiguous window of 80% of the periods. Drawn per case from validation.harness.corruptions.rng_for(panel, cell, 0, replicate). The planting or control is applied to that sub-panel; a clean case is the sub-panel as drawn."
+  },
+  "planted_breaks": {
+    "procedure": "validation/harness/corruptions.py::single_id_break",
+    "grid": {
+      "kinds": {
+        "switch_random": {"kind": "switch", "donor": "random"},
+        "switch_near": {"kind": "switch", "donor": "near"},
+        "merge": {"kind": "merge", "donor": "random"},
+        "split_50": {"kind": "split", "share": 0.5},
+        "split_25": {"kind": "split", "share": 0.25}
+      },
+      "when": ["early", "middle", "late"],
+      "ids_broken": [1, 3],
+      "replicates_per_cell": 10
+    },
+    "date_rule": "early, middle, late = 25%, 50%, 75% of the recipient's own observed rows, never fewer than 3 rows from either end.",
+    "donors": "Another entity of the same sub-panel observed in at least 3 of the recipient's post-break periods; removed from the panel entirely, so its rows appear once, under the recipient's code."
+  },
+  "negative_controls": {
+    "procedures": "validation/harness/corruptions.py::BREAK_PROCEDURES (transient_shock, column_rescale, macro_shock, trend_change, gap_reentry)",
+    "variants": {
+      "transient_1": {"procedure": "transient_shock", "level": 3, "length": 1, "magnitude": "log 2 (a doubling or halving of every measure column)"},
+      "transient_2": {"procedure": "transient_shock", "level": 3, "length": 2, "magnitude": "log 2"},
+      "rescale_split": {"procedure": "column_rescale", "level": 3, "factor": 0.5},
+      "rescale_units": {"procedure": "column_rescale", "level": 3, "factor": 1000},
+      "macro_half": {"procedure": "macro_shock", "level": 0.5, "magnitude": "log 1.5"},
+      "macro_all": {"procedure": "macro_shock", "level": 1.0, "magnitude": "log 1.5"},
+      "trend_5": {"procedure": "trend_change", "level": 3, "growth": 0.05},
+      "trend_10": {"procedure": "trend_change", "level": 3, "growth": 0.10},
+      "gap_2": {"procedure": "gap_reentry", "level": 3, "length": 2},
+      "gap_4": {"procedure": "gap_reentry", "level": 3, "length": 4}
+    },
+    "when": "early, middle, late in rotation by replicate (replicate mod 3).",
+    "replicates_per_variant": 20,
+    "measure_columns": "Numeric, not invariant within an entity, at least 10 distinct values (corruptions.measure_columns). A strictly positive column is multiplied; any other is shifted by the same log amount times its standard deviation."
+  },
+  "clean": {"replicates": 60},
+  "detector_output_used": "paneldx.breaks.detect_breaks(frame, key, time) on each case; a flag is an ID in the result's `flagged` list (q-value at or below the detector's alpha). Nothing from validate_key's verdict is used, so the result is about the detector, not about the rest of the pipeline.",
+  "metrics": {
+    "recall": "ID-level: planted break IDs flagged / planted break IDs, by kind, when, ids_broken and panel. Reported twice: over every planted ID, and over planted IDs the detector could scan (enough rows and columns).",
+    "date_accuracy": "For flagged planted IDs, |position of estimated date - position of planted date| on the panel's period axis: share exact, within 1, within 2.",
+    "clean_false_alarm_panel": "Share of clean cases with at least one flagged ID, per panel.",
+    "clean_false_alarm_id": "Flagged IDs / scanned IDs over clean cases, per panel.",
+    "control_false_alarm": "Per variant and panel: share of control cases in which an ID the control touched is flagged (attributable). The share with any flag at all is reported beside it.",
+    "collateral": "In planted-break cases, flagged IDs that were not planted / scanned IDs that were not planted.",
+    "recall_at_fixed_id_false_alarm": "Secondary, exploratory: per panel, the detector's per-ID p-value threshold at which 1% of scanned IDs in clean cases are flagged, and the recall of switch_random at that threshold.",
+    "runtime": "Seconds per detect_breaks call, median and maximum per panel; and on a synthetic 1,000,000-row panel (50,000 IDs x 20 periods x 6 columns).",
+    "aggregation": "Every pooled rate is the unweighted mean of per-panel rates over the evaluation panels on which the cell could be run, with the count of panels beside it. Per-panel rates are always published. Wilson 95% intervals are given for per-panel rates."
+  },
+  "gates": {
+    "G1_clean": "Pooled clean_false_alarm_panel <= 0.05.",
+    "G2_controls": "For each of the ten control variants, pooled control_false_alarm (attributable) <= 0.05.",
+    "G3_recall_reported": "Recall is reported by kind with no pass line; a kind with recall below 0.5 is named in results.md as a measured limit."
+  },
+  "decisions_fixed_here": {
+    "default": "The check runs by default in validate_key/audit (default ON) only if G1 and every G2 pass on the evaluation half AND pooled switch_random recall >= 0.50 AND the median detect_breaks time on the largest evaluation panel is <= 5 seconds. Otherwise it ships opt-in (KeyValidationPolicy.break_scan = False), documented as such.",
+    "verdict": "A flag is `warn`, reason `entity_break_suspected`, in paneldx.verify.DAMAGE_REASONS (verification `damage_suspected`). It never produces `fail` in 0.7.0: no natural false-alarm rate is measured here on panels with documented real breaks, and the warn-vs-fail discipline of docs/domain-packs.md allows a rule to fail a key only through a measured natural violation rate.",
+    "fail_rule_for_later": "A future version may let a break fail a key only after (a) a natural flag rate is measured per ID on correctly keyed panels not used for development, with a one-sided 95% Clopper-Pearson upper bound u, and (b) the number of flagged IDs then exceeds what Binomial(scanned IDs, u) gives at alpha 0.05. Not implemented in 0.7.0."
+  },
+  "what_is_not_claimed": [
+    "Planted breaks on development panels are not documented real-world breaks; nothing here measures recall on real recycled codes or real mergers.",
+    "Replicates of one panel are sub-panels of the same file and are not independent; per-panel rates say how a panel behaves, the pooled rate averages six panels.",
+    "A clean case is the documented-correct key. If a development panel holds a genuine entity change under that key, a flag on it counts here as a false alarm."
+  ]
+}

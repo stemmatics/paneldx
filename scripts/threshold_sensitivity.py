@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from paneldx import KeyValidationPolicy, validate_key
-from validation.manifest import ROOT, load_manifest
+from validation.manifest import GATED_ROLES, ROOT, load_manifest
 
 OUT = ROOT / "docs" / "threshold-selection.md"
 
@@ -82,8 +82,13 @@ def load_cases():
 
     for dataset in list(manifest["datasets"]):
         # Held-out panels are registered, not evaluated. A sensitivity sweep is
-        # an evaluation.
-        if dataset["access"] != "public" or dataset["role"] in ("held_out", "held_out_2"):
+        # an evaluation. External panels are an evaluation split of their own,
+        # so only development and calibration panels are swept.
+        if (
+            dataset["access"] != "public"
+            or dataset["role"] in GATED_ROLES
+            or dataset["role"] not in ("development", "calibration")
+        ):
             continue
         path = data / dataset["file"]
         if not path.exists():

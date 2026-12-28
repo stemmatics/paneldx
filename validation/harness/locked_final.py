@@ -68,7 +68,14 @@ from validation.harness.heldout2_sources import (
     crosswalk,
     official_for,
 )
-from validation.manifest import HELD_OUT_2_ROLES, ROOT, load_manifest, sha256_file
+from validation.manifest import (
+    HELD_OUT_2_ROLES,
+    HELD_OUT_3_ROLES,
+    ROOT,
+    held_out_3_digests,
+    load_manifest,
+    sha256_file,
+)
 
 AMENDMENT = "3.33.0"
 ROLE = next(iter(HELD_OUT_2_ROLES))
@@ -94,7 +101,20 @@ CODE_SCOPES = ("paneldx", "validation/harness", "validation/manifest.py", "scrip
 
 
 def held_out_2_datasets(manifest: dict) -> list[dict]:
-    return [d for d in manifest["datasets"] if d["role"] == ROLE]
+    return refuse_held_out_3([d for d in manifest["datasets"] if d["role"] == ROLE])
+
+
+def refuse_held_out_3(datasets: list[dict]) -> list[dict]:
+    """This runner is 0.6.0's; the 0.7.0 locked split is never one of its panels."""
+    locked = [d["id"] for d in datasets if d.get("role") in HELD_OUT_3_ROLES]
+    locked += [d["id"] for d in datasets if d.get("sha256") in held_out_3_digests()]
+    if locked:
+        names = ", ".join(sorted(set(locked)))
+        raise SystemExit(
+            f"refusing held_out_3 panels in the 0.6.0 locked runner: {names}. "
+            "Only the 0.7.0 locked runner opens them (protocol 3.34.0)."
+        )
+    return datasets
 
 
 def stage1_items(datasets: list[dict], protocol: dict) -> list[tuple]:
@@ -167,11 +187,16 @@ def verify_bundle(data_dir: Path, datasets: list[dict]) -> dict:
         )
     bundle = json.loads(path.read_text())
     problems = []
+    locked = held_out_3_digests()
     for name, info in bundle["files"].items():
         target = data_dir / name
         if not target.exists():
             problems.append(f"{name} is missing")
-        elif sha256_file(target) != info["sha256"]:
+            continue
+        digest = sha256_file(target)
+        if digest in locked or info["sha256"] in locked:
+            problems.append(f"{name} is a held_out_3 file (protocol 3.34.0); never opened here")
+        elif digest != info["sha256"]:
             problems.append(f"{name} does not match its sha256 in {BUNDLE_FILE}")
     for d in datasets:
         if bundle["files"].get(d["file"], {}).get("sha256") != d["sha256"]:

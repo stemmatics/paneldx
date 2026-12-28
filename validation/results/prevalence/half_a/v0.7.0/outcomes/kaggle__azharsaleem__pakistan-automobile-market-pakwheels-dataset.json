@@ -1,0 +1,57 @@
+{
+ "id": "kaggle__azharsaleem__pakistan-automobile-market-pakwheels-dataset",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 312,
+  "periods": 31,
+  "median_periods_per_entity": 7.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.7788461538461539
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 55.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 264,
+  "coverage": 0.9990039220569009,
+  "duplicate_rate": 0.5502560819462228,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.3727316940715668,
+  "n_features": 4,
+  "top_contributors": [
+   "engine_capacity",
+   "vehicle_age",
+   "model",
+   "mileage"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.7201502353322515,
+  "n_features": 4,
+  "top_contributors": [
+   "engine_capacity",
+   "model",
+   "mileage",
+   "vehicle_age"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 6.2
+}

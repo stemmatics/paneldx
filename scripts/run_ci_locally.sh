@@ -98,6 +98,16 @@ run through core.hooksPath, which a fresh clone does not have and which
 --no-verify steps around; CI is where they cannot be skipped." \
   "$PYTHON" -m pre_commit run --all-files --show-diff-on-failure
 
+# The detector is installed beside the interpreter (pip install
+# ai-slop-detector==3.8.9, the version CI pins), or else found on PATH.
+SLOP=$(dirname "$PYTHON")/ai-slop-detector
+[ -x "$SLOP" ] || SLOP=ai-slop-detector
+
+step "AI code-quality gate" \
+  "The weighted deficit score of ai-slop-detector 3.8.9 must stay under 2.5,
+with .slopconfig.yaml's reviewed exceptions. CI pins the same version." \
+  "$SLOP" --project . --no-history --config .slopconfig.yaml --fail-threshold 2.5 --no-color
+
 # ----------------------------------------------------------- typecheck job ---
 
 step "mypy" \
@@ -113,6 +123,11 @@ step "unit and regression tests" \
 network and no downloaded panels, so a slow mirror can never redden a code
 change. CI additionally enforces the coverage floor from pyproject.toml." \
   "$PYTHON" -m pytest -q tests/unit tests/regression
+
+step "metamorphic tests" \
+  "Relabel, reorder, rescale: transformations that change no entity must not
+change a verdict. CI runs these in the test job after the unit tests." \
+  "$PYTHON" -m pytest -q tests/metamorphic
 
 # ----------------------------------------------------- validation-data job ---
 

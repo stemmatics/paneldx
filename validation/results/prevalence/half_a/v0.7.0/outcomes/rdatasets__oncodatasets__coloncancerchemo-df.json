@@ -1,0 +1,6 @@
+{
+ "id": "rdatasets__oncodatasets__coloncancerchemo-df",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

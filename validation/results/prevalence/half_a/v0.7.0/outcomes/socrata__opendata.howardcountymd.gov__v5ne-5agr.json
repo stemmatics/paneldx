@@ -1,0 +1,35 @@
+{
+ "id": "socrata__opendata.howardcountymd.gov__v5ne-5agr",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 28,
+  "periods": 1324,
+  "median_periods_per_entity": 34.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9642857142857143
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 66.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 28,
+  "coverage": 1.0,
+  "duplicate_rate": 0.6613382899628253,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.0
+}

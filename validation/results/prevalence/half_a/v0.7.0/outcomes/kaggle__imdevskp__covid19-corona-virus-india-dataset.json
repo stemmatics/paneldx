@@ -1,0 +1,43 @@
+{
+ "id": "kaggle__imdevskp__covid19-corona-virus-india-dataset",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 36,
+  "periods": 161,
+  "median_periods_per_entity": 119.0,
+  "balanced": false,
+  "share_entities_with_gaps": 1.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 91.3% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 36,
+  "coverage": 0.999506544354382,
+  "duplicate_rate": 0.9127023050514959,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "hospital",
+   "matched": {
+    "sex": "Gender"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 4.7
+}

@@ -1,6 +1,6 @@
 {
-  "manifest_version": "1.4.0",
-  "protocol_version": "3.33.3",
+  "manifest_version": "1.5.0",
+  "protocol_version": "3.35.2",
   "updated": "2026-11-29",
   "description": "Dataset facts for the paneldx validation protocol: where each panel comes from, what licence it carries, how its correct entity key is known, and the sha256 of the exact bytes the suite is allowed to run on. Verdicts are not recorded here; regression expectations live in tests/validation/expected_results.json.",
   "download_directory": "tests/validation/data",
@@ -10,7 +10,8 @@
     "held_out": "Registered for a single evaluation after the method is frozen. Never used for tuning and never fetched by default. Their structure and checksums are recorded here; paneldx has not been run on any of them.",
     "external": "Reserved for cross-domain evaluation from outside econometrics. One clinical panel registered at manifest version 1.2.0, not fetched by default and not evaluated until the 0.7 freeze; --include-external is required to touch it.",
     "case_study": "Illustrative only. Never counted in any evaluation metric.",
-    "held_out_2": "The locked final test of 0.6.0 (protocol 3.33.0): panels nobody in this project has used, each with an official second source, registered with their SHA-256 and shape before anything is run on them. Never fetched (built from recorded raw inputs by scripts/prepare_heldout2.py), refused by every benchmark profile, and run once by validation/harness/locked_final.py --open-held-out-2 under a plan committed beforehand. Whatever it shows is published as found and not re-run."
+    "held_out_2": "The locked final test of 0.6.0 (protocol 3.33.0): panels nobody in this project has used, each with an official second source, registered with their SHA-256 and shape before anything is run on them. Never fetched (built from recorded raw inputs by scripts/prepare_heldout2.py), refused by every benchmark profile, and run once by validation/harness/locked_final.py --open-held-out-2 under a plan committed beforehand. Whatever it shows is published as found and not re-run.",
+    "held_out_3": "The locked test of 0.7.0 (protocol 3.34.0; LLM-free, domain packs, source cards and the shape-aware lookup): panels with official second sources and panels in the domain-pack domains (clinical, finance, geography, education/HR), registered with their SHA-256 and shape before any 0.7 code ran. Never fetched (built from recorded raw inputs by scripts/prepare_heldout3.py), refused by every benchmark profile, the 0.6.0 locked runner, the real-source harness and every LLM training-data generator, and excluded from the prevalence and natural-experiments studies. Opened once by the 0.7.0 locked runner under a plan committed beforehand; published as found."
   },
   "datasets": [
     {
@@ -115,7 +116,7 @@
       "bytes": 63866,
       "source_url": "https://vincentarelbundock.github.io/Rdatasets/csv/plm/Produc.csv",
       "source": "R package plm, dataset Produc, via the Rdatasets mirror",
-      "citation": "Munnell, A. H. (1990). Why Has Productivity Growth Declined? Productivity and Public Investment. New England Economic Review, September/October, 3-22. See also Baltagi, B. H., & Pinnoi, N. (1995), Public Capital Stock and State Productivity Growth, Empirical Economics 20, 351-359. Distributed as `Produc` in the R package plm.",
+      "citation": "Munnell, A. H. (1990). Why Has Productivity Growth Declined? Productivity and Public Investment. New England Economic Review, January/February, 3-22. See also Baltagi, B. H., & Pinnoi, N. (1995), Public Capital Stock and State Productivity Growth: Further Evidence from an Error Components Model, Empirical Economics 20, 351-359. Distributed as `Produc` in the R package plm.",
       "license": {
         "data_license": "NOASSERTION",
         "upstream_package_license": "GPL-2.0-or-later",
@@ -299,7 +300,7 @@
       "bytes": 161480,
       "source_url": "https://vincentarelbundock.github.io/Rdatasets/csv/plm/LaborSupply.csv",
       "source": "R package plm, dataset LaborSupply, via the Rdatasets mirror",
-      "citation": "Ziliak, J. P. (1997). Efficient estimation with panel data when instruments are predetermined. Journal of Business and Economic Statistics, 15(4), 419-431. Drawn from the Panel Study of Income Dynamics. Distributed as `LaborSupply` in the R package plm.",
+      "citation": "Ziliak, J. P. (1997). Efficient estimation with panel data when instruments are predetermined: An empirical comparison of moment-condition estimators. Journal of Business and Economic Statistics, 15(4), 419-431. Drawn from the Panel Study of Income Dynamics. Distributed as `LaborSupply` in the R package plm.",
       "license": {
         "data_license": "NOASSERTION",
         "upstream_package_license": "GPL-2.0-or-later",
@@ -667,7 +668,7 @@
       "bytes": 90830,
       "source_url": "https://vincentarelbundock.github.io/Rdatasets/csv/wooldridge/jtrain.csv",
       "source": "R package wooldridge, dataset jtrain, via the Rdatasets mirror",
-      "citation": "Holzer, H., Block, R., Cheatham, M., & Knott, J. (1993). Are training subsidies effective? The Michigan experience. Industrial and Labor Relations Review, 46, 625-636. Distributed as `jtrain` in the R package wooldridge.",
+      "citation": "Holzer, H., Block, R., Cheatham, M., & Knott, J. (1993). Are training subsidies for firms effective? The Michigan experience. Industrial and Labor Relations Review, 46(4), 625-636. Distributed as `jtrain` in the R package wooldridge.",
       "license": {
         "data_license": "NOASSERTION",
         "upstream_package_license": "GPL-3.0-only",
@@ -1159,6 +1160,940 @@
         "basis": "documented",
         "detail": "`state` is BEA's GeoName for the 50 states and DC (footnote markers such as ' *' removed); BEA documents one row per area and line, and GeoFIPS is dropped because an invariant code beside the key would reveal a corrupted key. 51 x 76 = 3876 rows, balanced, no duplicate state-year pair. Recorded from the file's structure only; paneldx has never been run on it."
       }
+    },
+    {
+      "id": "faostat_crops",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "faostat",
+      "domain": "geography",
+      "universe": "countries x crops (FAO area codes; overlaps the U2 country universe)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "faostat_crops.csv",
+      "sha256": "f736702ff7e5d6fe146cde1f2192898b4730917209c0144345dbb13da4cca6bc",
+      "bytes": 398249,
+      "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+      "raw_inputs": [
+        {
+          "file": "faostat/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+          "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+          "sha256": "c5835418c18f9322e7decbd6800f93a216eaae3cdfa31acb08f0518c0c6d6853",
+          "bytes": 33921825
+        }
+      ],
+      "second_source": {
+        "family_id": "usda_psd",
+        "issuer": "USDA Foreign Agricultural Service, Production, Supply and Distribution (PSD) online, psd_alldata_csv.zip as served 2026-11-29",
+        "what": "production, area harvested and yield by country x commodity x marketing year (attributes 'Production', 'Area Harvested', 'Yield')",
+        "definitional_differences": "PSD reports local marketing years, FAOSTAT calendar years; PSD rice is milled, FAOSTAT rice is paddy; PSD country codes are FIPS-like, FAO uses its own area codes (crosswalk to be fixed before E9 from code lists only).",
+        "licence": "US federal government work"
+      },
+      "second_source_inputs": [
+        {
+          "file": "usda_psd/psd_alldata_csv.zip",
+          "url": "https://apps.fas.usda.gov/psdonline/downloads/psd_alldata_csv.zip",
+          "sha256": "a293f2b05b1b7b185d7fdb7e1a562c43e6a0f190c6bf0e03fbe3df876286bd32",
+          "bytes": 10459432
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "FAOSTAT Crops and livestock products (QCL), bulk file Production_Crops_Livestock_E_All_Data_(Normalized), as served 2026-11-29: FAO area (codes below 5000, i.e. countries and territories, without the 'China' aggregate 351) x item (wheat 15, maize 56, rice 27, barley 44, sorghum 83, oats 75, rye 71, millet 79, soya beans 236) x year 2012-2023; elements area harvested (5312, ha), production (5510, t), yield (5412, kg/ha). 2012 on, after the last country split (South Sudan, 2011), so no FAO area code changes inside the window.",
+      "citation": "FAO (2026). FAOSTAT: Crops and livestock products. Rome: Food and Agriculture Organization of the United Nations. https://www.fao.org/faostat/en/#data/QCL (accessed 2026-11-29). CC BY 4.0.",
+      "license": {
+        "data_license": "CC-BY-4.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "FAO database terms of use, Annex 1: FAOSTAT under CC BY 4.0 with attribution; no endorsement or commercial promotion.",
+        "redistribution_allowed": true,
+        "redistribution_note": "Permitted with attribution; not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.fao.org/contact-us/terms/db-terms-of-use/en/"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "area_code",
+        "item_code"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 11460,
+        "columns_after_drop": 6,
+        "entities": 994,
+        "periods": 12,
+        "period_range": "2012-2023",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`area_code` x `item_code` is FAOSTAT's documented dimension key: the normalized file has one value per area, item, element and year. The key is compound; no other identifier (M49 code, names, CPC code) is kept. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "nces_ccd_wa",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "nces_ccd",
+      "domain": "education",
+      "universe": "US school districts (LEAs) in Washington State (new universe)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "nces_ccd_wa.csv",
+      "sha256": "27e7b1c7f4902d6f9ad2fb5b57f2d48c8dcc8b45e5d1c8d47df918a61c13c5fe",
+      "bytes": 171550,
+      "source_url": "https://nces.ed.gov/ccd/files.asp",
+      "raw_inputs": [
+        {
+          "file": "ccd/ccd_lea_052_1617_l_2a_11212017.zip",
+          "url": "https://nces.ed.gov/ccd/data/zip/ccd_lea_052_1617_l_2a_11212017.zip",
+          "sha256": "dde3e22bd826d3eb2b00616bb15c373812b1744cd1a6eef48ca3afec4cd9c2ba",
+          "bytes": 52878592
+        },
+        {
+          "file": "ccd/ccd_lea_052_1718_l_1a_083118.zip",
+          "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_1718_l_1a_083118.zip",
+          "sha256": "decacb54b9cab0e1d22cbd274d9c0f9733ad40b8b01d225e83cec36ea0e99403",
+          "bytes": 52507687
+        },
+        {
+          "file": "ccd/ccd_lea_052_1819_l_1a_091019.zip",
+          "url": "https://nces.ed.gov/ccd/data/zip/ccd_lea_052_1819_l_1a_091019.zip",
+          "sha256": "c59b706fa0657245c7fc57de9d382bd9f20f99b51c488cafa76f63e95abb4542",
+          "bytes": 54824668
+        },
+        {
+          "file": "ccd/ccd_lea_052_1920_l_1a_082120.zip",
+          "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_1920_l_1a_082120.zip",
+          "sha256": "9a772147249035d1bcfe736895740cde3279af63143628af5155703bd365786f",
+          "bytes": 46172875
+        },
+        {
+          "file": "ccd/ccd_lea_052_2021_l_1a_080621.zip",
+          "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2021_l_1a_080621.zip",
+          "sha256": "cdd82ae183f691923345399bdea700194596b69c7c5b0dbfaab1e28d87c48a99",
+          "bytes": 53660514
+        },
+        {
+          "file": "ccd/ccd_lea_052_2122_l_1a_071722.zip",
+          "url": "https://nces.ed.gov/ccd/Data/zip/ccd_lea_052_2122_l_1a_071722.zip",
+          "sha256": "f408939ad4b56538adbc3d732c89ff304ffacac5b2def73cf4f3ccff953ade85",
+          "bytes": 63445735
+        }
+      ],
+      "second_source": {
+        "family_id": "wa_ospi_enrollment",
+        "issuer": "Washington Office of Superintendent of Public Instruction, Report Card Enrollment from 2014-15 to Current Year (data.wa.gov rxjk-6ieq), district rows, All Grades, as served 2026-11-29",
+        "what": "October headcount by district and school year",
+        "definitional_differences": "OSPI counts students enrolled on the October count day by its report-card rules; CCD membership is the state's EDFacts submission for 1 October. Crosswalk: CCD ST_LEAID 'WA-<district code>' to OSPI districtcode (from the raw CCD file, never from values).",
+        "licence": "NOASSERTION (data.wa.gov dataset metadata states no licence)"
+      },
+      "second_source_inputs": [
+        {
+          "file": "ospi/ospi_report_card_enrollment_district_all_grades.csv",
+          "url": "https://data.wa.gov/resource/rxjk-6ieq.csv?$where=organizationlevel=%27District%27%20AND%20gradelevel=%27All%20Grades%27&$order=schoolyear,districtcode&$limit=50000",
+          "sha256": "ff335317cc2db980daeff2425a145fca81335f81239c95fd4b72e9af7a89fe13",
+          "bytes": 1490961
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "NCES Common Core of Data, LEA membership files (survey 052), school years 2016-17 to 2021-22 (year = fall year), every LEA with ST = WA: 'Education Unit Total' membership and 'Subtotal 4 - By Grade' membership for PK, KG and grades 1-12. 2015-16 (a different wide layout) and 2022-23 on (1.4 GB files) are not used.",
+      "citation": "U.S. Department of Education, National Center for Education Statistics, Common Core of Data (CCD), Local Education Agency Universe Survey membership, 2016-17 to 2021-22. https://nces.ed.gov/ccd/ (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "leaid"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 1955,
+        "columns_after_drop": 17,
+        "entities": 345,
+        "periods": 6,
+        "period_range": "2016-2021",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`leaid` is NCES's documented 7-digit LEA identifier (2-digit state FIPS plus 5 digits), constant for an LEA across years; one Education Unit Total row per LEA and year. The state's own LEA code (ST_LEAID) and the LEA name are dropped. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "fdic_banks",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "fdic_call_reports",
+      "domain": "finance",
+      "universe": "US FDIC-insured institutions (banks and savings institutions)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "fdic_banks.csv",
+      "sha256": "146353ec1223d572940c3f4f35e908d9e52b56d9d1169d0aabcb52c98aade70f",
+      "bytes": 2077771,
+      "source_url": "https://banks.data.fdic.gov/docs/",
+      "raw_inputs": [
+        {
+          "file": "fdic/fdic_financials_20151231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20151231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "6e3418a88035f924bf67b33978a0ab616a77097e7cd03372ed8b097316edb11d",
+          "bytes": 360553
+        },
+        {
+          "file": "fdic/fdic_financials_20161231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20161231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "abcc284ac979da747a62a8d20969ace4100f96ad4d39225dc4220f93a48fed64",
+          "bytes": 345516
+        },
+        {
+          "file": "fdic/fdic_financials_20171231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20171231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "256dd49109dbe3e8d60c12bddeb1e630953f27224e0b2b5c0da6332f55dd4894",
+          "bytes": 331854
+        },
+        {
+          "file": "fdic/fdic_financials_20181231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20181231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "337ebb1e6d08d617f26b947499f3d1c1b93af603958d8a469bf8f5b0e8de4027",
+          "bytes": 317446
+        },
+        {
+          "file": "fdic/fdic_financials_20191231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20191231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "72dedadf5ff2f04e4d4598be1759990299408102913a28976726f872f0d37ddd",
+          "bytes": 304761
+        },
+        {
+          "file": "fdic/fdic_financials_20201231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20201231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "3b18a215066b140f5708442f2c95913b663265bc73dd34feb1a515677f1039ca",
+          "bytes": 295564
+        },
+        {
+          "file": "fdic/fdic_financials_20211231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20211231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "219dceb04f50447b0580e5866fe1b18374036ac9a7b16eeb23463e905aff43ab",
+          "bytes": 287012
+        },
+        {
+          "file": "fdic/fdic_financials_20221231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20221231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "0646a6f3c0a67efd1f523bc578fda05e5181484e14d2e2f6c2cf79d905e59b00",
+          "bytes": 279200
+        },
+        {
+          "file": "fdic/fdic_financials_20231231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20231231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "e5ad6003a420d7bafd169da67b7a23fe3a0032cfbac3f00894e41335e39ae345",
+          "bytes": 272803
+        },
+        {
+          "file": "fdic/fdic_financials_20241231.csv",
+          "url": "https://api.fdic.gov/banks/financials?filters=REPDTE:20241231&fields=CERT,REPDTE,ASSET,DEP,EQ,NETINC&sort_by=CERT&sort_order=ASC&limit=10000&format=csv",
+          "sha256": "5668dad517b88ee3fd23e6ddbbcebdb488f9fe1007d69d6a8650fa564d451bdf",
+          "bytes": 267427
+        }
+      ],
+      "second_source": {
+        "family_id": "ffiec_cdr_call_reports",
+        "issuer": "FFIEC Central Data Repository, bulk 'Call Reports -- Single Period' (tab delimited), 31 December 2015-2024",
+        "what": "Schedule RC total assets (RCFD2170 / RCON2170) by IDRSSD; the POR file maps IDRSSD to FDIC certificate number",
+        "definitional_differences": "same call reports (low e expected, like WDI/WPP); differences come from amendments filed after the FDIC snapshot and from consolidated (RCFD) versus domestic (RCON) reporting.",
+        "licence": "US federal government work"
+      },
+      "second_source_inputs": [
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312015.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2015, tab delimited)",
+          "sha256": "fe189d41651d518dcb1494475a0ae36abbe08b83161adfdf76dda49735b20475",
+          "bytes": 8927826
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312016.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2016, tab delimited)",
+          "sha256": "b807fd03a5fe431fb0a544cf52ad8d7fe40ff6c855c94c921cb220583a599fcf",
+          "bytes": 8601281
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312017.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2017, tab delimited)",
+          "sha256": "e2c8d45d363450501f2088d10addfc317228c3571a35a6d0b5ba154190509b4b",
+          "bytes": 8330190
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312018.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2018, tab delimited)",
+          "sha256": "9af3e38c41cbf383699b3eb449a58611cd78ec35cfb04a44dc5d968323fb2ab3",
+          "bytes": 7915522
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312019.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2019, tab delimited)",
+          "sha256": "76759cc9ecd6570e9cdc11abaa1982af1a982b215e4674256a920cf426bef433",
+          "bytes": 7651046
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312020.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2020, tab delimited)",
+          "sha256": "4b4228ca49d1a6e92210cbbc2d6eab43ff447a7201726c1a905967072096e061",
+          "bytes": 7200596
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312021.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2021, tab delimited)",
+          "sha256": "70b9137a40ad4d4c70185d46e71c42312c639a4ea28daf58e71a65cef6104d95",
+          "bytes": 6997860
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312022.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2022, tab delimited)",
+          "sha256": "08e151307917e7baaa656d6eb17d6fe167688a7473ad577723c9a7d983b52247",
+          "bytes": 6902765
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312023.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2023, tab delimited)",
+          "sha256": "7ad001696b8ed550b1888942e0dea3e361c7f582ab10fd0596a7e5bf14ad56a3",
+          "bytes": 6823541
+        },
+        {
+          "file": "ffiec_cdr/FFIEC_CDR_Call_Bulk_All_Schedules_12312024.zip",
+          "url": "https://cdr.ffiec.gov/public/PWS/DownloadBulkData.aspx (Call Reports -- Single Period, 12/31/2024, tab delimited)",
+          "sha256": "1ddc2b306560dd9d7f83c7c9411fad3abffaf621012e9873ead0803b3f78b9d5",
+          "bytes": 6605709
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "FDIC BankFind Suite API, financials endpoint, report dates 31 December 2015-2024: CERT, ASSET (total assets), DEP (total deposits), EQ (total equity capital), NETINC (net income), $ thousands; every institution the API returns.",
+      "citation": "Federal Deposit Insurance Corporation (2026). BankFind Suite, Institution financials. https://api.fdic.gov/banks/financials (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "cert"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 52655,
+        "columns_after_drop": 6,
+        "entities": 6339,
+        "periods": 10,
+        "period_range": "2015-2024",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`cert` is the FDIC certificate number, FDIC's documented unique identifier of an insured institution; the API returns one row per CERT and report date. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "cms_nursing_homes",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "cms_nursing_home_compare",
+      "domain": "clinical",
+      "universe": "US Medicare/Medicaid-certified nursing homes (new universe)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "cms_nursing_homes.csv",
+      "sha256": "f6623b2311a521ff8972091522c31386c9d91e07387c47f065fa68f77c448ae7",
+      "bytes": 11069917,
+      "source_url": "https://data.cms.gov/provider-data/topics/nursing-homes",
+      "raw_inputs": [
+        {
+          "file": "cms/nursing-homes_2019-12-17.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2019-12-17.zip",
+          "sha256": "62fff12f43932a3784d4aa9a3f5722968554ea46a965cbaf4de42bd883291d85",
+          "bytes": 30738093
+        },
+        {
+          "file": "cms/nursing-homes_2020-12-21.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2020-12-21.zip",
+          "sha256": "fb32bcd5fdeb01cbfa5e54521761023b0a4e04be4baafdc02aa50aec7d861544",
+          "bytes": 35002347
+        },
+        {
+          "file": "cms/nursing-homes_2021-12-27.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2021-12-27.zip",
+          "sha256": "389f3ab59baa0222b245284ff3a33bb046e4b4f3d4a7120e459be9507b36c3ac",
+          "bytes": 40885009
+        },
+        {
+          "file": "cms/nursing-homes_2022-12-02.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2022-12-02.zip",
+          "sha256": "ad56edf9d98054e492a0461320b0a4fe54e7181371c570965f6c2db0078620b8",
+          "bytes": 38250754
+        },
+        {
+          "file": "cms/nursing-homes_2023-12-21.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2023-12-21.zip",
+          "sha256": "87b9693d31402ac17837102bc8792a9241961d490099ffcbf9ec65b47f586791",
+          "bytes": 38300091
+        },
+        {
+          "file": "cms/nursing-homes_2024-12-20.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2024-12-20.zip",
+          "sha256": "c889838bbb6a2b35ad44611498461b792c5cc75a830b8aa22969e466c787a0c9",
+          "bytes": 36802593
+        },
+        {
+          "file": "cms/nursing-homes_2025-12-15.zip",
+          "url": "https://data.cms.gov/provider-data/sites/default/files/dataset-archives/theme/nursing-homes/nursing-homes_2025-12-15.zip",
+          "sha256": "cb7c491fc7009564ab668fa1768cffbfa6d319e3c44f674bc8344dfcfd1dcf28",
+          "bytes": 38833178
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "CMS Provider Data Catalog, Nursing homes including rehab services, the December archive of each year 2019-2025 (snapshots of 2019-12-17, 2020-12-21, 2021-12-27, 2022-12-02, 2023-12-21, 2024-12-20, 2025-12-15), Provider Information table: CCN x snapshot year with state, SSA county code, ownership type, provider type, resides in hospital, CCRC, date first approved, certified beds, average residents per day, overall rating, reported total nurse staffing hours per resident-day.",
+      "citation": "Centers for Medicare & Medicaid Services (2026). Nursing homes including rehab services, Provider Information, archived snapshots 2019-2025. https://data.cms.gov/provider-data/ (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "ccn"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 105671,
+        "columns_after_drop": 13,
+        "entities": 15814,
+        "periods": 7,
+        "period_range": "2019-2025",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`ccn` is the CMS Certification Number (Federal Provider Number before 2023), CMS's documented provider identifier; one row per CCN per snapshot. Names, addresses, phone, legal business name and chain identifiers are dropped. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "eicu_demo_labs",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "physionet_eicu_crd_demo",
+      "domain": "clinical",
+      "universe": "ICU stays of US hospital patients (U4 persons and patients)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "eicu_demo_labs.csv",
+      "sha256": "0f2920e8c2ec64a9f40227feea85f82a442b64b06c930c66f9392e39453056f3",
+      "bytes": 2007507,
+      "source_url": "https://physionet.org/content/eicu-crd-demo/2.0.1/",
+      "raw_inputs": [
+        {
+          "file": "eicu/eicu-collaborative-research-database-demo-2.0.1.zip",
+          "url": "https://physionet.org/content/eicu-crd-demo/get-zip/2.0.1/",
+          "sha256": "8e33a1094945d6ba07cf613b15b2fe4d98f6b3324601d026e80d445bd5b8b865",
+          "bytes": 136773541
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "eICU Collaborative Research Database Demo 2.0.1 (PhysioNet), tables lab and patient: ICU stay (patientunitstayid) x lab result offset (minutes from unit admission), twelve routine labs (sodium, potassium, chloride, bicarbonate, BUN, creatinine, glucose, calcium, Hgb, Hct, WBC, platelets; mean of duplicate results at one offset), with the stay's gender, age, ethnicity, hospital id, unit type and admission height. Not the MIMIC family: a different database from a different programme (Philips eICU).",
+      "citation": "Pollard, T., Johnson, A., Raffa, J., Celi, L. A., Badawi, O., & Mark, R. (2021). eICU Collaborative Research Database Demo (version 2.0.1). PhysioNet. https://doi.org/10.13026/4mxk-na84.",
+      "license": {
+        "data_license": "ODbL-1.0",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "LICENSE.txt in the archive: ODC Open Database License.",
+        "redistribution_allowed": true,
+        "redistribution_note": "ODbL permits redistribution with attribution and share-alike; not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://physionet.org/content/eicu-crd-demo/2.0.1/"
+        ],
+        "verification": "LICENSE.txt of the downloaded archive read on the date above.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "patientunitstayid"
+      ],
+      "time_column": "labresultoffset",
+      "drop_columns": [],
+      "shape": {
+        "rows": 20075,
+        "columns_after_drop": 20,
+        "entities": 2408,
+        "periods": 11246,
+        "period_range": "-68394 to 90072 (minutes from ICU unit admission)",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`patientunitstayid` is eICU-CRD's documented identifier of one ICU stay; lab rows carry it and an offset from that stay's admission. The patient-level id (uniquepid) and health-system stay id are dropped. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "ncua_credit_unions",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "ncua_call_reports",
+      "domain": "finance",
+      "universe": "US federally insured credit unions",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "ncua_credit_unions.csv",
+      "sha256": "53f88a4a0f06cdc5e0e2d3fceac332a9c42c992fd46c4bb4bb1d5637b48806a6",
+      "bytes": 1987483,
+      "source_url": "https://ncua.gov/analysis/credit-union-corporate-call-report-data/quarterly-data",
+      "raw_inputs": [
+        {
+          "file": "ncua/call-report-data-2019-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2019-12.zip",
+          "sha256": "6097cef0a558cac1a6217f6284925350bb3e8621a12a3fd4ce9dc7c4eca39d52",
+          "bytes": 8374879
+        },
+        {
+          "file": "ncua/call-report-data-2020-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2020-12.zip",
+          "sha256": "3c7099701cba1b0df981b84becbace8df8213a1b9dc26b2ed154ea6ff71eff91",
+          "bytes": 8597290
+        },
+        {
+          "file": "ncua/call-report-data-2021-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2021-12.zip",
+          "sha256": "ace6819fe24e2b06a3b67e0162bf73fb75d34b734f995f6753d0bef2ca805cb6",
+          "bytes": 8253186
+        },
+        {
+          "file": "ncua/call-report-data-2022-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2022-12.zip",
+          "sha256": "1082fcc15fee27b78d4132f482289f9dd1df096b9ea25bc4d1e67620804ff5c1",
+          "bytes": 8596375
+        },
+        {
+          "file": "ncua/call-report-data-2023-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2023-12.zip",
+          "sha256": "cdd62b03f4401caeefc0c91b5863570191d30655da29166413a4460b2d704a81",
+          "bytes": 8693564
+        },
+        {
+          "file": "ncua/call-report-data-2024-12.zip",
+          "url": "https://ncua.gov/files/publications/analysis/call-report-data-2024-12.zip",
+          "sha256": "37bcb55acf47061d005c77fa91b2ddaf816258407d6ff7226284fc79edfc88b9",
+          "bytes": 8288139
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "NCUA 5300 Call Report quarterly data, December cycle 2019-2024: FOICU (state, credit union type, charter state, year opened, peer group) and FS220 accounts ACCT_010 total assets, ACCT_018 shares and deposits, ACCT_025B loans and leases, ACCT_083 members, ACCT_997 net worth.",
+      "citation": "National Credit Union Administration (2026). Credit Union and Corporate Call Report Data, December 2019-2024. https://ncua.gov (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "cu_number"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 29719,
+        "columns_after_drop": 12,
+        "entities": 5431,
+        "periods": 6,
+        "period_range": "2019-2024",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`cu_number` is the credit union charter number, NCUA's documented identifier (FOICUDES: 'The credit union charter number'); one FOICU row per charter per cycle. Name, address, RSSD and join number are dropped. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "irs_soi_county",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "irs_soi_county_income",
+      "domain": "geography",
+      "universe": "US counties, excluding AK, CT, SD and VA (new universe)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "irs_soi_county.csv",
+      "sha256": "db1d6b27df143e75c1700fc0890a9c6bf3f7be1867e4d5ad223257e7492c9e29",
+      "bytes": 1816653,
+      "source_url": "https://www.irs.gov/statistics/soi-tax-stats-county-data",
+      "raw_inputs": [
+        {
+          "file": "irs_soi/15incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/15incyallnoagi.csv",
+          "sha256": "77be924164c8a535f01336c2f2eef553d4df1cc5213ec5bc4c8b1bda87d2155d",
+          "bytes": 4057908
+        },
+        {
+          "file": "irs_soi/16incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/16incyallnoagi.csv",
+          "sha256": "2b32fe4f47fbfadbf255e5e2a4ff5e04e43d79fdc544c0d9d8c3dc7199c06a86",
+          "bytes": 2235164
+        },
+        {
+          "file": "irs_soi/17incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/17incyallnoagi.csv",
+          "sha256": "1cf1ce8e6d521865dc1bca2975981f5534fbbd2c3a19b68c9aa43630a0d27e74",
+          "bytes": 4709479
+        },
+        {
+          "file": "irs_soi/18incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/18incyallnoagi.csv",
+          "sha256": "39ca61bcb7aa16da57cfa2dbeae304f800d0b6bbd192e3031512a7f8007ca1cf",
+          "bytes": 4703206
+        },
+        {
+          "file": "irs_soi/19incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/19incyallnoagi.csv",
+          "sha256": "8cdb3c99e9b731ad4f8e23e06b1ec18cb509298b66749732649e35139a311da2",
+          "bytes": 2318331
+        },
+        {
+          "file": "irs_soi/20incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/20incyallnoagi.csv",
+          "sha256": "12c35f4ec86557124a409ec1f4d204bd88e05e9842ec63ff1e03c21dc1fb63f3",
+          "bytes": 5066184
+        },
+        {
+          "file": "irs_soi/21incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/21incyallnoagi.csv",
+          "sha256": "2dd7a604653ecec5e032a4a20244eaf14329e88071a8c9c8c6d0d2e6bbfee956",
+          "bytes": 5110507
+        },
+        {
+          "file": "irs_soi/22incyallnoagi.csv",
+          "url": "https://www.irs.gov/pub/irs-soi/22incyallnoagi.csv",
+          "sha256": "2c04ff235bcbacb990b316bf79c7c628089a9a4c1dd9593ac51f74a109b13343",
+          "bytes": 5075247
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "IRS Statistics of Income, county data, all returns ('noagi' files), tax years 2015-2022: number of returns, individuals, AGI, wages, interest, dividends, business income. Counties of Alaska, Connecticut, South Dakota and Virginia are left out because their county codes changed in or next to the window (documented Census code changes); those breaks belong to the natural-experiments study.",
+      "citation": "Internal Revenue Service, Statistics of Income (2026). County Data, tax years 2015-2022. https://www.irs.gov/statistics/soi-tax-stats-county-data (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "county_fips"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 23240,
+        "columns_after_drop": 11,
+        "entities": 2905,
+        "periods": 8,
+        "period_range": "2015-2022",
+        "balanced": true
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`county_fips` is the 5-digit state+county FIPS code IRS SOI publishes as the county identifier; one row per county and year; county names are dropped. The state's postal code is kept as a semantic column. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "ipeds_institutions",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "ipeds",
+      "domain": "education",
+      "universe": "US postsecondary institutions (new universe)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "ipeds_institutions.csv",
+      "sha256": "748b1837b322a30266ab752751d42b8bd4c5eb69ea900f0586640227fd54a744",
+      "bytes": 2449675,
+      "source_url": "https://nces.ed.gov/ipeds/datacenter/DataFiles.aspx",
+      "raw_inputs": [
+        {
+          "file": "ipeds/HD2015.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2015.zip",
+          "sha256": "17db8753dd1dc404899d8a40fbc4c1eb3d96dd07d06b4b21e6ad994c778351df",
+          "bytes": 1090917
+        },
+        {
+          "file": "ipeds/EFFY2015.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2015.zip",
+          "sha256": "4add4994c50b59ddd1e28a56468205851d179781f19da4b21fffd73c4948395d",
+          "bytes": 1089540
+        },
+        {
+          "file": "ipeds/HD2016.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2016.zip",
+          "sha256": "a09e91d3e3b7ef63fb30b5372402f3805c5da1c74959925486036745f2fb664e",
+          "bytes": 1194954
+        },
+        {
+          "file": "ipeds/EFFY2016.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2016.zip",
+          "sha256": "a4f192ed3314e213c75783de699e1da671be1322f595540640c4d989d2cc4aa3",
+          "bytes": 1055734
+        },
+        {
+          "file": "ipeds/HD2017.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2017.zip",
+          "sha256": "4dbb7905c0436ed97920d4d876e4c598f5f18c2c742dab9972b804b6ee133e57",
+          "bytes": 1147093
+        },
+        {
+          "file": "ipeds/EFFY2017.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2017.zip",
+          "sha256": "43f2dade0710ffbbebfd5c8211ad0d398210e4f4ba51558b8e1dec002f0df46a",
+          "bytes": 978367
+        },
+        {
+          "file": "ipeds/HD2018.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2018.zip",
+          "sha256": "4e632bc76441c12e8e42b4e66dd6af99aa332342c4879920c09d7d8317cf9b29",
+          "bytes": 1080905
+        },
+        {
+          "file": "ipeds/EFFY2018.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2018.zip",
+          "sha256": "b23a85650ca03d1c2ab402233cd1f84fff02288d802d095c7abc8c608b6a7d95",
+          "bytes": 898036
+        },
+        {
+          "file": "ipeds/HD2019.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2019.zip",
+          "sha256": "727cb3484666e5fea8669ce0fb2ad4606ed19531b47cf428d6748072d7e7ab26",
+          "bytes": 1048337
+        },
+        {
+          "file": "ipeds/EFFY2019.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2019.zip",
+          "sha256": "807420825043c3a629ac09a61f3f183879be56fe6f5a0130b2af8185fef942bc",
+          "bytes": 870990
+        },
+        {
+          "file": "ipeds/HD2020.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2020.zip",
+          "sha256": "cfbdf04201f4be4ae6f98b3800424b6fffd498ec2932f34d287b3d9f17aa3475",
+          "bytes": 1032613
+        },
+        {
+          "file": "ipeds/EFFY2020.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2020.zip",
+          "sha256": "e5f27c1c5d6aefd44f4731d9713e7c6b5761516d206c2230e2bd33dbd21b33e5",
+          "bytes": 5614727
+        },
+        {
+          "file": "ipeds/HD2021.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2021.zip",
+          "sha256": "6ea1a974e2994cfcf066b4910bcdad7b0df6f927e6871f3d55532af94b965389",
+          "bytes": 1022829
+        },
+        {
+          "file": "ipeds/EFFY2021.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2021.zip",
+          "sha256": "ee366cd3f7ae2c461253527d2cca939516deb8235091886605c8362a258d9113",
+          "bytes": 5545803
+        },
+        {
+          "file": "ipeds/HD2022.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2022.zip",
+          "sha256": "e36389b793741bf6886b8d85fa9b42614644162b0d0b1d024a663a9c1865c782",
+          "bytes": 1053927
+        },
+        {
+          "file": "ipeds/EFFY2022.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2022.zip",
+          "sha256": "4b785a0be2830fd9d48580886505a484c34a97a1262c7009c31af2ce60bed30f",
+          "bytes": 6353000
+        },
+        {
+          "file": "ipeds/HD2023.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/HD2023.zip",
+          "sha256": "e11d35af6f50fbe2f51d8ddd5a9d4f49860abbab7d73beae1f8524f13ad8945b",
+          "bytes": 1110720
+        },
+        {
+          "file": "ipeds/EFFY2023.zip",
+          "url": "https://nces.ed.gov/ipeds/datacenter/data/EFFY2023.zip",
+          "sha256": "bfc36572b930551f784ebb9c1e428b8f985fa70a80dab2e7c7121bd2c6feb433",
+          "bytes": 7295855
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "IPEDS complete data files HD (institutional characteristics directory) and EFFY (12-month enrollment, EFFYLEV 1 = all students, EFYTOTLT), 2015-2023 (revised release where the archive has one): state, sector, control, level, locale, HBCU, tribal, degree-granting, highest level offered, size category, 12-month headcount.",
+      "citation": "U.S. Department of Education, National Center for Education Statistics, Integrated Postsecondary Education Data System (IPEDS), HD and EFFY 2015-2023. https://nces.ed.gov/ipeds/ (accessed 2026-11-29).",
+      "license": {
+        "data_license": "LicenseRef-US-Government-Work",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "A work of the US federal government, not subject to copyright in the United States (17 U.S.C. 105).",
+        "redistribution_allowed": true,
+        "redistribution_note": "Public domain in the US; the prepared panel is not committed here regardless.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://www.copyright.gov/title17/92chap1.html#105"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "unitid"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 60885,
+        "columns_after_drop": 13,
+        "entities": 8670,
+        "periods": 9,
+        "period_range": "2015-2023",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`unitid` is IPEDS's documented unique institution identifier; one HD row per institution and year. Names, addresses, EIN, OPEID, URLs and coordinates are dropped. A separate survey from CCD (postsecondary, not K-12), so a separate family. Recorded from the file's structure only; paneldx has never been run on it."
+      }
+    },
+    {
+      "id": "gss_panel_2010",
+      "role": "held_out_3",
+      "access": "public",
+      "family_id": "gss_panel",
+      "domain": "education_hr",
+      "universe": "US adults (U4 persons)",
+      "excluded_from": [
+        "llm_training",
+        "prevalence_study",
+        "natural_experiments_study"
+      ],
+      "file": "gss_panel_2010.csv",
+      "sha256": "d02e7cf5ee0d671353dcfa5ad1a1f79dc5c3590d7a4236e81963589a5d825365",
+      "bytes": 421063,
+      "source_url": "https://gss.norc.org/us/en/gss/get-the-data.html",
+      "raw_inputs": [
+        {
+          "file": "gss/GSS_2010_Panel_stata.zip",
+          "url": "https://gss.norc.org/content/dam/gss/get-the-data/documents/stata/GSS_2010_Panel_stata.zip",
+          "sha256": "ffe09fa4edaae23a169b0737a982df28fb6acc0ec19e15762a0019f5de3abbd7",
+          "bytes": 2226711
+        }
+      ],
+      "prepared_by": "scripts/prepare_heldout3.py",
+      "fetch": "never fetched: built once from the recorded raw inputs below by scripts/prepare_heldout3.py; the raw files and the prepared bundle (tests/validation/data/heldout3_raw and heldout3_bundle in the registering worktree, gitignored) are attached only to the 0.7.0 locked run",
+      "source": "NORC General Social Survey, 2010 panel (waves 2010, 2012, 2014), file GSS_panel2010w123_R6 (Stata), reshaped to respondent x wave: sex, race, hispanic, cohort (birth year), born in US, region at 16, age, years of school, degree, marital status, region, children, household size, labour force status, hours worked, occupational prestige, family income (constant $). Numeric codes as distributed; Stata missing codes become missing.",
+      "citation": "Smith, T. W., Davern, M., Freese, J., & Morgan, S. L. General Social Surveys, 2010 Panel, waves 1-3 (release 6). Chicago: NORC at the University of Chicago. https://gss.norc.org (accessed 2026-11-29).",
+      "license": {
+        "data_license": "NOASSERTION",
+        "upstream_package_license": null,
+        "upstream_package": null,
+        "data_license_note": "NORC distributes the GSS free of charge from its website; the download page states no licence.",
+        "redistribution_allowed": false,
+        "redistribution_note": "Not redistributed; rebuilt from the recorded raw file.",
+        "verified_on": "2026-11-29",
+        "verified_from": [
+          "https://gss.norc.org/us/en/gss/get-the-data.html"
+        ],
+        "verification": "See license_notes.verification.",
+        "mirror": "issuer's own download"
+      },
+      "entity_key": [
+        "respondent"
+      ],
+      "time_column": "year",
+      "drop_columns": [],
+      "shape": {
+        "rows": 4899,
+        "columns_after_drop": 19,
+        "entities": 2044,
+        "periods": 3,
+        "period_range": "2010-2014",
+        "balanced": false
+      },
+      "correct_key_evidence": {
+        "basis": "documented",
+        "detail": "`respondent` is `id_1`, the respondent's 2010 GSS case id, which the panel file carries as the row identity of each panel member (one row per respondent, waves as suffixed columns); waves are kept where the wave's year is present. The later waves' case ids (id_2, id_3) are dropped. Recorded from the file's structure only; paneldx has never been run on it."
+      }
     }
   ],
   "family_id": "Datasets drawn from the same underlying source share a family_id. A family never spans two splits: two panels built from one survey would leak calibration information into a held-out result. Rates are also resampled by family rather than by dataset, which is the same thing while every family here contains exactly one dataset.",
@@ -1197,6 +2132,41 @@
       "source": "R package AER, dataset Fatalities (Ruhm 1996)",
       "family_id": "us_traffic_fatalities",
       "reason": "Rejected again for held_out_2 for the reason recorded above: same family as the held-out `usseatbelts`."
+    },
+    {
+      "id": "hrs_rand_longitudinal",
+      "considered_for": "held_out_3",
+      "source": "RAND HRS Longitudinal File (Health and Retirement Study)",
+      "family_id": "hrs",
+      "reason": "Plan candidate B1. Download requires registration and the data may not be redistributed, so it cannot be fetched and pinned by this registration. Replaced by gss_panel_2010 (persons with sex, race, birth cohort, age, degree). Never downloaded."
+    },
+    {
+      "id": "ca_cde_census_day_enrollment",
+      "considered_for": "held_out_3",
+      "source": "California Department of Education, Census Day Enrollment files",
+      "family_id": "ca_cde_enrollment",
+      "reason": "Planned second source for the CCD panel. www.cde.ca.gov answered every scripted request with a bot-management redirect, so no file could be pinned. Replaced by Washington (CCD WA LEAs, second source OSPI). Never downloaded."
+    },
+    {
+      "id": "eurostat_nuts2_population",
+      "considered_for": "held_out_3",
+      "source": "Eurostat regional population (demo_r_d2jan), NUTS-2",
+      "family_id": "eurostat_regional_demography",
+      "reason": "Plan reserve A4. Dropped: NUTS 2013/2016/2021 recodings are documented geography-code changes, which the natural-experiments study uses; the geography domain is covered by faostat_crops and irs_soi_county. Never downloaded."
+    },
+    {
+      "id": "frb_large_commercial_banks",
+      "considered_for": "held_out_3",
+      "source": "Federal Reserve statistical release LBR, Large Commercial Banks",
+      "family_id": "frb_large_commercial_banks",
+      "reason": "Considered as fdic_banks' second source; rejected because it lists only banks above $300 million, so most CERTs would be unresolved. Only the release index page was read; no data file was downloaded. FFIEC CDR call reports used instead."
+    },
+    {
+      "id": "sec_financial_statement_data_sets",
+      "considered_for": "held_out_3",
+      "source": "SEC EDGAR Financial Statement Data Sets",
+      "family_id": "sec_fsds",
+      "reason": "Considered for the finance domain (security issuers). Not registered: keyed by CIK rather than a security identifier, and ticker- or CUSIP-keyed panels carry recycled identifiers, which belong to the natural-experiments study. Never downloaded."
     }
   ],
   "license_notes": {

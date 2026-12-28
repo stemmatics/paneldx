@@ -1,0 +1,320 @@
+{
+ "amendment": "3.35.1",
+ "H1_packs_do_no_harm": {
+  "panels": {
+   "auto|faostat_crops": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "auto|irs_soi_county": {
+    "pack_warn": 0,
+    "correct_key_cases": 185,
+    "wilson95": [
+     0.0,
+     0.020342243192003222
+    ],
+    "violated": false
+   },
+   "auto|fdic_banks": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "auto|ncua_credit_unions": {
+    "pack_warn": 0,
+    "correct_key_cases": 187,
+    "wilson95": [
+     0.0,
+     0.02012905845414544
+    ],
+    "violated": false
+   },
+   "auto|cms_nursing_homes": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "auto|eicu_demo_labs": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "auto|nces_ccd_wa": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "auto|ipeds_institutions": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "auto|gss_panel_2010": {
+    "pack_warn": 0,
+    "correct_key_cases": 176,
+    "wilson95": [
+     0.0,
+     0.02136025199746376
+    ],
+    "violated": false
+   },
+   "named|faostat_crops": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "named|irs_soi_county": {
+    "pack_warn": 0,
+    "correct_key_cases": 185,
+    "wilson95": [
+     0.0,
+     0.020342243192003222
+    ],
+    "violated": false
+   },
+   "named|fdic_banks": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "named|ncua_credit_unions": {
+    "pack_warn": 0,
+    "correct_key_cases": 187,
+    "wilson95": [
+     0.0,
+     0.02012905845414544
+    ],
+    "violated": false
+   },
+   "named|cms_nursing_homes": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "named|eicu_demo_labs": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "named|nces_ccd_wa": {
+    "pack_warn": 0,
+    "correct_key_cases": 174,
+    "wilson95": [
+     0.0,
+     0.021600468785290733
+    ],
+    "violated": false
+   },
+   "named|ipeds_institutions": {
+    "pack_warn": 0,
+    "correct_key_cases": 177,
+    "wilson95": [
+     0.0,
+     0.02124213609567
+    ],
+    "violated": false
+   },
+   "named|gss_panel_2010": {
+    "pack_warn": 0,
+    "correct_key_cases": 176,
+    "wilson95": [
+     0.0,
+     0.02136025199746376
+    ],
+    "violated": false
+   }
+  },
+  "pack_fails": 0,
+  "met": true
+ },
+ "H2_packs_help": {
+  "panels_with_a_rule": [
+   "eicu_demo_labs"
+  ],
+  "none": {
+   "pass_on_broken": 0,
+   "broken_cases": 169,
+   "rate": 0.0
+  },
+  "auto": {
+   "pass_on_broken": 0,
+   "broken_cases": 169,
+   "rate": 0.0
+  },
+  "named": {
+   "pass_on_broken": 0,
+   "broken_cases": 169,
+   "rate": 0.0
+  },
+  "drop": 0.0,
+  "met": false
+ },
+ "H3_inconclusive_reported": {
+  "none": {
+   "inconclusive": 422,
+   "cases": 3438,
+   "share": 0.1227457824316463
+  },
+  "auto": {
+   "inconclusive": 422,
+   "cases": 3438,
+   "share": 0.1227457824316463
+  },
+  "named": {
+   "inconclusive": 349,
+   "cases": 3438,
+   "share": 0.10151250727166958
+  }
+ },
+ "H4_pack_suggestion": {
+  "confident_wrong": {},
+  "numeric_view_confident": {},
+  "numeric_view_rules_applied": {},
+  "met": true
+ },
+ "stage2": {
+  "fdic_banks": {
+   "card_e": 0.07388127187120652,
+   "card_usable": true,
+   "G1": {
+    "clean_false_fail_wilson95": {
+     "none|10|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ],
+     "none|20|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ],
+     "none|30|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ],
+     "paneldx|10|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ],
+     "paneldx|20|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ],
+     "paneldx|30|robust": [
+      1.0842021724855044e-19,
+      0.001917047311437806
+     ]
+    },
+    "violated": [],
+    "met": true
+   },
+   "G2": {
+    "evaluable": true,
+    "fail_rate_budget30_paneldx_robust": {
+     "partial_first_20": 0.532,
+     "late_window_20": 0.389
+    },
+    "met": false
+   }
+  },
+  "nces_ccd_wa": {
+   "card_e": 0.22591223433713445,
+   "card_usable": true,
+   "G1": {
+    "clean_false_fail_wilson95": {
+     "none|10|robust": [
+      0.004550377418218274,
+      0.012337914183547963
+     ],
+     "none|20|robust": [
+      0.0005102635796742398,
+      0.004401032589829253
+     ],
+     "none|30|robust": [
+      0.0027181808458108104,
+      0.009179695992512617
+     ],
+     "paneldx|10|robust": [
+      0.004550377418218274,
+      0.012337914183547963
+     ],
+     "paneldx|20|robust": [
+      0.0005102635796742398,
+      0.004401032589829253
+     ],
+     "paneldx|30|robust": [
+      0.0027181808458108104,
+      0.009179695992512617
+     ]
+    },
+    "violated": [],
+    "met": true
+   },
+   "G2": {
+    "evaluable": true,
+    "fail_rate_budget30_paneldx_robust": {
+     "partial_first_20": 0.277,
+     "late_window_20": 0.28
+    },
+    "met": false
+   }
+  },
+  "faostat_crops": {
+   "card_e": 0.6540388565097572,
+   "card_usable": false,
+   "G1": {
+    "clean_false_fail_wilson95": {},
+    "violated": [],
+    "met": false
+   },
+   "G2": {
+    "evaluable": false,
+    "fail_rate_budget30_paneldx_robust": {
+     "partial_first_20": null,
+     "late_window_20": null
+    },
+    "met": false
+   }
+  }
+ },
+ "G4_stage1_gate_a_green": false
+}

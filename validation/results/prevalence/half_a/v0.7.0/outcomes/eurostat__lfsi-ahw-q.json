@@ -1,0 +1,35 @@
+{
+ "id": "eurostat__lfsi-ahw-q",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 648,
+  "periods": 70,
+  "median_periods_per_entity": 70.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.046296296296296294
+ },
+ "key": {
+  "status": "fail",
+  "reason": "entity_discontinuity",
+  "verdict": "contradicted - an estimated 31% of entities show no continuity between periods (95% interval 27%-33%); the 50 most likely are listed. Against this file's own earlier periods that is a rise of +24% (95% interval +20% to +28%), and the rise is what the verdict rests on",
+  "measurement": "complete",
+  "n_entities": 648,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 2,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.05864197530864197,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 5.8
+}

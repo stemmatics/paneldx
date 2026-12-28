@@ -1,0 +1,88 @@
+{
+ "meta": {
+  "plan": "validation/results/experiments/anchor_targeting/plan.json",
+  "commit": "c40d7812d132d9559ac01dd08eb68b8fd0403c27",
+  "breaks_py_sha256": "85e4b51ddfc9f5fc892bca2683d030a27f90b92505f608b97aa1567256f8ed73",
+  "harness_sha256": "e9d12d97bb3399fa388a1ad098e82e823b563d503586a188c3b66d7f2b8f27b6",
+  "cases": 583,
+  "shard_runs": [
+   {
+    "shard": 1,
+    "of": 1,
+    "cases": 583,
+    "seconds": 776.1
+   }
+  ],
+  "wall_seconds": 776.1,
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "settings": {
+   "budgets": [
+    10,
+    20,
+    30,
+    60
+   ],
+   "alpha": 0.05,
+   "source_error": 0.05,
+   "reps": 100,
+   "bootstrap": 2000,
+   "bootstrap_seed": 20261201
+  }
+ },
+ "decision": {
+  "V_validity": {
+   "passed": true,
+   "violations_default_rule": [],
+   "secondary_independent_rule_violations": 30,
+   "secondary_note": "independent_errors=True on aligned_clean, the known way it breaks"
+  },
+  "H_no_harm_power": {
+   "passed": false,
+   "pooled": [
+    {
+     "cell": "switch_near_10",
+     "budget": 30,
+     "v060": 0.46411111111111114,
+     "v070": 0.4206111111111111
+    },
+    {
+     "cell": "switch_near_10",
+     "budget": 60,
+     "v060": 0.7437777777777778,
+     "v070": 0.6819444444444445
+    }
+   ],
+   "panel": [
+    {
+     "panel": "emplUK",
+     "cell": "switch_near_10",
+     "budget": 60,
+     "v060": 0.798,
+     "v070": 0.67
+    },
+    {
+     "panel": "synth_50",
+     "cell": "switch_near_10",
+     "budget": 60,
+     "v060": 0.787,
+     "v070": 0.634
+    }
+   ]
+  },
+  "H_no_harm_verified": {
+   "passed": true,
+   "failures": []
+  },
+  "B_benefit": {
+   "passed": false,
+   "mean_gain": -0.011562500000000003,
+   "ci95": [
+    -0.017969791666666665,
+    -0.005885156250000002
+   ]
+  },
+  "default_on_kept": false
+ }
+}

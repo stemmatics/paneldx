@@ -1,0 +1,2140 @@
+{
+ "outcomes": {
+  "cow-365-ussr-1991": {
+   "shipped|none": {
+    "ids": {
+     "365": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "365": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-345-yugoslavia-1992-2008": {
+   "shipped|none": {
+    "ids": {
+     "345": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "345": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-530-ethiopia-1993": {
+   "shipped|none": {
+    "ids": {
+     "530": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "530": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-625-sudan-2011": {
+   "shipped|none": {
+    "ids": {
+     "625": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "625": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-770-pakistan-1971": {
+   "shipped|none": {
+    "ids": {
+     "770": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": true,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": true,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "770": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": true,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": true,
+    "split_named_any": false
+   }
+  },
+  "cow-816-vietnam-1975": {
+   "shipped|none": {
+    "ids": {
+     "816": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "816": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-820-malaysia-1963-1965": {
+   "shipped|none": {
+    "ids": {
+     "820": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "820": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-651-egypt-uar-1958-1961": {
+   "shipped|none": {
+    "ids": {
+     "651": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "651": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-510-tanzania-1964": {
+   "shipped|none": {
+    "ids": {
+     "510": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "510": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-471-cameroon-1961": {
+   "shipped|none": {
+    "ids": {
+     "471": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "471": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-260-255-germany-1990": {
+   "shipped|none": {
+    "ids": {
+     "260": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "255": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "260": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "255": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-678-679-yemen-1990": {
+   "shipped|none": {
+    "ids": {
+     "678": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "679": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "678": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "679": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-315-czechoslovakia-1993": {
+   "shipped|none": {
+    "ids": {
+     "315": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "316": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "317": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "315": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "316": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "317": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-690-kuwait-1990": {
+   "shipped|none": {
+    "ids": {
+     "690": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": true,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": true,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "690": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": true,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": true,
+    "split_named_any": false
+   }
+  },
+  "cow-517-rwanda-1994": {
+   "shipped|none": {
+    "ids": {
+     "517": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "517": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-811-cambodia-1975": {
+   "shipped|none": {
+    "ids": {
+     "811": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "811": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-652-syria-gap-1958-1961": {
+   "shipped|none": {
+    "ids": {
+     "652": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "652": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-490-zaire-drc-1997": {
+   "shipped|none": {
+    "ids": {
+     "490": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "490": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "cow-775-burma-myanmar-1989": {
+   "shipped|none": {
+    "ids": {
+     "775": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "775": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-08013-boulder-2001": {
+   "shipped|none": {
+    "ids": {
+     "08013": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "08013": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-08001-adams-2001": {
+   "shipped|none": {
+    "ids": {
+     "08001": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "08001": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-51005-alleghany-2001": {
+   "shipped|none": {
+    "ids": {
+     "51005": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "51005": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-51083-halifax-1995": {
+   "shipped|none": {
+    "ids": {
+     "51083": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "51083": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-51019-bedford-2013": {
+   "shipped|none": {
+    "ids": {
+     "51019": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "51019": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-02290-yukon-koyukuk-1990": {
+   "shipped|none": {
+    "ids": {
+     "02290": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02290": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-02195-petersburg-2013": {
+   "shipped|none": {
+    "ids": {
+     "02195": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02195": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-02198-pow-hyder-2013": {
+   "shipped|none": {
+    "ids": {
+     "02198": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02198": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-72054-florida-pr-1998": {
+   "shipped|none": {
+    "ids": {
+     "72054": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "72054": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-shannon-oglala-lakota-2015": {
+   "shipped|none": {
+    "ids": {
+     "46113": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "46102": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "46113": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "46102": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-wade-hampton-kusilvak-2015": {
+   "shipped|none": {
+    "ids": {
+     "02270": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02158": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02270": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02158": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-valdez-cordova-2019": {
+   "shipped|none": {
+    "ids": {
+     "02261": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02063": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02066": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02261": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02063": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02066": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-skagway-hoonah-angoon-2007": {
+   "shipped|none": {
+    "ids": {
+     "02232": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02230": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02105": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "02232": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02230": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "02105": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-22071-orleans-katrina-2005": {
+   "shipped|none": {
+    "ids": {
+     "22071": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "22071": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-22087-st-bernard-katrina-2005": {
+   "shipped|none": {
+    "ids": {
+     "22087": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "22087": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-22059-lasalle-parish-2011": {
+   "shipped|none": {
+    "ids": {
+     "22059": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "22059": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "qcew-connecticut-planning-regions-2024": {
+   "shipped|none": {
+    "ids": {
+     "09001": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09003": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09005": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09007": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09009": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09011": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09013": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09015": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09110": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09120": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09130": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09140": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09150": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09160": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09170": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09180": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09190": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "09001": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09003": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09005": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09007": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09009": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09011": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09013": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09015": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09110": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09120": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09130": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09140": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09150": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09160": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09170": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09180": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "09190": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-S-sprint-sentinelone": {
+   "shipped|none": {
+    "ids": {
+     "S": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "S": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "S": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "S": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-META-roundhill-meta": {
+   "shipped|none": {
+    "ids": {
+     "META": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "META": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "META": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "META": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-AAPL-split-2020": {
+   "shipped|none": {
+    "ids": {
+     "AAPL": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "AAPL": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "AAPL": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "AAPL": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-TSLA-splits-2020-2022": {
+   "shipped|none": {
+    "ids": {
+     "TSLA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "TSLA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "TSLA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "TSLA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-NVDA-splits-2021-2024": {
+   "shipped|none": {
+    "ids": {
+     "NVDA": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "NVDA": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "NVDA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "NVDA": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-AMZN-split-2022": {
+   "shipped|none": {
+    "ids": {
+     "AMZN": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "AMZN": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "AMZN": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "AMZN": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-GOOGL-GOOG-split-2022": {
+   "shipped|none": {
+    "ids": {
+     "GOOGL": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "GOOG": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "GOOGL": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "GOOG": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "GOOGL": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "GOOG": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "GOOGL": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     },
+     "GOOG": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-SQ-square-block-2021": {
+   "shipped|none": {
+    "ids": {
+     "SQ": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "SQ": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "SQ": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "SQ": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "finra-FB-facebook-meta-name-2021": {
+   "shipped|none": {
+    "ids": {
+     "FB": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "shipped|domain": {
+    "ids": {
+     "FB": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|none": {
+    "ids": {
+     "FB": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   },
+   "unsampled|domain": {
+    "ids": {
+     "FB": {
+      "named": true,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": true,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "asa-DEN-stapleton-dia-1995": {
+   "shipped|none": {
+    "ids": {
+     "DEN": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "asa-AUS-mueller-bergstrom-1999": {
+   "shipped|none": {
+    "ids": {
+     "AUS": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  },
+  "asa-DCA-reagan-1998": {
+   "shipped|none": {
+    "ids": {
+     "DCA": {
+      "named": false,
+      "caught": false,
+      "queued_at_change": false,
+      "split_named_any": false
+     }
+    },
+    "named": false,
+    "caught": false,
+    "queued_at_change": false,
+    "split_named_any": false
+   }
+  }
+ },
+ "summary": {
+  "shipped|domain": {
+   "run": "shipped|domain",
+   "primary": 23,
+   "primary_named": 0,
+   "primary_caught": 0,
+   "primary_queued_at_change": 1,
+   "primary_by_kind": {
+    "county_fips": {
+     "named": 0,
+     "caught": 0
+    },
+    "register_code_reuse": {
+     "named": 0,
+     "caught": 0
+    },
+    "territorial": {
+     "named": 0,
+     "caught": 0
+    },
+    "ticker_recycle": {
+     "named": 0,
+     "caught": 0
+    }
+   },
+   "secondary": 7,
+   "secondary_split_named_at_change": 0,
+   "controls": 18,
+   "control_false_alarms_named": 4,
+   "control_split_pairs_any": 0,
+   "control_queued_at_event": 1,
+   "stage2_headline_fail_rate": {
+    "cow_nmc": 0.007,
+    "qcew_county": 0.0,
+    "finra_monthly": 0.0,
+    "asa_airports": 0.0
+   }
+  },
+  "shipped|none": {
+   "run": "shipped|none",
+   "primary": 23,
+   "primary_named": 0,
+   "primary_caught": 0,
+   "primary_queued_at_change": 1,
+   "primary_by_kind": {
+    "county_fips": {
+     "named": 0,
+     "caught": 0
+    },
+    "register_code_reuse": {
+     "named": 0,
+     "caught": 0
+    },
+    "territorial": {
+     "named": 0,
+     "caught": 0
+    },
+    "ticker_recycle": {
+     "named": 0,
+     "caught": 0
+    }
+   },
+   "secondary": 7,
+   "secondary_split_named_at_change": 0,
+   "controls": 18,
+   "control_false_alarms_named": 4,
+   "control_split_pairs_any": 0,
+   "control_queued_at_event": 1,
+   "stage2_headline_fail_rate": {
+    "cow_nmc": 0.007,
+    "qcew_county": 0.0,
+    "finra_monthly": 0.0,
+    "asa_airports": 0.0
+   }
+  },
+  "unsampled|domain": {
+   "run": "unsampled|domain",
+   "primary": 23,
+   "primary_named": 2,
+   "primary_caught": 0,
+   "primary_queued_at_change": 0,
+   "primary_by_kind": {
+    "county_fips": {
+     "named": 0,
+     "caught": 0
+    },
+    "register_code_reuse": {
+     "named": 0,
+     "caught": 0
+    },
+    "territorial": {
+     "named": 0,
+     "caught": 0
+    },
+    "ticker_recycle": {
+     "named": 2,
+     "caught": 0
+    }
+   },
+   "secondary": 7,
+   "secondary_split_named_at_change": 0,
+   "controls": 18,
+   "control_false_alarms_named": 7,
+   "control_split_pairs_any": 0,
+   "control_queued_at_event": 0,
+   "stage2_headline_fail_rate": {
+    "cow_nmc": 0.007,
+    "qcew_county": 0.0,
+    "finra_monthly": 0.0,
+    "asa_airports": 0.0
+   }
+  },
+  "unsampled|none": {
+   "run": "unsampled|none",
+   "primary": 23,
+   "primary_named": 2,
+   "primary_caught": 0,
+   "primary_queued_at_change": 0,
+   "primary_by_kind": {
+    "county_fips": {
+     "named": 0,
+     "caught": 0
+    },
+    "register_code_reuse": {
+     "named": 0,
+     "caught": 0
+    },
+    "territorial": {
+     "named": 0,
+     "caught": 0
+    },
+    "ticker_recycle": {
+     "named": 2,
+     "caught": 0
+    }
+   },
+   "secondary": 7,
+   "secondary_split_named_at_change": 0,
+   "controls": 18,
+   "control_false_alarms_named": 7,
+   "control_split_pairs_any": 0,
+   "control_queued_at_event": 0,
+   "stage2_headline_fail_rate": {
+    "cow_nmc": 0.007,
+    "qcew_county": 0.0,
+    "finra_monthly": 0.0,
+    "asa_airports": 0.0
+   }
+  }
+ }
+}

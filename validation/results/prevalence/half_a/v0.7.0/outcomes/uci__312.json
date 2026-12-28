@@ -1,0 +1,53 @@
+{
+ "id": "uci__312",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 30,
+  "periods": 25,
+  "median_periods_per_entity": 25.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "weak_support",
+  "verdict": "weak - inspect manually",
+  "measurement": "complete",
+  "n_entities": 30,
+  "coverage": 1.0,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 14,
+  "evidence_frac": 0.35714285714285715,
+  "discontinuous_share": 0.1,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "not_verified",
+  "counted_as": "warn"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": -0.013125425756536302,
+  "n_features": 7,
+  "top_contributors": [
+   "previous_weeks_volume",
+   "volume",
+   "percent_return_next_dividend",
+   "percent_change_volume_over_last_wk",
+   "quarter"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "720 complete rows; a tree model needs at least 5,000 before its held-out score separates a reconstruction from a strong relationship",
+  "r2": null,
+  "n_features": 7,
+  "top_contributors": []
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.5
+}

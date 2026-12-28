@@ -1,0 +1,35 @@
+{
+ "id": "uci__357",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 9753,
+  "periods": 20561,
+  "median_periods_per_entity": 2.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.8349225879216652
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - too little is explained to support the key (0% of usable columns); this is not evidence against it",
+  "measurement": "complete",
+  "n_entities": 8144,
+  "coverage": 0.9217488571150666,
+  "duplicate_rate": 4.86357667428627e-05,
+  "n_usable_cols": 6,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.3
+}

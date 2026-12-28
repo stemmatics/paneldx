@@ -14,7 +14,7 @@ from pandas.tseries.frequencies import to_offset
 
 from .classify import baseline_status, counter_status, leakage_status
 from .describe import baseline_verdict, leakage_verdict
-from .keys import entity_key
+from .keys import entity_key, row_index_columns
 from .policy import DEFAULT_TRAP_POLICY, TrapPolicy
 from .status import INCONCLUSIVE, Status
 
@@ -37,6 +37,10 @@ class CounterReport:
     counters: list[str] = field(default_factory=list)
     autocorrelation: dict[str, float] = field(default_factory=dict)
     n_columns_tested: int = 0
+    # Row identifiers set aside before scoring (paneldx.keys.row_index_columns):
+    # a row number rises by one inside every entity of a sorted file and would
+    # otherwise read as a counter.
+    row_index_columns: list[str] = field(default_factory=list)
     status: Status = INCONCLUSIVE
 
     def __str__(self) -> str:  # pragma: no cover
@@ -75,6 +79,8 @@ def detect_counters(
 
     skip = set((key,) if isinstance(key, str) else key) | {time_col}
     skip |= set(exclude or ())
+    report.row_index_columns = row_index_columns(df, sorted(skip))
+    skip |= set(report.row_index_columns)
     for col in df.columns:
         if col in skip or not pd.api.types.is_numeric_dtype(df[col]):
             continue
@@ -108,6 +114,19 @@ def _score_counter(report, col, values, same_entity, policy) -> None:
     prev, curr = values[:-1][valid], values[1:][valid]
     if prev.std() > 0 and curr.std() > 0:
         report.autocorrelation[col] = float(np.corrcoef(prev, curr)[0, 1])
+
+
+@dataclass(frozen=True)
+class LeakageInputs:
+    """What a reconstruction test runs on, or why it cannot run.
+
+    `reason` is None when `rows` holds the complete rows of the target, the
+    usable features and any carried-along key columns.
+    """
+
+    rows: pd.DataFrame | None
+    features: list[str]
+    reason: str | None = None
 
 
 @dataclass
@@ -147,27 +166,21 @@ def _reconstruction(y, X, random_state):
     return r2, beta[1:]
 
 
-def target_leakage(
-    df: pd.DataFrame,
-    target: str,
-    features: Sequence[str] | None = None,
-    *,
-    random_state: int = 0,
-    policy: TrapPolicy = DEFAULT_TRAP_POLICY,
-) -> LeakageReport:
-    """Screen a numeric target for linear reconstruction from its features."""
-    if target not in df.columns:
-        raise KeyError(f"target {target!r} not in frame")
+def linear_r2(y: np.ndarray, X: np.ndarray, held: np.ndarray) -> float:
+    """Held-out R² of ordinary least squares on a given split."""
+    mu, sigma = X[~held].mean(axis=0), X[~held].std(axis=0)
+    Z = (X - mu) / np.where(sigma > 0, sigma, 1.0)
+    Z = np.column_stack([np.ones(len(Z)), Z])
+    beta, *_ = np.linalg.lstsq(Z[~held], y[~held], rcond=None)
+    resid = y[held] - Z[held] @ beta
+    denom = ((y[held] - y[held].mean()) ** 2).sum()
+    return float(1 - (resid @ resid) / denom) if denom > 0 else float("nan")
 
-    if not pd.api.types.is_numeric_dtype(df[target]):
-        return LeakageReport(
-            verdict=(
-                f"target {target!r} is not numeric ({df[target].dtype}); this "
-                "linear reconstruction test needs a numeric target. Use a "
-                "classification-specific leakage check instead."
-            )
-        )
 
+def _usable_features(
+    df: pd.DataFrame, target: str, features: Sequence[str] | None, extra: Sequence[str]
+) -> list[str]:
+    """The requested (or every numeric) column that varies, minus target and key."""
     if features is None:
         features = [c for c in df.columns if c != target and pd.api.types.is_numeric_dtype(df[c])]
     else:
@@ -177,18 +190,64 @@ def target_leakage(
         bad = [f for f in features if not pd.api.types.is_numeric_dtype(df[f])]
         if bad:
             raise ValueError(f"non-numeric feature columns: {bad}")
-    features = [
-        f for f in dict.fromkeys(features) if f != target and df[f].nunique(dropna=True) > 1
+    return [
+        f
+        for f in dict.fromkeys(features)
+        if f != target and f not in extra and df[f].nunique(dropna=True) > 1
     ]
-    if not features:
-        return LeakageReport(verdict="no numeric features to test")
 
-    sub = df[[target, *features]].replace([np.inf, -np.inf], np.nan).dropna()
-    if len(sub) < policy.rows_per_feature * len(features):
-        return LeakageReport(
-            n_features=len(features),
-            verdict="too few complete rows to test reliably",
+
+def leakage_inputs(
+    df: pd.DataFrame,
+    target: str,
+    features: Sequence[str] | None,
+    policy: TrapPolicy,
+    *,
+    extra: Sequence[str] = (),
+    purpose: str = "linear",
+) -> LeakageInputs:
+    """The complete rows and usable features for a reconstruction test.
+
+    `extra` columns (an entity key) are carried along but never used as
+    features.
+    """
+    if target not in df.columns:
+        raise KeyError(f"target {target!r} not in frame")
+
+    if not pd.api.types.is_numeric_dtype(df[target]):
+        return LeakageInputs(
+            None,
+            [],
+            f"target {target!r} is not numeric ({df[target].dtype}); this "
+            f"{purpose} reconstruction test needs a numeric target. Use a "
+            "classification-specific leakage check instead.",
         )
+
+    features = _usable_features(df, target, features, extra)
+    if not features:
+        return LeakageInputs(None, [], "no numeric features to test")
+
+    numeric = [target, *features]
+    sub = df[[*numeric, *extra]]
+    sub = sub.assign(**{c: sub[c].replace([np.inf, -np.inf], np.nan) for c in numeric}).dropna()
+    if len(sub) < policy.rows_per_feature * len(features):
+        return LeakageInputs(None, features, "too few complete rows to test reliably")
+    return LeakageInputs(sub.reset_index(drop=True), features)
+
+
+def target_leakage(
+    df: pd.DataFrame,
+    target: str,
+    features: Sequence[str] | None = None,
+    *,
+    random_state: int = 0,
+    policy: TrapPolicy = DEFAULT_TRAP_POLICY,
+) -> LeakageReport:
+    """Screen a numeric target for linear reconstruction from its features."""
+    inputs = leakage_inputs(df, target, features, policy)
+    if inputs.rows is None:
+        return LeakageReport(n_features=len(inputs.features), verdict=str(inputs.reason))
+    sub, features = inputs.rows, inputs.features
 
     r2, coefficients = _reconstruction(
         sub[target].to_numpy(dtype="float64"),

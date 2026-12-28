@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__kushvinthmadhavan__india-groundwater-climate-time-series-19942025",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 6440,
+  "periods": 12,
+  "median_periods_per_entity": 4.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.8785714285714286
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 90.1% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 6108,
+  "coverage": 0.9992037452752355,
+  "duplicate_rate": 0.9014865205341396,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.03412569150969447,
+  "n_features": 11,
+  "top_contributors": [
+   "time_idx",
+   "wellDepth",
+   "wellAquiferType_encoded",
+   "t  kmnpnn]2m",
+   "longitude"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": 0.7880144731087482,
+  "n_features": 11,
+  "top_contributors": [
+   "wellDepth",
+   "latitude",
+   "longitude",
+   "time_idx",
+   "wellAquiferType_encoded"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 13.6
+}

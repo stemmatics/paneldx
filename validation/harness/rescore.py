@@ -81,7 +81,8 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"{len(cases)} recorded cases re-scored -> {run_dir}\n"
         f"unsafe acceptance {summary['broken_key_unsafe_acceptance']['point']:.3f} "
-        f"beside inconclusive {summary['inconclusive_rate']['point']:.3f}"
+        f"beside inconclusive {summary['broken_key_inconclusive_rate']['point']:.3f} "
+        f"on the same cases ({summary['inconclusive_rate']['point']:.3f} over every scored case)"
     )
     return 0
 

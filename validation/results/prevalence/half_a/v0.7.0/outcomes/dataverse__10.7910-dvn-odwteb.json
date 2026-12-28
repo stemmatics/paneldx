@@ -1,0 +1,35 @@
+{
+ "id": "dataverse__10.7910-dvn-odwteb",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 168,
+  "periods": 7,
+  "median_periods_per_entity": 7.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "warn",
+  "reason": "positional_key_suspected",
+  "verdict": "weak - each of its 39 IDs holds the same rank of 'logHIV_1' in every one of 3 periods. A row numbering made through a lookup table or a hash does this by construction; so does a correct key whose entities never cross on 'logHIV_1' (sizes under a common trend). This is a warning, not a rejection: check how the IDs were assigned. Measured without 'logHIV_1', the key read pass (supported)",
+  "measurement": "complete",
+  "n_entities": 168,
+  "coverage": 0.9940828402366864,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 23,
+  "evidence_frac": 0.6956521739130435,
+  "discontinuous_share": 0.017857142857142856,
+  "row_index_columns": [],
+  "rank_lock_before": "pass (supported)",
+  "verification": "damage_suspected",
+  "counted_as": "warn"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 2.7
+}

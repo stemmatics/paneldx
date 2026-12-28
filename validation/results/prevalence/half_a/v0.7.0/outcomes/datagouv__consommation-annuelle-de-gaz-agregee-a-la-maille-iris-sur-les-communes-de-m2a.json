@@ -1,0 +1,6 @@
+{
+ "id": "datagouv__consommation-annuelle-de-gaz-agregee-a-la-maille-iris-sur-les-communes-de-m2a",
+ "leakage_eligible": false,
+ "eligible": false,
+ "ineligible": "columns_missing"
+}

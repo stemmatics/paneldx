@@ -1,0 +1,35 @@
+{
+ "id": "socrata__health.data.ny.gov__hvsh-pqgs",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 65,
+  "periods": 16,
+  "median_periods_per_entity": 16.0,
+  "balanced": true,
+  "share_entities_with_gaps": 0.0
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 65,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 0.9
+}

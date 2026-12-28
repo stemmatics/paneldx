@@ -1,0 +1,6 @@
+{
+ "id": "kaggle__budnyak__wine-rating-and-price",
+ "leakage_eligible": true,
+ "eligible": false,
+ "ineligible": "not_longitudinal"
+}

@@ -1,0 +1,43 @@
+{
+ "id": "dataverse__10.7910-dvn-0tifk9",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 49,
+  "periods": 11,
+  "median_periods_per_entity": 5.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.9387755102040817
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 100.0% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 49,
+  "coverage": 1.0,
+  "duplicate_rate": 1.0,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "education_hr",
+   "matched": {
+    "tenure": "seniority"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 7.2
+}

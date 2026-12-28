@@ -1,0 +1,2830 @@
+{
+ "format": "paneldx-natural-cases",
+ "version": 1,
+ "registered": "2026-11-29",
+ "criteria": "validation/natural/criteria.md",
+ "status": "REGISTRY. Built from documentation, schemas and ID lists only; no panel value seen and nothing run on any panel (see seen).",
+ "panels": {
+  "cow_nmc": {
+   "title": "Correlates of War National Material Capabilities v6.0 (abridged), 1946-2016",
+   "issuer": "Correlates of War Project",
+   "url": "https://correlatesofwar.org/data-sets/national-material-capabilities/",
+   "licence": "COW data are freely available for research with citation (Singer, Bremer and Stuckey 1972; Greig and Enterline 2021); not redistributed here",
+   "key": "ccode",
+   "time": "year",
+   "domain_pack": "country_year",
+   "window": [
+    1946,
+    2016
+   ],
+   "window_basis": "post-1945 only, so the nineteenth- and early twentieth-century unifications and annexations kept under one code (Prussia/Germany 255, Sardinia/Italy 325 and others) are outside the panel rather than unregistered breaks",
+   "keeps_code_basis": "the state system list keeps one ccode per state through territorial change (Russia 365 continuous 1816-2016, Serbia/Yugoslavia 345 continuous from 1944) and the NMC codebook says values are adjusted 'to reflect the actual boundaries at the time'; no back-casting to later borders",
+   "file": "cow_nmc.csv",
+   "sha256": "6ca3c151a1855edb468fb7942f02357482b67f340d607beb757349d0c83499a6",
+   "bytes": 558112,
+   "shape": {
+    "columns": [
+     "ccode",
+     "year",
+     "stateabb",
+     "milex",
+     "milper",
+     "irst",
+     "pec",
+     "tpop",
+     "upop",
+     "cinc"
+    ],
+    "ids": 202,
+    "period_range": [
+     1946,
+     2016
+    ],
+    "periods": 71,
+    "rows": 10518
+   },
+   "raw_inputs": {
+    "NMC_Documentation-6.0.zip": {
+     "bytes": 9597001,
+     "sha256": "eba43e2fa0d10624f9f3dcf68a8851547993b2c325b78b4443156f4d11c4f89f",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip"
+    }
+   },
+   "prepare": "python -m scripts.prepare_natural --raw <raw dir> --out <bundle dir>"
+  },
+  "qcew_county": {
+   "title": "BLS QCEW annual averages, county total covered (aggregation level 70), 1990-2025",
+   "issuer": "US Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/cew/downloadable-data-files.htm",
+   "licence": "US federal government work (public domain)",
+   "key": "area_fips",
+   "time": "year",
+   "domain_pack": "us_county_year",
+   "window": [
+    1990,
+    2025
+   ],
+   "window_basis": "every year the annual files cover",
+   "keeps_code_basis": "QCEW tabulates by the county FIPS code in effect in the reference year and does not revise history to later boundaries: BLS states the Connecticut change breaks the series between 2023Q4 and 2024Q1 with earlier data on the historical definitions (bls.gov/cew/classifications/areas/new-2024-connecticut-counties.htm); Colorado's publication of the 2002 QCEW (ES-202) data warns that year-over-year changes for the counties affected by Broomfield's creation are misleading (spl.cde.state.co.us/artemis/lbeserials/lbe56015internet/lbe560152002internet.pdf). One exception found on the ID list: Dade County's code-only change to 12086 (1997) is carried back to 1990 (12025 is absent), so QCEW re-codes history for a pure code change; nothing documents it re-drawing history for a boundary change, and the registered boundary cases keep their codes across their changes",
+   "file": "qcew_county.csv",
+   "sha256": "423fb6046040ca46ab585e01c607ad6f6630ead300f14f616d8651541fae9ce3",
+   "bytes": 7911031,
+   "shape": {
+    "columns": [
+     "area_fips",
+     "year",
+     "area_title",
+     "avg_annual_pay",
+     "avg_weekly_wage",
+     "employment",
+     "estabs",
+     "total_wages"
+    ],
+    "ids": 3240,
+    "period_range": [
+     1990,
+     2025
+    ],
+    "periods": 36,
+    "rows": 115975
+   },
+   "raw_inputs": {
+    "1990_10.csv": {
+     "bytes": 5203552,
+     "member": "1990.annual.by_industry/1990.annual 10 Total, all industries.csv",
+     "sha256": "e192a7771410f7a4d9d7d30326272af1fc203358019a132844d69a59f5dc41d7",
+     "url": "https://data.bls.gov/cew/data/files/1990/csv/1990_annual_by_industry.zip",
+     "zip_bytes": 37009742,
+     "zip_last_modified": "Wed, 06 May 2015 18:26:46 GMT"
+    },
+    "1991_10.csv": {
+     "bytes": 5123120,
+     "member": "1991.annual.by_industry/1991.annual 10 Total, all industries.csv",
+     "sha256": "015a681025833a08112958a8b2d5955aeaf0b39ec167604877802cfa694b81f5",
+     "url": "https://data.bls.gov/cew/data/files/1991/csv/1991_annual_by_industry.zip",
+     "zip_bytes": 56479573,
+     "zip_last_modified": "Wed, 06 May 2015 20:47:42 GMT"
+    },
+    "1992_10.csv": {
+     "bytes": 5123378,
+     "member": "1992.annual.by_industry/1992.annual 10 Total, all industries.csv",
+     "sha256": "b37ad35419edd762fa6b5df3b675c374d45dad02ee1b4d2fd6d6bde782b0fe5a",
+     "url": "https://data.bls.gov/cew/data/files/1992/csv/1992_annual_by_industry.zip",
+     "zip_bytes": 56709759,
+     "zip_last_modified": "Wed, 06 May 2015 21:48:05 GMT"
+    },
+    "1993_10.csv": {
+     "bytes": 5116151,
+     "member": "1993.annual.by_industry/1993.annual 10 Total, all industries.csv",
+     "sha256": "32f831b049c7d0c51fbde8e3d5c854cc55f727007785d7fd2dbe382e32086869",
+     "url": "https://data.bls.gov/cew/data/files/1993/csv/1993_annual_by_industry.zip",
+     "zip_bytes": 56899603,
+     "zip_last_modified": "Fri, 08 May 2015 21:43:07 GMT"
+    },
+    "1994_10.csv": {
+     "bytes": 5124250,
+     "member": "1994.annual.by_industry/1994.annual 10 Total, all industries.csv",
+     "sha256": "c5d4ad4b59d5aab3516b9e21526b4f45683a6c882b6d3e6c07b7f3ef6b02a0af",
+     "url": "https://data.bls.gov/cew/data/files/1994/csv/1994_annual_by_industry.zip",
+     "zip_bytes": 57326279,
+     "zip_last_modified": "Sat, 09 May 2015 00:00:13 GMT"
+    },
+    "1995_10.csv": {
+     "bytes": 5132074,
+     "member": "1995.annual.by_industry/1995.annual 10 Total, all industries.csv",
+     "sha256": "9973402c4a3e6dad65da407643d40cf6a1004e367734cfa9f6df02f994bb05da",
+     "url": "https://data.bls.gov/cew/data/files/1995/csv/1995_annual_by_industry.zip",
+     "zip_bytes": 57821699,
+     "zip_last_modified": "Fri, 08 May 2015 23:59:34 GMT"
+    },
+    "1996_10.csv": {
+     "bytes": 5128840,
+     "member": "1996.annual.by_industry/1996.annual 10 Total, all industries.csv",
+     "sha256": "b5281c78f6ee6519d4c0ecdefedf7c2747fcd91028e1403e7aeff76b702645a9",
+     "url": "https://data.bls.gov/cew/data/files/1996/csv/1996_annual_by_industry.zip",
+     "zip_bytes": 58251949,
+     "zip_last_modified": "Fri, 08 May 2015 21:33:09 GMT"
+    },
+    "1997_10.csv": {
+     "bytes": 5134482,
+     "member": "1997.annual.by_industry/1997.annual 10 Total, all industries.csv",
+     "sha256": "0e4cbd1c7a32c5d1baa5a95dcd7dcb25f4d8524bec3f9fad9fd5468db68194ad",
+     "url": "https://data.bls.gov/cew/data/files/1997/csv/1997_annual_by_industry.zip",
+     "zip_bytes": 58873160,
+     "zip_last_modified": "Fri, 08 May 2015 21:54:57 GMT"
+    },
+    "1998_10.csv": {
+     "bytes": 5139030,
+     "member": "1998.annual.by_industry/1998.annual 10 Total, all industries.csv",
+     "sha256": "346815661849d428455733575440148df99810061d17295d9010d6527d5df537",
+     "url": "https://data.bls.gov/cew/data/files/1998/csv/1998_annual_by_industry.zip",
+     "zip_bytes": 59378447,
+     "zip_last_modified": "Fri, 08 May 2015 21:23:01 GMT"
+    },
+    "1999_10.csv": {
+     "bytes": 5142269,
+     "member": "1999.annual.by_industry/1999.annual 10 Total, all industries.csv",
+     "sha256": "3ea6721830ada8cb856dcefce9a6b138537b1fa2ce1aff4bd2ec283d6b706c9a",
+     "url": "https://data.bls.gov/cew/data/files/1999/csv/1999_annual_by_industry.zip",
+     "zip_bytes": 59865798,
+     "zip_last_modified": "Fri, 08 May 2015 20:07:56 GMT"
+    },
+    "2000_10.csv": {
+     "bytes": 5148121,
+     "member": "2000.annual.by_industry/2000.annual 10 Total, all industries.csv",
+     "sha256": "883db80ee8fb69bab274251ba756b39d9d75c42d2408d37cf07456c2e5952640",
+     "url": "https://data.bls.gov/cew/data/files/2000/csv/2000_annual_by_industry.zip",
+     "zip_bytes": 60352966,
+     "zip_last_modified": "Fri, 08 May 2015 20:09:12 GMT"
+    },
+    "2001_10.csv": {
+     "bytes": 5293318,
+     "member": "2001.annual.by_industry/2001.annual 10 Total, all industries.csv",
+     "sha256": "2d2918cf9cb6002d3216696385e142183c60a8aea7d6aefe0ff3846897237dfd",
+     "url": "https://data.bls.gov/cew/data/files/2001/csv/2001_annual_by_industry.zip",
+     "zip_bytes": 92727436,
+     "zip_last_modified": "Fri, 08 May 2015 16:56:05 GMT"
+    },
+    "2002_10.csv": {
+     "bytes": 5904082,
+     "member": "2002.annual.by_industry/2002.annual 10 Total, all industries.csv",
+     "sha256": "cd00c86f642a8c9d6421e61a6e242c5db410e7434e2dd64d6eba104cbe838d56",
+     "url": "https://data.bls.gov/cew/data/files/2002/csv/2002_annual_by_industry.zip",
+     "zip_bytes": 134182440,
+     "zip_last_modified": "Fri, 08 May 2015 16:56:10 GMT"
+    },
+    "2003_10.csv": {
+     "bytes": 5905021,
+     "member": "2003.annual.by_industry/2003.annual 10 Total, all industries.csv",
+     "sha256": "10e55e6d1256d1fe3a482ad1c6c9f0ffdbcec9e3bc2584a6c4ba2d628a9248ef",
+     "url": "https://data.bls.gov/cew/data/files/2003/csv/2003_annual_by_industry.zip",
+     "zip_bytes": 136534242,
+     "zip_last_modified": "Fri, 08 May 2015 16:50:00 GMT"
+    },
+    "2004_10.csv": {
+     "bytes": 5917792,
+     "member": "2004.annual.by_industry/2004.annual 10 Total, all industries.csv",
+     "sha256": "32e9e7d650390fa376d9a14085d968a2986e1a2cda81d3a5b42f4539db041071",
+     "url": "https://data.bls.gov/cew/data/files/2004/csv/2004_annual_by_industry.zip",
+     "zip_bytes": 148081234,
+     "zip_last_modified": "Thu, 07 May 2015 14:42:57 GMT"
+    },
+    "2005_10.csv": {
+     "bytes": 5934195,
+     "member": "2005.annual.by_industry/2005.annual 10 Total, all industries.csv",
+     "sha256": "bdab21457c4ec5bb69a739f3ddf5b22ced8c6a4c928fac0f59d16b624ec48cf0",
+     "url": "https://data.bls.gov/cew/data/files/2005/csv/2005_annual_by_industry.zip",
+     "zip_bytes": 148781544,
+     "zip_last_modified": "Thu, 07 May 2015 14:06:29 GMT"
+    },
+    "2006_10.csv": {
+     "bytes": 5936979,
+     "member": "2006.annual.by_industry/2006.annual 10 Total, all industries.csv",
+     "sha256": "c99a5bbc1f1973bf6c9f5afa913663a2e03df9d2c6fd3fdfd753e82cc62da7f4",
+     "url": "https://data.bls.gov/cew/data/files/2006/csv/2006_annual_by_industry.zip",
+     "zip_bytes": 149435174,
+     "zip_last_modified": "Thu, 07 May 2015 14:40:50 GMT"
+    },
+    "2007_10.csv": {
+     "bytes": 5955499,
+     "member": "2007.annual.by_industry/2007.annual 10 Total, all industries.csv",
+     "sha256": "2cd9b036221573e41968beb82104af723ea81566019e7d3a4a714c2ca05cdc19",
+     "url": "https://data.bls.gov/cew/data/files/2007/csv/2007_annual_by_industry.zip",
+     "zip_bytes": 149616983,
+     "zip_last_modified": "Wed, 06 May 2015 18:45:42 GMT"
+    },
+    "2008_10.csv": {
+     "bytes": 5958496,
+     "member": "2008.annual.by_industry/2008.annual 10 Total, all industries.csv",
+     "sha256": "40ad760ceb9ddd19408b9fd6dd6f21599128bc889f2fd25517b94a1eaca7ad90",
+     "url": "https://data.bls.gov/cew/data/files/2008/csv/2008_annual_by_industry.zip",
+     "zip_bytes": 149860512,
+     "zip_last_modified": "Wed, 06 May 2015 18:45:44 GMT"
+    },
+    "2009_10.csv": {
+     "bytes": 5994344,
+     "member": "2009.annual.by_industry/2009.annual 10 Total, all industries.csv",
+     "sha256": "a2c87043844e273075dc82283c9cddec510edbb92e870097a8b421b3b93e6e04",
+     "url": "https://data.bls.gov/cew/data/files/2009/csv/2009_annual_by_industry.zip",
+     "zip_bytes": 149457757,
+     "zip_last_modified": "Wed, 06 May 2015 18:34:16 GMT"
+    },
+    "2010_10.csv": {
+     "bytes": 5969050,
+     "member": "2010.annual.by_industry/2010.annual 10 Total, all industries.csv",
+     "sha256": "411ae7ddf9c444e7a900ea5819952730d74ce23cf04611c741c7e343748eef9e",
+     "url": "https://data.bls.gov/cew/data/files/2010/csv/2010_annual_by_industry.zip",
+     "zip_bytes": 149025006,
+     "zip_last_modified": "Wed, 06 May 2015 00:13:30 GMT"
+    },
+    "2011_10.csv": {
+     "bytes": 5963979,
+     "member": "2011.annual.by_industry/2011.annual 10 Total, all industries.csv",
+     "sha256": "fabc2df9dfd54e6b1bf9303554d3d7653e4cec13f30408f74fdb32737eeb0e85",
+     "url": "https://data.bls.gov/cew/data/files/2011/csv/2011_annual_by_industry.zip",
+     "zip_bytes": 146652222,
+     "zip_last_modified": "Tue, 05 May 2015 23:17:14 GMT"
+    },
+    "2012_10.csv": {
+     "bytes": 5950389,
+     "member": "2012.annual.by_industry/2012.annual 10 Total, all industries.csv",
+     "sha256": "1a42e34f21c1e9087b14899d105b05b9ad467ac2352c460e61ad28e0520ad808",
+     "url": "https://data.bls.gov/cew/data/files/2012/csv/2012_annual_by_industry.zip",
+     "zip_bytes": 147164632,
+     "zip_last_modified": "Thu, 30 Apr 2015 21:28:00 GMT"
+    },
+    "2013_10.csv": {
+     "bytes": 5992308,
+     "member": "2013.annual.by_industry/2013.annual 10 Total, all industries.csv",
+     "sha256": "f3cde6887f93705ec37291c138405af9d1fd43f72af387bc74a1f3c09be21f92",
+     "url": "https://data.bls.gov/cew/data/files/2013/csv/2013_annual_by_industry.zip",
+     "zip_bytes": 147428625,
+     "zip_last_modified": "Fri, 01 Jun 2018 19:59:08 GMT"
+    },
+    "2014_10.csv": {
+     "bytes": 5992550,
+     "member": "2014.annual.by_industry/2014.annual 10 Total, all industries.csv",
+     "sha256": "b52eec4ff9a7207dd6d4123f652742581328a95db465b6b0b7fb812f46a4e8b9",
+     "url": "https://data.bls.gov/cew/data/files/2014/csv/2014_annual_by_industry.zip",
+     "zip_bytes": 148159059,
+     "zip_last_modified": "Fri, 01 Jun 2018 19:56:30 GMT"
+    },
+    "2015_10.csv": {
+     "bytes": 6003101,
+     "member": "2015.annual.by_industry/2015.annual 10 Total, all industries.csv",
+     "sha256": "105131cb2566dde9b75f13e74189ed2d81fca6b4ca1af58eaceadc59bb77c078",
+     "url": "https://data.bls.gov/cew/data/files/2015/csv/2015_annual_by_industry.zip",
+     "zip_bytes": 148795403,
+     "zip_last_modified": "Fri, 01 Jun 2018 19:55:36 GMT"
+    },
+    "2016_10.csv": {
+     "bytes": 6064668,
+     "member": "2016.annual.by_industry/2016.annual 10 10 Total, all industries.csv",
+     "sha256": "630adef0118712a56c8e02e3c687a849ac2b9571bac46c7234bd9bf3aa6f112a",
+     "url": "https://data.bls.gov/cew/data/files/2016/csv/2016_annual_by_industry.zip",
+     "zip_bytes": 149261372,
+     "zip_last_modified": "Fri, 01 Jun 2018 19:52:44 GMT"
+    },
+    "2017_10.csv": {
+     "bytes": 6051757,
+     "member": "2017.annual.by_industry/2017.annual 10 10 Total, all industries.csv",
+     "sha256": "310d1d794ac706d4d5482bb7082f58b2a9b8e21d687040c1cd63939bcd505b72",
+     "url": "https://data.bls.gov/cew/data/files/2017/csv/2017_annual_by_industry.zip",
+     "zip_bytes": 142937089,
+     "zip_last_modified": "Tue, 28 Aug 2018 15:28:32 GMT"
+    },
+    "2018_10.csv": {
+     "bytes": 6049305,
+     "member": "2018.annual.by_industry/2018.annual 10 10 Total, all industries.csv",
+     "sha256": "05e5aa01d0ebce28aca7ceb653d78502f3737a2330453949c71ed48b72bd548f",
+     "url": "https://data.bls.gov/cew/data/files/2018/csv/2018_annual_by_industry.zip",
+     "zip_bytes": 149885017,
+     "zip_last_modified": "Fri, 06 Sep 2019 16:13:13 GMT"
+    },
+    "2019_10.csv": {
+     "bytes": 6044359,
+     "member": "2019.annual.by_industry/2019.annual 10 10 Total, all industries.csv",
+     "sha256": "d0bd62a01f3008cf1dd29ce51c2767327992dc30915e91a3d9280d876010639d",
+     "url": "https://data.bls.gov/cew/data/files/2019/csv/2019_annual_by_industry.zip",
+     "zip_bytes": 150370964,
+     "zip_last_modified": "Tue, 25 Aug 2020 20:13:15 GMT"
+    },
+    "2020_10.csv": {
+     "bytes": 6093582,
+     "member": "2020.annual.by_industry/2020.annual 10 10 Total, all industries.csv",
+     "sha256": "d6608d67b3c360ace4ebe4a3606d8823742367b2885dc28e6057931769fbe6ba",
+     "url": "https://data.bls.gov/cew/data/files/2020/csv/2020_annual_by_industry.zip",
+     "zip_bytes": 146017937,
+     "zip_last_modified": "Thu, 19 Aug 2021 21:12:34 GMT"
+    },
+    "2021_10.csv": {
+     "bytes": 6059550,
+     "member": "2021.annual.by_industry/2021.annual 10 10 Total, all industries.csv",
+     "sha256": "3bd4771f67d0bd895223a2c32f11579de9bb4f26be50eacba4d20d2260ab2cda",
+     "url": "https://data.bls.gov/cew/data/files/2021/csv/2021_annual_by_industry.zip",
+     "zip_bytes": 152141127,
+     "zip_last_modified": "Thu, 01 Sep 2022 12:11:53 GMT"
+    },
+    "2022_10.csv": {
+     "bytes": 6091897,
+     "member": "2022.annual.by_industry/2022.annual 10 10 Total, all industries.csv",
+     "sha256": "1bbb1f778aaee93c936961b7c856c87ba069f4b157021a029f5f4ab7abfc5d2f",
+     "url": "https://data.bls.gov/cew/data/files/2022/csv/2022_annual_by_industry.zip",
+     "zip_bytes": 145317221,
+     "zip_last_modified": "Thu, 31 Aug 2023 13:50:15 GMT"
+    },
+    "2023_10.csv": {
+     "bytes": 6109788,
+     "member": "2023.annual.by_industry/2023.annual 10 10 Total, all industries.csv",
+     "sha256": "dd0fb89a5c0962e8da8d9bc5fbafa096632600050dc20a73933e533d17762480",
+     "url": "https://data.bls.gov/cew/data/files/2023/csv/2023_annual_by_industry.zip",
+     "zip_bytes": 160420434,
+     "zip_last_modified": "Thu, 29 Aug 2024 14:39:49 GMT"
+    },
+    "2024_10.csv": {
+     "bytes": 6118078,
+     "member": "2024.annual.by_industry/2024.annual 10 10 Total, all industries.csv",
+     "sha256": "f4ebe83306918d1a1ecd00a8d0f5ffdd1c3a8ac002c02e39d5e7090579f9b8d2",
+     "url": "https://data.bls.gov/cew/data/files/2024/csv/2024_annual_by_industry.zip",
+     "zip_bytes": 144722455,
+     "zip_last_modified": "Tue, 02 Sep 2025 11:14:47 GMT"
+    },
+    "2025_10.csv": {
+     "bytes": 5622205,
+     "member": "2025.annual.by_industry/2025.annual 10 10 Total, all industries.csv",
+     "sha256": "7dedebbf062e7445726ca9ed8d20721ae3ccb95756e566622e275b0a511df26c",
+     "url": "https://data.bls.gov/cew/data/files/2025/csv/2025_annual_by_industry.zip",
+     "zip_bytes": 119556141,
+     "zip_last_modified": "Fri, 21 Aug 2026 13:05:26 GMT"
+    }
+   },
+   "prepare": "python -m scripts.prepare_natural --raw <raw dir> --out <bundle dir>"
+  },
+  "finra_monthly": {
+   "title": "FINRA Reg SHO daily short-sale volume, consolidated NMS (CNMSshvol), first published trading day of each month, 2018-08 to 2026-11",
+   "issuer": "FINRA",
+   "url": "https://www.finra.org/finra-data/browse-catalog/short-sale-volume-data",
+   "licence": "FINRA website terms of use (public posting, research use; not redistributed here)",
+   "key": "symbol",
+   "time": "month",
+   "domain_pack": "exchange_ticker",
+   "window": [
+    201808,
+    202611
+   ],
+   "window_basis": "the CDN archive's first month (files before August 2018 are not served) to the last month before registration",
+   "keeps_code_basis": "each daily file lists the symbol as traded that day; nothing links a symbol across days to an issuer, so a reassigned ticker continues under one key",
+   "file": "finra_monthly.csv",
+   "sha256": "e7f4624b0bdbee9a21b7853008cc6af924003f1a28859abfba57f3558459ca2d",
+   "bytes": 31968603,
+   "shape": {
+    "columns": [
+     "symbol",
+     "month",
+     "short_volume",
+     "short_exempt_volume",
+     "total_volume",
+     "market"
+    ],
+    "ids": 23327,
+    "period_range": [
+     201808,
+     202611
+    ],
+    "periods": 100,
+    "rows": 967969
+   },
+   "raw_inputs": {
+    "CNMSshvol20180801.txt": {
+     "bytes": 249497,
+     "sha256": "7f207fe39c7c5c69cd6a92f15d8a6fd5990742279d26da6a9c27d165834dd79e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20180801.txt"
+    },
+    "CNMSshvol20180904.txt": {
+     "bytes": 252210,
+     "sha256": "268349f78b144bbc025a5e847877b04f1608453962dbaaccea7b4da082a244a2",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20180904.txt"
+    },
+    "CNMSshvol20181001.txt": {
+     "bytes": 255533,
+     "sha256": "2dde72216d5858a5e4c3340944cdff79abe8773a12c815d91e7090da56192f2d",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20181001.txt"
+    },
+    "CNMSshvol20181101.txt": {
+     "bytes": 253806,
+     "sha256": "71e7c536d77b000cd114c1248b37da274decd61ac203158e23ec7c770493293e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20181101.txt"
+    },
+    "CNMSshvol20181203.txt": {
+     "bytes": 255667,
+     "sha256": "4187f2d14c5c9ed75f83a24cb246214c7739b7c7973ba843abad692ed4931fb1",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20181203.txt"
+    },
+    "CNMSshvol20190102.txt": {
+     "bytes": 256933,
+     "sha256": "ff7cd00f23dcf1177b8aa93f157906120628ce17ba4137482ed0dd9d9d5ec258",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190102.txt"
+    },
+    "CNMSshvol20190201.txt": {
+     "bytes": 254706,
+     "sha256": "c1c61b2e643888959ec170deb02c4bbabb5c2c36328a45644633e62fef360d91",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190201.txt"
+    },
+    "CNMSshvol20190301.txt": {
+     "bytes": 254794,
+     "sha256": "f13de52a806ed89c05c8e5cb07f3da60ca412fe53539bee84bbff7d45e354a99",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190301.txt"
+    },
+    "CNMSshvol20190401.txt": {
+     "bytes": 258399,
+     "sha256": "1393615b375107a5a47f105dae145d159cc68197c93761d2f0ecc8e6a8ff60c9",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190401.txt"
+    },
+    "CNMSshvol20190501.txt": {
+     "bytes": 260863,
+     "sha256": "756e890aaa70554976860f9115c30d261ebe0a5d5cd2813eda7b77b9e3066760",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190501.txt"
+    },
+    "CNMSshvol20190603.txt": {
+     "bytes": 262293,
+     "sha256": "59f635e85e7efa4c00226502c4020b656d94441f1fd00fd686b38cbc6da4b833",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190603.txt"
+    },
+    "CNMSshvol20190701.txt": {
+     "bytes": 266519,
+     "sha256": "ab93aff5d45c029290ecc25e1dc509a81e8112759c041133d7a0c91ea418632b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190701.txt"
+    },
+    "CNMSshvol20190801.txt": {
+     "bytes": 266829,
+     "sha256": "0c3614dcb595bee648c334f9a8f35e94d57ce195dc92d404db4d0e187f93583b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190801.txt"
+    },
+    "CNMSshvol20190903.txt": {
+     "bytes": 262970,
+     "sha256": "85a8c3df3e0e987b9979be737f0ef57569caba0bf9ecae1f9aaf554525ab602e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20190903.txt"
+    },
+    "CNMSshvol20191001.txt": {
+     "bytes": 264114,
+     "sha256": "8bb90c4197a6407e51fa7a2c3f9013f577a5661d2072461752adcdc81d1ecaf2",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20191001.txt"
+    },
+    "CNMSshvol20191101.txt": {
+     "bytes": 265116,
+     "sha256": "2bbab054d1c574d68e008b76d6b1981eaa2585c42547f0da881b71127704ab97",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20191101.txt"
+    },
+    "CNMSshvol20191202.txt": {
+     "bytes": 267285,
+     "sha256": "ded64341c66fbd960d71ac9f49d4f7804c39bb1ffaf7499f98d7b0ef1686091f",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20191202.txt"
+    },
+    "CNMSshvol20200102.txt": {
+     "bytes": 274443,
+     "sha256": "042d15b1313b4bc362e9c9df528c518506bee06057bc7df02d07a58f9985706d",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200102.txt"
+    },
+    "CNMSshvol20200203.txt": {
+     "bytes": 272510,
+     "sha256": "effb04041b20cbe8229c1623e89439cccf23ed833b0132a45436980d818f4a23",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200203.txt"
+    },
+    "CNMSshvol20200302.txt": {
+     "bytes": 283178,
+     "sha256": "5cbfd0ff73b8da11a754b91747c9ac9caafaa76e11827e745af998973437759a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200302.txt"
+    },
+    "CNMSshvol20200401.txt": {
+     "bytes": 283139,
+     "sha256": "b4c1d7cbc083d0190a9715b1f057e762235a051c3befcce34b3e4f7fac5a8a93",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200401.txt"
+    },
+    "CNMSshvol20200501.txt": {
+     "bytes": 280367,
+     "sha256": "e1f86d75bfdcfcd4f4bbcd570124960b46f4bd9ec7bb1628de9e4250bb990de2",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200501.txt"
+    },
+    "CNMSshvol20200601.txt": {
+     "bytes": 283171,
+     "sha256": "bfad343fe66e3299e8d5dca479919b7bc25ef72838954467d0f135d516662a8b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200601.txt"
+    },
+    "CNMSshvol20200701.txt": {
+     "bytes": 285701,
+     "sha256": "47297d8328edfd8caf818204ba34a8d2feb6cb6d8ef93ade9eb74632b85784e2",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200701.txt"
+    },
+    "CNMSshvol20200803.txt": {
+     "bytes": 288456,
+     "sha256": "cefb00221852cc4988dd22e5ea82b35706a034e775327c875636d862fcf7db99",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200803.txt"
+    },
+    "CNMSshvol20200901.txt": {
+     "bytes": 287313,
+     "sha256": "f89e9f6458ee5490197a4d4e171efc20fcf6ee3802f94d6cdff25829c6bca254",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20200901.txt"
+    },
+    "CNMSshvol20201001.txt": {
+     "bytes": 288707,
+     "sha256": "2f339901473c58c505a82017470588dca5bfd7a600899aa76a7100c2bb9f070e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20201001.txt"
+    },
+    "CNMSshvol20201102.txt": {
+     "bytes": 290514,
+     "sha256": "942908409be3e39eab1ff679959ab15dc65db5645858e0fbcaefd11dd8add6b7",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20201102.txt"
+    },
+    "CNMSshvol20201201.txt": {
+     "bytes": 303316,
+     "sha256": "c1ee1f38bcb9e244d5994a5b299940271a910f8571c12b91136e2257415f6fad",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20201201.txt"
+    },
+    "CNMSshvol20210104.txt": {
+     "bytes": 316221,
+     "sha256": "1a4a62a66cfe7be7f89b1a5e5ab6c97a5fb0a66c4dc6394030cef24940f151e6",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210104.txt"
+    },
+    "CNMSshvol20210201.txt": {
+     "bytes": 319366,
+     "sha256": "d0a56d0e0c7f73d4399a312e64857c6df690c0c0cd0a15c761ef8233e409be07",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210201.txt"
+    },
+    "CNMSshvol20210301.txt": {
+     "bytes": 329521,
+     "sha256": "9165c04ec3334840fdbae978f622572eb2f353b986529d303ed3e98c1287c589",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210301.txt"
+    },
+    "CNMSshvol20210401.txt": {
+     "bytes": 328096,
+     "sha256": "aa07af7ac790b6b9dc85c2de2b8168aaaa6d0062b188ef5897b86cd899654c75",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210401.txt"
+    },
+    "CNMSshvol20210503.txt": {
+     "bytes": 329716,
+     "sha256": "37a61bb43c46ec8aebf248bc27ae86ce3045b28500ef1ed3ea4a8c52675f67c4",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210503.txt"
+    },
+    "CNMSshvol20210601.txt": {
+     "bytes": 330679,
+     "sha256": "1aeabd48f0c4b8e73f1f3fd242ce38983c777826669a063962dcec700169f7c9",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210601.txt"
+    },
+    "CNMSshvol20210701.txt": {
+     "bytes": 330951,
+     "sha256": "57fbf97c3f4f04c1c5eb079da4a1b6adc5b31b8e387c3dd09577ec29e5559663",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210701.txt"
+    },
+    "CNMSshvol20210802.txt": {
+     "bytes": 329715,
+     "sha256": "7d47656e67863182edfaaf309bd7346a06b26eaac0cb9005b4bfd02a3df7e6d2",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210802.txt"
+    },
+    "CNMSshvol20210901.txt": {
+     "bytes": 331147,
+     "sha256": "056aa5a9b04cd5ee3197ad78b024e53f322008496533d4463b69073f7908b9e5",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20210901.txt"
+    },
+    "CNMSshvol20211001.txt": {
+     "bytes": 335022,
+     "sha256": "632933056412111b229b31ebf46cf026c03c47915105a80cabad4bd92e77d3d7",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20211001.txt"
+    },
+    "CNMSshvol20211101.txt": {
+     "bytes": 342981,
+     "sha256": "79e45808762e9a821cb9bfa6841615c4de81d05c337122ab7a523a94d33c8716",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20211101.txt"
+    },
+    "CNMSshvol20211201.txt": {
+     "bytes": 349541,
+     "sha256": "ee242c6b98a3e8fc966d249eed0bdb1f0274a4e52343ede720af90b4f2fd4e15",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20211201.txt"
+    },
+    "CNMSshvol20220103.txt": {
+     "bytes": 347246,
+     "sha256": "9e92e0b867c4f96c0f98a558a3dabe116787226c7520633afdfe4a2bf2be4f05",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220103.txt"
+    },
+    "CNMSshvol20220201.txt": {
+     "bytes": 347529,
+     "sha256": "7b3acdb9daa31010b12010175bd5ff48e25dd9ba716aea5922d3c4f4addac93c",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220201.txt"
+    },
+    "CNMSshvol20220301.txt": {
+     "bytes": 343017,
+     "sha256": "08f2cd711212e86134b1cedc658a570006f1f4c7703d1dfbe0bcb9922f05085a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220301.txt"
+    },
+    "CNMSshvol20220401.txt": {
+     "bytes": 345556,
+     "sha256": "548827f66928e0bd4698e2614a9277020835d90de8ab4cee3d62be9ba906ab67",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220401.txt"
+    },
+    "CNMSshvol20220502.txt": {
+     "bytes": 342628,
+     "sha256": "243b23a13af2d6c1585756f34e4c3cd34948f9e3950a3c8b89a5c67ce63dbea0",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220502.txt"
+    },
+    "CNMSshvol20220601.txt": {
+     "bytes": 337869,
+     "sha256": "9aa0bf5dca6601a7453357f40e5522ee2d69f41d63d4654b735aa93c2c2a25e3",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220601.txt"
+    },
+    "CNMSshvol20220701.txt": {
+     "bytes": 329170,
+     "sha256": "0a79ed97f731636555cd19018d467edd2f9b308c916e2eb9e4c11badcc52f0aa",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220701.txt"
+    },
+    "CNMSshvol20220801.txt": {
+     "bytes": 333026,
+     "sha256": "6cd8047bb1f9e7fbe595fefd778baebf97a720c3a79b9b1cf78f5e4bcd9ed34e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220801.txt"
+    },
+    "CNMSshvol20220901.txt": {
+     "bytes": 335483,
+     "sha256": "d254b2e4315b6dc1f0093107c86b55ff305bf203efd37afcf7c5e447d1cfdba3",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20220901.txt"
+    },
+    "CNMSshvol20221003.txt": {
+     "bytes": 337163,
+     "sha256": "897e09b9c793e5403d4cbab2892f8eac91d0dde0567b2475cabab3186886ffc9",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20221003.txt"
+    },
+    "CNMSshvol20221101.txt": {
+     "bytes": 330313,
+     "sha256": "53ba6a9cfe6de6925f514dcd23fe99db35d4309f4c88baaaec24f5f4ba37333c",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20221101.txt"
+    },
+    "CNMSshvol20221201.txt": {
+     "bytes": 334543,
+     "sha256": "7cf0d7ee306a4192cd3f4bc79e6eeeabd496dcf4a675e11f98f168f7f89a2954",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20221201.txt"
+    },
+    "CNMSshvol20230103.txt": {
+     "bytes": 334893,
+     "sha256": "2368819d5b02d864aef0306cb993d19389bb2eda8f608ad3ce739772eadfe1cc",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230103.txt"
+    },
+    "CNMSshvol20230201.txt": {
+     "bytes": 338817,
+     "sha256": "f8fc358e9487da0ed895162523462ce4218264c67d93bd766687d53f99919e55",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230201.txt"
+    },
+    "CNMSshvol20230301.txt": {
+     "bytes": 331156,
+     "sha256": "9fbd60303ed321ea6db90917289f0f2fb2759aa486b8484cea9d2d9f60bfe145",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230301.txt"
+    },
+    "CNMSshvol20230403.txt": {
+     "bytes": 333761,
+     "sha256": "f98028dce23c43a239dbe67870fc759d32a21e75818c3f0bce9333f2611c6191",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230403.txt"
+    },
+    "CNMSshvol20230501.txt": {
+     "bytes": 326528,
+     "sha256": "3dc9b9882fa905786c850fa20b2ebc36643ef3aebba5a1a6c50381a4f0dabc3f",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230501.txt"
+    },
+    "CNMSshvol20230601.txt": {
+     "bytes": 327218,
+     "sha256": "9e8503d6a7a387fc70ffa01549455d764e59328768bedbb0cc20dbae5ef8c5bf",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230601.txt"
+    },
+    "CNMSshvol20230703.txt": {
+     "bytes": 315349,
+     "sha256": "78e1178ce880dad3dd48215699ac4dea658a519cd7eb3328eb7f8f0279ce6377",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230703.txt"
+    },
+    "CNMSshvol20230801.txt": {
+     "bytes": 330149,
+     "sha256": "0e177f6a3417262586cd8403832701d2f1fad29c4f4fc5bd0ff08e1f6f43548b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230801.txt"
+    },
+    "CNMSshvol20230901.txt": {
+     "bytes": 319928,
+     "sha256": "f214f47b6d435b693ef5c96123915f308044c410eefd701dc002164501063c2b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20230901.txt"
+    },
+    "CNMSshvol20231002.txt": {
+     "bytes": 325273,
+     "sha256": "98851f2f23813e29f58c29beea06ac378066ff14be37a089bf5a001f43b30b86",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20231002.txt"
+    },
+    "CNMSshvol20231101.txt": {
+     "bytes": 322078,
+     "sha256": "9911d597337e16987cdd208e133d1002e52e904fb937733431eee96bfc50cba8",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20231101.txt"
+    },
+    "CNMSshvol20231201.txt": {
+     "bytes": 329385,
+     "sha256": "629a72d49fe6490204c2a907d90d0184a4d0032568043036e682ecc4283deb74",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20231201.txt"
+    },
+    "CNMSshvol20240102.txt": {
+     "bytes": 332699,
+     "sha256": "daedc039b09918acf0e0efb3f2950c3691cf138eb1bc5a16b027e7ae8764401d",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240102.txt"
+    },
+    "CNMSshvol20240201.txt": {
+     "bytes": 327129,
+     "sha256": "9c1043efc0100af8af572cb4b9906cc413ce9e0c892e59c16daa7622f2c32094",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240201.txt"
+    },
+    "CNMSshvol20240301.txt": {
+     "bytes": 332990,
+     "sha256": "624e63b9f4790466af7e798b759786502321aba2d1454c6603c96ec831d59b76",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240301.txt"
+    },
+    "CNMSshvol20240401.txt": {
+     "bytes": 333973,
+     "sha256": "b1111d4e80f00bf2891f63f94cedf03e143216debd47dc91006d4c59118c1d52",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240401.txt"
+    },
+    "CNMSshvol20240501.txt": {
+     "bytes": 326417,
+     "sha256": "ee6e6549589da14d433695a7795b46a2831c7f246abcef9dbcd8ac1112dc1111",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240501.txt"
+    },
+    "CNMSshvol20240603.txt": {
+     "bytes": 331590,
+     "sha256": "4bfa5cc75f6a57371de75aed8cf7c54bb30298672dd9a8d730d48a760d61f90b",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240603.txt"
+    },
+    "CNMSshvol20240701.txt": {
+     "bytes": 331117,
+     "sha256": "f1469d63b60876cfff2c1179000523a0bbde99949c6dbaab79d234c4bec2abe4",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240701.txt"
+    },
+    "CNMSshvol20240801.txt": {
+     "bytes": 334683,
+     "sha256": "e7db81a273a54d918121a23f9998477d1c8706f1971359104d8b105e29f2f9f1",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240801.txt"
+    },
+    "CNMSshvol20240903.txt": {
+     "bytes": 335116,
+     "sha256": "d5e3b60f736f6583b14730ecce6b413888b560bc103c31d65e8797c867be3644",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20240903.txt"
+    },
+    "CNMSshvol20241001.txt": {
+     "bytes": 336898,
+     "sha256": "16ffd03a89c0054900df0033b612fb82570e271642a5dd93a608bacb09c276b9",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20241001.txt"
+    },
+    "CNMSshvol20241101.txt": {
+     "bytes": 336613,
+     "sha256": "9261af61074a1bd6caee58480da546f7108ca0c518968f4bdc03c2961a7c1cab",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20241101.txt"
+    },
+    "CNMSshvol20241202.txt": {
+     "bytes": 346317,
+     "sha256": "c0a4efb61901b4fe1bc0d6d626f2030253b41a3912801b288bcad27979cc077c",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20241202.txt"
+    },
+    "CNMSshvol20250102.txt": {
+     "bytes": 349905,
+     "sha256": "bad2450eaf6eb2241438b671a6681bd7248feda6fa86fdaa281189856d889cef",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250102.txt"
+    },
+    "CNMSshvol20250203.txt": {
+     "bytes": 350532,
+     "sha256": "d41430b1adb56d88d0ff8fec55c249f71c7c083c997f3ba80623d05358bb7294",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250203.txt"
+    },
+    "CNMSshvol20250303.txt": {
+     "bytes": 353635,
+     "sha256": "616e6a3ee3043e68603c13da3201da65d9d76eb6577de6fbd0187e2948b580c1",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250303.txt"
+    },
+    "CNMSshvol20250401.txt": {
+     "bytes": 349347,
+     "sha256": "75f82f812ec9ee60b61a7aba4cdf356593b02afa428224f9154b23d4bf95a64a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250401.txt"
+    },
+    "CNMSshvol20250501.txt": {
+     "bytes": 348239,
+     "sha256": "9cb418e3b239e2c47531f1e014e181083895c05944a160759e7df3b0b37ff487",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250501.txt"
+    },
+    "CNMSshvol20250602.txt": {
+     "bytes": 349659,
+     "sha256": "3b41bd40e13bb0064c2c207f650aa5d6a4bce4751d2d4b1dbaa3918bdb63c707",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250602.txt"
+    },
+    "CNMSshvol20250701.txt": {
+     "bytes": 358705,
+     "sha256": "fdef7116f13b028ac9bb38d70a658f688660a9d4b94aae9f5a0095089addf0a1",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250701.txt"
+    },
+    "CNMSshvol20250801.txt": {
+     "bytes": 363388,
+     "sha256": "ae5ccfb1b2e1f13114022d17738448545d6810aefc584222c0a2c6e92f00f80a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250801.txt"
+    },
+    "CNMSshvol20250902.txt": {
+     "bytes": 364183,
+     "sha256": "e06c6962ab4cd3126c7c164128e28882dc582e7f4390ccf30e8959eb4e5288fb",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20250902.txt"
+    },
+    "CNMSshvol20251001.txt": {
+     "bytes": 370318,
+     "sha256": "1b769f782496d133a4a55f69bdfef9d0e08a9fbd1446f5bb8971a0a46673120a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20251001.txt"
+    },
+    "CNMSshvol20251103.txt": {
+     "bytes": 376576,
+     "sha256": "26aa8ad1751ba209ae9753ab34e98ada00cc3cd8f97a10f6536dbed8c4dab6a4",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20251103.txt"
+    },
+    "CNMSshvol20251201.txt": {
+     "bytes": 375567,
+     "sha256": "f5f0fcaf8f8abe200743d1fa74d0c37a6b1ea26f81e595d10432c80c4a3ba305",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20251201.txt"
+    },
+    "CNMSshvol20260102.txt": {
+     "bytes": 379764,
+     "sha256": "fcb4c0bafb4595820589b0e5d59b9bec7ca0658103d8a27d917c796e56f5a048",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260102.txt"
+    },
+    "CNMSshvol20260202.txt": {
+     "bytes": 386869,
+     "sha256": "0fee98ea6fbd8098200ebf1cc1cbf1c5c8b98c24747565faa2d24a8f8fc7f47f",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260202.txt"
+    },
+    "CNMSshvol20260302.txt": {
+     "bytes": 510199,
+     "sha256": "a7a7214783d03e8641852e709b60514848e94a3675080664ceeacee97fd77798",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260302.txt"
+    },
+    "CNMSshvol20260401.txt": {
+     "bytes": 504622,
+     "sha256": "573ca8736aea3f91765efa65f021801a9651764c859a5915aa4d13a9012511ec",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260401.txt"
+    },
+    "CNMSshvol20260501.txt": {
+     "bytes": 505143,
+     "sha256": "53a8106b6c0c8d3da9cb09366d847c79c73f25bb1dd56a9c49864d18c93120f0",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260501.txt"
+    },
+    "CNMSshvol20260601.txt": {
+     "bytes": 524314,
+     "sha256": "55b531b8bf32b569dd82e8a2842a023923aa8eae50199ab658ff9467d3e56e47",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260601.txt"
+    },
+    "CNMSshvol20260701.txt": {
+     "bytes": 542243,
+     "sha256": "a7ce3ac4215015767a1675a2bdd37d1fd258d6e95675b06f2b03f7830ef86469",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260701.txt"
+    },
+    "CNMSshvol20260803.txt": {
+     "bytes": 541098,
+     "sha256": "818d8eacf43bb10f3aa2e51b64c39f1813a1b52c3411cf8e6ec96818add7298a",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260803.txt"
+    },
+    "CNMSshvol20260901.txt": {
+     "bytes": 544940,
+     "sha256": "5e72ce85e33aba1de9565fbf3e2287f7b625865582df186541434c8bb1f26acf",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20260901.txt"
+    },
+    "CNMSshvol20261001.txt": {
+     "bytes": 551730,
+     "sha256": "e6c819576f572c832ba41cc5d38926fcbeb75b458799944199360e9bb7b568d1",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20261001.txt"
+    },
+    "CNMSshvol20261102.txt": {
+     "bytes": 548542,
+     "sha256": "d6dfe45a389431bf1878a9f49480d24eb32a8d16b19e1ff961ca09854dac550e",
+     "url": "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20261102.txt"
+    }
+   },
+   "prepare": "python -m scripts.prepare_natural --raw <raw dir> --out <bundle dir>"
+  },
+  "asa_airports": {
+   "title": "ASA Data Expo 2009 copy of BTS Airline On-Time Performance, 1993-2000, origin airport x month",
+   "issuer": "US DOT Bureau of Transportation Statistics (via the American Statistical Association, Harvard Dataverse doi:10.7910/DVN/HG7NV7)",
+   "url": "https://doi.org/10.7910/DVN/HG7NV7",
+   "licence": "CC0 1.0",
+   "key": "origin",
+   "time": "month",
+   "domain_pack": "airport_code",
+   "window": [
+    199301,
+    200012
+   ],
+   "window_basis": "two years either side of the two registered reuses (DEN 1995, AUS 1999), ending before September 2001",
+   "keeps_code_basis": "the file carries only the location identifier (Origin), which BTS says 'can be reused'; the DOT Airport ID that separates the two airports is not in this copy",
+   "file": "asa_airports.csv",
+   "sha256": "6f6ca29d85b7a0191a567da7007ec32a8a44cc72f383ef8e485de60af6c66af9",
+   "bytes": 1498237,
+   "shape": {
+    "columns": [
+     "origin",
+     "month",
+     "flights",
+     "cancelled_share",
+     "destinations",
+     "carriers",
+     "distance_mean",
+     "crs_elapsed_mean",
+     "dep_delay_mean",
+     "arr_delay_mean"
+    ],
+    "ids": 235,
+    "period_range": [
+     199301,
+     200012
+    ],
+    "periods": 96,
+    "rows": 19594
+   },
+   "raw_inputs": {
+    "1993.csv.bz2": {
+     "bytes": 50111774,
+     "md5_dataverse": "deb91bafad00b8f40609553349539545",
+     "sha256": "022fb96015d0cf2c38a27768406ef8ca113306bacb61923743b1316a45386027",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374999"
+    },
+    "1994.csv.bz2": {
+     "bytes": 51123887,
+     "md5_dataverse": "d2ca7209c75ee572f9033d620041327c",
+     "sha256": "132a3c85e7823818c7eed857744fd8b09003d9eca26e987997d13b79ff44da10",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374998"
+    },
+    "1995.csv.bz2": {
+     "bytes": 74881752,
+     "md5_dataverse": "949dea36c5cfde671325ba52ff86cb2f",
+     "sha256": "38d48431a140f4dbec72cb2933313999eb5398aa3dd61b3dd98fe3a8f331afe5",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374997"
+    },
+    "1996.csv.bz2": {
+     "bytes": 75887707,
+     "md5_dataverse": "7af30b0699a490b759fa9d39ed507174",
+     "sha256": "570462c010ddc76941454f65ef92937584dd3bb8953d3bc8073927ce89de6b93",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374996"
+    },
+    "1997.csv.bz2": {
+     "bytes": 76705687,
+     "md5_dataverse": "41bd1e5e7916ec6d6722ec9002d526ca",
+     "sha256": "d74015224a2fc7bc683d3e5f7090988f304b400119ea5f22a190c2a0df4d599f",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374995"
+    },
+    "1998.csv.bz2": {
+     "bytes": 76683506,
+     "md5_dataverse": "442ce082e94021d3def5311ac75b9066",
+     "sha256": "fba6e07637900a8a16a95954fe98d28cd8d42f08fdfbf83a78ef53b5e2df32b4",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374994"
+    },
+    "1999.csv.bz2": {
+     "bytes": 79449438,
+     "md5_dataverse": "c3878258681bf5b05912ffee23199f9c",
+     "sha256": "fbb4a68650855170a41e3bd0e7c4c5ec9d97e8f096f0622a672fccedbb6d1396",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374993"
+    },
+    "2000.csv.bz2": {
+     "bytes": 82537924,
+     "md5_dataverse": "26624e97a6b83d7600666dc065bb2dd5",
+     "sha256": "3df60216286c71e8459d797140999d0d9b790a66a296b102b7f156949e5f88f6",
+     "url": "https://dataverse.harvard.edu/api/access/datafile/1374929"
+    }
+   },
+   "prepare": "python -m scripts.prepare_natural --raw <raw dir> --out <bundle dir>"
+  }
+ },
+ "truth_labels": {
+  "primary": [
+   "merge",
+   "split",
+   "merge_and_split",
+   "recycle"
+  ],
+  "secondary": [
+   "recode"
+  ],
+  "control_kinds": [
+   "rename",
+   "shock",
+   "gap",
+   "recode_group"
+  ]
+ },
+ "change_fields": "each change: date (official), last_before (last panel period wholly or mostly before the change), first_after (first period wholly or mostly after); mid-year changes in annual panels span the year of the change",
+ "cases": [
+  {
+   "id": "cow-365-ussr-1991",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "365"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "1991-12-26",
+     "last_before": 1991,
+     "first_after": 1992
+    }
+   ],
+   "what": "ccode 365 is the Soviet Union until its dissolution on 26 December 1991 and the Russian Federation after; the 14 other successor states enter the state system in 1991 (366-368 on 1991-09-06; 359, 369-373, 701-705 on 1991-12-26).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "365 Russia 1816-01-01 to 2016-12-31 with no break; 366 Estonia, 367 Latvia, 368 Lithuania enter 1991-09-06; 369 Ukraine, 370 Belarus, 371 Armenia, 372 Georgia, 373 Azerbaijan, 701-705 enter 1991-12-26"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "Russia held about half the USSR's population (documented magnitude; no panel value seen)",
+   "prediction": "Stage 1: not flagged by the contamination fit (one large step among 70; the fit's per-entity score is a mean with the largest 10% of steps trimmed); likely queued by review (largest country, largest absolute step) at the change. Stage 2 lookup: not one entity."
+  },
+  {
+   "id": "cow-345-yugoslavia-1992-2008",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "345"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "1992-01-15",
+     "last_before": 1991,
+     "first_after": 1992
+    },
+    {
+     "date": "1992-04-07",
+     "last_before": 1991,
+     "first_after": 1993
+    },
+    {
+     "date": "1993-04-08",
+     "last_before": 1992,
+     "first_after": 1994
+    },
+    {
+     "date": "2006-06-12",
+     "last_before": 2005,
+     "first_after": 2007
+    },
+    {
+     "date": "2008-02-20",
+     "last_before": 2007,
+     "first_after": 2009
+    }
+   ],
+   "what": "ccode 345 is the SFR Yugoslavia, then FR Yugoslavia / Serbia and Montenegro, then Serbia; Croatia 344 and Slovenia 349 enter 1992-01-15, Bosnia 346 1992-04-07, Macedonia 343 1993-04-08, Montenegro 341 2006-06-12, Kosovo 347 2008-02-20.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "345 Yugoslavia 1944-10-20 to 2016-12-31 with no break; successors enter on the dates listed"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "SFRY about 23 million; Serbia without Kosovo about 7 million",
+   "prediction": "Stage 1: several moderate steps; not flagged (trimmed mean) unless the steps exceed a tenth of its 70; possibly queued. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-530-ethiopia-1993",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "530"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "1993-05-24",
+     "last_before": 1992,
+     "first_after": 1994
+    }
+   ],
+   "what": "ccode 530 is Ethiopia including Eritrea until Eritrea (531) enters the system on 1993-05-24.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "530 Ethiopia 1941-05-05 to 2016-12-31 with no break; 531 Eritrea enters 1993-05-24"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "Eritrea about 6% of the former whole",
+   "prediction": "Stage 1: missed (small step relative to growth). Stage 2: not one entity."
+  },
+  {
+   "id": "cow-625-sudan-2011",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "625"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "2011-07-09",
+     "last_before": 2010,
+     "first_after": 2012
+    }
+   ],
+   "what": "ccode 625 is Sudan including South Sudan until South Sudan (626) enters on 2011-07-09.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "625 Sudan 1956-01-01 to 2016-12-31 with no break; 626 South Sudan enters 2011-07-09"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "South Sudan about a fifth of the former whole's population",
+   "prediction": "Stage 1: not flagged (one step, near the end of the panel); maybe queued. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-770-pakistan-1971",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "770"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "1971-12-16",
+     "last_before": 1971,
+     "first_after": 1972
+    }
+   ],
+   "what": "ccode 770 is Pakistan including East Pakistan until Bangladesh (771) enters on 1971-12-16.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "770 Pakistan 1947-08-14 to 2016-12-31 with no break; 771 Bangladesh enters 1971-12-16"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "East Pakistan held more than half of Pakistan's population",
+   "prediction": "Stage 1: not flagged (trimmed mean); likely queued at the change. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-816-vietnam-1975",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "816"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "1975-04-30",
+     "last_before": 1974,
+     "first_after": 1976
+    }
+   ],
+   "what": "ccode 816 is North Vietnam (DRV) until the Republic of Vietnam (817) leaves the system on 1975-04-30; reunified Vietnam after (formal reunification 1976-07-02).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "816 Vietnam 1954-07-21 to 2016-12-31 with no break; 817 Republic of Vietnam 1954-06-04 to 1975-04-30"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "South Vietnam about 45% of the reunified population",
+   "prediction": "Stage 1: not flagged; maybe queued. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-820-malaysia-1963-1965",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "820"
+   ],
+   "truth": "merge_and_split",
+   "changes": [
+    {
+     "date": "1963-09-16",
+     "last_before": 1962,
+     "first_after": 1964
+    },
+    {
+     "date": "1965-08-09",
+     "last_before": 1964,
+     "first_after": 1966
+    }
+   ],
+   "what": "ccode 820 is the Federation of Malaya until Malaysia is formed on 1963-09-16 (adding Singapore, Sabah and Sarawak), then Malaysia without Singapore after Singapore (830) enters on 1965-08-09.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "820 Malaysia 1957-08-31 to 2016-12-31 with no break; 830 Singapore enters 1965-08-09"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    },
+    {
+     "issuer": "United Kingdom / Federation of Malaya",
+     "title": "Malaysia Agreement 1963 (UN Treaty Series vol. 750, No. 10760)",
+     "url": null,
+     "citation": "United Nations Treaty Series vol. 750, No. 10760",
+     "says": "Malaysia established 16 September 1963"
+    }
+   ],
+   "magnitude": "Singapore, Sabah and Sarawak together about a third of Malaya's population",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-651-egypt-uar-1958-1961",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "651"
+   ],
+   "truth": "merge_and_split",
+   "changes": [
+    {
+     "date": "1958-02-01",
+     "last_before": 1957,
+     "first_after": 1958
+    },
+    {
+     "date": "1961-09-29",
+     "last_before": 1960,
+     "first_after": 1962
+    }
+   ],
+   "what": "ccode 651 stands for the United Arab Republic while Syria (652) is out of the system (1958-02-01 to 1961-09-29).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "652 Syria 1946-04-17 to 1958-02-01 and 1961-09-29 to 2016-12-31; 651 Egypt continuous"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "Syria about a sixth of the union's population",
+   "caveat": "The codebook does not say column by column whether 651's values cover the union in 1958-1961.",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-510-tanzania-1964",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "510"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "1964-04-26",
+     "last_before": 1963,
+     "first_after": 1965
+    }
+   ],
+   "what": "ccode 510 is Tanganyika until the union with Zanzibar (511 leaves the system 1964-04-26).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "510 Tanzania 1961-12-09 to 2016-12-31; 511 Zanzibar 1963-12-19 to 1964-04-26"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "Zanzibar about 3% of the union",
+   "prediction": "Stage 1: missed (small). Stage 2: not one entity."
+  },
+  {
+   "id": "cow-471-cameroon-1961",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "471"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "1961-10-01",
+     "last_before": 1960,
+     "first_after": 1962
+    }
+   ],
+   "what": "ccode 471 is the Republic of Cameroon until the British Southern Cameroons join it on 1961-10-01 after the UN-supervised plebiscite.",
+   "record": [
+    {
+     "issuer": "United Nations General Assembly",
+     "title": "Resolution 1608 (XV), The future of the Trust Territory of the Cameroons under United Kingdom administration (21 April 1961)",
+     "url": "https://undocs.org/A/RES/1608(XV)",
+     "says": "Southern Cameroons to join the Republic of Cameroon on 1 October 1961"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "471 Cameroon 1960-01-01 to 2016-12-31 with no break (the union is not a membership event)"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "magnitude": "Southern Cameroons about a sixth of the united population",
+   "caveat": "Not a COW membership event; covered by the codebook's general boundary rule only.",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "cow-260-255-germany-1990",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "260",
+    "255"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "1990-10-03",
+     "last_before": 1989,
+     "first_after": 1991
+    }
+   ],
+   "what": "West Germany (260, 1955-05-05 to 1990-10-02) continues as Germany (255 from 1990-10-03), enlarged by the GDR (265 ends 1990-10-02). In the 1946-2016 window 255 has rows from 1990 only.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "255 Germany 1990-10-03 to 2016-12-31; 260 German Federal Republic 1955-05-05 to 1990-10-02; 265 GDR 1954-03-25 to 1990-10-02"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Split check: possibly 260 -> 255 named. Stage 2: one entity per ID."
+  },
+  {
+   "id": "cow-678-679-yemen-1990",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "678",
+    "679"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "1990-05-22",
+     "last_before": 1989,
+     "first_after": 1991
+    }
+   ],
+   "what": "North Yemen (678) continues as unified Yemen (679), enlarged by South Yemen (680).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "678 Yemen Arab Republic to 1990-05-21; 679 Yemen from 1990-05-22; 680 Yemen People's Republic to 1990-05-21"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Split check: possibly 678 -> 679 named."
+  },
+  {
+   "id": "cow-315-czechoslovakia-1993",
+   "panel": "cow_nmc",
+   "kind": "territorial",
+   "ids": [
+    "315",
+    "316",
+    "317"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "1993-01-01",
+     "last_before": 1992,
+     "first_after": 1993
+    }
+   ],
+   "what": "Czechoslovakia (315) ends 1992-12-31; Czech Republic (316) and Slovakia (317) begin 1993-01-01.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "315 Czechoslovakia to 1992-12-31; 316 and 317 from 1993-01-01"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Split check: possibly 315 -> 316 named."
+  },
+  {
+   "id": "qcew-08013-boulder-2001",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "08013"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "2001-11-15",
+     "last_before": 2001,
+     "first_after": 2002
+    }
+   ],
+   "what": "Boulder County loses the part that becomes Broomfield County (08014) on 2001-11-15.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2000.html",
+     "says": "Boulder County (08-013): part taken to create Broomfield County; est. 21,512 detached; effective November 15, 2001"
+    }
+   ],
+   "magnitude": "about 8% of the county's population",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-08001-adams-2001",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "08001"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "2001-11-15",
+     "last_before": 2001,
+     "first_after": 2002
+    }
+   ],
+   "what": "Adams County loses the part that becomes Broomfield County (08014) on 2001-11-15.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2000.html",
+     "says": "Adams County (08-001): part taken to create Broomfield County; est. 15,870 detached; effective November 15, 2001"
+    }
+   ],
+   "magnitude": "about 4% of the county's population",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-51005-alleghany-2001",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "51005"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "2001-07-01",
+     "last_before": 2000,
+     "first_after": 2002
+    }
+   ],
+   "what": "Alleghany County, VA absorbs the former independent city of Clifton Forge (51560) on 2001-07-01.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2000.html",
+     "says": "Alleghany County (51-005): added the former independent city of Clifton Forge; est. 4,289 added; July 1, 2001"
+    }
+   ],
+   "magnitude": "about a third of the county's population added",
+   "prediction": "Stage 1: missed (one step among 35). Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-51083-halifax-1995",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "51083"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "1995-06-30",
+     "last_before": 1994,
+     "first_after": 1996
+    }
+   ],
+   "what": "Halifax County, VA absorbs the former independent city of South Boston (51780) on 1995-06-30.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/1990.html",
+     "says": "Halifax County (51-083): added former independent city of South Boston (51-780); June 30, 1995"
+    }
+   ],
+   "magnitude": "South Boston about a fifth of the combined population",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-51019-bedford-2013",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "51019"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "2013-07-01",
+     "last_before": 2012,
+     "first_after": 2014
+    }
+   ],
+   "what": "Bedford County, VA absorbs the former independent city of Bedford (51515) on 2013-07-01.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Bedford County (51-019): added former independent city of Bedford (51-515); est. net added population 6,222; July 1, 2013"
+    }
+   ],
+   "magnitude": "about 9% of the county's population added",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-02290-yukon-koyukuk-1990",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02290"
+   ],
+   "truth": "split",
+   "changes": [
+    {
+     "date": "1990-12-07",
+     "last_before": 1990,
+     "first_after": 1991
+    }
+   ],
+   "what": "Yukon-Koyukuk Census Area, AK loses the part that becomes Denali Borough (02068) on 1990-12-07.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/1990.html",
+     "says": "Yukon-Koyukuk Census Area (02-290): part taken to create Denali Borough (02-068); 1,682 detached; December 7, 1990"
+    }
+   ],
+   "magnitude": "about a fifth of the census area's population",
+   "prediction": "Stage 1: missed (first step of the panel). Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-02195-petersburg-2013",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02195"
+   ],
+   "truth": "merge_and_split",
+   "changes": [
+    {
+     "date": "2013-01-03",
+     "last_before": 2012,
+     "first_after": 2013
+    }
+   ],
+   "what": "Code 02195 passes from Petersburg Census Area (2008-2012) to Petersburg Borough (from 2013-01-03), created from part of the census area and part of Hoonah-Angoon; the rest of the census area goes to Prince of Wales-Hyder (02198).",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Petersburg Borough (02-195): created from part of former Petersburg Census Area (02-195) and part of Hoonah-Angoon Census Area (02-105); est. 3,203; January 3, 2013"
+    }
+   ],
+   "magnitude": "about 14% of the census area moved to Prince of Wales-Hyder",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-02198-pow-hyder-2013",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02198"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "2013-01-03",
+     "last_before": 2012,
+     "first_after": 2013
+    }
+   ],
+   "what": "Prince of Wales-Hyder Census Area adds part of the former Petersburg Census Area on 2013-01-03.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Prince of Wales-Hyder Census Area (02-198): added part of former Petersburg Census Area (02-195); est. 613 added; January 3, 2013"
+    }
+   ],
+   "magnitude": "about 10% of the census area's population added",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-72054-florida-pr-1998",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "72054"
+   ],
+   "truth": "merge",
+   "changes": [
+    {
+     "date": "1998-02-08",
+     "last_before": 1997,
+     "first_after": 1998
+    }
+   ],
+   "what": "Florida Municipio, PR gains territory from Arecibo, Barceloneta and Manati on 1998-02-08.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/1990.html",
+     "says": "Florida Municipio (72-054): gained territory from Arecibo (72-013), Barceloneta (72-017), and Manati (72-091); est. 1,905; February 8, 1998"
+    }
+   ],
+   "magnitude": "about a fifth of the municipio's population added",
+   "prediction": "Stage 1: missed. Stage 2: not one entity."
+  },
+  {
+   "id": "qcew-shannon-oglala-lakota-2015",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "46113",
+    "46102"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "2015-05-01",
+     "last_before": 2014,
+     "first_after": 2016
+    }
+   ],
+   "what": "Shannon County, SD (46113) renamed Oglala Lakota County with a new code (46102).",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Oglala Lakota County (46-102): name and code changed from Shannon County (46-113); May 1, 2015"
+    }
+   ],
+   "prediction": "Split check: possibly named."
+  },
+  {
+   "id": "qcew-wade-hampton-kusilvak-2015",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02270",
+    "02158"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "2015-07-01",
+     "last_before": 2014,
+     "first_after": 2016
+    }
+   ],
+   "what": "Wade Hampton Census Area, AK (02270) renamed Kusilvak Census Area with a new code (02158).",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Kusilvak Census Area (02-158): name and code changed from Wade Hampton Census Area (02-270); July 1, 2015"
+    }
+   ],
+   "prediction": "Split check: possibly named."
+  },
+  {
+   "id": "qcew-valdez-cordova-2019",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02261",
+    "02063",
+    "02066"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "2019-01-02",
+     "last_before": 2018,
+     "first_after": 2019
+    }
+   ],
+   "what": "Valdez-Cordova Census Area (02261) split into Chugach (02063) and Copper River (02066).",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "Valdez-Cordova Census Area (02-261) split to form Chugach (02-063) and Copper River (02-066); January 2, 2019"
+    }
+   ],
+   "prediction": "Split check: possibly 02261 -> 02063 named."
+  },
+  {
+   "id": "qcew-skagway-hoonah-angoon-2007",
+   "panel": "qcew_county",
+   "kind": "county_fips",
+   "ids": [
+    "02232",
+    "02230",
+    "02105"
+   ],
+   "truth": "recode",
+   "changes": [
+    {
+     "date": "2007-06-20",
+     "last_before": 2006,
+     "first_after": 2008
+    }
+   ],
+   "what": "Skagway-Hoonah-Angoon Census Area (02232) split into Skagway Municipality (02230) and Hoonah-Angoon Census Area (02105).",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2000.html",
+     "says": "Skagway-Hoonah-Angoon Census Area (02-232) split to create Skagway Municipality (02-230) and Hoonah-Angoon Census Area (02-105); June 20, 2007"
+    }
+   ],
+   "prediction": "Split check: possibly named."
+  },
+  {
+   "id": "finra-S-sprint-sentinelone",
+   "panel": "finra_monthly",
+   "kind": "ticker_recycle",
+   "ids": [
+    "S"
+   ],
+   "truth": "recycle",
+   "changes": [
+    {
+     "date": "2021-06-30",
+     "last_before": 202003,
+     "first_after": 202107
+    }
+   ],
+   "what": "Ticker S: Sprint Corporation (NYSE) until the T-Mobile merger closed on 2020-04-01 and Sprint stopped trading; SentinelOne (NYSE: S) from its IPO on 2021-06-30.",
+   "record": [
+    {
+     "issuer": "T-Mobile US",
+     "title": "T-Mobile Completes Merger with Sprint (2020-04-01)",
+     "url": "https://www.t-mobile.com/news/legacy-sprint/tmobile-completes-merger-with-sprint",
+     "says": "merger completed April 1, 2020; Sprint shares no longer trade on the NYSE"
+    },
+    {
+     "issuer": "SentinelOne",
+     "title": "SentinelOne Announces Pricing of Initial Public Offering (2021-06-30)",
+     "url": "https://www.sentinelone.com/press/sentinelone-announces-pricing-of-initial-public-offering/",
+     "says": "shares expected to begin trading on the NYSE on June 30, 2021 under the ticker symbol 'S'"
+    }
+   ],
+   "gap_months": "2020-04 to 2021-06: no row for S, so no adjacent step spans the change",
+   "prediction": "Stage 1: missed by every step-based measure (no adjacent transition crosses the gap). Stage 2: not one entity."
+  },
+  {
+   "id": "finra-META-roundhill-meta",
+   "panel": "finra_monthly",
+   "kind": "ticker_recycle",
+   "ids": [
+    "META"
+   ],
+   "truth": "recycle",
+   "changes": [
+    {
+     "date": "2022-06-09",
+     "last_before": 202201,
+     "first_after": 202207
+    }
+   ],
+   "what": "Ticker META: Roundhill Ball Metaverse ETF (NYSE Arca) until 2022-01-31, when it became METV; Meta Platforms (Nasdaq: META, formerly FB) from 2022-06-09.",
+   "record": [
+    {
+     "issuer": "Roundhill Investments",
+     "title": "METV fund page (ticker change notice)",
+     "url": "https://www.roundhillinvestments.com/etf/metv/",
+     "says": "effective upon the open of trading on January 31, 2022, the Fund's ticker symbol changed from 'META' to 'METV'"
+    },
+    {
+     "issuer": "Meta Platforms",
+     "title": "Meta Platforms, Inc. to Change Ticker Symbol to 'META' on June 9 (2022-05-31)",
+     "url": "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx",
+     "says": "Class A common stock will begin trading on NASDAQ under 'META' prior to market open on June 9, 2022; CUSIP unchanged"
+    }
+   ],
+   "gap_months": "2022-02 to 2022-06 (the June snapshot is taken on the first trading day, before June 9)",
+   "prediction": "Stage 1: missed by step-based measures (gap). Stage 2: not one entity."
+  },
+  {
+   "id": "asa-DEN-stapleton-dia-1995",
+   "panel": "asa_airports",
+   "kind": "register_code_reuse",
+   "ids": [
+    "DEN"
+   ],
+   "truth": "recycle",
+   "changes": [
+    {
+     "date": "1995-02-28",
+     "last_before": 199502,
+     "first_after": 199503
+    }
+   ],
+   "what": "Location identifier DEN: Stapleton International Airport until it closed on 1995-02-28; Denver International Airport, about 40 km away, from its opening on 1995-02-28.",
+   "record": [
+    {
+     "issuer": "US DOT Bureau of Transportation Statistics",
+     "title": "Airline On-Time Performance field definitions (OriginAirportID)",
+     "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ",
+     "says": "Use this field for airport analysis across a range of years because an airport can change its airport code and airport codes can be reused."
+    },
+    {
+     "issuer": "Denver International Airport (City and County of Denver)",
+     "title": "Denver International Airport Celebrates 25 Years of Success and Growth (press release)",
+     "url": "https://www.flydenver.com/press-release/denver-international-airport-celebrates-25-years-of-success-and-growth/",
+     "says": "DEN opened to the public on Feb. 28, 1995, replacing Denver's former Stapleton International Airport"
+    }
+   ],
+   "prediction": "Stage 1: not flagged (one step among 95); possibly queued (DEN is a large origin). Stage 2: not one entity."
+  },
+  {
+   "id": "asa-AUS-mueller-bergstrom-1999",
+   "panel": "asa_airports",
+   "kind": "register_code_reuse",
+   "ids": [
+    "AUS"
+   ],
+   "truth": "recycle",
+   "changes": [
+    {
+     "date": "1999-05-23",
+     "last_before": 199904,
+     "first_after": 199906
+    }
+   ],
+   "what": "Location identifier AUS: Robert Mueller Municipal Airport until 1999-05-22; Austin-Bergstrom International Airport (the former Bergstrom Air Force Base) from 1999-05-23.",
+   "record": [
+    {
+     "issuer": "US DOT Bureau of Transportation Statistics",
+     "title": "Airline On-Time Performance field definitions (OriginAirportID)",
+     "url": "https://www.transtats.bts.gov/Fields.asp?gnoyr_VQ=FGJ",
+     "says": "airport codes can be reused"
+    },
+    {
+     "issuer": "City of Austin, Austin-Bergstrom International Airport",
+     "title": "AUS history",
+     "url": "https://austintexas.gov/node/17856",
+     "says": "Austin-Bergstrom International Airport opened to passengers May 23, 1999, replacing Robert Mueller Municipal Airport"
+    }
+   ],
+   "prediction": "Stage 1: not flagged; possibly queued. Stage 2: not one entity."
+  }
+ ],
+ "controls": [
+  {
+   "id": "cow-690-kuwait-1990",
+   "panel": "cow_nmc",
+   "kind": "shock",
+   "ids": [
+    "690"
+   ],
+   "changes": [
+    {
+     "date": "1990-08-02",
+     "last_before": 1989,
+     "first_after": 1992
+    }
+   ],
+   "what": "Iraqi invasion and occupation of Kuwait, 1990-08-02 to 1991-02-26; Kuwait's membership is continuous.",
+   "record": [
+    {
+     "issuer": "UN Security Council",
+     "title": "Resolution 660 (1990) and 678 (1990)",
+     "url": "https://undocs.org/S/RES/660(1990)",
+     "says": "invasion of Kuwait on 2 August 1990"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "690 Kuwait 1961-06-19 to 2016-12-31 with no break"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged (trimmed mean); likely queued for review. Stage 2: one entity."
+  },
+  {
+   "id": "cow-517-rwanda-1994",
+   "panel": "cow_nmc",
+   "kind": "shock",
+   "ids": [
+    "517"
+   ],
+   "changes": [
+    {
+     "date": "1994-04-07",
+     "last_before": 1993,
+     "first_after": 1995
+    }
+   ],
+   "what": "Genocide against the Tutsi, April to July 1994, and the refugee exodus; Rwanda's territory unchanged.",
+   "record": [
+    {
+     "issuer": "UN Security Council",
+     "title": "Resolution 955 (1994)",
+     "url": "https://undocs.org/S/RES/955(1994)",
+     "says": "establishes the International Criminal Tribunal for Rwanda for acts committed in 1994"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "517 Rwanda 1962-07-01 to 2016-12-31 with no break"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged; maybe queued. Stage 2: one entity."
+  },
+  {
+   "id": "cow-811-cambodia-1975",
+   "panel": "cow_nmc",
+   "kind": "shock",
+   "ids": [
+    "811"
+   ],
+   "changes": [
+    {
+     "date": "1975-04-17",
+     "last_before": 1974,
+     "first_after": 1980
+    }
+   ],
+   "what": "Khmer Rouge rule, 1975-04-17 to 1979-01-07; Cambodia's territory unchanged.",
+   "record": [
+    {
+     "issuer": "Extraordinary Chambers in the Courts of Cambodia",
+     "title": "Law on the Establishment of the ECCC (2004)",
+     "url": null,
+     "citation": "Law on the Establishment of the Extraordinary Chambers, NS/RKM/1004/006 (27 October 2004), Article 1",
+     "says": "crimes committed during the period from 17 April 1975 to 6 January 1979"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "811 Cambodia 1953-11-09 to 2016-12-31 with no break"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "cow-652-syria-gap-1958-1961",
+   "panel": "cow_nmc",
+   "kind": "gap",
+   "ids": [
+    "652"
+   ],
+   "changes": [
+    {
+     "date": "1961-09-29",
+     "last_before": 1957,
+     "first_after": 1962
+    }
+   ],
+   "what": "Syria leaves the system for the United Arab Republic (1958-02-01) and returns as the same state (1961-09-29).",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "652 Syria 1946-04-17 to 1958-02-01 and 1961-09-29 to 2016-12-31"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged (no adjacent step across the gap). Stage 2: one entity."
+  },
+  {
+   "id": "cow-490-zaire-drc-1997",
+   "panel": "cow_nmc",
+   "kind": "rename",
+   "ids": [
+    "490"
+   ],
+   "changes": [
+    {
+     "date": "1997-05-17",
+     "last_before": 1996,
+     "first_after": 1998
+    }
+   ],
+   "what": "Zaire renamed the Democratic Republic of the Congo on 1997-05-17; same code, same territory.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "490 Democratic Republic of the Congo 1960-06-30 to 2016-12-31 with no break"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "cow-775-burma-myanmar-1989",
+   "panel": "cow_nmc",
+   "kind": "rename",
+   "ids": [
+    "775"
+   ],
+   "changes": [
+    {
+     "date": "1989-06-18",
+     "last_before": 1988,
+     "first_after": 1990
+    }
+   ],
+   "what": "Burma renamed Myanmar on 1989-06-18; same code, same territory.",
+   "record": [
+    {
+     "issuer": "Correlates of War Project",
+     "title": "State System Membership List v2016 (states2016.csv)",
+     "url": "https://correlatesofwar.org/wp-content/uploads/states2016.csv",
+     "sha256": "3d78d333ea75a7791bf5772b203d2ab96b27e70ed52825f5293c474195f47888",
+     "says": "775 Myanmar 1948-01-04 to 2016-12-31 with no break"
+    },
+    {
+     "issuer": "Correlates of War Project",
+     "title": "NMC v6.0 codebook",
+     "url": "https://correlatesofwar.org/wp-content/uploads/NMC_Documentation-6.0.zip",
+     "says": "Correlates of War, National Material Capabilities v6.0 codebook (NMC_Documentation_v6_0_final_v2.pdf in NMC_Documentation-6.0.zip), Total Population, 'Problems and Potential Errors': 'We attempted to determine where this was the case and make adjustments to reflect the actual boundaries at the time.'"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "qcew-22071-orleans-katrina-2005",
+   "panel": "qcew_county",
+   "kind": "shock",
+   "ids": [
+    "22071"
+   ],
+   "changes": [
+    {
+     "date": "2005-08-29",
+     "last_before": 2004,
+     "first_after": 2006
+    }
+   ],
+   "what": "Hurricane Katrina (landfall 2005-08-29); Orleans Parish's boundaries unchanged.",
+   "record": [
+    {
+     "issuer": "FEMA",
+     "title": "Louisiana Hurricane Katrina (DR-1603)",
+     "url": "https://www.fema.gov/disaster/1603",
+     "says": "major disaster declared August 29, 2005"
+    }
+   ],
+   "prediction": "Not flagged (trimmed mean); possibly queued. Stage 2: one entity."
+  },
+  {
+   "id": "qcew-22087-st-bernard-katrina-2005",
+   "panel": "qcew_county",
+   "kind": "shock",
+   "ids": [
+    "22087"
+   ],
+   "changes": [
+    {
+     "date": "2005-08-29",
+     "last_before": 2004,
+     "first_after": 2006
+    }
+   ],
+   "what": "Hurricane Katrina; St. Bernard Parish's boundaries unchanged.",
+   "record": [
+    {
+     "issuer": "FEMA",
+     "title": "Louisiana Hurricane Katrina (DR-1603)",
+     "url": "https://www.fema.gov/disaster/1603",
+     "says": "major disaster declared August 29, 2005"
+    }
+   ],
+   "prediction": "Not flagged; possibly queued. Stage 2: one entity."
+  },
+  {
+   "id": "qcew-22059-lasalle-parish-2011",
+   "panel": "qcew_county",
+   "kind": "rename",
+   "ids": [
+    "22059"
+   ],
+   "changes": [
+    {
+     "date": "2011-01-01",
+     "last_before": 2010,
+     "first_after": 2011
+    }
+   ],
+   "what": "La Salle Parish, LA name corrected to LaSalle Parish; code unchanged.",
+   "record": [
+    {
+     "issuer": "US Census Bureau",
+     "title": "Substantial Changes to Counties and County Equivalent Entities",
+     "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/county-changes/2010.html",
+     "says": "LaSalle Parish (22-059): name corrected from 'La Salle Parish'; January 1, 2011 (as reported)"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "qcew-connecticut-planning-regions-2024",
+   "panel": "qcew_county",
+   "kind": "recode_group",
+   "ids": [
+    "09001",
+    "09003",
+    "09005",
+    "09007",
+    "09009",
+    "09011",
+    "09013",
+    "09015",
+    "09110",
+    "09120",
+    "09130",
+    "09140",
+    "09150",
+    "09160",
+    "09170",
+    "09180",
+    "09190"
+   ],
+   "changes": [
+    {
+     "date": "2024-01-01",
+     "last_before": 2023,
+     "first_after": 2024
+    }
+   ],
+   "what": "QCEW replaces Connecticut's eight counties with its nine planning regions from 2024; the regions are different territories, so no ID continues another and each ID is one entity.",
+   "record": [
+    {
+     "issuer": "US Bureau of Labor Statistics",
+     "title": "QCEW: New Connecticut county-equivalents beginning 2024",
+     "url": "https://www.bls.gov/cew/classifications/areas/new-2024-connecticut-counties.htm",
+     "says": "a break in Connecticut data between fourth quarter 2023 and first quarter 2024; data prior to 2024 use the historical county definitions"
+    },
+    {
+     "issuer": "US Census Bureau",
+     "title": "Change to County-Equivalents in the State of Connecticut (Federal Register 2022-12063)",
+     "url": "https://www.federalregister.gov/documents/2022/06/06/2022-12063/change-to-county-equivalents-in-the-state-of-connecticut",
+     "says": "nine planning regions replace the eight counties as county-equivalents"
+    }
+   ],
+   "prediction": "Contamination fit: not flagged (each ID has one segment). Split check: possibly names county -> region pairs (a false alarm under this plan)."
+  },
+  {
+   "id": "finra-AAPL-split-2020",
+   "panel": "finra_monthly",
+   "kind": "shock",
+   "ids": [
+    "AAPL"
+   ],
+   "changes": [
+    {
+     "date": "2020-08-31",
+     "last_before": 202008,
+     "first_after": 202009
+    }
+   ],
+   "what": "Apple 4-for-1 stock split, trading split-adjusted from 2020-08-31; same issuer.",
+   "record": [
+    {
+     "issuer": "Apple Inc. (SEC CIK 320193)",
+     "title": "Form 8-K and press release of 2020-07-30 announcing the four-for-one split",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000320193&type=8-K",
+     "says": "four-for-one stock split; trading on a split-adjusted basis from August 31, 2020"
+    }
+   ],
+   "prediction": "Not flagged (one step). Stage 2: one entity."
+  },
+  {
+   "id": "finra-TSLA-splits-2020-2022",
+   "panel": "finra_monthly",
+   "kind": "shock",
+   "ids": [
+    "TSLA"
+   ],
+   "changes": [
+    {
+     "date": "2020-08-31",
+     "last_before": 202008,
+     "first_after": 202009
+    },
+    {
+     "date": "2022-08-25",
+     "last_before": 202208,
+     "first_after": 202209
+    }
+   ],
+   "what": "Tesla 5-for-1 split (2020-08-31) and 3-for-1 split (2022-08-25); same issuer.",
+   "record": [
+    {
+     "issuer": "Tesla, Inc. (SEC CIK 1318605)",
+     "title": "Forms 8-K announcing the splits",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001318605&type=8-K",
+     "says": "five-for-one (2020) and three-for-one (2022) stock splits"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "finra-NVDA-splits-2021-2024",
+   "panel": "finra_monthly",
+   "kind": "shock",
+   "ids": [
+    "NVDA"
+   ],
+   "changes": [
+    {
+     "date": "2021-07-20",
+     "last_before": 202107,
+     "first_after": 202108
+    },
+    {
+     "date": "2024-06-10",
+     "last_before": 202406,
+     "first_after": 202407
+    }
+   ],
+   "what": "NVIDIA 4-for-1 split (2021-07-20) and 10-for-1 split (2024-06-10); same issuer.",
+   "record": [
+    {
+     "issuer": "NVIDIA Corporation (SEC CIK 1045810)",
+     "title": "Forms 8-K and press releases announcing the splits",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001045810&type=8-K",
+     "says": "four-for-one (2021) and ten-for-one (2024) stock splits"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "finra-AMZN-split-2022",
+   "panel": "finra_monthly",
+   "kind": "shock",
+   "ids": [
+    "AMZN"
+   ],
+   "changes": [
+    {
+     "date": "2022-06-06",
+     "last_before": 202206,
+     "first_after": 202207
+    }
+   ],
+   "what": "Amazon 20-for-1 split, trading split-adjusted from 2022-06-06; same issuer.",
+   "record": [
+    {
+     "issuer": "Amazon.com, Inc. (SEC CIK 1018724)",
+     "title": "Form 8-K and proxy statement on the 20-for-1 split",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001018724&type=8-K",
+     "says": "20-for-1 stock split"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "finra-GOOGL-GOOG-split-2022",
+   "panel": "finra_monthly",
+   "kind": "shock",
+   "ids": [
+    "GOOGL",
+    "GOOG"
+   ],
+   "changes": [
+    {
+     "date": "2022-07-18",
+     "last_before": 202207,
+     "first_after": 202208
+    }
+   ],
+   "what": "Alphabet 20-for-1 split of Class A and Class C, trading split-adjusted from 2022-07-18; same issuer.",
+   "record": [
+    {
+     "issuer": "Alphabet Inc. (SEC CIK 1652044)",
+     "title": "Form 8-K and Q4 2021 release announcing the 20-for-1 split",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001652044&type=8-K",
+     "says": "20-for-1 stock split in the form of a stock dividend"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "finra-SQ-square-block-2021",
+   "panel": "finra_monthly",
+   "kind": "rename",
+   "ids": [
+    "SQ"
+   ],
+   "changes": [
+    {
+     "date": "2021-12-10",
+     "last_before": 202112,
+     "first_after": 202201
+    }
+   ],
+   "what": "Square, Inc. renamed Block, Inc. on 2021-12-10; ticker SQ unchanged until 2025-01-21 (then XYZ).",
+   "record": [
+    {
+     "issuer": "Block, Inc. (SEC CIK 1512673)",
+     "title": "Form 8-K of 2021-12-10 (name change)",
+     "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001512673&type=8-K",
+     "says": "corporate name changed from Square, Inc. to Block, Inc."
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "finra-FB-facebook-meta-name-2021",
+   "panel": "finra_monthly",
+   "kind": "rename",
+   "ids": [
+    "FB"
+   ],
+   "changes": [
+    {
+     "date": "2021-10-28",
+     "last_before": 202110,
+     "first_after": 202111
+    }
+   ],
+   "what": "Facebook, Inc. renamed Meta Platforms, Inc. on 2021-10-28; ticker FB unchanged until 2022-06-08.",
+   "record": [
+    {
+     "issuer": "Meta Platforms",
+     "title": "Meta Platforms, Inc. to Change Ticker Symbol to 'META' on June 9 (2022-05-31)",
+     "url": "https://investor.atmeta.com/investor-news/press-release-details/2022/Meta-Platforms-Inc.-to-Change-Ticker-Symbol-to-META-on-June-9/default.aspx",
+     "says": "replaces the ticker 'FB' used since the 2012 IPO; the October 2021 rebrand from Facebook to Meta"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  },
+  {
+   "id": "asa-DCA-reagan-1998",
+   "panel": "asa_airports",
+   "kind": "rename",
+   "ids": [
+    "DCA"
+   ],
+   "changes": [
+    {
+     "date": "1998-02-06",
+     "last_before": 199801,
+     "first_after": 199803
+    }
+   ],
+   "what": "Washington National Airport renamed Ronald Reagan Washington National Airport on 1998-02-06; same airport, same code.",
+   "record": [
+    {
+     "issuer": "US Congress",
+     "title": "Public Law 105-154 (Ronald Reagan Washington National Airport), 6 February 1998",
+     "url": "https://www.govinfo.gov/app/details/PLAW-105publ154",
+     "says": "renames Washington National Airport"
+    }
+   ],
+   "prediction": "Not flagged. Stage 2: one entity."
+  }
+ ],
+ "documented_not_registered": [
+  {
+   "panel": "cow_nmc",
+   "what": "India annexes Goa (1961) and Sikkim (1975); Indonesia West New Guinea (1963) and East Timor (1976-1999); Saarland joins West Germany (1957); Hong Kong (1997) and Macau (1999) return to China",
+   "reason": "under 2% of the absorbing state's population, or not a state in the system; too small to matter on the panel's own scale (criteria section 6)"
+  },
+  {
+   "panel": "cow_nmc",
+   "what": "South Africa and South West Africa/Namibia (565 enters 1990-03-21); Morocco and Western Sahara (1975-79)",
+   "reason": "whether NMC's South Africa or Morocco values include the territory is not documented"
+  },
+  {
+   "panel": "qcew_county",
+   "what": "Broomfield's other parents Jefferson (08059, 1,726 detached) and Weld (08123, 69); Takoma Park from Prince George's (24033) to Montgomery (24031), 5,156 people, 1997; Yellowstone NP (30113) to Park (30067) and Gallatin (30031), 1997; Virginia city annexations of 1990-1995 (est. 200-400 people each); York (51199) / Newport News (51700) exchange of 293 people, 2007; Ketchikan Gateway (02130) +7, 2008; Hoonah-Angoon (02105) -1, 2013; Barceloneta (72017) -1,860, Arecibo (72013) -45 and Manati (72091) 0, 1998",
+   "reason": "under 1% of the county's population (Barceloneta about 9%: not registered because its partner Florida 72054 is, and one event would count twice)"
+  },
+  {
+   "panel": "qcew_county",
+   "what": "Wrangell-Petersburg (02280) and Prince of Wales-Outer Ketchikan (02201) end in 2008, Wrangell (02275) begins",
+   "reason": "codes 02195 and 02198 that began then are registered for their 2013 change; one ID cannot sit in two entries"
+  },
+  {
+   "panel": "qcew_county",
+   "what": "Skagway-Yakutat-Angoon (02231) split into Skagway-Hoonah-Angoon (02232) and Yakutat (02282), 1992; Clifton Forge city (51560), South Boston city (51780), Bedford city (51515) end",
+   "reason": "the absorbing counties are registered; 02232 is registered for its 2007 split"
+  },
+  {
+   "panel": "finra_monthly",
+   "what": "Other ticker changes and reuses in 2018-2026 not found in issuer or exchange documentation during registration",
+   "reason": "no official record located; flags on such tickers are reported as other_flags"
+  },
+  {
+   "panel": "asa_airports",
+   "what": "Houston Intercontinental renamed George Bush Intercontinental (IAH), 1997",
+   "reason": "exact date not found in an official record during registration"
+  }
+ ],
+ "excluded": [
+  {
+   "what": "Eurostat demo_gind geo DE ('Germany (until 1990 former territory of the FRG)'), German unification 1990",
+   "reason": "values of the registered ID were seen by accident: a web-search summary quoted the series' minimum and the DE_TOT range (seen item 4). Excluded under criteria section 2."
+  },
+  {
+   "what": "FINRA FOXA and FOX: Twenty-First Century Fox to Fox Corporation, 2019-03-19",
+   "reason": "a web-search summary reported a press claim about the share price across the reassignment (a 'roughly 22% drop' that was an artefact of the ticker moving): market data of the registered ID at its change (seen item 5). Excluded under criteria section 2, although the panel holds volume, not price."
+  },
+  {
+   "what": "SEC fails-to-deliver data keyed by ticker (would have covered 2004 on: AT&T 2005, GM 2009/2010, Qwest/Quintiles 'Q', Dell)",
+   "reason": "sec.gov refuses automated clients that do not send a contact e-mail in the User-Agent; no personal contact details are sent from this project's tooling"
+  },
+  {
+   "what": "PJM pricing-node renames (Erez 2026)",
+   "reason": "PJM Data Miner requires an account (credentials), excluded by criteria section 1"
+  },
+  {
+   "what": "Medicaid MAX/T-MSIS beneficiary ID reassignment (Kunze et al. 2026)",
+   "reason": "restricted data (CMS data use agreement)"
+  },
+  {
+   "what": "Census LBD establishment links (Jarmin and Miranda)",
+   "reason": "restricted (Federal Statistical Research Data Centers)"
+  },
+  {
+   "what": "NCES school IDs, CMS nursing-home CCNs",
+   "reason": "families reserved for held_out_3 (criteria section 5)"
+  },
+  {
+   "what": "PopNet case-study material (0.6.0)",
+   "reason": "not public"
+  },
+  {
+   "what": "Census Bureau county population estimates as the county panel",
+   "reason": "held_out_2 second-source family (criteria section 5); QCEW used instead"
+  },
+  {
+   "what": "World Bank WDI, IMF WEO, UN WPP, Penn World Table country-year panels",
+   "reason": "used by this project (criteria section 5)"
+  },
+  {
+   "what": "COW Yemen 678/679, Czechoslovakia 315/316/317, Germany 260/255 as primary cases",
+   "reason": "COW gives the successor a new code (a break applied); registered as secondary recode entries"
+  },
+  {
+   "what": "qcew-dade-miami-dade-1997",
+   "reason": "registered ID(s) not in the panel's ID list: ['12025']; QCEW carries Miami-Dade as 12086 in every year (the publisher re-coded the history for this code-only change), so there is no recode in the panel"
+  }
+ ],
+ "id_check": {
+  "cow-365-ussr-1991": {
+   "365": true
+  },
+  "cow-345-yugoslavia-1992-2008": {
+   "345": true
+  },
+  "cow-530-ethiopia-1993": {
+   "530": true
+  },
+  "cow-625-sudan-2011": {
+   "625": true
+  },
+  "cow-770-pakistan-1971": {
+   "770": true
+  },
+  "cow-816-vietnam-1975": {
+   "816": true
+  },
+  "cow-820-malaysia-1963-1965": {
+   "820": true
+  },
+  "cow-651-egypt-uar-1958-1961": {
+   "651": true
+  },
+  "cow-510-tanzania-1964": {
+   "510": true
+  },
+  "cow-471-cameroon-1961": {
+   "471": true
+  },
+  "cow-260-255-germany-1990": {
+   "260": true,
+   "255": true
+  },
+  "cow-678-679-yemen-1990": {
+   "678": true,
+   "679": true
+  },
+  "cow-315-czechoslovakia-1993": {
+   "315": true,
+   "316": true,
+   "317": true
+  },
+  "qcew-08013-boulder-2001": {
+   "08013": true
+  },
+  "qcew-08001-adams-2001": {
+   "08001": true
+  },
+  "qcew-51005-alleghany-2001": {
+   "51005": true
+  },
+  "qcew-51083-halifax-1995": {
+   "51083": true
+  },
+  "qcew-51019-bedford-2013": {
+   "51019": true
+  },
+  "qcew-02290-yukon-koyukuk-1990": {
+   "02290": true
+  },
+  "qcew-02195-petersburg-2013": {
+   "02195": true
+  },
+  "qcew-02198-pow-hyder-2013": {
+   "02198": true
+  },
+  "qcew-72054-florida-pr-1998": {
+   "72054": true
+  },
+  "qcew-dade-miami-dade-1997": {
+   "12025": false,
+   "12086": true
+  },
+  "qcew-shannon-oglala-lakota-2015": {
+   "46113": true,
+   "46102": true
+  },
+  "qcew-wade-hampton-kusilvak-2015": {
+   "02270": true,
+   "02158": true
+  },
+  "qcew-valdez-cordova-2019": {
+   "02261": true,
+   "02063": true,
+   "02066": true
+  },
+  "qcew-skagway-hoonah-angoon-2007": {
+   "02232": true,
+   "02230": true,
+   "02105": true
+  },
+  "finra-S-sprint-sentinelone": {
+   "S": true
+  },
+  "finra-META-roundhill-meta": {
+   "META": true
+  },
+  "asa-DEN-stapleton-dia-1995": {
+   "DEN": true
+  },
+  "asa-AUS-mueller-bergstrom-1999": {
+   "AUS": true
+  },
+  "cow-690-kuwait-1990": {
+   "690": true
+  },
+  "cow-517-rwanda-1994": {
+   "517": true
+  },
+  "cow-811-cambodia-1975": {
+   "811": true
+  },
+  "cow-652-syria-gap-1958-1961": {
+   "652": true
+  },
+  "cow-490-zaire-drc-1997": {
+   "490": true
+  },
+  "cow-775-burma-myanmar-1989": {
+   "775": true
+  },
+  "qcew-22071-orleans-katrina-2005": {
+   "22071": true
+  },
+  "qcew-22087-st-bernard-katrina-2005": {
+   "22087": true
+  },
+  "qcew-22059-lasalle-parish-2011": {
+   "22059": true
+  },
+  "qcew-connecticut-planning-regions-2024": {
+   "09001": true,
+   "09003": true,
+   "09005": true,
+   "09007": true,
+   "09009": true,
+   "09011": true,
+   "09013": true,
+   "09015": true,
+   "09110": true,
+   "09120": true,
+   "09130": true,
+   "09140": true,
+   "09150": true,
+   "09160": true,
+   "09170": true,
+   "09180": true,
+   "09190": true
+  },
+  "finra-AAPL-split-2020": {
+   "AAPL": true
+  },
+  "finra-TSLA-splits-2020-2022": {
+   "TSLA": true
+  },
+  "finra-NVDA-splits-2021-2024": {
+   "NVDA": true
+  },
+  "finra-AMZN-split-2022": {
+   "AMZN": true
+  },
+  "finra-GOOGL-GOOG-split-2022": {
+   "GOOGL": true,
+   "GOOG": true
+  },
+  "finra-SQ-square-block-2021": {
+   "SQ": true
+  },
+  "finra-FB-facebook-meta-name-2021": {
+   "FB": true
+  },
+  "asa-DCA-reagan-1998": {
+   "DCA": true
+  }
+ },
+ "exclusion_checks": {
+  "checked": "2026-11-29",
+  "validation/manifests/datasets.json (release/0.6.0)": "26 entries (development, calibration, held_out, held_out_2, external, case_study and excluded candidates). None of the four natural panels or their issuers' series is listed: COW NMC, BLS QCEW, FINRA Reg SHO short-sale volume and the ASA/BTS on-time data are new families. Related by subject only: airfare (wooldridge, US DOT DB1B route fares 1997-2000) is a different BTS database and file; murder and usseatbelts are state panels from other sources.",
+  "held_out_2": "wdi_population, imf_weo, bea_state_income and their second sources (UN WPP 2024, Census population estimates): none used. Country-year data here come from COW, not from WDI, IMF or the UN.",
+  "exp/held-out-3": "branch at 3907f62 ('Register held_out_3 ... (3.34.0 draft)'): validation/held_out_3/registration.md and llm_training_exclusion.json list nine panel families (faostat, nces_ccd, fdic_call_reports, cms_nursing_home_compare, physionet_eicu_crd_demo, ncua_call_reports, irs_soi_county_income, ipeds, gss_panel) and three second-source families (usda_psd, wa_ospi_enrollment, ffiec_cdr_call_reports). None is used here. Nearest by subject: irs_soi_county (county FIPS x tax year 2015-2022, without AK, CT, SD, VA) is a different issuer and series from BLS QCEW; held_out_3 states it left documented ID breaks to this study and registered no ticker- or CUSIP-keyed panel.",
+  "exp/prevalence-registry": "branch at aebf5e9: only validation/prevalence/criteria.md (no candidates.json yet). Its exclusions are respected. If a later prevalence registry lists one of these four families, the overlap is recorded as an amendment and the panel stays out of LLM training data either way.",
+  "final_check": "repeated after the plan commit; see plan.json exclusion_recheck"
+ },
+ "seen": [
+  "1. Documentation read before and after criteria.md: COW states2016.csv (state list with entry and exit dates), the NMC v6.0 codebook (text extracted and searched for territorial and missing-value rules), the Census Bureau's county change lists for the 1990s, 2000s, 2010s and 2020s, BLS QCEW area pages (county-MSA crosswalk; Connecticut 2024 notice via a search summary), Colorado's 2002 ES-202 publication (via a search summary), Roundhill's METV notice, Meta's ticker press release, SentinelOne's IPO release, T-Mobile's merger release, Fox's separation release (via search summaries), BTS field definitions (via a search summary), the ASA Data Expo variable descriptions, the Harvard Dataverse file list (names, sizes, MD5), the Eurostat GEO code list labels. Record URLs were checked with HTTP requests (status codes only); meta, fema.gov, bls.gov and sentinelone.com refuse automated clients (403/429) and were confirmed through search results instead.",
+  "2. Panel schemas and counts: COW NMC abridged (11 columns, dtypes, 15,951 rows, 217 codes, 1816-2016; 1946-2016: 10,518 rows, 202 codes; every registered COW ID is in that ID list); the QCEW by-industry member header (column names) and member names; the FINRA CNMSshvol header and the line count of one file (2022-06-09: 9,937 lines); the ASA variable list. SHA-256 and sizes of every raw and prepared file. Prepared-panel counts in panels.*.shape (rows, columns, IDs, periods, period range). Whether each registered ID is in its panel's ID list (id_check).",
+  "3. No value of any panel was printed, plotted or summarised per ID; paneldx, the harnesses and natural.py were not run on any registered panel (unit tests use synthetic frames; runtime was measured on synthetic frames of the registered shapes).",
+  "4. BY ACCIDENT, Eurostat values: a web-search summary about the Eurostat DE label quoted DBnomics figures for demo_gind DE (a minimum of about 55.6 million) and DE_TOT (about 72.8 to 83.8 million). Eurostat was dropped as a panel (excluded).",
+  "5. BY ACCIDENT, a market fact about FOXA: a web-search summary said press reports of a roughly 22% drop on 2019-03-19 were misleading because Fox Corporation took over 21CF's tickers. FOXA/FOX were dropped (excluded).",
+  "6. Search summaries also stated that Apple and Tesla shares rose on the day their 2020 splits took effect (headlines). These are negative controls whose split dates and ratios are the record; the panel holds volume, not price, and nothing about volume was seen. Kept, disclosed here.",
+  "7. Magnitudes quoted in the registry (population detached or added, shares of a state's population) come from the Census change lists and general historical documentation, not from any panel."
+ ]
+}

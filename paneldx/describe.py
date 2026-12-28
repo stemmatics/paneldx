@@ -2,21 +2,27 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .classify import too_few_columns
+from .fingerprints import RANK_LOCK
 from .status import (
     ANCHOR_MISLINKED,
     ANCHOR_VERIFIED,
+    ENTITY_BREAK_SUSPECTED,
     ENTITY_DISCONTINUITY,
     ENTITY_SPLIT_SUSPECTED,
     FAIL,
     INCONCLUSIVE,
     NO_LINKAGE_INFORMATION,
     NO_WITHIN_ENTITY_CONTINUITY,
+    PACK_RULE_BROKEN,
+    PACK_RULE_VIOLATED,
     PARTIAL_DISCONTINUITY,
     PASS,
     PERSISTENCE_ONLY,
+    POSITIONAL_KEY_DETECTED,
+    POSITIONAL_KEY_SUSPECTED,
     PRIORITY,
     REVIEWED_HISTORY_MISMATCH,
     REVIEWED_PAIR_MISMATCH,
@@ -60,6 +66,13 @@ def _blocked_verdict(report, policy) -> str:
             f"contradicted - {column!r} was declared monotone but falls in "
             f"{rate:.1%} of within-entity steps ({steps:,} of {report.n_transitions:,})"
         )
+
+    # A row numbering blocks the measurement, so its sentence belongs here; it
+    # used to sit with the measured verdicts, where no report could reach it,
+    # and every positional key was worded "unknown".
+    if report.blocked_by == "positional_key_detected" and report.fingerprint is not None:
+        evidence = _fingerprint_evidence(report.fingerprint)
+        return f"contradicted - this key is a row numbering: {evidence}"
 
     if report.blocked_by == "too_few_periods":
         return (
@@ -217,21 +230,75 @@ def _contamination_sentence(estimate, reference=None) -> str:
     )
 
 
+def pack_before(report) -> str:
+    """What the key read before a pack rule decided it, for the sentence."""
+    return f"{report.status} ({report.reason})"
+
+
+def _worst_rule(results):
+    return max(results, key=lambda r: (r.rate, r.violations))
+
+
+def _pack_verdict(report) -> str:
+    """The verdict when a domain pack rule decided it, with what it read before."""
+    packs = report.packs
+    if report.reason == PACK_RULE_BROKEN:
+        rule = _worst_rule(packs.contradictions)
+        return (
+            f"contradicted - domain pack rule {rule.rule} ({rule.description}) is broken "
+            f"in {rule.rate:.1%} of {rule.unit} ({rule.violations:,} of {rule.checked:,}), "
+            f"above its contradiction line of {rule.contradiction_line:.1%} (set from its "
+            f"natural rate, {rule.natural}; binomial p = {rule.p_value:.2g}). Without the "
+            f"pack the key read {report.pack_before}"
+        )
+    rule = _worst_rule(packs.warnings)
+    why = (
+        "its natural rate on real panels has not been measured yet"
+        if rule.contradiction_line is None
+        else f"it did not clear its contradiction line of {rule.contradiction_line:.1%}"
+    )
+    return (
+        f"damage suspected - domain pack rule {rule.rule} ({rule.description}) is broken "
+        f"in {rule.rate:.1%} of {rule.unit} ({rule.violations:,} of {rule.checked:,}), above "
+        f"its warning line of {rule.warn_line:.1%}; {why}, so this is a warning rather than "
+        f"a contradiction. Without the pack the key read {report.pack_before}"
+    )
+
+
 def key_verdict(report, policy):
     """One sentence for a key report, whether or not it was measured.
 
     The facts come from `validate_key`; the wording is assembled here, so a
     caller reading `verdict` never sees a measurement that did not happen.
     """
+    if report.reason in (PACK_RULE_BROKEN, PACK_RULE_VIOLATED) and report.packs is not None:
+        return _pack_verdict(report)
+    if report.reason == ENTITY_BREAK_SUSPECTED:
+        return break_verdict(report)
+    if report.reason == POSITIONAL_KEY_SUSPECTED:
+        return rank_lock_verdict(report)
+    return _data_verdict(report, policy)
+
+
+def _fingerprint_evidence(mark) -> str:
+    """What gave a row numbering away, in the words the verdict uses."""
+    if mark.evidence == RANK_LOCK:
+        return (
+            f"each of its {mark.n_entities} IDs holds the same rank of {mark.column!r} in "
+            f"every one of {mark.n_periods} periods, which a row numbering does by "
+            f"construction and a real entity does not, so it links a different "
+            f"entity every period"
+        )
+    return (
+        f"in all {mark.n_periods} periods it reproduces the order of {mark.column!r}, "
+        f"so it links a different entity every period"
+    )
+
+
+def _data_verdict(report, policy):
+    """The verdict from the checks on the data itself, without a pack rule or break."""
     if not report.was_measured:
         return _blocked_verdict(report, policy)
-    if report.fingerprint is not None:
-        mark = report.fingerprint
-        return (
-            f"contradicted - this key is a row numbering: in all "
-            f"{mark.n_periods} periods it reproduces the order of {mark.column!r}, "
-            f"so it links a different entity every period"
-        )
     if report.reason == ENTITY_DISCONTINUITY:
         return (
             f"contradicted - "
@@ -260,6 +327,32 @@ def key_verdict(report, policy):
     if report.status == WARN:
         return "weak - inspect manually"
     return _inconclusive_verdict(report, policy)
+
+
+def break_verdict(report) -> str:
+    """The verdict when the single-ID break scan named IDs."""
+    scan = report.breaks
+    count = len(scan.flagged)
+    ids = "ID looks" if count == 1 else "IDs look"
+    return (
+        f"weak - {count} {ids} like a different entity from one date on: "
+        f"{scan.describe()}. This is a warning, not a rejection: a real entity can change "
+        f"abruptly (a merger, a split, a new owner), so look the named IDs up at those dates. "
+        f"Without the break scan the key read {report.break_before}"
+    )
+
+
+def rank_lock_verdict(report) -> str:
+    """The verdict when every ID kept its rank on a column and nothing worse stood."""
+    mark = report.fingerprint
+    return (
+        f"weak - each of its {mark.n_entities} IDs holds the same rank of {mark.column!r} in "
+        f"every one of {mark.n_periods} periods. A row numbering made through a lookup table "
+        f"or a hash does this by construction; so does a correct key whose entities never "
+        f"cross on {mark.column!r} (sizes under a common trend). This is a warning, not a "
+        f"rejection: check how the IDs were assigned. Measured without {mark.column!r}, "
+        f"the key read {report.rank_lock_before}"
+    )
 
 
 def anchored_verdict(report, status_before: str, reason_before: str, before: str) -> str:
@@ -317,6 +410,27 @@ def leakage_verdict(status):
     return "Linear reconstruction remained below the warning threshold."
 
 
+def nonlinear_leakage_verdict(report, policy):
+    """What the tree reconstruction says, and whether a straight line saw it."""
+    if report.r2 >= policy.nonlinear_deterministic_r2:
+        found = "Target is nearly deterministic under non-linear reconstruction"
+    elif report.r2 >= policy.nonlinear_reconstructible_r2:
+        found = "Target is strongly reconstructible by a non-linear model"
+    else:
+        return "Non-linear reconstruction remained below the warning threshold."
+    if report.split == "row":
+        found += (
+            " (rows held out, not entities: pass the key to rule out the model "
+            "recognising entities rather than rebuilding the target)"
+        )
+    if report.linear_r2 < policy.reconstructible_r2:
+        found += (
+            f"; a straight line reaches only R2 {report.linear_r2:.2f} on the same "
+            "split, so the linear screen does not see it"
+        )
+    return found + ". Check how the leading contributors were made."
+
+
 def baseline_verdict(r2, policy):
     if r2 >= policy.strong_persistence_r2:
         share = policy.strong_persistence_r2
@@ -338,7 +452,7 @@ class Finding:
     detail: str
 
 
-_VERDICT_PREFIXES = ("contradicted - ", "INCONCLUSIVE - ", "invalid - ")
+_VERDICT_PREFIXES = ("contradicted - ", "INCONCLUSIVE - ", "invalid - ", "damage suspected - ")
 
 
 def _sentence(verdict: str) -> str:
@@ -443,7 +557,7 @@ def _key_finding(key, discovery_blocked):
             detail=f"{_sentence(key.verdict)} Treat within-entity quantities as "
             "unverified rather than as wrong.",
         )
-    if key.fingerprint is not None:
+    if key.fingerprint is not None and key.reason == POSITIONAL_KEY_DETECTED:
         return _positional_finding(key, name)
     if key.status == FAIL and key.reason == ANCHOR_MISLINKED:
         return Finding(
@@ -453,6 +567,8 @@ def _key_finding(key, discovery_blocked):
             detail=f"{_sentence(key.verdict)} Lags, differences, trajectories and grouped "
             "splits built on this key are unreliable.",
         )
+    if key.reason in (PACK_RULE_BROKEN, PACK_RULE_VIOLATED):
+        return _pack_key_finding(key, name)
     if key.status == FAIL:
         return Finding(
             code="key_contradicted",
@@ -462,18 +578,39 @@ def _key_finding(key, discovery_blocked):
             "splits built on this key are unreliable.",
         )
     if key.status == WARN:
-        return Finding(
-            code="key_weak",
-            status=WARN,
-            headline=f"Entity key is only weakly supported ({name})",
-            detail=f"Explains {key.evidence_frac:.0%} of columns. Inspect the "
-            "listed invariants and counters before relying on it. "
-            "Within-entity diagnostics are not run under a weak key "
-            "unless allow_weak_key is set.",
-        )
+        return _warn_finding(key, name)
     if key.status == PASS:
         return _passed_finding(key, name)
     raise ValueError(f"unknown key status {key.status!r}")
+
+
+def _warn_finding(key, name: str) -> Finding:
+    if key.reason == POSITIONAL_KEY_SUSPECTED:
+        return Finding(
+            code="key_positional_suspected",
+            status=WARN,
+            headline=f"Entity key may be a row numbering ({name})",
+            detail=f"{_sentence(key.verdict)} If the IDs were assigned by sorting on "
+            f"{key.fingerprint.column!r}, lags and differences under this key measure the "
+            "sort order rather than the entity.",
+        )
+    if key.reason == ENTITY_BREAK_SUSPECTED:
+        return Finding(
+            code="key_break_suspected",
+            status=WARN,
+            headline=f"Entity break suspected in {len(key.breaks.flagged)} ID(s) ({name})",
+            detail=f"{_sentence(key.verdict)} Lags, differences and trajectories that "
+            "cross the named dates mix two entities.",
+        )
+    return Finding(
+        code="key_weak",
+        status=WARN,
+        headline=f"Entity key is only weakly supported ({name})",
+        detail=f"Explains {key.evidence_frac:.0%} of columns. Inspect the "
+        "listed invariants and counters before relying on it. "
+        "Within-entity diagnostics are not run under a weak key "
+        "unless allow_weak_key is set.",
+    )
 
 
 def _leakage_finding(leakage, target):
@@ -506,6 +643,28 @@ def _leakage_finding(leakage, target):
             detail=leakage.verdict,
         )
     raise ValueError(f"unknown leakage status {leakage.status!r}")
+
+
+def _nonlinear_leakage_finding(report, target):
+    codes = {
+        FAIL: ("nonlinear_leakage", f"Target '{target}' is reconstructible by a non-linear model"),
+        WARN: (
+            "nonlinear_leakage_suspect",
+            f"Target '{target}' is largely reconstructible by a non-linear model",
+        ),
+        INCONCLUSIVE: (
+            "nonlinear_leakage_inconclusive",
+            f"Non-linear leakage test for '{target}' could not run",
+        ),
+        PASS: (
+            "nonlinear_leakage_clean",
+            f"Target '{target}' is not reconstructible by a non-linear model",
+        ),
+    }
+    if report.status not in codes:
+        raise ValueError(f"unknown non-linear leakage status {report.status!r}")
+    code, headline = codes[report.status]
+    return Finding(code=code, status=report.status, headline=headline, detail=report.verdict)
 
 
 def _baseline_finding(baseline, target):
@@ -546,10 +705,83 @@ def _counter_finding(counters):
     return None
 
 
+def _pack_key_finding(key, name: str) -> Finding:
+    """A key a domain pack rule contradicted, or found suspect."""
+    if key.status == FAIL:
+        return Finding(
+            code="key_contradicted",
+            status=FAIL,
+            headline=f"Entity key is contradicted by a domain pack rule ({name})",
+            detail=f"{_sentence(key.verdict)} Lags, differences, trajectories and grouped "
+            "splits built on this key are unreliable.",
+        )
+    return Finding(
+        code="key_pack_violation",
+        status=WARN,
+        headline=f"Entity key breaks a domain pack rule ({name})",
+        detail=f"{_sentence(key.verdict)} The entities that break it are listed in the "
+        "key report; look at a few before relying on within-entity quantities.",
+    )
+
+
+def _pack_findings(key) -> list[Finding]:
+    """Pack results that are not about the key: record quality and code changes.
+
+    A row-level ordering cannot be broken by a wrong key, and a documented code
+    change is not a linkage error, so neither touches the key's verdict. Both
+    are still things an analyst needs to see.
+    """
+    packs = getattr(key, "packs", None)
+    if packs is None:
+        return []
+    out = []
+    if packs.data_quality:
+        listed = "; ".join(
+            f"{r.rule}: {r.violations:,} of {r.checked:,} {r.unit} ({r.rate:.1%})"
+            for r in packs.data_quality
+        )
+        out.append(
+            Finding(
+                code="pack_data_quality",
+                status=WARN,
+                headline="Records break a domain pack's within-record rule",
+                detail=f"{listed}. These are about single records, not about the key.",
+            )
+        )
+    if packs.code_changes:
+        flags = [text for r in packs.code_changes for text in r.examples]
+        out.append(
+            Finding(
+                code="pack_code_change",
+                status=WARN,
+                headline="Codes in this panel changed meaning inside its span",
+                detail="; ".join(flags[:6])
+                + ". A documented change is not a linkage error, but rows on either side "
+                "of it do not describe the same unit.",
+            )
+        )
+    return out
+
+
+def _row_index_note(finding: Finding, key) -> Finding:
+    """Say which row identifiers the key check set aside, when it set any aside."""
+    if key is None or not key.row_index_columns:
+        return finding
+    names = ", ".join(str(c) for c in key.row_index_columns)
+    return replace(
+        finding,
+        detail=f"{finding.detail} Set aside as row identifiers, not evidence: {names}.",
+    )
+
+
 def build_findings(result):
-    out = [_key_finding(result.chosen, result.discovery_blocked)]
+    out = [_row_index_note(_key_finding(result.chosen, result.discovery_blocked), result.chosen)]
+    if result.chosen is not None:
+        out.extend(_pack_findings(result.chosen))
     if result.leakage is not None:
         out.append(_leakage_finding(result.leakage, result.target))
+    if result.nonlinear_leakage is not None:
+        out.append(_nonlinear_leakage_finding(result.nonlinear_leakage, result.target))
     if result.baseline is not None:
         out.append(_baseline_finding(result.baseline, result.target))
     if result.counters is not None:

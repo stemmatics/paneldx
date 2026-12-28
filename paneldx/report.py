@@ -10,6 +10,7 @@ from html import escape
 import numpy as np
 
 from .audit import AuditResult
+from .fingerprints import RANK_LOCK
 from .keys import KeyReport
 
 _CSS = """
@@ -85,8 +86,12 @@ _CHECK = {
     "key_not_verified": "Entity key",
     "key_checked_against": "Entity key",
     "key_weak": "Entity key",
+    "key_break_suspected": "Entity key",
     "key_inconclusive": "Entity key",
     "key_contradicted": "Entity key",
+    "key_pack_violation": "Entity key",
+    "pack_data_quality": "Domain packs",
+    "pack_code_change": "Domain packs",
     "key_positional": "Entity key",
     "key_missing": "Entity key",
     "discovery_inconclusive": "Entity key",
@@ -94,6 +99,10 @@ _CHECK = {
     "leakage_suspect": "Target reconstruction",
     "leakage_inconclusive": "Target reconstruction",
     "leakage_clean": "Target reconstruction",
+    "nonlinear_leakage": "Non-linear reconstruction",
+    "nonlinear_leakage_suspect": "Non-linear reconstruction",
+    "nonlinear_leakage_inconclusive": "Non-linear reconstruction",
+    "nonlinear_leakage_clean": "Non-linear reconstruction",
     "baseline": "Persistence baseline",
     "baseline_inconclusive": "Persistence baseline",
     "counters": "Cumulative counters",
@@ -168,7 +177,9 @@ def _measurement_rows(rep: KeyReport) -> list[tuple[str, str]]:
             f"(shuffled {_num(rep.null_monotonicity_violation)})",
         ),
     ]
-    if rep.fingerprint is not None:
+    if rep.fingerprint is not None and rep.fingerprint.evidence == RANK_LOCK:
+        rows.append(("every ID keeps its rank of", rep.fingerprint.column))
+    elif rep.fingerprint is not None:
         rows.append(("reproduces the order of", rep.fingerprint.column))
     if rep.reviewed is not None:
         rows.append(
@@ -299,7 +310,12 @@ def _anchor_rows(rep: KeyReport) -> list[tuple[str, str]]:
         (
             "anchor fail test (exact)",
             f"p = {result.fail_p_value:.3g}; fails at {result.alpha:g} or less, "
-            f"for a source wrong at most {result.source_error:.0%} of the time",
+            + (
+                f"for a source raising a false alarm at most {result.false_alarm:.0%} of the "
+                f"time (misses up to {result.miss:.0%} are allowed for in the bound below)"
+                if result.rates_apart
+                else f"for a source wrong at most {result.source_error:.0%} of the time"
+            ),
         ),
         (
             "anchor upper bound (exact)",
@@ -316,6 +332,63 @@ def _anchor_rows(rep: KeyReport) -> list[tuple[str, str]]:
     ]
 
 
+def _pack_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """Each pack that ran: what it matched, and every rule that ran.
+
+    Rules whose columns were not found are counted rather than listed; the JSON
+    report lists them all with the reason.
+    """
+    packs = rep.packs
+    if packs is None:
+        return []
+    rows = []
+    for run in packs.runs:
+        matched = ", ".join(f"{m.column} as {role}" for role, m in run.matches.items() if m.matched)
+        rows.append(
+            (
+                f"pack {run.pack} v{run.version}",
+                f"{'asked for' if run.applied == 'explicit' else 'applied by --auto-pack'}; "
+                f"matched {matched or 'no column'}",
+            )
+        )
+        ran = [r for r in run.results if r.outcome != "not_run"]
+        for result in ran:
+            shown = f"; e.g. {', '.join(result.examples[:5])}" if result.examples else ""
+            rows.append((f"  {result.rule}", result.summary() + shown))
+        if len(ran) < len(run.results):
+            rows.append(("  not run", f"{len(run.results) - len(ran)} rule(s): columns not found"))
+    return rows
+
+
+def _break_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """The single-ID break scan: one row per suspected ID, with its date."""
+    scan = rep.breaks
+    if scan is None:
+        return []
+    if not scan.measured:
+        return [("break scan", f"not run - {scan.reason}")]
+    rows = [
+        (
+            "break scan",
+            f"{len(scan.flagged)} of {scan.ids_scanned:,} IDs suspected at q <= {scan.alpha:g}"
+            + (f"; {scan.sample}" if scan.sample else ""),
+        )
+    ]
+    for item in scan.flagged[:20]:
+        moved = ", ".join(f"{c.column} {c.before:.4g} → {c.after:.4g}" for c in item.columns[:3])
+        rows.append(
+            (f"break: {item.entity}", f"from {item.period}: {moved} (q = {item.q_value:.2g})")
+        )
+    return rows
+
+
+def _row_index_rows(rep: KeyReport) -> list[tuple[str, str]]:
+    """Row identifiers the check set aside, or nothing when there were none."""
+    if not rep.row_index_columns:
+        return []
+    return [("set aside as row identifiers", ", ".join(str(c) for c in rep.row_index_columns))]
+
+
 def _key_card(rep: KeyReport, *, primary: bool) -> str:
     title = " + ".join(rep.key)
     pairs = [
@@ -327,10 +400,13 @@ def _key_card(rep: KeyReport, *, primary: bool) -> str:
         ("verification", rep.verification.outcome),
         ("checked against", rep.verification.checked_against or "nothing independent"),
         *_anchor_rows(rep),
+        *_pack_rows(rep),
+        *_break_rows(rep),
         *_linkage_rows(rep),
         *_confirmation_rows(rep),
         *_declared_rows(rep),
         *_measurement_rows(rep),
+        *_row_index_rows(rep),
         ("entities", f"{rep.n_entities:,}"),
         ("row coverage", f"{rep.coverage:.1%}"),
         ("duplicate cells", f"{rep.duplicate_rate:.2%}"),
@@ -422,6 +498,31 @@ def to_html(result: AuditResult, *, title: str = "paneldx audit") -> str:
             f"<div class='card'><div class='scroll'><table>{_rows(pairs)}</table></div></div>"
         )
 
+    if result.nonlinear_leakage is not None:
+        nl = result.nonlinear_leakage
+        pairs = [
+            ("held-out R² (trees, rank scale)", _num(nl.r2, 4)),
+            ("straight line, same split", _num(nl.linear_r2, 4)),
+            (
+                "held out",
+                f"whole entities ({nl.n_entities:,})" if nl.split == "entity" else nl.split or "-",
+            ),
+            ("rows fitted", f"{nl.n_rows:,}"),
+            ("numeric features tested", str(nl.n_features)),
+            ("verdict", nl.verdict),
+        ]
+        if nl.top_contributors:
+            pairs.append(
+                (
+                    "R² lost when shuffled",
+                    ", ".join(f"{n} ({w:.2f})" for n, w in nl.top_contributors),
+                )
+            )
+        body.append("<h2>Non-linear target reconstruction</h2>")
+        body.append(
+            f"<div class='card'><div class='scroll'><table>{_rows(pairs)}</table></div></div>"
+        )
+
     if result.baseline is not None:
         bl = result.baseline
         pairs = [
@@ -503,6 +604,11 @@ def _key_json(rep: KeyReport) -> dict:
             "rise_low": _finite(reference.rise_low),
         },
         "anchor": _anchor_json(rep.anchor),
+        # Domain packs: None when none was asked for, so 0.6.0 output is unchanged
+        # in meaning; every rule is listed, including the ones that did not run.
+        "packs": rep.packs.to_dict() if rep.packs is not None else None,
+        "pack_before": rep.pack_before or None,
+        "breaks": _breaks_json(rep.breaks),
         # Protocol 3.30.2: both exploratory measurements are reported, not verdicts.
         "linkage": {
             "measured": bool(rep.linkage.measured),
@@ -525,6 +631,8 @@ def _key_json(rep: KeyReport) -> dict:
         # The raw measurements stay, so nothing is replaced by the summary above.
         "n_entities": rep.n_entities,
         "evidence_frac": _finite(rep.evidence_frac),
+        # Row identifiers set aside before measuring (paneldx.keys.row_index_columns).
+        "row_index_columns": [str(c) for c in rep.row_index_columns],
         "contamination": {
             "fraction": _finite(rep.contamination.fraction),
             "low": _finite(rep.contamination.low),
@@ -534,12 +642,46 @@ def _key_json(rep: KeyReport) -> dict:
     }
 
 
+def _breaks_json(scan) -> dict | None:
+    """The break scan's flagged IDs, dates and evidence, or None when it did not run."""
+    if scan is None:
+        return None
+    return {
+        "measured": bool(scan.measured),
+        "reason": scan.reason or None,
+        "alpha": scan.alpha,
+        "ids_scanned": scan.ids_scanned,
+        "ids_available": scan.ids_available,
+        "sample": scan.sample or None,
+        "flagged": [
+            {
+                "id": item.entity,
+                "period": str(item.period),
+                "p_value": _finite(item.p_value),
+                "q_value": _finite(item.q_value),
+                "statistic": _finite(item.statistic),
+                "columns": [
+                    {
+                        "column": c.column,
+                        "score": _finite(c.score),
+                        "shift": _finite(c.shift),
+                        "before": _finite(c.before),
+                        "after": _finite(c.after),
+                    }
+                    for c in item.columns
+                ],
+            }
+            for item in scan.flagged
+        ],
+    }
+
+
 def _anchor_json(result) -> dict | None:
     """The anchor's exact tests and its estimate, or None when none was given."""
     if result is None:
         return None
     low, high = result.approx_interval
-    return {
+    out = {
         "verdict": result.verdict,
         "reason": result.reason,
         "asked": result.asked,
@@ -556,6 +698,11 @@ def _anchor_json(result) -> dict | None:
         "source_error": result.source_error,
         "verify_share": result.verify_share,
     }
+    if result.rates_apart:
+        # The fail test used the first, the verified bound the second.
+        out["false_alarm"] = result.false_alarm
+        out["miss"] = result.miss
+    return out
 
 
 def _finite(value) -> float | None:

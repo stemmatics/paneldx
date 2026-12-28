@@ -1,0 +1,368 @@
+{
+  "experiment": "domain_packs",
+  "plan": "validation/results/experiments/domain_packs/plan.json",
+  "started": "2026-11-30T17:58:25+00:00",
+  "finished": "2026-11-30T18:08:28+00:00",
+  "git_commit": "b888870899013360bdefbaccd67b1a7d98817505",
+  "paneldx": "0.6.0",
+  "python": "3.12.13",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "packs_sha256": "70ea4c6a7879e0df49f7ce67fbcc9f210f13f64622821c683c17e90e5d39a1b5",
+  "code_sha256": {
+    "validation/harness/corruptions.py": "86bdbb2ae01f4d4c9cb891cc8c9539f7bcde137ed350789f7ed8e2daffdd9471",
+    "validation/harness/packs_eval.py": "3c7768e38703b001b8a0043caf1c1e510eef67832df6fba7c95ee8292006ba6c"
+  },
+  "data_sha256": {
+    "grunfeld": "12ff1bcf9491d2349115203f3bb7212c158754051ab180a814585d8656458204",
+    "emplUK": "4c5b5c875cb58d50b81387ffdbfc367b678a4c2d6572c8e92a8f1fa2f2fe04a4",
+    "produc": "c32f302e697f36e9c2c750a6e210366396ba60f24301448d11ade569a3ec483c",
+    "gasoline": "0e3282c26c12dd9fb814c8735857785df83cf5389871b0faa998dc1815c2ba3a",
+    "cigar": "ca583b833774d70c7d14c42bfe23c43fcfb74c77bda326bf54509fc57002241b",
+    "crime": "6d58659daed16ebccf18c3cd8ff60771ac9adae82b2c1ee7609c49bbb1bb9053",
+    "laborsupply": "cce2922cef1f4f3977b9ce315b35a9c3317e53092d0fc0c85680b548fd68e9a1",
+    "parity": "70eef87a5e334b4e2647f4c0398f79320b4bb2adaf46dd902c5a662186be7eb2",
+    "snmesp": "84589aa8ca58662c191a1b105b648f7208d36b4d9a144e9aed2c38c3304050e3",
+    "sumhes": "c4196e8083d474bad9c63fa4ee285db1aa23e1dc848d2d88b049dbb63beba3ab",
+    "beijing_air_quality": "5b5290d15e5ffe7522deacfcc5c581f9e0ffdb53095d567d3d6b43a7d89db95d",
+    "online_retail_ii": "5545ae46bc407ed877f8e118c4709edf1b3641c37629b2b39e0a7160ee76c062",
+    "electricity_load": "6ee8c413e3ef628b06a09d55b379fbbd630649b60da20a048490d2a58125f36f"
+  },
+  "natural_rates": [
+    {
+      "rule": "hospital.age_advances_with_time",
+      "panel": "laborsupply",
+      "family": "psid",
+      "unit": "steps",
+      "checked": 4788,
+      "violations": 25,
+      "rate": 0.0052213868003341685,
+      "upper": 0.007284859013036516,
+      "v1_outcome": "held",
+      "warn_line": 0.02,
+      "examples": [
+        "87",
+        "133",
+        "208",
+        "235",
+        "255",
+        "279",
+        "297",
+        "315",
+        "325",
+        "343"
+      ],
+      "deviations": {
+        "-19": 1,
+        "-3": 5,
+        "-2": 3,
+        "2": 12,
+        "3": 4
+      }
+    }
+  ],
+  "promotion": {
+    "hospital.age_advances_with_time": {
+      "candidate": {
+        "rate": 0.0052213868003341685,
+        "upper": 0.007284859013036516,
+        "n": 4788,
+        "measured_on": [
+          "laborsupply"
+        ],
+        "method": "one-sided 95% Clopper-Pearson upper bound, plan domain_packs/plan.json"
+      },
+      "contradiction_line": 0.02,
+      "P1_coverage": false,
+      "P1_detail": "1 panel(s), 1 family(ies), 4788 units",
+      "P2_usable_rate": true,
+      "P3_no_false_contradiction": true,
+      "P3_false_contradictions": 0,
+      "P4_detection": true,
+      "P4_detail": "10 of 10 shuffles",
+      "promoted": false
+    }
+  },
+  "detection": [
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "correct",
+      "expectation": "key_correct",
+      "cases": 1,
+      "counted": 1,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.0052213868003341685
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "entity_merge",
+      "expectation": "broken_key",
+      "cases": 30,
+      "counted": 30,
+      "v1_warning": 20,
+      "v1_warning_share": 0.6666666666666666,
+      "candidate_contradiction": 20,
+      "candidate_contradiction_share": 0.6666666666666666,
+      "median_rate": 0.05082274526140387
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "entity_split",
+      "expectation": "broken_key",
+      "cases": 30,
+      "counted": 30,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.005238921382936477
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "late_window_damage",
+      "expectation": "broken_key",
+      "cases": 40,
+      "counted": 40,
+      "v1_warning": 40,
+      "v1_warning_share": 1.0,
+      "candidate_contradiction": 40,
+      "candidate_contradiction_share": 1.0,
+      "median_rate": 0.17481203007518797
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "missing_entity_keys",
+      "expectation": "key_correct",
+      "cases": 50,
+      "counted": 50,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.005279831045406547
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "missing_time_values",
+      "expectation": "key_correct",
+      "cases": 50,
+      "counted": 50,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.005279831045406547
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "panel_attrition",
+      "expectation": "key_correct",
+      "cases": 30,
+      "counted": 30,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.005359057791022341
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "partial_corruption",
+      "expectation": "broken_key",
+      "cases": 60,
+      "counted": 60,
+      "v1_warning": 41,
+      "v1_warning_share": 0.6833333333333333,
+      "candidate_contradiction": 50,
+      "candidate_contradiction_share": 0.8333333333333334,
+      "median_rate": 0.06860902255639098
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "period_gaps",
+      "expectation": "key_correct",
+      "cases": 30,
+      "counted": 30,
+      "v1_warning": 0,
+      "v1_warning_share": 0.0,
+      "candidate_contradiction": 0,
+      "candidate_contradiction_share": 0.0,
+      "median_rate": 0.005404135338345864
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "positional_rekey",
+      "expectation": "broken_key",
+      "cases": 1,
+      "counted": 1,
+      "v1_warning": 1,
+      "v1_warning_share": 1.0,
+      "candidate_contradiction": 1,
+      "candidate_contradiction_share": 1.0,
+      "median_rate": 0.8700918964076859
+    },
+    {
+      "rule": "hospital.age_advances_with_time",
+      "corruption": "within_period_shuffle",
+      "expectation": "broken_key",
+      "cases": 10,
+      "counted": 10,
+      "v1_warning": 10,
+      "v1_warning_share": 1.0,
+      "candidate_contradiction": 10,
+      "candidate_contradiction_share": 1.0,
+      "median_rate": 0.8860693400167085
+    }
+  ],
+  "gates": {
+    "laborsupply": {
+      "counted_cases": 332,
+      "correct_key_cases": 161,
+      "without_pack": {
+        "inconclusive": 0.030120481927710843,
+        "unsafe_acceptance": 0.631578947368421,
+        "false_rejection": 0.0
+      },
+      "with_pack": {
+        "inconclusive": 0.0,
+        "unsafe_acceptance": 0.28654970760233917,
+        "false_rejection": 0.0
+      },
+      "pack_false_alarms": 0,
+      "pack_false_alarm_share": 0.0,
+      "G1_met": true,
+      "G2_met": true,
+      "G3": "not applicable: one role matched",
+      "verdict_changes": {
+        "broken_key: inconclusive/no_within_entity_continuity -> warn/pack_rule_violated": 10,
+        "broken_key: pass/supported -> warn/pack_rule_violated": 30,
+        "broken_key: warn/persistence_only -> warn/pack_rule_violated": 29
+      }
+    }
+  },
+  "suggestion": {
+    "summary": {
+      "panels": 13,
+      "key": {
+        "confident_mismatch_panels": [],
+        "confident_mismatch_rate": 0.0,
+        "any_mismatch_panels": [
+          "snmesp"
+        ],
+        "any_mismatch_rate": 0.07692307692307693
+      },
+      "no_key": {
+        "confident_mismatch_panels": [],
+        "confident_mismatch_rate": 0.0,
+        "any_mismatch_panels": [
+          "snmesp"
+        ],
+        "any_mismatch_rate": 0.07692307692307693
+      },
+      "role_matches": 2,
+      "role_mismatches": 1,
+      "role_unjudged": 0,
+      "role_mismatch_rate": 0.5,
+      "frequent": true,
+      "S1_met": true
+    },
+    "suggestions": [
+      {
+        "panel": "snmesp",
+        "setting": "key",
+        "pack": "lab",
+        "matched": {
+          "potassium": "k"
+        },
+        "confident": false,
+        "applicable": false,
+        "min_signature": 3
+      },
+      {
+        "panel": "snmesp",
+        "setting": "no_key",
+        "pack": "lab",
+        "matched": {
+          "potassium": "k"
+        },
+        "confident": false,
+        "applicable": false,
+        "min_signature": 3
+      }
+    ],
+    "roles": [
+      {
+        "panel": "laborsupply",
+        "column": "age",
+        "role": "hospital.age",
+        "kind": "number",
+        "matched": true,
+        "note": "",
+        "statistic": {
+          "numeric_dtype": true
+        },
+        "correct": true,
+        "judgement": "plm LaborSupply: age, in years"
+      },
+      {
+        "panel": "snmesp",
+        "column": "k",
+        "role": "lab.potassium",
+        "kind": "number",
+        "matched": true,
+        "note": "",
+        "statistic": {
+          "numeric_dtype": true
+        },
+        "correct": false,
+        "judgement": "plm Snmesp: k, log of real capital stock"
+      }
+    ],
+    "recall_check": {
+      "panel": "parity",
+      "column": "country",
+      "role": "geography.iso3",
+      "fits_when_mapped": true,
+      "why_not": "",
+      "found_without_map": false
+    },
+    "constants": {
+      "TYPE_SHARE": 0.9,
+      "MAX_CATEGORIES": 20,
+      "YEAR_RANGE": [
+        1800,
+        2100
+      ],
+      "min_signature": {
+        "hospital": 2,
+        "lab": 3,
+        "finance": 2,
+        "geography": 1,
+        "education_hr": 2
+      }
+    }
+  },
+  "status": {
+    "pack_suggestion": {
+      "status": "development",
+      "S1_met": true,
+      "retire_known_findings": true,
+      "capabilities": [
+        "api:paneldx.packs.suggest_packs",
+        "api:paneldx.packs.Suggestion",
+        "api:paneldx.packs.Match",
+        "api:paneldx.packs.PACKS"
+      ]
+    },
+    "domain_packs": {
+      "packs_with_a_measured_rule": [
+        "hospital"
+      ],
+      "status": "experimental"
+    },
+    "promoted_rules": []
+  }
+}

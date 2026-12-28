@@ -1,0 +1,53 @@
+{
+ "id": "uci__445",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 36,
+  "periods": 5,
+  "median_periods_per_entity": 5.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.25
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 78.2% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 34,
+  "coverage": 0.9972972972972973,
+  "duplicate_rate": 0.7816901408450704,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.03318958688487028,
+  "n_features": 18,
+  "top_contributors": [
+   "Reason for absence",
+   "Disciplinary failure",
+   "Body mass index",
+   "Weight",
+   "Age"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "inconclusive",
+  "verdict": "740 complete rows; a tree model needs at least 5,000 before its held-out score separates a reconstruction from a strong relationship",
+  "r2": null,
+  "n_features": 18,
+  "top_contributors": []
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 1.8
+}

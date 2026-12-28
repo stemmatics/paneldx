@@ -1,0 +1,5843 @@
+{
+  "clean": {
+    "panel_level": {
+      "per_panel": {
+        "grunfeld": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "produc": {
+          "k": 1,
+          "n": 60,
+          "rate": 0.0167,
+          "wilson95": [
+            0.0029,
+            0.0886
+          ]
+        },
+        "emplUK": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "crime": {
+          "k": 2,
+          "n": 60,
+          "rate": 0.0333,
+          "wilson95": [
+            0.0092,
+            0.1136
+          ]
+        },
+        "sumhes": {
+          "k": 2,
+          "n": 60,
+          "rate": 0.0333,
+          "wilson95": [
+            0.0092,
+            0.1136
+          ]
+        },
+        "electricity_load": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        },
+        "beijing_air_quality": {
+          "k": 0,
+          "n": 60,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0602
+          ]
+        }
+      },
+      "pooled": {
+        "rate": 0.0119,
+        "panels": 7
+      }
+    },
+    "id_level": {
+      "per_panel": {
+        "grunfeld": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": [
+            null,
+            null
+          ]
+        },
+        "produc": {
+          "k": 1,
+          "n": 2280,
+          "rate": 0.0004,
+          "wilson95": [
+            0.0001,
+            0.0025
+          ]
+        },
+        "emplUK": {
+          "k": 0,
+          "n": 6720,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0006
+          ]
+        },
+        "crime": {
+          "k": 2,
+          "n": 4320,
+          "rate": 0.0005,
+          "wilson95": [
+            0.0001,
+            0.0017
+          ]
+        },
+        "sumhes": {
+          "k": 2,
+          "n": 6000,
+          "rate": 0.0003,
+          "wilson95": [
+            0.0001,
+            0.0012
+          ]
+        },
+        "electricity_load": {
+          "k": 0,
+          "n": 17483,
+          "rate": 0.0,
+          "wilson95": [
+            0.0,
+            0.0002
+          ]
+        },
+        "beijing_air_quality": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "wilson95": [
+            null,
+            null
+          ]
+        }
+      },
+      "pooled": {
+        "rate": 0.0002,
+        "panels": 5
+      }
+    }
+  },
+  "controls": {
+    "gap_2": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "wilson95": [
+              0.0807,
+              0.416
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0417,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 4,
+            "n": 20,
+            "rate": 0.2,
+            "wilson95": [
+              0.0807,
+              0.416
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.05,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 4,
+            "n": 60,
+            "rate": 0.0667,
+            "wilson95": [
+              0.0262,
+              0.1593
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 60,
+            "rate": 0.0167,
+            "wilson95": [
+              0.0029,
+              0.0886
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0139,
+          "panels": 6
+        }
+      }
+    },
+    "gap_4": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 5,
+            "n": 20,
+            "rate": 0.25,
+            "wilson95": [
+              0.1119,
+              0.4687
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.05,
+          "panels": 5
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 5,
+            "n": 20,
+            "rate": 0.25,
+            "wilson95": [
+              0.1119,
+              0.4687
+            ]
+          },
+          "sumhes": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.07,
+          "panels": 5
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 7,
+            "n": 60,
+            "rate": 0.1167,
+            "wilson95": [
+              0.0577,
+              0.2218
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0233,
+          "panels": 5
+        }
+      }
+    },
+    "macro_all": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "emplUK": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0286,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "emplUK": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0286,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 160,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0234
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 760,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.005
+            ]
+          },
+          "emplUK": {
+            "k": 3,
+            "n": 2240,
+            "rate": 0.0013,
+            "wilson95": [
+              0.0005,
+              0.0039
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 1440,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0027
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 2000,
+            "rate": 0.0005,
+            "wilson95": [
+              0.0001,
+              0.0028
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 5917,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0006
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 200,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0188
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0003,
+          "panels": 7
+        }
+      }
+    },
+    "macro_half": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "crime": {
+            "k": 5,
+            "n": 20,
+            "rate": 0.25,
+            "wilson95": [
+              0.1119,
+              0.4687
+            ]
+          },
+          "sumhes": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0643,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "crime": {
+            "k": 10,
+            "n": 20,
+            "rate": 0.5,
+            "wilson95": [
+              0.2993,
+              0.7007
+            ]
+          },
+          "sumhes": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.1071,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 80,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0458
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 380,
+            "rate": 0.0026,
+            "wilson95": [
+              0.0005,
+              0.0148
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 1120,
+            "rate": 0.0009,
+            "wilson95": [
+              0.0002,
+              0.005
+            ]
+          },
+          "crime": {
+            "k": 5,
+            "n": 720,
+            "rate": 0.0069,
+            "wilson95": [
+              0.003,
+              0.0162
+            ]
+          },
+          "sumhes": {
+            "k": 2,
+            "n": 1000,
+            "rate": 0.002,
+            "wilson95": [
+              0.0005,
+              0.0073
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 2960,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0013
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 100,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.037
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0018,
+          "panels": 7
+        }
+      }
+    },
+    "rescale_split": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0143,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "crime": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0286,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 60,
+            "rate": 0.0167,
+            "wilson95": [
+              0.0029,
+              0.0886
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 60,
+            "rate": 0.0167,
+            "wilson95": [
+              0.0029,
+              0.0886
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0048,
+          "panels": 7
+        }
+      }
+    },
+    "rescale_units": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0214,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "emplUK": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "crime": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "sumhes": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0429,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 1,
+            "n": 60,
+            "rate": 0.0167,
+            "wilson95": [
+              0.0029,
+              0.0886
+            ]
+          },
+          "emplUK": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "wilson95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0071,
+          "panels": 7
+        }
+      }
+    },
+    "transient_1": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "emplUK": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "crime": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0286,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0,
+          "panels": 7
+        }
+      }
+    },
+    "transient_2": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.025,
+          "panels": 6
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "emplUK": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "sumhes": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0583,
+          "panels": 6
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 3,
+            "n": 60,
+            "rate": 0.05,
+            "wilson95": [
+              0.0171,
+              0.137
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0083,
+          "panels": 6
+        }
+      }
+    },
+    "trend_10": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0214,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "emplUK": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 3,
+            "n": 20,
+            "rate": 0.15,
+            "wilson95": [
+              0.0524,
+              0.3604
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0571,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 4,
+            "n": 60,
+            "rate": 0.0667,
+            "wilson95": [
+              0.0262,
+              0.1593
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0095,
+          "panels": 7
+        }
+      }
+    },
+    "trend_5": {
+      "attributable": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0143,
+          "panels": 7
+        }
+      },
+      "any_flag": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "produc": {
+            "k": 2,
+            "n": 20,
+            "rate": 0.1,
+            "wilson95": [
+              0.0279,
+              0.301
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "crime": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "sumhes": {
+            "k": 1,
+            "n": 20,
+            "rate": 0.05,
+            "wilson95": [
+              0.0089,
+              0.2361
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 20,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.1611
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0286,
+          "panels": 7
+        }
+      },
+      "touched_ids": {
+        "per_panel": {
+          "grunfeld": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "produc": {
+            "k": 2,
+            "n": 60,
+            "rate": 0.0333,
+            "wilson95": [
+              0.0092,
+              0.1136
+            ]
+          },
+          "emplUK": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "crime": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "sumhes": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "electricity_load": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          },
+          "beijing_air_quality": {
+            "k": 0,
+            "n": 60,
+            "rate": 0.0,
+            "wilson95": [
+              0.0,
+              0.0602
+            ]
+          }
+        },
+        "pooled": {
+          "rate": 0.0048,
+          "panels": 7
+        }
+      }
+    }
+  },
+  "recall": {
+    "kind": {
+      "merge": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "produc": {
+              "k": 32,
+              "n": 120,
+              "rate": 0.2667,
+              "wilson95": [
+                0.1957,
+                0.3521
+              ]
+            },
+            "emplUK": {
+              "k": 32,
+              "n": 120,
+              "rate": 0.2667,
+              "wilson95": [
+                0.1957,
+                0.3521
+              ]
+            },
+            "crime": {
+              "k": 8,
+              "n": 120,
+              "rate": 0.0667,
+              "wilson95": [
+                0.0342,
+                0.1261
+              ]
+            },
+            "sumhes": {
+              "k": 6,
+              "n": 120,
+              "rate": 0.05,
+              "wilson95": [
+                0.0231,
+                0.1048
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0929,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 32,
+              "n": 120,
+              "rate": 0.2667,
+              "wilson95": [
+                0.1957,
+                0.3521
+              ]
+            },
+            "emplUK": {
+              "k": 32,
+              "n": 120,
+              "rate": 0.2667,
+              "wilson95": [
+                0.1957,
+                0.3521
+              ]
+            },
+            "crime": {
+              "k": 8,
+              "n": 120,
+              "rate": 0.0667,
+              "wilson95": [
+                0.0342,
+                0.1261
+              ]
+            },
+            "sumhes": {
+              "k": 6,
+              "n": 120,
+              "rate": 0.05,
+              "wilson95": [
+                0.0231,
+                0.1048
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.13,
+            "panels": 5
+          }
+        }
+      },
+      "split_25": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "produc": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "emplUK": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0875,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "emplUK": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1167,
+            "panels": 3
+          }
+        }
+      },
+      "split_50": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "produc": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0625,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0833,
+            "panels": 3
+          }
+        }
+      },
+      "switch_near": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "produc": {
+              "k": 31,
+              "n": 120,
+              "rate": 0.2583,
+              "wilson95": [
+                0.1884,
+                0.3433
+              ]
+            },
+            "emplUK": {
+              "k": 5,
+              "n": 120,
+              "rate": 0.0417,
+              "wilson95": [
+                0.0179,
+                0.0938
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 3,
+              "n": 120,
+              "rate": 0.025,
+              "wilson95": [
+                0.0085,
+                0.0709
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0607,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 31,
+              "n": 120,
+              "rate": 0.2583,
+              "wilson95": [
+                0.1884,
+                0.3433
+              ]
+            },
+            "emplUK": {
+              "k": 5,
+              "n": 120,
+              "rate": 0.0417,
+              "wilson95": [
+                0.0179,
+                0.0938
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 3,
+              "n": 120,
+              "rate": 0.025,
+              "wilson95": [
+                0.0085,
+                0.0709
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.085,
+            "panels": 5
+          }
+        }
+      },
+      "switch_random": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "produc": {
+              "k": 31,
+              "n": 120,
+              "rate": 0.2583,
+              "wilson95": [
+                0.1884,
+                0.3433
+              ]
+            },
+            "emplUK": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "crime": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "sumhes": {
+              "k": 19,
+              "n": 120,
+              "rate": 0.1583,
+              "wilson95": [
+                0.1038,
+                0.2341
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1155,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 31,
+              "n": 120,
+              "rate": 0.2583,
+              "wilson95": [
+                0.1884,
+                0.3433
+              ]
+            },
+            "emplUK": {
+              "k": 30,
+              "n": 120,
+              "rate": 0.25,
+              "wilson95": [
+                0.1811,
+                0.3344
+              ]
+            },
+            "crime": {
+              "k": 17,
+              "n": 120,
+              "rate": 0.1417,
+              "wilson95": [
+                0.0904,
+                0.2152
+              ]
+            },
+            "sumhes": {
+              "k": 19,
+              "n": 120,
+              "rate": 0.1583,
+              "wilson95": [
+                0.1038,
+                0.2341
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1617,
+            "panels": 5
+          }
+        }
+      }
+    },
+    "when": {
+      "early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "produc": {
+              "k": 52,
+              "n": 200,
+              "rate": 0.26,
+              "wilson95": [
+                0.2041,
+                0.3249
+              ]
+            },
+            "emplUK": {
+              "k": 27,
+              "n": 200,
+              "rate": 0.135,
+              "wilson95": [
+                0.0945,
+                0.1893
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 10,
+              "n": 120,
+              "rate": 0.0833,
+              "wilson95": [
+                0.0459,
+                0.1466
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0826,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 52,
+              "n": 200,
+              "rate": 0.26,
+              "wilson95": [
+                0.2041,
+                0.3249
+              ]
+            },
+            "emplUK": {
+              "k": 27,
+              "n": 200,
+              "rate": 0.135,
+              "wilson95": [
+                0.0945,
+                0.1893
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 10,
+              "n": 120,
+              "rate": 0.0833,
+              "wilson95": [
+                0.0459,
+                0.1466
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1157,
+            "panels": 5
+          }
+        }
+      },
+      "late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "produc": {
+              "k": 51,
+              "n": 200,
+              "rate": 0.255,
+              "wilson95": [
+                0.1996,
+                0.3196
+              ]
+            },
+            "emplUK": {
+              "k": 25,
+              "n": 200,
+              "rate": 0.125,
+              "wilson95": [
+                0.0861,
+                0.178
+              ]
+            },
+            "crime": {
+              "k": 13,
+              "n": 120,
+              "rate": 0.1083,
+              "wilson95": [
+                0.0644,
+                0.1766
+              ]
+            },
+            "sumhes": {
+              "k": 14,
+              "n": 120,
+              "rate": 0.1167,
+              "wilson95": [
+                0.0708,
+                0.1863
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0864,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 51,
+              "n": 200,
+              "rate": 0.255,
+              "wilson95": [
+                0.1996,
+                0.3196
+              ]
+            },
+            "emplUK": {
+              "k": 25,
+              "n": 200,
+              "rate": 0.125,
+              "wilson95": [
+                0.0861,
+                0.178
+              ]
+            },
+            "crime": {
+              "k": 13,
+              "n": 120,
+              "rate": 0.1083,
+              "wilson95": [
+                0.0644,
+                0.1766
+              ]
+            },
+            "sumhes": {
+              "k": 14,
+              "n": 120,
+              "rate": 0.1167,
+              "wilson95": [
+                0.0708,
+                0.1863
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.121,
+            "panels": 5
+          }
+        }
+      },
+      "middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "produc": {
+              "k": 51,
+              "n": 200,
+              "rate": 0.255,
+              "wilson95": [
+                0.1996,
+                0.3196
+              ]
+            },
+            "emplUK": {
+              "k": 27,
+              "n": 200,
+              "rate": 0.135,
+              "wilson95": [
+                0.0945,
+                0.1893
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 4,
+              "n": 120,
+              "rate": 0.0333,
+              "wilson95": [
+                0.013,
+                0.0826
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 120,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.031
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0748,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 51,
+              "n": 200,
+              "rate": 0.255,
+              "wilson95": [
+                0.1996,
+                0.3196
+              ]
+            },
+            "emplUK": {
+              "k": 27,
+              "n": 200,
+              "rate": 0.135,
+              "wilson95": [
+                0.0945,
+                0.1893
+              ]
+            },
+            "crime": {
+              "k": 12,
+              "n": 120,
+              "rate": 0.1,
+              "wilson95": [
+                0.0581,
+                0.1667
+              ]
+            },
+            "sumhes": {
+              "k": 4,
+              "n": 120,
+              "rate": 0.0333,
+              "wilson95": [
+                0.013,
+                0.0826
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 200,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0188
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1047,
+            "panels": 5
+          }
+        }
+      }
+    },
+    "ids_broken": {
+      "1": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 150,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.025
+              ]
+            },
+            "produc": {
+              "k": 141,
+              "n": 150,
+              "rate": 0.94,
+              "wilson95": [
+                0.8899,
+                0.9681
+              ]
+            },
+            "emplUK": {
+              "k": 40,
+              "n": 150,
+              "rate": 0.2667,
+              "wilson95": [
+                0.2024,
+                0.3426
+              ]
+            },
+            "crime": {
+              "k": 22,
+              "n": 90,
+              "rate": 0.2444,
+              "wilson95": [
+                0.1673,
+                0.3425
+              ]
+            },
+            "sumhes": {
+              "k": 20,
+              "n": 90,
+              "rate": 0.2222,
+              "wilson95": [
+                0.1487,
+                0.3185
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 150,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.025
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 90,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0409
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.239,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 141,
+              "n": 150,
+              "rate": 0.94,
+              "wilson95": [
+                0.8899,
+                0.9681
+              ]
+            },
+            "emplUK": {
+              "k": 40,
+              "n": 150,
+              "rate": 0.2667,
+              "wilson95": [
+                0.2024,
+                0.3426
+              ]
+            },
+            "crime": {
+              "k": 22,
+              "n": 90,
+              "rate": 0.2444,
+              "wilson95": [
+                0.1673,
+                0.3425
+              ]
+            },
+            "sumhes": {
+              "k": 20,
+              "n": 90,
+              "rate": 0.2222,
+              "wilson95": [
+                0.1487,
+                0.3185
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 150,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.025
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.3347,
+            "panels": 5
+          }
+        }
+      },
+      "3": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 450,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0085
+              ]
+            },
+            "produc": {
+              "k": 13,
+              "n": 450,
+              "rate": 0.0289,
+              "wilson95": [
+                0.017,
+                0.0488
+              ]
+            },
+            "emplUK": {
+              "k": 39,
+              "n": 450,
+              "rate": 0.0867,
+              "wilson95": [
+                0.064,
+                0.1163
+              ]
+            },
+            "crime": {
+              "k": 15,
+              "n": 270,
+              "rate": 0.0556,
+              "wilson95": [
+                0.034,
+                0.0896
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 270,
+              "rate": 0.0296,
+              "wilson95": [
+                0.0151,
+                0.0574
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 450,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0085
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 270,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.014
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0287,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 13,
+              "n": 450,
+              "rate": 0.0289,
+              "wilson95": [
+                0.017,
+                0.0488
+              ]
+            },
+            "emplUK": {
+              "k": 39,
+              "n": 450,
+              "rate": 0.0867,
+              "wilson95": [
+                0.064,
+                0.1163
+              ]
+            },
+            "crime": {
+              "k": 15,
+              "n": 270,
+              "rate": 0.0556,
+              "wilson95": [
+                0.034,
+                0.0896
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 270,
+              "rate": 0.0296,
+              "wilson95": [
+                0.0151,
+                0.0574
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 450,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0085
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0402,
+            "panels": 5
+          }
+        }
+      }
+    },
+    "kind_when": {
+      "merge|early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 13,
+              "n": 40,
+              "rate": 0.325,
+              "wilson95": [
+                0.2008,
+                0.4798
+              ]
+            },
+            "crime": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0964,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 13,
+              "n": 40,
+              "rate": 0.325,
+              "wilson95": [
+                0.2008,
+                0.4798
+              ]
+            },
+            "crime": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.135,
+            "panels": 5
+          }
+        }
+      },
+      "merge|late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "crime": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "sumhes": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0929,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "crime": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "sumhes": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.13,
+            "panels": 5
+          }
+        }
+      },
+      "merge|middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "crime": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0893,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "crime": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.125,
+            "panels": 5
+          }
+        }
+      },
+      "split_25|early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0813,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1083,
+            "panels": 3
+          }
+        }
+      },
+      "split_25|late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0813,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1083,
+            "panels": 3
+          }
+        }
+      },
+      "split_25|middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 6,
+              "n": 40,
+              "rate": 0.15,
+              "wilson95": [
+                0.0706,
+                0.2907
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 6,
+              "n": 40,
+              "rate": 0.15,
+              "wilson95": [
+                0.0706,
+                0.2907
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1333,
+            "panels": 3
+          }
+        }
+      },
+      "split_50|early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0625,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0833,
+            "panels": 3
+          }
+        }
+      },
+      "split_50|late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0625,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0833,
+            "panels": 3
+          }
+        }
+      },
+      "split_50|middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0625,
+            "panels": 4
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0833,
+            "panels": 3
+          }
+        }
+      },
+      "switch_near|early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "crime": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0536,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "crime": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "sumhes": {
+              "k": 1,
+              "n": 40,
+              "rate": 0.025,
+              "wilson95": [
+                0.0044,
+                0.1288
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.075,
+            "panels": 5
+          }
+        }
+      },
+      "switch_near|late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.075,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 2,
+              "n": 40,
+              "rate": 0.05,
+              "wilson95": [
+                0.0138,
+                0.165
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.105,
+            "panels": 5
+          }
+        }
+      },
+      "switch_near|middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.0536,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.075,
+            "panels": 5
+          }
+        }
+      },
+      "switch_random|early": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1286,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.18,
+            "panels": 5
+          }
+        }
+      },
+      "switch_random|late": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1179,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 5,
+              "n": 40,
+              "rate": 0.125,
+              "wilson95": [
+                0.0546,
+                0.2611
+              ]
+            },
+            "sumhes": {
+              "k": 8,
+              "n": 40,
+              "rate": 0.2,
+              "wilson95": [
+                0.105,
+                0.3476
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.165,
+            "panels": 5
+          }
+        }
+      },
+      "switch_random|middle": {
+        "all": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "sumhes": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.1,
+            "panels": 7
+          }
+        },
+        "scanned": {
+          "per_panel": {
+            "grunfeld": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            },
+            "produc": {
+              "k": 11,
+              "n": 40,
+              "rate": 0.275,
+              "wilson95": [
+                0.1611,
+                0.4283
+              ]
+            },
+            "emplUK": {
+              "k": 10,
+              "n": 40,
+              "rate": 0.25,
+              "wilson95": [
+                0.1419,
+                0.4019
+              ]
+            },
+            "crime": {
+              "k": 4,
+              "n": 40,
+              "rate": 0.1,
+              "wilson95": [
+                0.0396,
+                0.2305
+              ]
+            },
+            "sumhes": {
+              "k": 3,
+              "n": 40,
+              "rate": 0.075,
+              "wilson95": [
+                0.0258,
+                0.1986
+              ]
+            },
+            "electricity_load": {
+              "k": 0,
+              "n": 40,
+              "rate": 0.0,
+              "wilson95": [
+                0.0,
+                0.0876
+              ]
+            },
+            "beijing_air_quality": {
+              "k": 0,
+              "n": 0,
+              "rate": null,
+              "wilson95": [
+                null,
+                null
+              ]
+            }
+          },
+          "pooled": {
+            "rate": 0.14,
+            "panels": 5
+          }
+        }
+      }
+    }
+  },
+  "date_accuracy": {
+    "grunfeld": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    },
+    "produc": {
+      "flagged": 154,
+      "exact": {
+        "k": 69,
+        "n": 154,
+        "rate": 0.4481,
+        "wilson95": [
+          0.3717,
+          0.5269
+        ]
+      },
+      "within_1": {
+        "k": 90,
+        "n": 154,
+        "rate": 0.5844,
+        "wilson95": [
+          0.5055,
+          0.6593
+        ]
+      },
+      "within_2": {
+        "k": 108,
+        "n": 154,
+        "rate": 0.7013,
+        "wilson95": [
+          0.6248,
+          0.768
+        ]
+      }
+    },
+    "emplUK": {
+      "flagged": 79,
+      "exact": {
+        "k": 69,
+        "n": 79,
+        "rate": 0.8734,
+        "wilson95": [
+          0.7824,
+          0.9298
+        ]
+      },
+      "within_1": {
+        "k": 75,
+        "n": 79,
+        "rate": 0.9494,
+        "wilson95": [
+          0.8769,
+          0.9801
+        ]
+      },
+      "within_2": {
+        "k": 77,
+        "n": 79,
+        "rate": 0.9747,
+        "wilson95": [
+          0.9123,
+          0.993
+        ]
+      }
+    },
+    "crime": {
+      "flagged": 37,
+      "exact": {
+        "k": 36,
+        "n": 37,
+        "rate": 0.973,
+        "wilson95": [
+          0.8618,
+          0.9952
+        ]
+      },
+      "within_1": {
+        "k": 37,
+        "n": 37,
+        "rate": 1.0,
+        "wilson95": [
+          0.9059,
+          1.0
+        ]
+      },
+      "within_2": {
+        "k": 37,
+        "n": 37,
+        "rate": 1.0,
+        "wilson95": [
+          0.9059,
+          1.0
+        ]
+      }
+    },
+    "sumhes": {
+      "flagged": 28,
+      "exact": {
+        "k": 22,
+        "n": 28,
+        "rate": 0.7857,
+        "wilson95": [
+          0.6046,
+          0.8979
+        ]
+      },
+      "within_1": {
+        "k": 25,
+        "n": 28,
+        "rate": 0.8929,
+        "wilson95": [
+          0.728,
+          0.9629
+        ]
+      },
+      "within_2": {
+        "k": 26,
+        "n": 28,
+        "rate": 0.9286,
+        "wilson95": [
+          0.7735,
+          0.9802
+        ]
+      }
+    },
+    "electricity_load": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    },
+    "beijing_air_quality": {
+      "flagged": 0,
+      "exact": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_1": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "within_2": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    }
+  },
+  "collateral": {
+    "per_panel": {
+      "grunfeld": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      },
+      "produc": {
+        "k": 0,
+        "n": 10440,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0004
+        ]
+      },
+      "emplUK": {
+        "k": 9,
+        "n": 32640,
+        "rate": 0.0003,
+        "wilson95": [
+          0.0001,
+          0.0005
+        ]
+      },
+      "crime": {
+        "k": 12,
+        "n": 12240,
+        "rate": 0.001,
+        "wilson95": [
+          0.0006,
+          0.0017
+        ]
+      },
+      "sumhes": {
+        "k": 3,
+        "n": 17280,
+        "rate": 0.0002,
+        "wilson95": [
+          0.0001,
+          0.0005
+        ]
+      },
+      "electricity_load": {
+        "k": 0,
+        "n": 86245,
+        "rate": 0.0,
+        "wilson95": [
+          0.0,
+          0.0
+        ]
+      },
+      "beijing_air_quality": {
+        "k": 0,
+        "n": 0,
+        "rate": null,
+        "wilson95": [
+          null,
+          null
+        ]
+      }
+    },
+    "pooled": {
+      "rate": 0.0003,
+      "panels": 5
+    }
+  },
+  "recall_at_1pct_id_false_alarm": {
+    "per_panel": {
+      "produc": {
+        "threshold_p": 0.012108712857318108,
+        "k": 38,
+        "n": 120,
+        "rate": 0.3167,
+        "wilson95": [
+          0.2402,
+          0.4045
+        ]
+      },
+      "emplUK": {
+        "threshold_p": 0.010819141853124414,
+        "k": 81,
+        "n": 120,
+        "rate": 0.675,
+        "wilson95": [
+          0.5869,
+          0.7522
+        ]
+      },
+      "crime": {
+        "threshold_p": 0.004665492610219184,
+        "k": 48,
+        "n": 120,
+        "rate": 0.4,
+        "wilson95": [
+          0.3168,
+          0.4894
+        ]
+      },
+      "sumhes": {
+        "threshold_p": 0.009637063388021151,
+        "k": 64,
+        "n": 120,
+        "rate": 0.5333,
+        "wilson95": [
+          0.4444,
+          0.6202
+        ]
+      },
+      "electricity_load": {
+        "threshold_p": 0.00940658273713196,
+        "k": 7,
+        "n": 120,
+        "rate": 0.0583,
+        "wilson95": [
+          0.0285,
+          0.1155
+        ]
+      }
+    },
+    "pooled": {
+      "rate": 0.3967,
+      "panels": 5
+    }
+  },
+  "runtime": {
+    "grunfeld": {
+      "median_s": 0.2002,
+      "max_s": 0.5526
+    },
+    "produc": {
+      "median_s": 0.4707,
+      "max_s": 1.5384
+    },
+    "emplUK": {
+      "median_s": 0.6025,
+      "max_s": 1.9058
+    },
+    "crime": {
+      "median_s": 0.8935,
+      "max_s": 3.0567
+    },
+    "sumhes": {
+      "median_s": 0.5593,
+      "max_s": 1.5872
+    },
+    "electricity_load": {
+      "median_s": 0.8003,
+      "max_s": 8.0867
+    },
+    "beijing_air_quality": {
+      "median_s": 0.9975,
+      "max_s": 4.4532
+    }
+  },
+  "unmeasured_cases": {
+    "grunfeld": 560,
+    "produc": 0,
+    "emplUK": 0,
+    "crime": 0,
+    "sumhes": 0,
+    "electricity_load": 0,
+    "beijing_air_quality": 440
+  },
+  "gates": {
+    "G1_clean": {
+      "value": 0.0119,
+      "line": 0.05,
+      "passed": true
+    },
+    "G2_controls": {
+      "gap_2": {
+        "value": 0.0417,
+        "line": 0.05,
+        "passed": true
+      },
+      "gap_4": {
+        "value": 0.05,
+        "line": 0.05,
+        "passed": true
+      },
+      "macro_all": {
+        "value": 0.0286,
+        "line": 0.05,
+        "passed": true
+      },
+      "macro_half": {
+        "value": 0.0643,
+        "line": 0.05,
+        "passed": false
+      },
+      "rescale_split": {
+        "value": 0.0143,
+        "line": 0.05,
+        "passed": true
+      },
+      "rescale_units": {
+        "value": 0.0214,
+        "line": 0.05,
+        "passed": true
+      },
+      "transient_1": {
+        "value": 0.0,
+        "line": 0.05,
+        "passed": true
+      },
+      "transient_2": {
+        "value": 0.025,
+        "line": 0.05,
+        "passed": true
+      },
+      "trend_10": {
+        "value": 0.0214,
+        "line": 0.05,
+        "passed": true
+      },
+      "trend_5": {
+        "value": 0.0143,
+        "line": 0.05,
+        "passed": true
+      }
+    },
+    "switch_random_recall": 0.1155,
+    "G3_below_half": [
+      "merge",
+      "split_25",
+      "split_50",
+      "switch_near",
+      "switch_random"
+    ]
+  },
+  "meta": {
+    "half": "tuning",
+    "settings": {
+      "alpha": 0.01,
+      "minimum_side": 3,
+      "window": 6,
+      "trend": true,
+      "drop_top": 1,
+      "max_gap": 6,
+      "score_cap": 10.0,
+      "minimum_reference": 30,
+      "macro_minimum_ids": 8,
+      "positions": "robust",
+      "null": "pareto",
+      "null_quantile": 0.9,
+      "leave_one_out": 100,
+      "studentize": true,
+      "studentize_prior": 5.0,
+      "id_calibration": true,
+      "minimum_ids": 20,
+      "cells": 2000000,
+      "entities": 200000,
+      "minimum_periods": 30
+    },
+    "breaks_py_sha256": "85e4b51ddfc9f5fc892bca2683d030a27f90b92505f608b97aa1567256f8ed73",
+    "cases": 3560,
+    "wall_seconds": 856.7
+  }
+}

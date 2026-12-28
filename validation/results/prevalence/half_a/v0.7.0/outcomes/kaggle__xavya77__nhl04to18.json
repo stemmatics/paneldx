@@ -1,0 +1,59 @@
+{
+ "id": "kaggle__xavya77__nhl04to18",
+ "leakage_eligible": true,
+ "eligible": true,
+ "shape": {
+  "entities": 2729,
+  "periods": 14,
+  "median_periods_per_entity": 4.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.15976548186148773
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 4.8% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 2100,
+  "coverage": 0.9522978917033217,
+  "duplicate_rate": 0.04842172219130158,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": {
+  "status": "pass",
+  "verdict": "Linear reconstruction remained below the warning threshold.",
+  "r2": 0.40407316497040724,
+  "n_features": 26,
+  "top_contributors": [
+   "Votes",
+   "FOW",
+   "FOL",
+   "S",
+   "EV"
+  ]
+ },
+ "nonlinear_leakage": {
+  "status": "pass",
+  "verdict": "Non-linear reconstruction remained below the warning threshold.",
+  "r2": -0.027940864077475203,
+  "n_features": 26,
+  "top_contributors": [
+   "Votes",
+   "PS",
+   "PTS",
+   "EV",
+   "HIT"
+  ]
+ },
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 10.2
+}

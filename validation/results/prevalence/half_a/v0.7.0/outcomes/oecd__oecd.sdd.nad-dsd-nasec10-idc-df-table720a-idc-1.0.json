@@ -1,0 +1,35 @@
+{
+ "id": "oecd__oecd.sdd.nad-dsd-nasec10-idc-df-table720a-idc-1.0",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 13335,
+  "periods": 76,
+  "median_periods_per_entity": 18.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.011473565804274466
+ },
+ "key": {
+  "status": "inconclusive",
+  "reason": "insufficient_evidence",
+  "verdict": "INCONCLUSIVE - only 1 column(s) could be tested, too few to decide; this is not evidence against the key",
+  "measurement": "complete",
+  "n_entities": 13153,
+  "coverage": 0.9967637856227517,
+  "duplicate_rate": 0.0,
+  "n_usable_cols": 1,
+  "evidence_frac": 1.0,
+  "discontinuous_share": 0.1594320486815416,
+  "row_index_columns": [],
+  "rank_lock_before": "",
+  "verification": "checks_did_not_run",
+  "counted_as": "inconclusive"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [],
+ "pack_arm": null,
+ "seconds": 17.0
+}

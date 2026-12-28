@@ -107,8 +107,9 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-# Recorded results are evidence, kept byte for byte as they ran; never lint or reformat them.
-extend-exclude = ["validation/results/"]
+# Recorded results and scripts that ran on Kaggle are evidence, kept byte for byte as they ran;
+# never lint or reformat them.
+extend-exclude = ["validation/results/", "scripts/prevalence/kaggle_s3/"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
@@ -142,9 +143,28 @@ warn_unused_configs = true
 
 # scikit-learn is an optional extra with no type information; CI type-checks without it.
 [[tool.mypy.overrides]]
-module = ["sklearn", "sklearn.*"]
+module = ["sklearn", "sklearn.*", "scipy", "scipy.*", "pyarrow", "pyarrow.*", "openpyxl", "openpyxl.*"]
 ignore_missing_imports = true
 warn_unused_ignores = true
+
+# Kaggle's notebook runtime provides kaggle_secrets; it is not installable here.
+[[tool.mypy.overrides]]
+module = ["kaggle_secrets"]
+ignore_missing_imports = true
+
+# Runners whose bytes are part of a recorded code hash: the held_out_3 runner
+# (CODE_SCOPES in locked_070.py, ef58ef0d...) and the prevalence half-A runner
+# (code_sha256 in run_half.py, c2d6f299...). Editing them, even to annotate,
+# would break the match between the released code and the 0.7.0 runs, so the
+# errors mypy reported on them at the pre-release review are disabled here,
+# by code, rather than fixed. Remove these once 0.8.0 replaces the runners.
+[[tool.mypy.overrides]]
+module = ["validation.harness.locked_070", "scripts.prevalence.run_half"]
+disable_error_code = ["no-any-return", "no-redef"]
+
+[[tool.mypy.overrides]]
+module = ["validation.harness.heldout3_sources"]
+disable_error_code = ["call-overload"]
 # Next ratchet: `disallow_untyped_defs`. It currently reports 27 missing
 # annotations across describe.py, keys.py, traps.py and audit.py; turn it on
 # once those are annotated.

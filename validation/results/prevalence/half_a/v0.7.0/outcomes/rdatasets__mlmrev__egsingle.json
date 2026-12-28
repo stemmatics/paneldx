@@ -1,0 +1,45 @@
+{
+ "id": "rdatasets__mlmrev__egsingle",
+ "leakage_eligible": false,
+ "eligible": true,
+ "shape": {
+  "entities": 60,
+  "periods": 6,
+  "median_periods_per_entity": 6.0,
+  "balanced": false,
+  "share_entities_with_gaps": 0.26666666666666666
+ },
+ "key": {
+  "status": "fail",
+  "reason": "duplicate_entity_period",
+  "verdict": "contradicted - the key repeats within a period, in 95.8% of entity-period cells",
+  "measurement": "skipped_contradiction",
+  "n_entities": 60,
+  "coverage": 1.0,
+  "duplicate_rate": 0.9582089552238806,
+  "n_usable_cols": 0,
+  "evidence_frac": 0.0,
+  "discontinuous_share": null,
+  "row_index_columns": [
+   "rownames"
+  ],
+  "rank_lock_before": "",
+  "verification": "contradicted",
+  "counted_as": "fail"
+ },
+ "leakage": null,
+ "nonlinear_leakage": null,
+ "persistence": null,
+ "counters": [],
+ "pack_suggestions": [
+  {
+   "pack": "education_hr",
+   "matched": {
+    "grade_level": "grade"
+   },
+   "confident": false
+  }
+ ],
+ "pack_arm": null,
+ "seconds": 1.0
+}

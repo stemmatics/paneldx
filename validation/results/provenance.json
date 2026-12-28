@@ -1,0 +1,291 @@
+{
+ "purpose": "provenance of each experiment directory, from git history; nothing inferred",
+ "note": "Tree hashes identify the exact code at a commit (git rev-parse <commit>:paneldx). Where a directory does not record its environment, the dependency versions it ran under are not known and are not reconstructed here.",
+ "experiments": [
+  {
+   "directory": "validation/results/experiments/active_anchor",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/active_anchor_frozen_85fc3ae",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/adversarial_review_3.32.2",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/anchor_distribution_3.31.0",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/anchor_interval_3.31.2",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/anchor_interval_revision_3.31.3",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/anchor_targeting",
+   "first_commit": "c40d7812d132d9559ac01dd08eb68b8fd0403c27",
+   "last_commit": "7aaf9a7bf292bf53ee87f54e8617e55884ae9108",
+   "paneldx_tree_at_first": "d27c472568654a6f0d3872bbf60035e8ff3618bf",
+   "harness_tree_at_first": "c0ad8ea40acdd7893f63ddf6cbfd621bd430db5a",
+   "paneldx_tree_at_last": "d27c472568654a6f0d3872bbf60035e8ff3618bf",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/anchored_gate6_3.30.9",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/break_detector",
+   "first_commit": "71f7d5e4eae293face96c6d731533bb93cc532a5",
+   "last_commit": "3dab49658043a7ac62b0073783fa1c28e1ed4d2a",
+   "paneldx_tree_at_first": "1e6a6146d182eaafad35e2d0a6cb1037c410a6f3",
+   "harness_tree_at_first": "00c5fab0256e11d0cd20daa61edc93f78fb7f5b9",
+   "paneldx_tree_at_last": "453b3f91bbd31f6812df079d85dc999616702810",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/counters",
+   "first_commit": "fee6a492a56b0823e7ea03e4ab622e9e668fe71f",
+   "last_commit": "b502769d31ae0dd8628e5d0cb3818d2161bd12d5",
+   "paneldx_tree_at_first": "76020fd668374e81a4d386424e91fd579a3578b1",
+   "harness_tree_at_first": "b4ce476217062f1ae57d397ad411826176ca4a96",
+   "paneldx_tree_at_last": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/discovery",
+   "first_commit": "ab166591a7cab4d3cd2396b2bb596de41489f63e",
+   "last_commit": "d3992e759ab7ca25e07f4d825966c48cec090a2a",
+   "paneldx_tree_at_first": "d27c472568654a6f0d3872bbf60035e8ff3618bf",
+   "harness_tree_at_first": "c0ad8ea40acdd7893f63ddf6cbfd621bd430db5a",
+   "paneldx_tree_at_last": "6ed4445af8f8b5a29efd00399823a716b061e0c8",
+   "records_code_digest": false,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/domain_packs",
+   "first_commit": "2e13e73543d941b3b0e931a2a6d312458b5c2d5c",
+   "last_commit": "0f70a99717a1f8dfaec9c56e80b0a74aa4c17b66",
+   "paneldx_tree_at_first": "1e6a6146d182eaafad35e2d0a6cb1037c410a6f3",
+   "harness_tree_at_first": "848937fe668060a3b69f7521528c2c16de7901dd",
+   "paneldx_tree_at_last": "76020fd668374e81a4d386424e91fd579a3578b1",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/e1",
+   "first_commit": "434a4f5e0ed3ede643d6fb40129279e9f6be6e52",
+   "last_commit": "382ab201fa3d82a407e2b2bef947181c2f203f5b",
+   "paneldx_tree_at_first": "735db69a10167b8f8858ff55ce9f88db11f155df",
+   "harness_tree_at_first": "b03347ce467290c1c9deb8a59a1e326ed53f430a",
+   "paneldx_tree_at_last": "76020fd668374e81a4d386424e91fd579a3578b1",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/e1_posthoc_finite_population",
+   "first_commit": "f6a6fc2d4d01be9834546b908a1ef0e4de3fe860",
+   "last_commit": "f3b91324af6578a50d80f34477b722a78cf7fa04",
+   "paneldx_tree_at_first": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "harness_tree_at_first": "1ba963071e02469dfd77441c1459c512131c2713",
+   "paneldx_tree_at_last": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/linkage_gate_3.30.3",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/merge_rule_3.30.7",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/rank_lock",
+   "first_commit": "648d39bd19944d9a18fdb3add6d43c04cf2cfe42",
+   "last_commit": "b502769d31ae0dd8628e5d0cb3818d2161bd12d5",
+   "paneldx_tree_at_first": "d27c472568654a6f0d3872bbf60035e8ff3618bf",
+   "harness_tree_at_first": "c0ad8ea40acdd7893f63ddf6cbfd621bd430db5a",
+   "paneldx_tree_at_last": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/real_source_anchor",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/real_source_anchor_final_rule",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/real_source_anchor_frozen_85fc3ae",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/review-workflow",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/review-workflow-2",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/review_corrections_3.30.9",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/row_index",
+   "first_commit": "98068eab4abda84d9391cdbb752801b80ea38d23",
+   "last_commit": "b502769d31ae0dd8628e5d0cb3818d2161bd12d5",
+   "paneldx_tree_at_first": "76020fd668374e81a4d386424e91fd579a3578b1",
+   "harness_tree_at_first": "ff1a80c55839d581a00809986122f74cdaaf7d81",
+   "paneldx_tree_at_last": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/sensitivity",
+   "first_commit": "c52c838e454f961567eba658d66c3da8c9bb2a74",
+   "last_commit": "8a92e012c6644692df36c01460310f8e3e581a20",
+   "paneldx_tree_at_first": "d27c472568654a6f0d3872bbf60035e8ff3618bf",
+   "harness_tree_at_first": "47bb7daf64a1bed529880a13545b2d2fae7b7216",
+   "paneldx_tree_at_last": "7415a0454e2e0bf3686bfcab4f22bf1aadfe9306",
+   "records_code_digest": true,
+   "records_environment": true
+  },
+  {
+   "directory": "validation/results/experiments/transfer_split_3.31.1",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": false,
+   "records_environment": false
+  },
+  {
+   "directory": "validation/results/experiments/transition-3.26.0",
+   "first_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "last_commit": "7a3c83fcea66e7d707e6643ac289986869d8c10b",
+   "paneldx_tree_at_first": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "harness_tree_at_first": "626512be4e491771d747e27eb15a29f463fda970",
+   "paneldx_tree_at_last": "2b962da7e48b9079dc9ceb7b19d26cd799acf85f",
+   "records_code_digest": true,
+   "records_environment": true
+  }
+ ],
+ "without_recorded_environment": [
+  "validation/results/experiments/adversarial_review_3.32.2",
+  "validation/results/experiments/anchor_distribution_3.31.0",
+  "validation/results/experiments/anchor_interval_3.31.2",
+  "validation/results/experiments/anchor_interval_revision_3.31.3",
+  "validation/results/experiments/anchored_gate6_3.30.9",
+  "validation/results/experiments/break_detector",
+  "validation/results/experiments/linkage_gate_3.30.3",
+  "validation/results/experiments/merge_rule_3.30.7",
+  "validation/results/experiments/real_source_anchor",
+  "validation/results/experiments/real_source_anchor_final_rule",
+  "validation/results/experiments/real_source_anchor_frozen_85fc3ae",
+  "validation/results/experiments/review_corrections_3.30.9",
+  "validation/results/experiments/transfer_split_3.31.1"
+ ]
+}
