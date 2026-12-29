@@ -148,7 +148,9 @@ records a code digest. `paneldx/` is byte-identical in this release, and the
 `held_out_3` and prevalence digests still match it. The natural-experiments
 digest also covers all of `scripts/` and `validation/harness/`, where the
 `held_out_3` runner and the prevalence audit stage were added after that run,
-so its runner refuses this checkout; re-run it from `git checkout c65c4e9`.
+so its runner refuses this checkout. Re-run it from the archive of c65c4e9 in
+`snapshots/` of https://github.com/stemmatics/paneldx-paper1, which holds the
+frozen code of every study whose commit is not in this public history.
 That commit is 8a92e01 plus the freeze record the runner requires
 (`validation/natural/freeze.json`); `paneldx/`, `scripts/` and
 `validation/harness/` are identical to 8a92e01, and `check_freeze()` accepts it.

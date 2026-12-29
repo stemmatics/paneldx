@@ -1,4 +1,4 @@
-# Preregistration ledger, paneldx 0.6.0
+# Preregistration ledger, paneldx 0.6.0 and 0.7.0
 
 paneldx is released as one commit per version, so the development commits that the protocol
 (`validation/protocol/protocol.md`) and the reports cite are not on the public branch. This
@@ -8,7 +8,15 @@ that experiment's first result file was committed. Anyone can check the released
 against the fingerprints below; the full development history is kept by the maintainer and is
 available to reviewers and editors on request.
 
-Generated from the repository history at release preparation (2026-11-30).
+The code of four of those commits is public since 2026-12-29, in `snapshots/` of
+https://github.com/stemmatics/paneldx-paper1: c65c4e9 (natural experiments), b7e32ce (E1),
+b888870 (domain packs) and 7057385 (the 0.7.1 snapshot of the sensitivity analysis).
+`snapshots/verify.py` there checks each against the digest its study recorded. The code of the
+locked test `held_out_3` and of prevalence half A matches the tag v0.7.0. The archives appeared
+after the results, so they show which code ran, not when a plan was written.
+
+Generated from the repository history at release preparation (2026-11-30); the 0.7.0 rows were
+added for that release.
 
 ## Plans before results
 

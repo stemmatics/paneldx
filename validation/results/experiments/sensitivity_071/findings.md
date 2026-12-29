@@ -5,6 +5,14 @@ Run on macOS on 2026-12-16 in two sittings (02:03-03:33, stopped by a shutdown,
 and 16:50-17:40); finished cases were kept. The registered results remain those
 of 0.7.0.
 
+**Which 0.7.1 this is.** Added 2026-12-29, after the release. The run used the
+development snapshot 7057385 (`paneldx/` SHA-256 `47e287ee…`), not the released
+0.7.1 (`bb761b8a…`), and was not repeated on it. Between the two, `paneldx/`
+changed only in the anchor test, the source-card module and the version number,
+which these file-only verdicts do not use. "0.7.1" below, and "as shipped" in
+`results.md`, mean that snapshot. Its code is public in `snapshots/` of
+https://github.com/stemmatics/paneldx-paper1.
+
 | Prediction | Outcome |
 |---|---|
 | 1. The control reproduces every saved verdict | met: 207 of 207 panels and 24 of 24 locked-test cases |
