@@ -6,6 +6,32 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-12-29
+
+Documentation and provenance, from the external audit of 0.7.1. The code in
+`paneldx/` is that of 0.7.1 apart from the version number: every verdict is the
+same. No study was re-run and no recorded result changed.
+
+### Fixed
+
+- **`REPRODUCE.md` no longer names a commit nobody can fetch.** It said to
+  re-run the natural experiments from `git checkout c65c4e9`, which is not in
+  this repository's public history. It now points to the public archive of that
+  code.
+- **The sensitivity analysis says which 0.7.1 it ran.** Its findings now state
+  that the run used the development snapshot 7057385, not the released 0.7.1,
+  and what changed between the two.
+- **`requests` is declared in the `dev` extra.** The prevalence registry scripts
+  import it and the unit tests load them; it had been arriving only through
+  other development tools.
+
+### Added
+
+- **The preregistration ledger links the frozen code** of the four studies whose
+  commits are not in the public history, now archived in
+  https://github.com/stemmatics/paneldx-paper1 (`snapshots/`), and says what
+  those archives do and do not show.
+
 ## [0.7.1] - 2026-12-29
 
 Fixes from the pre-release review of 2026-12-10 and the submission review of
@@ -1028,7 +1054,8 @@ scientific results were regenerated.
 - Clarified that the PopNet findings were produced after the 2025 paper.
 - Added documentation about thresholds, limitations and known false results.
 
-[Unreleased]: https://github.com/stemmatics/paneldx/compare/v0.7.1...HEAD
+[Unreleased]: https://github.com/stemmatics/paneldx/compare/v0.7.2...HEAD
+[0.7.2]: https://github.com/stemmatics/paneldx/compare/v0.7.1...v0.7.2
 [0.7.1]: https://github.com/stemmatics/paneldx/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/stemmatics/paneldx/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/stemmatics/paneldx/compare/v0.5.2...v0.6.0

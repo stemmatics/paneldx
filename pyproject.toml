@@ -52,6 +52,8 @@ dev = [
     "build",
     "twine",
     "pip-audit",
+    # Imported by the prevalence registry scripts, which the unit tests load.
+    "requests>=2.31",
 ]
 
 [project.scripts]
